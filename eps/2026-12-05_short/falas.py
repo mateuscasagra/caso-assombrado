@@ -24,27 +24,35 @@ Confira com: python ep.py --plan
 MOTOR_VOZ = "elevenlabs"
 
 VOZES = {
-    "N": dict(el=("liAlPCvGDJ0qsfPupueo", dict(stability=0.45, similarity_boost=0.8, style=0.35)),   # Paulo Becker (narrador)
+    "N": dict(el=("liAlPCvGDJ0qsfPupueo", dict(stability=0.45, similarity_boost=0.8, style=0.35)),   # Paulo Becker (narrador, 1a pessoa)
               edge=("pt-BR-AntonioNeural", "+0%", "-6Hz"), tensa=True),
-    "M": dict(el=("qiPEUVsraZ9jPQZFYhfc", dict(stability=0.4, similarity_boost=0.8, style=0.4)),     # Angel (a mãe)
+    "L": dict(el=("fs3nd19KF2GO2hLTzkBm", dict(stability=0.5, similarity_boost=0.8, style=0.3)),     # Lucinda (professora Marta)
               edge=("pt-BR-FranciscaNeural", "+4%", "-4Hz")),
-    "V": dict(el=("YbP0Eq5RE5uOoCEl7F3T", dict(stability=0.3, similarity_boost=0.8, style=0.55)),    # Weverton (Léo)
-              edge=("pt-BR-AntonioNeural", "+8%", "+20Hz")),
-    "O": dict(el=("YbP0Eq5RE5uOoCEl7F3T", dict(stability=0.8, similarity_boost=0.85, style=0.1)),    # Weverton (o Outro)
-              edge=("pt-BR-AntonioNeural", "+0%", "+20Hz")),
+    "D": dict(el=("YbP0Eq5RE5uOoCEl7F3T", dict(stability=0.3, similarity_boost=0.8, style=0.55)),    # Weverton (Davi, tom subido)
+              edge=("pt-BR-AntonioNeural", "+8%", "+20Hz"), tom=1.19),
+    "E": dict(el=("fs3nd19KF2GO2hLTzkBm", dict(stability=0.8, similarity_boost=0.85, style=0.1)),    # Extra com a voz de Marta (sussurrado)
+              edge=("pt-BR-FranciscaNeural", "+0%", "-4Hz")),
+    "X": dict(el=("liAlPCvGDJ0qsfPupueo", dict(stability=0.8, similarity_boost=0.85, style=0.1)),    # Extra com a voz do narrador (sussurrado)
+              edge=("pt-BR-AntonioNeural", "-4%", "-6Hz")),
 }
 VEL_VOZ = 1.1
 
 FALAS = [
-    dict(cena=0, segs=[("N", "Você chega em casa duas horas mais cedo. / A professora faltou.")]),
-    dict(cena=1, segs=[("N", "Você abre a porta devagar, pra fazer surpresa... / e da cozinha vem uma risada."),
-                       ("PAUSE", 0.2), ("M", "[laughs] Hahaha!"), ("O", "[laughs] Hahaha!")]),
-    dict(cena=2, segs=[("N", "A risada da sua mãe. / E a **sua**.")], hold=0.6, punch=["w:sua"]),
-    dict(cena="titulo", title=True, dur=2.3),
-    dict(cena=3, chapter=("CAPÍTULO UM", "A COZINHA"),
-         segs=[("N", "Lá dentro, alguém conta pra sua mãe como foi o seu dia. / A prova de matemática. / A briga do Caio com a namorada.")]),
-    dict(cena=4, segs=[("N", "A cadeira arrasta. / Passos vindo pro corredor. / E você corre.")]),
+    dict(cena=0, segs=[("N", "Trinta e oito alunos saíram da sala no simulacro. / "), ("PAUSE", 0.3),
+                       ("N", "A chamada tem **trinta e sete** nomes.")]),
+    dict(cena=1, segs=[("N", "Marta chama pelo diário. / Presente. / Presente. / Presente. / Até a Yasmin, a trinta e sete. / Todo mundo respondeu."),
+                       ("PAUSE", 0.5), ("N", "E ainda tem um de pé no fim da fila. / **Sem nome.**")], hold=0.4),
+    dict(cena=2, segs=[("N", "Marta pergunta:"), ("L", "Qual é o seu nome?"), ("PAUSE", 0.4),
+                       ("N", "Ele não responde. / Meu amigo Davi cochicha:"), ("D", "[whispers] Eu nunca vi esse cara."),
+                       ("N", "Aí eu olho a camiseta dele. / É igual à minha. / E tem o meu número de chamada."),
+                       ("PAUSE", 0.4), ("N", "**Vinte e um.**")], hold=0.4, punch=["w:Vinte"]),
+    dict(cena=3, segs=[("N", "Marta se abaixa na frente dele e pergunta de novo. / Ele vira a cabeça devagar. / Abre a boca."),
+                       ("PAUSE", 0.6), ("N", "E responde com a voz da própria **Marta.**"), ("PAUSE", 0.5),
+                       ("E", "[whispers] Qual é o seu nome?")], hold=0.5),
+    dict(cena=4, segs=[("N", "Os postes apagam. / Quando acendem, Marta sumiu. / Só a prancheta no chão, com uma trinta e oito escrita em vermelho. / A fila tem trinta e nove."),
+                       ("PAUSE", 0.4), ("N", "E o Extra está do meu lado. / Ele olha pra mim e sussurra, com a **minha** voz:"),
+                       ("PAUSE", 0.5), ("X", "[whispers] Vinte e um. / Presente.")], hold=0.7),
     dict(cena=5, hold=0.6, end_fade=True,
-         segs=[("PAUSE", 0.8), ("N", "Se fosse você... / o que você faria?"), ("PAUSE", 0.6),
-               ("N", "O resto da história tá no vídeo completo, lá no canal.")]),
+         segs=[("PAUSE", 0.5), ("N", "Agora tem dois vinte e um nessa escola. / E só um deles sou eu."), ("PAUSE", 0.4),
+               ("N", "Quem você acha que é o extra? / Comenta o número dele. / A Parte dois sai amanhã.")]),
 ]
