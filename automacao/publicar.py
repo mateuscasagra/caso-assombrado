@@ -10,6 +10,7 @@ Se o horário já passou, publica na hora (atrasado é melhor que nunca) e anota
 import datetime as dt
 import os
 import sys
+import time
 
 import canal
 import yt
@@ -44,15 +45,7 @@ def publicar(id_):
             print(f"  upload {prog.progress() * 100:.0f}%", flush=True)
     vid = resp["id"]
     print(f"enviado: https://youtu.be/{vid}  ({'publicado agora, ATRASADO' if atrasado else 'agendado ' + it['publicar_em']})")
-    capa = os.path.join(pasta, it["capa"]) if it.get("capa") else None
-    if capa and os.path.exists(capa) and it["tipo"] == "longo":
-        from googleapiclient.http import MediaFileUpload as MF
-        try:
-            api.thumbnails().set(videoId=vid, media_body=MF(capa, mimetype="image/jpeg")).execute()
-            print("  capa enviada")
-        except Exception as e:  # capa personalizada exige canal verificado por telefone
-            print(f"  AVISO: capa não enviada ({e})")
-            it["aviso_capa"] = str(e)[:300]
+    enviar_capa(api, vid, it)
     it["video_id"] = vid
     it["status"] = "publicado" if atrasado else "agendado"
     it["atrasado"] = atrasado
@@ -61,5 +54,34 @@ def publicar(id_):
     return vid
 
 
+def enviar_capa(api, vid, it, espera_max=900):
+    """põe a capa (Short e longo). Espera o YouTube terminar de processar o vídeo: antes disso a capa pode não pegar,
+    principalmente em Short. Falhou? Anota aviso_capa no item e segue (o vídeo já está no ar)."""
+    from googleapiclient.http import MediaFileUpload
+    capa = os.path.join(canal.RAIZ, it["pasta"], it["capa"]) if it.get("capa") else None
+    if not capa or not os.path.exists(capa):
+        return
+    t0 = time.time()
+    while time.time() - t0 < espera_max:
+        v = api.videos().list(part="status,processingDetails", id=vid).execute().get("items", [])
+        est = v[0]["status"].get("uploadStatus") if v else None
+        if est in ("processed", "failed", "rejected", "deleted"):
+            break
+        time.sleep(20)
+    print(f"  processamento: {est} ({time.time() - t0:.0f} s)", flush=True)
+    try:
+        api.thumbnails().set(videoId=vid, media_body=MediaFileUpload(capa, mimetype="image/jpeg")).execute()
+        print("  capa enviada")
+        it.pop("aviso_capa", None)
+    except Exception as e:  # capa personalizada exige canal verificado por telefone
+        print(f"  AVISO: capa não enviada ({e})")
+        it["aviso_capa"] = str(e)[:300]
+
+
 if __name__ == "__main__":
-    publicar(sys.argv[1])
+    if sys.argv[1] == "capa":       # python automacao/publicar.py capa <id>: (re)envia só a capa de um vídeo já no YouTube
+        item = canal.ler(sys.argv[2]) or sys.exit(f"{sys.argv[2]} não está na fila")
+        enviar_capa(yt.data_api(), item["video_id"], item)
+        canal.salvar(item)
+    else:
+        publicar(sys.argv[1])
