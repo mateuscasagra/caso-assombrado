@@ -8,7 +8,7 @@
     1080,
     1920
   ],
-  "status": "renderizando",
+  "status": "erro",
   "pasta": "eps/2026-12-05_short",
   "tentativas_roteiro": 0,
   "historico": [
@@ -31,9 +31,13 @@
     [
       "2026-12-04T13:04:39-03:00",
       "renderizando"
+    ],
+    [
+      "2026-12-04T13:15:29-03:00",
+      "erro"
     ]
   ],
-  "atualizado": "2026-12-04T13:04:39-03:00",
+  "atualizado": "2026-12-04T13:15:29-03:00",
   "curadoria": {
     "rodada": 2,
     "notas": [
@@ -120,5 +124,6 @@
   "render": [
     "python cenas.py",
     "python ep.py"
-  ]
+  ],
+  "erro": "render: Command 'python ep.py' returned non-zero exit status 1."
 }
