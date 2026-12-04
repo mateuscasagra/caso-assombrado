@@ -7,7 +7,7 @@ O canal produz e publica sozinho, com o PC desligado:
 | 02:00 | GitHub Actions (`mineracao.yml`) | Puxa resultados, retenção e concorrência do YouTube para `dados/` |
 | 04:00 | Rotina do Claude na nuvem | Segue o `automacao/ORQUESTRADOR.md`: mineração → roteiro → curadoria cega → voz, som, animação e capa → controle de qualidade → `pronto_render` |
 | a cada push na fila | GitHub Actions (`render-publica.yml`, Windows) | Renderiza, sobe para o YouTube como privado com hora marcada e marca `agendado` |
-| 11:00 / 19:00 | YouTube | Publica sozinho no horário agendado |
+| 11:00 / 19:00 | Você, no YouTube Studio | Agenda/publica os vídeos que subiram como privados |
 | 21:00 | GitHub Actions (`vigia.yml`) | Confere se hoje e amanhã estão garantidos; se não, manda e-mail |
 
 ## Peças
@@ -37,7 +37,7 @@ O canal produz e publica sozinho, com o PC desligado:
 3. **Tela de consentimento OAuth**: tipo Externo, preencha nome e e-mail e adicione a sua conta como usuário de teste. Depois clique em **Publicar app** (em produção). Sem isso, o acesso expira a cada 7 dias.
 4. **Credenciais → Criar credenciais → ID do cliente OAuth → App para computador**. Baixe o JSON e salve como `automacao/segredos/client_secret.json`.
 5. No PC, rode `python automacao/yt_autorizar.py`, entre com a conta **do canal** e autorize. Copie os 3 valores de `automacao/segredos/token.json` para os Secrets do passo 1.3.
-6. **Liberar a publicação pública:** vídeos enviados pela API de um projeto que ainda não passou pela revisão do Google ficam **presos como privados**. Preencha o formulário "YouTube API Services – Audit and Quota Extension" (respostas prontas em `automacao/AUDITORIA_YOUTUBE.md`). A aprovação leva alguns dias. Até lá, os vídeos sobem e você só precisa trocá-los para público no YouTube Studio.
+6. **Publicação:** sem a auditoria da API (decisão de 04/12/2026), os vídeos sobem **privados** e você agenda cada um no YouTube Studio (o horário previsto está em `fila/<id>.json`, campo `publicar_em`). **Teste A/B nos longos:** a capa A e o título A sobem com o vídeo. Ao agendar, abra "Testar e comparar" e ponha as capas B e C (`eps/<id>/capa_b.jpg` e `capa_c.jpg`, no GitHub) e os títulos B e C (`titulos_ab` em `fila/<id>.json`). Shorts não têm teste A/B. Se um dia quiser automatizar a publicação, as respostas do formulário de auditoria estão em `automacao/AUDITORIA_YOUTUBE.md`.
 7. Para enviar capa personalizada, o canal precisa estar verificado por telefone (youtube.com/verify).
 
 ### 3. Rotina do Claude na nuvem
