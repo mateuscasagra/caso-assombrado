@@ -6,6 +6,7 @@ Você coordena os agentes. Não escreva roteiro, voz, som, cenário ou capa voc�
 
 ## 0. Preparar
 1. `git pull`. Leia o `CLAUDE.md` e a seção 0 do `GUIA_CANAL_CASO_ASSOMBRADO.md`.
+   Na nuvem, confira as ferramentas: `ffmpeg -version` (faltando: `sudo apt-get install -y ffmpeg`) e `pip install -q -r requirements.txt -r automacao/requirements.txt`.
 2. `python automacao/canal.py faltando` → vagas de amanhã até `folga_dias` que ainda não estão prontas. Lista vazia? Termine.
 3. Itens parados em `erro`: leia o campo `erro`. Se for erro de render no código do episódio, corrija e volte para `pronto_render`. Se não der para corrigir, deixe como está (o vigia avisa o dono).
 
@@ -27,14 +28,15 @@ Grave e dê push depois de cada etapa (`git add -A && git commit -m "fila: <id> 
    - **DESCARTADO** → mova `eps/<id>` para `lixo/eps/<id>-roteiro<k>`, some 1 em `tentativas_roteiro` e volte a 2.1 com um tema novo. Depois de `max_roteiros_por_vaga` descartes, marque `status=erro erro="nenhum roteiro passou na curadoria"` e siga para a próxima vaga.
 
 ### 2.3 Produção
-1. `cp -r modelo eps/<id>` (sem `build/`; o roteiro e a curadoria já estão lá). Ajuste em `eps/<id>/config_ep.py`: `FORMATO` (short/longo) e `SAIDA` (`video.mp4`). `canal.py set <id> status=producao`.
-2. `narrador` → `falas.py` (o resto depende dos tempos da voz).
-3. Em paralelo: `sonoplasta` → `sons.py` e `animador` → `cast.py`, `cenas.py`, `bgs.py`, `visual.py`. Em paralelo também: `capista` (a capa precisa dos cenários; se não estiverem prontos, chame o capista depois do animador).
-4. **Controle de qualidade** (você mesmo):
-   - `python ep.py --plan`: duração dentro da meta (Short ≤ 180 s, longo ≥ 480 s).
-   - `python ep.py --frames`: olhe os quadros e confira o checklist da seção 12 do guia e a regra 46. Problema? Devolva ao agente responsável com o quadro e o defeito. No máximo 2 voltas; depois, siga e anote em `notas_producao.md`.
+1. `python automacao/canal.py preparar <id>`: copia o `modelo/` para `eps/<id>/` sem caches (o roteiro e a curadoria continuam lá) e põe o formato da vaga no `config_ep.py`. `canal.py set <id> status=producao`.
+   O episódio fica dividido por agente: `falas.py` (narrador), `sons.py` (sonoplasta), `visual.py` + `cast.py` + `cenas.py` (animador), `make_thumb.py` (capista). O `ep.py` junta tudo pela chave `cena` e o `motor.py` é o motor 2.5D aprovado (ninguém mexe nele sem motivo). Os arquivos vêm com um exemplo ("O Outro"): cada agente troca o exemplo pelo episódio.
+2. `narrador` → `falas.py` (o resto depende dos tempos da voz). As vozes do ElevenLabs ficam em `eps/<id>/voz_cache/` e **vão no commit** (o render no Actions reaproveita, sem pagar de novo).
+3. Em paralelo: `sonoplasta` → `sons.py` e `animador` → `cast.py`, `cenas.py`, `visual.py`. Depois do animador (a capa usa os cenários): `capista` → `make_thumb.py`, `capa.jpg`, `descricao.txt`.
+4. **Controle de qualidade** (você mesmo, em `eps/<id>/`):
+   - `python ep.py --plan`: duração dentro da meta (Short ≤ 180 s, longo ≥ 480 s) e nenhuma linha "ATENÇÃO" (deixa `w:palavra` que não existe na fala, cena sem visual).
+   - `python cenas.py && python ep.py --frames`: olhe os quadros em `build/frames/` e confira o checklist da seção 12 do guia e a regra 46. Problema? Devolva ao agente responsável com o quadro e o defeito. No máximo 2 voltas; depois, siga e anote em `notas_producao.md`.
    - Título, descrição e capa existem e estão na fila.
-5. `python automacao/canal.py set <id> status=pronto_render video=video.mp4 render='["python bgs.py","python cenas.py","python ep.py"]'`, commit e push. O push dispara o GitHub Actions, que renderiza e agenda no YouTube.
+5. `python automacao/canal.py set <id> status=pronto_render video=video.mp4 render='["python cenas.py","python ep.py"]'`, commit (com `eps/<id>/voz_cache/`) e push. O push dispara o GitHub Actions, que renderiza e agenda no YouTube.
 
 ## 3. Fechar
 Rode `python automacao/canal.py status` e termine com um resumo curto: o que ficou pronto, o que ficou faltando e por quê.

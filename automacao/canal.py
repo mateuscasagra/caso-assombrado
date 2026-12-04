@@ -8,11 +8,14 @@ Uso:
   python automacao/canal.py faltando [--dias N]      vagas de amanhã até N dias (padrão = folga_dias) ainda sem vídeo pronto
   python automacao/canal.py status                   situação da fila
   python automacao/canal.py novo <id>                cria o item da fila para a vaga <id>
+  python automacao/canal.py preparar <id>            copia o modelo/ para eps/<id>/ (sem caches) e ajusta o formato
   python automacao/canal.py set <id> campo=valor ... altera campos (valor em JSON quando der: numero, true, [..], {..})
 """
 import datetime as dt
 import json
 import os
+import re
+import shutil
 import sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -103,6 +106,25 @@ def novo(id_):
     return salvar(item)
 
 
+def preparar(id_):
+    """copia o modelo/ para eps/<id>/ sem os caches (build/, bg/, voz_cache/) e sem apagar o que já está lá
+    (roteiro.md, curadoria/); põe o FORMATO da vaga no config_ep.py"""
+    it = ler(id_) or sys.exit(f"{id_} não existe na fila")
+    dst = os.path.join(RAIZ, it["pasta"])
+    pular = shutil.ignore_patterns("build", "bg", "voz_cache", "__pycache__", "*.mp4", "*.jpg")
+    shutil.copytree(os.path.join(RAIZ, "modelo"), dst, ignore=pular, dirs_exist_ok=True)
+    os.makedirs(os.path.join(dst, "voz_cache"), exist_ok=True)
+    cfg = os.path.join(dst, "config_ep.py")
+    txt = open(cfg, encoding="utf-8").read()
+    txt = re.sub(r'^FORMATO = "\w+"', f'FORMATO = "{it["tipo"]}"', txt, flags=re.M)
+    open(cfg, "w", encoding="utf-8", newline="\n").write(txt)
+    fal = os.path.join(dst, "falas.py")
+    txt = open(fal, encoding="utf-8").read()
+    txt = re.sub(r"^VEL_VOZ = [\d.]+", f"VEL_VOZ = {1.10 if it['tipo'] == 'short' else 1.0}", txt, flags=re.M)
+    open(fal, "w", encoding="utf-8", newline="\n").write(txt)
+    return dst
+
+
 def faltando(dias=None):
     dias = CFG["folga_dias"] if dias is None else dias
     out = []
@@ -135,6 +157,8 @@ def main(a):
             print(f"{it['id']:22s} {it['status']:13s} {it.get('titulo', '')}")
     elif cmd == "novo":
         print(json.dumps(novo(a[1]), ensure_ascii=False, indent=2))
+    elif cmd == "preparar":
+        print(preparar(a[1]))
     elif cmd == "set":
         it = ler(a[1]) or sys.exit(f"{a[1]} não existe na fila")
         for kv in a[2:]:

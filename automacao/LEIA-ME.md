@@ -37,11 +37,24 @@ O canal produz e publica sozinho, com o PC desligado:
 3. **Tela de consentimento OAuth**: tipo Externo, preencha nome e e-mail e adicione a sua conta como usuário de teste. Depois clique em **Publicar app** (em produção). Sem isso, o acesso expira a cada 7 dias.
 4. **Credenciais → Criar credenciais → ID do cliente OAuth → App para computador**. Baixe o JSON e salve como `automacao/segredos/client_secret.json`.
 5. No PC, rode `python automacao/yt_autorizar.py`, entre com a conta **do canal** e autorize. Copie os 3 valores de `automacao/segredos/token.json` para os Secrets do passo 1.3.
-6. **Liberar a publicação pública:** vídeos enviados pela API de um projeto que ainda não passou pela revisão do Google ficam **presos como privados**. Preencha o formulário "YouTube API Services – Audit and Quota Extension". A aprovação leva alguns dias. Até lá, os vídeos sobem e você só precisa trocá-los para público no YouTube Studio.
+6. **Liberar a publicação pública:** vídeos enviados pela API de um projeto que ainda não passou pela revisão do Google ficam **presos como privados**. Preencha o formulário "YouTube API Services – Audit and Quota Extension" (respostas prontas em `automacao/AUDITORIA_YOUTUBE.md`). A aprovação leva alguns dias. Até lá, os vídeos sobem e você só precisa trocá-los para público no YouTube Studio.
 7. Para enviar capa personalizada, o canal precisa estar verificado por telefone (youtube.com/verify).
 
 ### 3. Rotina do Claude na nuvem
-Com o repositório no GitHub, eu crio a rotina diária das 04:00. Ela roda o `automacao/ORQUESTRADOR.md` e precisa de permissão para dar push no `main`.
+A rotina diária das 04:00 roda o `automacao/ORQUESTRADOR.md` num ambiente de nuvem do Claude e dá push no `main`. Antes de eu criá-la:
+1. **Ligue o GitHub à sua conta do Claude:** https://claude.ai/connect-github (dê acesso ao repositório `caso-assombrado`). Sem isso a nuvem não consegue clonar o repositório.
+2. **Ambiente "Default"** (claude.ai/code → ambientes → Default → editar):
+   - **Acesso à rede: total** (ou ao menos `speech.platform.bing.com` para a edge-tts e `api.elevenlabs.io`). Sem isso o narrador não gera voz.
+   - **Variável de ambiente:** `ELEVENLABS_API_KEY` = a chave do ElevenLabs (a mesma do Secret do GitHub).
+   - **Script de configuração:** `(sudo apt-get update && sudo apt-get install -y ffmpeg) || (apt-get update && apt-get install -y ffmpeg); pip install numpy==2.4.3 pillow==12.1.1 edge-tts==7.3.1 requests`
+     (o orquestrador também confere isso no começo de cada rodada e instala o que faltar)
+3. Me avise: eu crio a rotina (04:00 de Brasília = `0 7 * * *` em UTC) e rodo uma vez na hora para conferir.
+
+Na nuvem não há as fontes do Windows: os quadros de conferência (`--frames`) usam a Poppins no lugar delas. O vídeo final é renderizado no GitHub Actions (Windows), com as fontes certas.
+
+### 3b. O modelo dos episódios (`modelo/`)
+Cada vídeo nasce de uma cópia do `modelo/` (`python automacao/canal.py preparar <id>`), dividida por agente: `falas.py` (narrador), `sons.py` (sonoplasta), `visual.py` + `cast.py` + `cenas.py` (animador), `make_thumb.py` (capista). O `ep.py` junta tudo e o `motor.py` é o motor 2.5D aprovado do vid-12, agora nos dois formatos (Short 1080x1920 e longo 1920x1080, escolhido no `config_ep.py`). O modelo vem com um exemplo ("O Outro") que roda nos dois formatos; para testar: `cd modelo && python cenas.py && python ep.py --frames`.
+As vozes do ElevenLabs ficam em `eps/<id>/voz_cache/` e vão para o git, para o render no Actions não pagar a voz de novo.
 
 ### 4. Ligar
 Defina `"inicio_automacao": "AAAA-MM-DD"` no `config.json` (o primeiro dia que precisa estar no ar). Para testar o e-mail: **Actions → vigia da meta → Run workflow**, marcando "Mandar um e-mail de teste".
