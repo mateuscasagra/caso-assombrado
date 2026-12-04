@@ -6,7 +6,7 @@
   "duracao_s": 389,
   "tipo": "longo",
   "privacidade": "public",
-  "views": 3,
+  "views": 12,
   "likes": 0,
   "comentarios": 0
  },
@@ -17,8 +17,8 @@
   "duracao_s": 88,
   "tipo": "short",
   "privacidade": "public",
-  "views": 150,
-  "likes": 7,
+  "views": 203,
+  "likes": 9,
   "comentarios": 0
  },
  {
@@ -28,8 +28,8 @@
   "duracao_s": 51,
   "tipo": "short",
   "privacidade": "public",
-  "views": 928,
-  "likes": 10,
+  "views": 1051,
+  "likes": 11,
   "comentarios": 2
  },
  {
@@ -39,7 +39,7 @@
   "duracao_s": 79,
   "tipo": "short",
   "privacidade": "public",
-  "views": 240,
+  "views": 244,
   "likes": 6,
   "comentarios": 0
  },
@@ -50,7 +50,7 @@
   "duracao_s": 65,
   "tipo": "short",
   "privacidade": "public",
-  "views": 1330,
+  "views": 1435,
   "likes": 25,
   "comentarios": 2
  },
@@ -225,7 +225,7 @@
   "duracao_s": 134,
   "tipo": "short",
   "privacidade": "public",
-  "views": 60,
+  "views": 58,
   "likes": 5,
   "comentarios": 0,
   "estimatedMinutesWatched": 36,
