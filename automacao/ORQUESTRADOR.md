@@ -5,15 +5,17 @@ Instruções que a rotina diária do Claude (na nuvem, todo dia às 04:00) segue
 Você coordena os agentes. Não escreva roteiro, voz, som, cenário ou capa você mesmo: chame o agente certo (ferramenta Agent, `subagent_type` = nome do agente) e confira o que ele entregou.
 
 ## 0. Preparar
-1. `git pull`. Leia o `CLAUDE.md` e a seção 0 do `GUIA_CANAL_CASO_ASSOMBRADO.md`.
+1. `git pull`. Leia o `CLAUDE.md`, a seção 0 do `GUIA_CANAL_CASO_ASSOMBRADO.md` e **`dados/META.md`** (posição na meta de monetização: o gargalo e as prioridades do dia valem para todos os agentes; passe isso a cada um no pedido).
    Na nuvem, confira as ferramentas: `ffmpeg -version` (faltando: `sudo apt-get install -y ffmpeg`) e `pip install -q -r requirements.txt -r automacao/requirements.txt`.
 2. `python automacao/canal.py faltando` → vagas de amanhã até `folga_dias` que ainda não estão prontas. Lista vazia? Termine.
 3. Itens parados em `erro`: leia o campo `erro`. Se for erro de render no código do episódio, corrija e volte para `pronto_render`. Se não der para corrigir, deixe como está (o vigia avisa o dono).
 
 ## 1. Mineração (uma vez por dia)
-Se ainda não existir `dados/briefing/<hoje>/`, chame **em paralelo** `minerador-canal`, `minerador-retencao` e `minerador-concorrencia`, pedindo que cada um grave `dados/briefing/<hoje>/canal.md`, `retencao.md` e `concorrencia.md`. Os dados brutos (`dados/RESUMO_*.md`) chegam às 02:00 pelo workflow `mineracao`.
+Se ainda não existir `dados/briefing/<hoje>/`, chame **em paralelo** `minerador-canal`, `minerador-retencao` e `minerador-concorrencia`, pedindo que cada um grave `dados/briefing/<hoje>/canal.md`, `retencao.md` e `concorrencia.md`. Os dados brutos (`dados/RESUMO_*.md`, `dados/META.md`) chegam às 02:00 pelo workflow `mineracao`. Se o dono deixou um export novo do painel dele em `dados/meta/painel_*.json` (mais novo que a mineração), rode `python automacao/meta.py --painel <arquivo>` antes.
 
 ## 2. Para cada vaga que falta, da mais urgente para a menos urgente
+**Meta (seção 0 do guia):** vaga de **longo vem antes** de vaga de Short no mesmo dia. **Short-trailer:** o Short do dia seguinte a um longo (ter/qui/sáb) divulga esse longo. Ao criar a vaga: `python automacao/canal.py set <id_short> relacionado=<id_do_longo_da_vespera> trailer=true` e diga ao roteirista e ao capista que é trailer.
+
 Grave e dê push depois de cada etapa (`git add -A && git commit -m "fila: <id> <etapa>" && git push`). Se o limite de uso acabar no meio, o trabalho feito não se perde e o vigia das 21:00 avisa o dono.
 
 ### 2.1 Roteiro
@@ -33,10 +35,10 @@ Grave e dê push depois de cada etapa (`git add -A && git commit -m "fila: <id> 
 2. `narrador` → `falas.py` (o resto depende dos tempos da voz). As vozes do ElevenLabs ficam em `eps/<id>/voz_cache/` e **vão no commit** (o render no Actions reaproveita, sem pagar de novo).
 3. Em paralelo: `sonoplasta` → `sons.py` e `animador` → `cast.py`, `cenas.py`, `visual.py`. Depois do animador (a capa usa os cenários): `capista` → `make_thumb.py`, as capas (longo: `capa_a/b/c.jpg` para o teste A/B; Short: `capa.jpg`), os títulos e `descricao.txt`.
 4. **Controle de qualidade** (você mesmo, em `eps/<id>/`):
-   - `python ep.py --plan`: duração dentro da meta (Short ≤ 180 s, longo ≥ 480 s) e nenhuma linha "ATENÇÃO" (deixa `w:palavra` que não existe na fala, cena sem visual).
+   - `python ep.py --plan`: duração dentro da meta (Short ≤ 180 s, longo ≥ 480 s, mire 540–600 s; longo com menos de 480 s volta para o roteirista) e nenhuma linha "ATENÇÃO" (deixa `w:palavra` que não existe na fala, cena sem visual).
    - `python cenas.py && python ep.py --frames`: olhe os quadros em `build/frames/` e confira o checklist da seção 12 do guia e a regra 46. Problema? Devolva ao agente responsável com o quadro e o defeito. No máximo 2 voltas; depois, siga e anote em `notas_producao.md`.
    - Título, descrição e capa existem e estão na fila. Longo: as 3 capas (`capa_a/b/c.jpg`, ganchos diferentes) e os 3 títulos (`titulos_ab`), cada título casando com a sua capa.
 5. `python automacao/canal.py set <id> status=pronto_render video=video.mp4 render='["python cenas.py","python ep.py"]'`, commit (com `eps/<id>/voz_cache/`) e push. O push dispara o GitHub Actions, que renderiza e agenda no YouTube.
 
 ## 3. Fechar
-Rode `python automacao/canal.py status` e termine com um resumo curto: o que ficou pronto, o que ficou faltando e por quê.
+Rode `python automacao/canal.py status` e termine com um resumo curto: o que ficou pronto, o que ficou faltando e por quê, e a linha do gargalo de `dados/META.md`.

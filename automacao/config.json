@@ -2,10 +2,17 @@
   "canal": "@CasoAssombrados",
   "fuso": "BRT (UTC-3, sem horário de verão)",
   "agenda": {
-    "longo": {"dias": ["seg", "qua", "sex", "sab"], "hora": "19:00", "min_segundos": 480, "retencao_alvo_segundos": [300, 360], "formato": [1920, 1080]},
+    "longo": {"dias": ["seg", "qua", "sex"], "hora": "19:00", "min_segundos": 480, "duracao_alvo_segundos": [540, 600], "retencao_alvo_pct": 36, "formato": [1920, 1080]},
     "short": {"dias": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "hora": "19:00", "hora_com_longo": "11:00", "max_segundos": 150, "teto_segundos": 180, "formato": [1080, 1920]}
   },
   "folga_dias": 2,
+  "meta": {
+    "descricao": "Monetizar em 3 meses (decisão do dono, 04/12/2026): 1.000 inscritos e 4.000 h de longos em 365 dias",
+    "inicio": "2026-12-04", "prazo": "2027-03-04",
+    "inscritos": 1000, "horas_longos": 4000,
+    "inscritos_por_dia": 10, "longos_por_semana": 3, "validas_por_longo": 2500, "retencao_longo_pct": 36,
+    "idade_minima_dias": 3
+  },
   "inicio_automacao": null,
   "curadoria": {
     "curadores": 3,

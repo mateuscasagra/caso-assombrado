@@ -1,0 +1,369 @@
+{
+ "nota": "Exportado pelo painel de métricas do dono (CLI no PC dele) em 04/12/2026; resumido: sem 'hist', 'metas' e 'premissas'.",
+ "canal": {
+  "id": "UCFext3l3WWknTz8U-c88h6A",
+  "titulo": "Caso Assombrado",
+  "handle": "@casoassombrados",
+  "inscritos": 35,
+  "views": 7113,
+  "videos": 11
+ },
+ "lido_em": "2026-12-04T18:12:25",
+ "ultimo_dia_dados": "2026-12-02",
+ "totais": {
+  "views_shorts": 5525,
+  "views_longos": 41,
+  "validas_shorts": 3163,
+  "validas_longos": 29,
+  "horas_shorts": 65.23,
+  "horas_longos": 0.93,
+  "inscritos_ganhos": 31,
+  "inscritos_perdidos": 4,
+  "likes": 159,
+  "comentarios": 5,
+  "compartilhamentos": 2
+ },
+ "serie": {
+  "dias": [
+   "2026-11-28",
+   "2026-11-29",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02"
+  ],
+  "views_shorts": [
+   1150,
+   260,
+   1240,
+   1238,
+   1637
+  ],
+  "validas_shorts": [
+   743,
+   167,
+   723,
+   664,
+   866
+  ],
+  "views_longos": [
+   0,
+   0,
+   6,
+   29,
+   6
+  ],
+  "validas_longos": [
+   0,
+   0,
+   4,
+   20,
+   5
+  ],
+  "horas_longos": [
+   0,
+   0,
+   0.117,
+   0.6,
+   0.217
+  ],
+  "inscritos_liq": [
+   10,
+   2,
+   10,
+   3,
+   2
+  ],
+  "insc_shorts": [
+   10,
+   2,
+   10,
+   4,
+   3
+  ],
+  "insc_longos": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "videos": [
+  {
+   "id": "vdTxtCiA36c",
+   "titulo": "Toda noite às 3:03, algo passa ASSOBIANDO na rua dela 😨 #shorts",
+   "publicado": "2026-11-30T21:15:32Z",
+   "duracao_s": 167,
+   "tipo": "short",
+   "privacidade": "public",
+   "views": 1489,
+   "validas": 878,
+   "horas": 26.716666666666665,
+   "duracao_media": 90,
+   "pct_vista": 54.41,
+   "inscritos": 10,
+   "likes": 44,
+   "comentarios": 1,
+   "compartilhamentos": 0
+  },
+  {
+   "id": "nFzehMkt61c",
+   "titulo": "Algo estava atacando os animais do meu avô… e uma noite a gente VIU o que era 😨 #shorts",
+   "publicado": "2026-12-02T14:30:18Z",
+   "duracao_s": 65,
+   "tipo": "short",
+   "privacidade": "public",
+   "views": 1467,
+   "validas": 674,
+   "horas": 8.933333333333334,
+   "duracao_media": 37,
+   "pct_vista": 58.02,
+   "inscritos": 3,
+   "likes": 24,
+   "comentarios": 2,
+   "compartilhamentos": 0
+  },
+  {
+   "id": "TDwtD788T2E",
+   "titulo": "Elas viram ALGO escondido... 👽 O ET de Varginha #shorts",
+   "publicado": "2026-11-28T20:38:19Z",
+   "duracao_s": 149,
+   "tipo": "short",
+   "privacidade": "public",
+   "views": 1406,
+   "validas": 907,
+   "horas": 17.433333333333334,
+   "duracao_media": 58,
+   "pct_vista": 39.43,
+   "inscritos": 11,
+   "likes": 46,
+   "comentarios": 0,
+   "compartilhamentos": 1
+  },
+  {
+   "id": "DsybmDlP-Qw",
+   "titulo": "Me pagam R$ 200 por hora pra olhar uma mulher numa tela 😨 #shorts",
+   "publicado": "2026-12-01T21:15:01Z",
+   "duracao_s": 88,
+   "tipo": "short",
+   "privacidade": "public",
+   "views": 1159,
+   "validas": 585,
+   "horas": 10.75,
+   "duracao_media": 59,
+   "pct_vista": 67.33,
+   "inscritos": 4,
+   "likes": 29,
+   "comentarios": 1,
+   "compartilhamentos": 0
+  },
+  {
+   "id": "dI0UvHT2Avc",
+   "titulo": "Chegou um pedido às 3 da manhã pra um endereço que NÃO EXISTE 😨 #shorts",
+   "publicado": "2026-12-03T14:30:11Z",
+   "duracao_s": 51,
+   "tipo": "short",
+   "privacidade": "public",
+   "views": 1028,
+   "validas": 1,
+   "horas": 0,
+   "duracao_media": 49,
+   "pct_vista": 96.27,
+   "inscritos": 0,
+   "likes": 0,
+   "comentarios": 0,
+   "compartilhamentos": 0
+  },
+  {
+   "id": "bAM8812z6-s",
+   "titulo": "Cheguei em casa mais cedo e ouvi a MINHA VOZ conversando com a minha mãe 😨 #shorts",
+   "publicado": "2026-12-03T22:00:02Z",
+   "duracao_s": 88,
+   "tipo": "short",
+   "privacidade": "public",
+   "views": 278,
+   "validas": 0,
+   "horas": 0,
+   "duracao_media": 0,
+   "pct_vista": 0,
+   "inscritos": 0,
+   "likes": 15,
+   "comentarios": 0,
+   "compartilhamentos": 0
+  },
+  {
+   "id": "MruA8e4VBuE",
+   "titulo": "NADA entra. NADA sai. As regras do emprego mais estranho do mundo 😨 #shorts",
+   "publicado": "2026-12-02T21:30:35Z",
+   "duracao_s": 79,
+   "tipo": "short",
+   "privacidade": "public",
+   "views": 244,
+   "validas": 78,
+   "horas": 0.6166666666666667,
+   "duracao_media": 22,
+   "pct_vista": 28.71,
+   "inscritos": 0,
+   "likes": 6,
+   "comentarios": 0,
+   "compartilhamentos": 0
+  },
+  {
+   "id": "SPE9YszDRAg",
+   "titulo": "O desafio que assustou TODAS as escolas do Brasil #shorts",
+   "publicado": "2026-11-29T16:40:48Z",
+   "duracao_s": 134,
+   "tipo": "short",
+   "privacidade": "public",
+   "views": 75,
+   "validas": 37,
+   "horas": 0.7166666666666667,
+   "duracao_media": 69,
+   "pct_vista": 51.8,
+   "inscritos": 1,
+   "likes": 6,
+   "comentarios": 0,
+   "compartilhamentos": 1
+  },
+  {
+   "id": "4vadZ-OlPvU",
+   "titulo": "Me pagam R$ 200 por hora pra VIGIAR uma mulher presa num quarto 😨",
+   "publicado": "2026-12-01T21:00:35Z",
+   "duracao_s": 362,
+   "tipo": "longo",
+   "privacidade": "public",
+   "views": 27,
+   "validas": 19,
+   "horas": 0.8166666666666667,
+   "duracao_media": 137,
+   "pct_vista": 38.06,
+   "inscritos": 0,
+   "likes": 2,
+   "comentarios": 1,
+   "compartilhamentos": 0
+  },
+  {
+   "id": "lJuGWvp5NJs",
+   "titulo": "Tem alguém na minha casa com a MINHA voz... e a minha mãe prefere ELE",
+   "publicado": "2026-12-03T22:00:28Z",
+   "duracao_s": 389,
+   "tipo": "longo",
+   "privacidade": "public",
+   "views": 24,
+   "validas": 0,
+   "horas": 0,
+   "duracao_media": 0,
+   "pct_vista": 0,
+   "inscritos": 0,
+   "likes": 3,
+   "comentarios": 0,
+   "compartilhamentos": 0
+  },
+  {
+   "id": "7ECk4DuKgpI",
+   "titulo": "Se alguém te chamar pelo nome, NÃO RESPONDA... nem se for a sua MÃE",
+   "publicado": "2026-11-30T22:00:39Z",
+   "duracao_s": 431,
+   "tipo": "longo",
+   "privacidade": "public",
+   "views": 17,
+   "validas": 10,
+   "horas": 0.13333333333333333,
+   "duracao_media": 49,
+   "pct_vista": 11.56,
+   "inscritos": 0,
+   "likes": 2,
+   "comentarios": 0,
+   "compartilhamentos": 0
+  },
+  {
+   "id": "1-ABnOKQzLA",
+   "titulo": "Trinta e oito entraram. Trinta e sete respondem. 😨 #shorts",
+   "publicado": "2026-12-04T16:40:40Z",
+   "duracao_s": 77,
+   "tipo": "short",
+   "privacidade": "private",
+   "views": 0,
+   "validas": 0,
+   "horas": 0,
+   "duracao_media": 0,
+   "pct_vista": 0,
+   "inscritos": 0,
+   "likes": 0,
+   "comentarios": 0,
+   "compartilhamentos": 0
+  }
+ ],
+ "publico": {
+  "trafego": {
+   "Feed de Shorts": [
+    5194,
+    0
+   ],
+   "Busca do YouTube": [
+    220,
+    1
+   ],
+   "Página do canal": [
+    80,
+    23
+   ],
+   "Início e inscrições": [
+    17,
+    9
+   ],
+   "Outras páginas do YouTube": [
+    8,
+    6
+   ],
+   "Direto ou desconhecido": [
+    1,
+    2
+   ],
+   "Sites e apps externos": [
+    2,
+    0
+   ],
+   "Playlists": [
+    1,
+    0
+   ]
+  },
+  "nota_trafego": "[shorts, longos]",
+  "dispositivos": {
+   "Celular": [
+    3129,
+    16
+   ],
+   "TV": [
+    2032,
+    11
+   ],
+   "Tablet": [
+    244,
+    0
+   ],
+   "Computador": [
+    112,
+    14
+   ]
+  },
+  "paises": {
+   "BR": 4712,
+   "PT": 397,
+   "AO": 105,
+   "PY": 42,
+   "CV": 31,
+   "MZ": 23,
+   "BO": 15
+  },
+  "idade_pct": {
+   "13-17": 24.3,
+   "18-24": 8.1,
+   "25-34": 26.4,
+   "35-44": 27.8,
+   "45-54": 12.2,
+   "55-64": 1.3
+  }
+ }
+}

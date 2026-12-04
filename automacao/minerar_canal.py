@@ -6,6 +6,8 @@ Grava:
   dados/canal/videos.json            métricas por vídeo (views, duração média, % assistida, inscritos, likes...)
   dados/canal/retencao/<id>.json     curva de retenção (100 pontos) + maiores quedas em segundos
   dados/RESUMO_CANAL.md              resumo legível para os agentes de mineração
+  dados/canal/diario.json            inscritos ganhos/perdidos e views por dia (para o ritmo da meta)
+  dados/META.md                      posição em relação à meta de monetização (automacao/meta.py)
   dados/calibracao.csv               retenção estimada pela curadoria x retenção real (para calibrar os curadores)
 Os dados do YouTube Analytics chegam com ~2 dias de atraso.
 """
@@ -60,6 +62,14 @@ def analytics(an, vids):
     por_id = {row[0]: dict(zip(cab[1:], row[1:])) for row in r.get("rows", [])}
     for v in vids:
         v.update(por_id.get(v["id"], {}))
+    try:  # views válidas (engajadas), o critério do YPP para Shorts e o da meta dos longos
+        r = an.reports().query(ids="channel==MINE", startDate=ini, endDate=fim, dimensions="video", sort="-views",
+                               maxResults=200, metrics="views,engagedViews").execute()
+        val = {row[0]: row[2] for row in r.get("rows", [])}
+        for v in vids:
+            v["engagedViews"] = val.get(v["id"], 0)
+    except Exception as e:
+        print(f"  aviso: engagedViews indisponível ({str(e)[:120]})")
     os.makedirs(os.path.join(DADOS, "canal", "retencao"), exist_ok=True)
     for v in vids:
         if v["privacidade"] != "public":
@@ -99,6 +109,16 @@ def resumo(ch, vids):
     open(os.path.join(DADOS, "RESUMO_CANAL.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
 
 
+def diario(an, ch):
+    ini = canal.CFG["youtube"]["inicio_canal"]
+    r = an.reports().query(ids="channel==MINE", startDate=ini, endDate=canal.hoje().isoformat(), dimensions="day", sort="day",
+                           metrics="views,subscribersGained,subscribersLost").execute()
+    rows = r.get("rows", [])
+    d = dict(inscritos_total=int(ch["statistics"].get("subscriberCount", 0)), dias=[x[0] for x in rows], views=[x[1] for x in rows],
+             inscritos_liquidos=[x[2] - x[3] for x in rows])
+    json.dump(d, open(os.path.join(DADOS, "canal", "diario.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
 def calibracao(vids):
     por_id = {v["id"]: v for v in vids}
     L = ["id_fila,video_id,tipo,nota_media,retencao_estimada_pct,retencao_real_pct,duracao_media_real_s"]
@@ -114,9 +134,13 @@ def calibracao(vids):
 if __name__ == "__main__":
     api = yt.data_api()
     ch, vids = videos_do_canal(api)
-    vids = analytics(yt.analytics_api(), vids)
+    an = yt.analytics_api()
+    vids = analytics(an, vids)
     os.makedirs(os.path.join(DADOS, "canal"), exist_ok=True)
     json.dump(vids, open(os.path.join(DADOS, "canal", "videos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     resumo(ch, vids)
     calibracao(vids)
+    diario(an, ch)
+    import meta
+    meta.gravar(meta.de_mineracao())
     print(f"{len(vids)} vídeos minerados -> dados/RESUMO_CANAL.md")
