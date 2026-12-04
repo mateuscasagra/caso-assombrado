@@ -1,0 +1,25 @@
+# lixo do canal (nada é apagado, mas não vai pro git)
+lixo/
+
+# segredos: NUNCA no git
+.chave_*
+**/.chave_*
+automacao/segredos/
+.env
+
+# caches e saídas pesadas (regeneráveis ou vão pro YouTube / artefatos do Actions)
+**/build/
+**/build_s/
+**/bg/
+**/bg_v/
+**/__pycache__/
+*.mp4
+*.part.mp4
+*.wav
+*.npy
+ref/*.mp4
+ref/*.json
+voz/
+
+# documento de trabalho fora do canal (nao publicar)
+vid-6/roteiro base.txt

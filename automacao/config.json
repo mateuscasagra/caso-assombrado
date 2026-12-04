@@ -1,0 +1,23 @@
+{
+  "canal": "@CasoAssombrados",
+  "fuso": "BRT (UTC-3, sem horário de verão)",
+  "agenda": {
+    "longo": {"dias": ["seg", "qua", "sex", "sab"], "hora": "19:00", "min_segundos": 480, "retencao_alvo_segundos": [300, 360], "formato": [1920, 1080]},
+    "short": {"dias": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "hora": "19:00", "hora_com_longo": "11:00", "max_segundos": 150, "teto_segundos": 180, "formato": [1080, 1920]}
+  },
+  "folga_dias": 2,
+  "inicio_automacao": null,
+  "curadoria": {
+    "curadores": 3,
+    "descartar_media_abaixo": 7.0,
+    "descartar_se_n_abaixo": {"n": 2, "nota": 6.0},
+    "max_rodadas": 2,
+    "max_roteiros_por_vaga": 3
+  },
+  "concorrentes": [
+    "@StickbaitTV", "@YSiFuerasT", "@FatherTime67", "@MundoAlterno-t8l", "@WhatWouldYouDooooo",
+    "@povclosecalls", "@Trz_ftb_yck", "@historick97", "@Lullorin", "@ModoCriminalMX"
+  ],
+  "youtube": {"categoria": "24", "idioma": "pt-BR", "inicio_canal": "2026-11-01"},
+  "render": {"timeout_min": 330, "travado_depois_de_horas": 6}
+}

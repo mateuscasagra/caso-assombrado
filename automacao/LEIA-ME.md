@@ -1,0 +1,54 @@
+# Automação do Caso Assombrado
+
+O canal produz e publica sozinho, com o PC desligado:
+
+| Quando (Brasília) | Onde | O quê |
+|---|---|---|
+| 02:00 | GitHub Actions (`mineracao.yml`) | Puxa resultados, retenção e concorrência do YouTube para `dados/` |
+| 04:00 | Rotina do Claude na nuvem | Segue o `automacao/ORQUESTRADOR.md`: mineração → roteiro → curadoria cega → voz, som, animação e capa → controle de qualidade → `pronto_render` |
+| a cada push na fila | GitHub Actions (`render-publica.yml`, Windows) | Renderiza, sobe para o YouTube como privado com hora marcada e marca `agendado` |
+| 11:00 / 19:00 | YouTube | Publica sozinho no horário agendado |
+| 21:00 | GitHub Actions (`vigia.yml`) | Confere se hoje e amanhã estão garantidos; se não, manda e-mail |
+
+## Peças
+
+- `config.json`: agenda, metas, regra da curadoria, concorrentes. **`inicio_automacao`**: data a partir da qual o vigia cobra a meta (`null` = desligado).
+- `canal.py`: agenda e fila (`fila/<data>_<tipo>.json`). `python automacao/canal.py status`.
+- `curadoria.py`: aplica a regra de aprovação e descarte às notas dos 3 curadores.
+- `render_fila.py` e `publicar.py`: render e upload agendado.
+- `minerar_canal.py` e `minerar_concorrencia.py`: dados para os agentes de mineração.
+- `cota_elevenlabs.py`: caracteres do ElevenLabs que ainda sobram no mês.
+- `vigia.py`: o alerta.
+- `.claude/agents/`: os 9 agentes (3 mineradores, roteirista, curador cego, narrador, sonoplasta, animador, capista).
+
+## Configuração (uma vez só)
+
+### 1. GitHub
+1. Crie um repositório **vazio** em github.com (sem README).
+2. Me passe o endereço: eu ligo a pasta do canal a ele e envio os arquivos. O `.gitignore` deixa de fora `lixo/`, as chaves, os caches e os `.mp4`.
+3. Em **Settings → Secrets and variables → Actions → New repository secret**, crie:
+   - `ELEVENLABS_API_KEY`: a chave do ElevenLabs.
+   - `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`: vêm do passo 2.
+   - E-mail de alerta (opcional; sem ele, o GitHub manda o aviso padrão de "workflow falhou"): `SMTP_HOST` = `smtp.gmail.com`, `SMTP_USER` = o Gmail que envia, `SMTP_PASS` = uma **senha de app** do Google (myaccount.google.com → Segurança → Senhas de app), `ALERTA_PARA` = o e-mail que recebe.
+
+### 2. Google Cloud (acesso ao canal)
+1. console.cloud.google.com → crie um projeto ("caso-assombrado").
+2. **APIs e serviços → Biblioteca**: ative a **YouTube Data API v3** e a **YouTube Analytics API**.
+3. **Tela de consentimento OAuth**: tipo Externo, preencha nome e e-mail e adicione a sua conta como usuário de teste. Depois clique em **Publicar app** (em produção). Sem isso, o acesso expira a cada 7 dias.
+4. **Credenciais → Criar credenciais → ID do cliente OAuth → App para computador**. Baixe o JSON e salve como `automacao/segredos/client_secret.json`.
+5. No PC, rode `python automacao/yt_autorizar.py`, entre com a conta **do canal** e autorize. Copie os 3 valores de `automacao/segredos/token.json` para os Secrets do passo 1.3.
+6. **Liberar a publicação pública:** vídeos enviados pela API de um projeto que ainda não passou pela revisão do Google ficam **presos como privados**. Preencha o formulário "YouTube API Services – Audit and Quota Extension". A aprovação leva alguns dias. Até lá, os vídeos sobem e você só precisa trocá-los para público no YouTube Studio.
+7. Para enviar capa personalizada, o canal precisa estar verificado por telefone (youtube.com/verify).
+
+### 3. Rotina do Claude na nuvem
+Com o repositório no GitHub, eu crio a rotina diária das 04:00. Ela roda o `automacao/ORQUESTRADOR.md` e precisa de permissão para dar push no `main`.
+
+### 4. Ligar
+Defina `"inicio_automacao": "AAAA-MM-DD"` no `config.json` (o primeiro dia que precisa estar no ar). Para testar o e-mail: **Actions → vigia da meta → Run workflow**, marcando "Mandar um e-mail de teste".
+
+## Custos e limites conhecidos
+- **Render:** um Short de 88 s leva ~9 min no PC do dono. No Actions (2–4 núcleos), conte com o dobro ou mais. A meta da semana dá algo como 10–12 h de render.
+  - **Repositório público:** minutos grátis e sem limite (o código e os roteiros ficam visíveis).
+  - **Repositório privado:** 2.000 minutos grátis por mês, e minuto de Windows conta em dobro. O que passar disso é pago.
+- **ElevenLabs:** o plano Starter tem 40 mil caracteres por mês. A meta pede cerca de 150 mil (um longo de 8 min tem ~7 mil). O narrador usa ElevenLabs enquanto houver cota e passa para o edge-tts (grátis) quando ela acaba.
+- **Limite do Claude:** se acabar no meio do dia, o trabalho já feito fica salvo no git e o vigia das 21:00 avisa.

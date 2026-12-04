@@ -1,0 +1,40 @@
+# Orquestrador: produzir o dia
+
+Instruções que a rotina diária do Claude (na nuvem, todo dia às 04:00) segue. Também servem para rodar à mão: "leia automacao/ORQUESTRADOR.md e siga".
+
+Você coordena os agentes. Não escreva roteiro, voz, som, cenário ou capa você mesmo: chame o agente certo (ferramenta Agent, `subagent_type` = nome do agente) e confira o que ele entregou.
+
+## 0. Preparar
+1. `git pull`. Leia o `CLAUDE.md` e a seção 0 do `GUIA_CANAL_CASO_ASSOMBRADO.md`.
+2. `python automacao/canal.py faltando` → vagas de amanhã até `folga_dias` que ainda não estão prontas. Lista vazia? Termine.
+3. Itens parados em `erro`: leia o campo `erro`. Se for erro de render no código do episódio, corrija e volte para `pronto_render`. Se não der para corrigir, deixe como está (o vigia avisa o dono).
+
+## 1. Mineração (uma vez por dia)
+Se ainda não existir `dados/briefing/<hoje>/`, chame **em paralelo** `minerador-canal`, `minerador-retencao` e `minerador-concorrencia`, pedindo que cada um grave `dados/briefing/<hoje>/canal.md`, `retencao.md` e `concorrencia.md`. Os dados brutos (`dados/RESUMO_*.md`) chegam às 02:00 pelo workflow `mineracao`.
+
+## 2. Para cada vaga que falta, da mais urgente para a menos urgente
+Grave e dê push depois de cada etapa (`git add -A && git commit -m "fila: <id> <etapa>" && git push`). Se o limite de uso acabar no meio, o trabalho feito não se perde e o vigia das 21:00 avisa o dono.
+
+### 2.1 Roteiro
+`python automacao/canal.py novo <id>`. Chame o `roteirista`: "escreva o roteiro de <id>". Depois: `python automacao/canal.py set <id> status=curadoria`.
+
+### 2.2 Curadoria cega (rodada N = 1, 2...)
+1. Monte o texto cego: o roteiro **sem** nome do canal, sem a linha "Por que este tema" e sem menções ao projeto. Comece com "Formato: Short vertical de ~X s" ou "Vídeo longo de ~X min".
+2. Chame **3 vezes em paralelo** o agente `curador`, cada um com o texto cego inteiro dentro do pedido (não passe caminhos de arquivo). Cada um devolve um JSON.
+3. Junte as 3 respostas numa lista em `eps/<id>/curadoria/rodada-N.json` e rode `python automacao/curadoria.py <id> N`:
+   - **APROVADO** → `canal.py set <id> status=aprovado` e siga para 2.3.
+   - **REVISAR** → chame o `roteirista`: "revise <id> com a curadoria da rodada N". Volte a 2.2 com N+1.
+   - **DESCARTADO** → mova `eps/<id>` para `lixo/eps/<id>-roteiro<k>`, some 1 em `tentativas_roteiro` e volte a 2.1 com um tema novo. Depois de `max_roteiros_por_vaga` descartes, marque `status=erro erro="nenhum roteiro passou na curadoria"` e siga para a próxima vaga.
+
+### 2.3 Produção
+1. `cp -r modelo eps/<id>` (sem `build/`; o roteiro e a curadoria já estão lá). Ajuste em `eps/<id>/config_ep.py`: `FORMATO` (short/longo) e `SAIDA` (`video.mp4`). `canal.py set <id> status=producao`.
+2. `narrador` → `falas.py` (o resto depende dos tempos da voz).
+3. Em paralelo: `sonoplasta` → `sons.py` e `animador` → `cast.py`, `cenas.py`, `bgs.py`, `visual.py`. Em paralelo também: `capista` (a capa precisa dos cenários; se não estiverem prontos, chame o capista depois do animador).
+4. **Controle de qualidade** (você mesmo):
+   - `python ep.py --plan`: duração dentro da meta (Short ≤ 180 s, longo ≥ 480 s).
+   - `python ep.py --frames`: olhe os quadros e confira o checklist da seção 12 do guia e a regra 46. Problema? Devolva ao agente responsável com o quadro e o defeito. No máximo 2 voltas; depois, siga e anote em `notas_producao.md`.
+   - Título, descrição e capa existem e estão na fila.
+5. `python automacao/canal.py set <id> status=pronto_render video=video.mp4 render='["python bgs.py","python cenas.py","python ep.py"]'`, commit e push. O push dispara o GitHub Actions, que renderiza e agenda no YouTube.
+
+## 3. Fechar
+Rode `python automacao/canal.py status` e termine com um resumo curto: o que ficou pronto, o que ficou faltando e por quê.

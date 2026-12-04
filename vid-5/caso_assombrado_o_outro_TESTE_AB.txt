@@ -1,0 +1,13 @@
+TESTE A/B — Ep. 5 "O Outro" (YouTube Studio > Testar e comparar > título e miniatura)
+
+A) miniatura: capa_o_outro.jpg   ("AQUELE NÃO SOU EU")
+   título:    E se você chegasse em casa mais cedo... e ouvisse a SUA VOZ conversando com a sua mãe? 😨
+
+B) miniatura: capa_o_outro_B.jpg ("ELE TEM A MINHA VOZ")
+   título:    Tem alguém na minha casa com a MINHA VOZ... e a minha mãe não percebeu 😨
+
+C) miniatura: capa_o_outro_C.jpg ("QUAL É O VERDADEIRO?")
+   título:    Tinha DOIS de mim na mesa do jantar... e a minha mãe teve que escolher 😨
+
+Se o Studio só liberar teste de miniatura: use o título A com as 3 miniaturas.
+Capas B e C geradas por make_thumbs_ab.py.

@@ -1,0 +1,66 @@
+name: render e publicação
+
+# Renderiza tudo o que está "pronto_render" na fila e agenda no YouTube.
+# Roda no Windows porque o motor usa fontes do Windows (Consolas, Segoe UI Symbol, Ink Free).
+on:
+  push:
+    branches: [main]
+    paths: ["fila/**"]
+  schedule:
+    - cron: "30 */4 * * *"   # repescagem a cada 4 h (item travado ou push perdido)
+  workflow_dispatch:
+
+concurrency:
+  group: render
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  checa:
+    runs-on: ubuntu-latest
+    outputs:
+      tem: ${{ steps.f.outputs.tem }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: f
+        run: |
+          if grep -lE '"status": "(pronto_render|renderizado)"' fila/*.json 2>/dev/null; then echo "tem=1" >> "$GITHUB_OUTPUT"; else echo "tem=0" >> "$GITHUB_OUTPUT"; fi
+          if grep -lE '"status": "renderizando"' fila/*.json 2>/dev/null; then echo "tem=1" >> "$GITHUB_OUTPUT"; fi
+
+  render:
+    needs: checa
+    if: needs.checa.outputs.tem == '1'
+    runs-on: windows-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: ffmpeg
+        run: choco install ffmpeg -y --no-progress
+      - name: dependências
+        run: pip install -r requirements.txt -r automacao/requirements.txt
+      - name: git
+        run: |
+          git config user.name "caso-assombrado-bot"
+          git config user.email "caso-assombrado-bot@users.noreply.github.com"
+      - name: renderiza e agenda
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          PYTHONIOENCODING: utf-8
+        run: python automacao/render_fila.py
+      - name: guarda os vídeos (7 dias)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos-${{ github.run_id }}
+          path: eps/*/*.mp4
+          retention-days: 7
+          if-no-files-found: ignore

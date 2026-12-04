@@ -1,0 +1,42 @@
+TÍTULO (principal)
+ACABOU A LUZ e o vizinho bateu no meu portão... eu não devia ter aberto 😨
+
+OPÇÕES
+1) O alerta dizia "NÃO SAIAM". Mas era o Seu Gerson no portão...
+2) TINHA ALGUÉM em cima da estante durante o apagão
+
+TESTE A/B (Testar e comparar) — títulos e capas em par
+A) Acabou a luz e TINHA ALGUÉM em cima da estante 😨            -> capa_apagao_A.jpg
+B) Alguém me mandou uma FOTO MINHA... tirada agora              -> capa_apagao_B.jpg
+C) Acabou a luz e o vizinho bateu no portão. VOCÊ ABRIRIA?       -> capa_apagao_C.jpg
+
+DESCRIÇÃO
+Quase meia-noite, véspera de prova. O celular toca um alerta da Defesa Civil: um paciente perigoso fugiu do CAPS. Minutos depois, todas as luzes do bairro se apagam.
+Aí alguém começa a bater palma no seu portão. É o Seu Gerson, o vizinho da frente, sozinho e com medo do escuro.
+O que você faria?
+
+👇 Me conta aqui embaixo: você teria aberto o portão pra ele?
+Segue o @CasoAssombrados pra mais histórias de terror animadas.
+
+CAPÍTULOS
+00:00 A prova e o alerta
+01:20 Capítulo 1 — A vela
+02:21 Capítulo 2 — É o Gerson
+03:44 Capítulo 3 — Duas xícaras de café
+04:32 Capítulo 4 — O telefone da vó
+05:10 Capítulo 5 — A outra xícara
+06:43 Capítulo 6 — Não vira
+07:54 Capítulo 7 — A maçaneta
+08:48 Capítulo 8 — O telefone
+09:54 Capítulo 9 — A sirene
+10:51 Capítulo 10 — O bilhete
+11:51 Capítulo 11 — O noticiário
+12:11 Capítulo 12 — O velório
+
+📖 História original do Caso Assombrado. Animação feita em código.
+
+#terror #historiasdeterror #animacao #apagao #casoassombrado #suspense #terrorbrasileiro
+
+LEMBRETES
+- Marcar "não é conteúdo para crianças".
+- Capa: capa_noite_do_apagao.jpg (1280x720).
