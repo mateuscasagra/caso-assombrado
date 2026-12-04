@@ -8,37 +8,45 @@
     1080,
     1920
   ],
-  "status": "curadoria",
+  "status": "producao",
   "pasta": "eps/2026-12-05_short",
   "tentativas_roteiro": 0,
   "historico": [
     [
       "2026-12-04T12:35:57-03:00",
       "curadoria"
+    ],
+    [
+      "2026-12-04T12:37:51-03:00",
+      "aprovado"
+    ],
+    [
+      "2026-12-04T12:37:52-03:00",
+      "producao"
     ]
   ],
-  "atualizado": "2026-12-04T12:36:36-03:00",
+  "atualizado": "2026-12-04T12:37:52-03:00",
   "curadoria": {
-    "rodada": 1,
+    "rodada": 2,
     "notas": [
-      6.8,
-      6.6,
-      6.6
+      7.4,
+      7.3,
+      7.2
     ],
-    "nota_media": 6.67,
+    "nota_media": 7.3,
     "notas_baixas": 0,
-    "decisao": "REVISAR",
-    "retencao_media_pct": 74.7,
-    "retencao_media_segundos": 64,
+    "decisao": "APROVADO",
+    "retencao_media_pct": 79.3,
+    "retencao_media_segundos": 60,
     "quedas": [
-      "Cena 1 para Cena 2, ~15 a 30 s: a contagem se repete 3 vezes e não há informação nova nem perigo crescendo.",
-      "Cenas 1 e 2, ~6 a 30 s: 25 s sem informação nova, a contagem já foi dita no gancho.",
-      "Cena 1, ~6 a 18 s: repete a contagem do gancho, falta perigo."
+      "Cena 2, ~20-26 s: narração explicativa antes do 'vinte e um'.",
+      "Cena 1, ~8-16 s: a chamada refaz a contagem do gancho.",
+      "Cena 1, ~6 a 16 s: repete o gancho, atrasa o 21."
     ],
     "ajustes": [
-      "Corte a Cena 2 e junte com a Cena 1. Depois de 'Ela conta de novo, mais devagar': 'Marta chama o último nome do diário: Yasmin. Yasmin responde: presente. E uma segunda voz, do fim da fila, responde: presente.' Use o tempo ganho para antecipar o 21 e a voz da Marta. Pague no final a promessa do 21 do narrador.",
-      "Enxugue as Cenas 1 e 2 em uma só, ~12 s, sem recontagem: 'Marta chama pelo diário. Presente, presente... até a Yasmin, a trinta e sete. Todo mundo respondeu. E ainda tem um de pé no fim da fila, sem nome.' O final é previsível: dar um susto, não só CTA.",
-      "Corte a Cena 1 para ~6 s sem recontagem: 'A professora Marta conta de novo, mais devagar. Trinta e oito. No diário, a última linha é 37, Yasmin. Ela levanta os olhos e o último aluno da fila ainda está sorrindo pra ela.' A Cena 3 e o 21 devem aparecer antes dos 30 s."
+      "Cortar a fala do Davi: 'Eu olho a camiseta dele. É igual à minha. Tem um número em vermelho. Vinte e um. O meu número.' Final sem última imagem que doa.",
+      "Cena 1 para ~5 s: 'Marta chama até a Yasmin, a trinta e sete. Todo mundo respondeu. O extra não. Ele só olha pra mim.'",
+      "Cena 1 numa frase só, com o 21 por volta dos 10 s; a Cena 4 tem informação demais."
     ]
   },
   "curadoria_rodadas": [
@@ -63,6 +71,29 @@
         "Corte a Cena 2 e junte com a Cena 1. Depois de 'Ela conta de novo, mais devagar': 'Marta chama o último nome do diário: Yasmin. Yasmin responde: presente. E uma segunda voz, do fim da fila, responde: presente.' Use o tempo ganho para antecipar o 21 e a voz da Marta. Pague no final a promessa do 21 do narrador.",
         "Enxugue as Cenas 1 e 2 em uma só, ~12 s, sem recontagem: 'Marta chama pelo diário. Presente, presente... até a Yasmin, a trinta e sete. Todo mundo respondeu. E ainda tem um de pé no fim da fila, sem nome.' O final é previsível: dar um susto, não só CTA.",
         "Corte a Cena 1 para ~6 s sem recontagem: 'A professora Marta conta de novo, mais devagar. Trinta e oito. No diário, a última linha é 37, Yasmin. Ela levanta os olhos e o último aluno da fila ainda está sorrindo pra ela.' A Cena 3 e o 21 devem aparecer antes dos 30 s."
+      ]
+    },
+    {
+      "rodada": 2,
+      "notas": [
+        7.4,
+        7.3,
+        7.2
+      ],
+      "nota_media": 7.3,
+      "notas_baixas": 0,
+      "decisao": "APROVADO",
+      "retencao_media_pct": 79.3,
+      "retencao_media_segundos": 60,
+      "quedas": [
+        "Cena 2, ~20-26 s: narração explicativa antes do 'vinte e um'.",
+        "Cena 1, ~8-16 s: a chamada refaz a contagem do gancho.",
+        "Cena 1, ~6 a 16 s: repete o gancho, atrasa o 21."
+      ],
+      "ajustes": [
+        "Cortar a fala do Davi: 'Eu olho a camiseta dele. É igual à minha. Tem um número em vermelho. Vinte e um. O meu número.' Final sem última imagem que doa.",
+        "Cena 1 para ~5 s: 'Marta chama até a Yasmin, a trinta e sete. Todo mundo respondeu. O extra não. Ele só olha pra mim.'",
+        "Cena 1 numa frase só, com o 21 por volta dos 10 s; a Cena 4 tem informação demais."
       ]
     }
   ]
