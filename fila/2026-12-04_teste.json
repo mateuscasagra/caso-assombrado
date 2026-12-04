@@ -1,15 +1,15 @@
 {
-  "id": "2026-12-05_short",
-  "data": "2026-12-05",
+  "id": "2026-12-04_teste",
+  "data": "2026-12-04",
   "tipo": "short",
-  "hora": "11:00",
-  "publicar_em": "2026-12-05T11:00:00-03:00",
+  "hora": "19:00",
+  "publicar_em": "2026-12-04T19:00:00-03:00",
   "formato": [
     1080,
     1920
   ],
   "status": "agendado",
-  "pasta": "eps/2026-12-05_short",
+  "pasta": "eps/2026-12-04_teste",
   "tentativas_roteiro": 0,
   "historico": [
     [
@@ -53,7 +53,7 @@
       "agendado"
     ]
   ],
-  "atualizado": "2026-12-04T13:50:08-03:00",
+  "atualizado": "2026-12-04T13:57:24-03:00",
   "curadoria": {
     "rodada": 2,
     "notas": [
@@ -143,5 +143,6 @@
   ],
   "render_minutos": 12.9,
   "video_id": "1-ABnOKQzLA",
-  "atrasado": false
+  "atrasado": false,
+  "nota": "Short de teste da automação. Saiu da vaga 2026-12-05_short: o dono agendou no Studio para 04/12 19:00, e a vaga de 05/12 11:00 fica para a rotina."
 }

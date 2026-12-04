@@ -145,6 +145,7 @@ def _valor(s):
 
 
 def main(a):
+    sys.stdout.reconfigure(encoding="utf-8")    # títulos com emoji no console do Windows
     cmd = a[0] if a else "status"
     dias = int(a[a.index("--dias") + 1]) if "--dias" in a else None
     if cmd == "agenda":
