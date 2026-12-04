@@ -131,8 +131,8 @@ def analisar(d):
         L.append(f"- **Ritmo:** só {longos_7d} longo(s) em 7 dias. Vaga de longo vem antes de vaga de Short na produção.")
     if gaps["views dos longos"] < 0.7:
         L.append("- **Distribuição dos longos:** quase ninguém chega neles. (1) Tema do longo = versão completa de um Short do canal "
-                 "que foi bem (acima da mediana de views ou de inscritos/1.000). (2) Todo longo tem um Short-trailer no dia seguinte, "
-                 "com o 'vídeo relacionado' apontando para o longo (campo `relacionado` na fila). (3) Capa e título para clique na "
+                 "que foi bem (acima da mediana de views ou de inscritos/1.000). (2) Mais inscritos = longos no feed de quem se inscreveu: "
+                 "os Shorts continuam feitos para viralizar, e todo Short aponta para o último longo no 'vídeo relacionado' (campo `relacionado` na fila). (3) Capa e título para clique na "
                  "página inicial: rosto com emoção forte + ameaça visível, título com a pergunta que o vídeo responde.")
     if gaps["retenção dos longos"] < 1:
         L.append(f"- **Retenção dos longos ({f(ret_longo, 1, '%')} → {M['retencao_longo_pct']}%):** os primeiros 30 s decidem. "
@@ -142,8 +142,8 @@ def analisar(d):
         L.append(f"- **Duração:** os longos têm {f(dur_longo / 60, 1)} min. Mínimo de 8 min (mire 9–10): com retenção igual, "
                  "mais minutos = mais horas.")
     if gaps["inscritos por dia"] < 1:
-        L.append("- **Inscritos:** todo Short e todo longo terminam com a pergunta + \"segue o Caso Assombrado\" (≤ 4 s). "
-                 "Os temas que mais trazem inscritos por 1.000 views (tabela abaixo) têm prioridade.")
+        L.append("- **Inscritos (vêm dos Shorts):** todo Short é feito para viralizar, nunca para só divulgar longo. Temas que mais trazem "
+                 "inscritos por 1.000 views (tabela abaixo) têm prioridade; todo vídeo termina com a pergunta + \"segue o Caso Assombrado\" (≤ 4 s).")
     L += ["", "## Vídeos (3+ dias no ar)", "", "| Tipo | Título | Views | Válidas | % vista | Inscritos | Inscritos/1.000 |", "|---|---|---|---|---|---|---|"]
     for v in sorted(maduros, key=lambda v: (-(v["inscritos"] or 0), -v["views"])):
         L.append(f"| {v['tipo']} | {v['titulo'][:70]} | {v['views']} | {f(v['validas'])} | {f(v['pct_vista'], 0, '%')} | "

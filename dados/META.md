@@ -22,10 +22,10 @@ Fonte: painel do dono (2026-12-04T18:12:25); Analytics até 2026-12-02. Prazo: 0
 
 ## Prioridades de hoje (seguir na ordem)
 
-- **Distribuição dos longos:** quase ninguém chega neles. (1) Tema do longo = versão completa de um Short do canal que foi bem (acima da mediana de views ou de inscritos/1.000). (2) Todo longo tem um Short-trailer no dia seguinte, com o 'vídeo relacionado' apontando para o longo (campo `relacionado` na fila). (3) Capa e título para clique na página inicial: rosto com emoção forte + ameaça visível, título com a pergunta que o vídeo responde.
+- **Distribuição dos longos:** quase ninguém chega neles. (1) Tema do longo = versão completa de um Short do canal que foi bem (acima da mediana de views ou de inscritos/1.000). (2) Mais inscritos = longos no feed de quem se inscreveu: os Shorts continuam feitos para viralizar, e todo Short aponta para o último longo no 'vídeo relacionado' (campo `relacionado` na fila). (3) Capa e título para clique na página inicial: rosto com emoção forte + ameaça visível, título com a pergunta que o vídeo responde.
 - **Retenção dos longos (24,8% → 36%):** os primeiros 30 s decidem. Perigo na tela em 2 s, sem cartão de título, sem contexto falado antes do primeiro mistério (antes de 30 s), virada a cada 60–90 s, nenhuma fala de mais de 8 s sem imagem nova. Ver `dados/briefing/<hoje>/retencao.md`.
 - **Duração:** os longos têm 6,6 min. Mínimo de 8 min (mire 9–10): com retenção igual, mais minutos = mais horas.
-- **Inscritos:** todo Short e todo longo terminam com a pergunta + "segue o Caso Assombrado" (≤ 4 s). Os temas que mais trazem inscritos por 1.000 views (tabela abaixo) têm prioridade.
+- **Inscritos (vêm dos Shorts):** todo Short é feito para viralizar, nunca para só divulgar longo. Temas que mais trazem inscritos por 1.000 views (tabela abaixo) têm prioridade; todo vídeo termina com a pergunta + "segue o Caso Assombrado" (≤ 4 s).
 
 ## Vídeos (3+ dias no ar)
 

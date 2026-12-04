@@ -15,7 +15,7 @@ Tarefa:
    - **Longo: 3 capas para o teste A/B** ("Testar e comparar" do YouTube Studio), 1280x720, JPG < 2 MB, cada uma com um gancho diferente: `capa_a.jpg` **a ameaça** revelada, `capa_b.jpg` **o momento do susto**, `capa_c.jpg` **o dilema**. Abra as três e confira se são de fato diferentes (não a mesma capa com outra frase).
    - **Short:** 1 capa, `capa.jpg`, 1080x1920 (o teste A/B não existe para Shorts).
 2. **Títulos**, até 70 caracteres, com curiosidade e sem entregar o final. Sem "Parte 1" nem promessa de continuação (regra 47 do guia); "Parte 2" só no vídeo que for mesmo a continuação. **Longo: 3 títulos**, um para cada capa (A, B, C), contando o mesmo gancho do texto da capa. **Short:** 1 título, terminando com `#shorts`.
-3. **Short-trailer** (`trailer: true` na fila): título com o mesmo gancho do longo + `#shorts`; a 1ª linha da descrição é `A história completa: {link_longo}` (o `publicar.py` troca pelo link do longo).
+3. **Shorts:** título e capa para viralizar (é o Short que traz inscritos). Se a fila tiver `relacionado`, pode pôr no fim da descrição `Último caso completo: {link_longo}` (o `publicar.py` troca pelo link do longo).
 4. **Descrição** em `descricao.txt`: 2 linhas de gancho, capítulos com os tempos reais (`00:00 Gancho`... só nos longos, começando em 00:00, com pelo menos 3 capítulos de 10 s ou mais), créditos de sons CC BY ou de creepypasta de terceiros, e 3–5 hashtags.
 5. Atualize a fila.
    - Longo: `python automacao/canal.py set <id> titulo="<título A>" titulos_ab='["<A>","<B>","<C>"]' capa=capa_a.jpg capas_ab='["capa_a.jpg","capa_b.jpg","capa_c.jpg"]' descricao_arquivo=descricao.txt tags='["terror","..."]'`

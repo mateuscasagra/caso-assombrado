@@ -6,7 +6,7 @@ Shorts verticais de terror (1080x1920, 30 fps, ≤ 2:30, máximo 3:00) em **anim
 
 ## Regras que não podem ser quebradas
 - Modelo atual: **`vid-12/`** (motor 2.5D aprovado). Para um episódio novo, copie a pasta para `vid-N/` e reescreva `SHOTS`, `cast.py` e `bgs.py`/`cenas*.py`.
-- **Automação (seção 0 do guia):** mineração → roteirista → curadoria cega (3 agentes; descarta se média < 7 ou 2 de 3 abaixo de 6; máx. 2 rodadas) → narração → som + animação → capa → render → QC → upload agendado. Longos 16:9 1920x1080, ≥ 8 min (mire 9–10), seg/qua/sex 19:00; Shorts todo dia (11:00 nos dias de longo, senão 19:00; o de ter/qui/sáb é trailer do longo da véspera).
+- **Automação (seção 0 do guia):** mineração → roteirista → curadoria cega (3 agentes; descarta se média < 7 ou 2 de 3 abaixo de 6; máx. 2 rodadas) → narração → som + animação → capa → render → QC → upload agendado. Longos 16:9 1920x1080, ≥ 8 min (mire 9–10), seg/qua/sex 19:00; Shorts todo dia (11:00 nos dias de longo, senão 19:00). **Todo Short é feito para viralizar e trazer inscritos** (é dele que vêm os inscritos, e o inscrito passa a ver os longos no feed); o Short só aponta para o longo pelo "vídeo relacionado", sem mudar a história nem a chamada.
 - **Meta de monetização até 04/03/2027 (seção 0 do guia):** 10 inscritos/dia, 3 longos/semana com 2.500 views válidas e 36% de retenção. Todo agente lê `dados/META.md` e ataca o gargalo.
 - **Automação:** `automacao/LEIA-ME.md` (configuração), `automacao/ORQUESTRADOR.md` (roteiro do dia), agentes em `.claude/agents/`.
 - **Descartável vai para `lixo/`** (antes, confira com grep se algum `.py` usa o caminho) (mesmo caminho relativo), nunca é apagado. Vozes em cache (`build/el_*`, `build/vo_*`) não são descartáveis.

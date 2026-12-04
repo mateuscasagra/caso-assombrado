@@ -29,7 +29,7 @@ def publicar(id_):
     if not os.path.exists(video):
         sys.exit(f"vídeo não encontrado: {video}")
     desc = open(os.path.join(pasta, it["descricao_arquivo"]), encoding="utf-8").read() if it.get("descricao_arquivo") else ""
-    if it.get("relacionado"):  # Short-trailer: {link_longo} na descrição vira o link do longo que ele divulga
+    if it.get("relacionado"):  # Short: {link_longo} na descrição vira o link do último longo (campo relacionado)
         rel = canal.ler(it["relacionado"]) or {}
         if rel.get("video_id"):
             desc = desc.replace("{link_longo}", f"https://youtu.be/{rel['video_id']}")

@@ -14,7 +14,7 @@ Você coordena os agentes. Não escreva roteiro, voz, som, cenário ou capa voc�
 Se ainda não existir `dados/briefing/<hoje>/`, chame **em paralelo** `minerador-canal`, `minerador-retencao` e `minerador-concorrencia`, pedindo que cada um grave `dados/briefing/<hoje>/canal.md`, `retencao.md` e `concorrencia.md`. Os dados brutos (`dados/RESUMO_*.md`, `dados/META.md`) chegam às 02:00 pelo workflow `mineracao`. Se o dono deixou um export novo do painel dele em `dados/meta/painel_*.json` (mais novo que a mineração), rode `python automacao/meta.py --painel <arquivo>` antes.
 
 ## 2. Para cada vaga que falta, da mais urgente para a menos urgente
-**Meta (seção 0 do guia):** vaga de **longo vem antes** de vaga de Short no mesmo dia. **Short-trailer:** o Short do dia seguinte a um longo (ter/qui/sáb) divulga esse longo. Ao criar a vaga: `python automacao/canal.py set <id_short> relacionado=<id_do_longo_da_vespera> trailer=true` e diga ao roteirista e ao capista que é trailer.
+**Meta (seção 0 do guia):** vaga de **longo vem antes** de vaga de Short no mesmo dia, mas nenhum dia fica sem Short (é ele que traz os inscritos). **Shorts = inscritos:** todo Short é uma história própria, escolhida para viralizar e trazer inscritos (é dele que vêm os inscritos, e quem se inscreve passa a ver os longos). Não faça Short que só divulga longo. Ao criar uma vaga de Short, ponha o último longo já no ar (ou agendado antes do Short) como `relacionado`: `python automacao/canal.py set <id_short> relacionado=<id_do_longo>`; o dono liga o "vídeo relacionado" no Studio.
 
 Grave e dê push depois de cada etapa (`git add -A && git commit -m "fila: <id> <etapa>" && git push`). Se o limite de uso acabar no meio, o trabalho feito não se perde e o vigia das 21:00 avisa o dono.
 
