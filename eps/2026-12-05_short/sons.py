@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""SOM do episódio (quem escreve: o agente sonoplasta). EXEMPLO do modelo: o começo do Short "O Outro".
+"""SOM do episódio "Trinta e oito entraram" (sonoplasta).
+"""
+from motor import np, SR, noise, _bp, _env, _norm  # noqa: F401
 
 SONS = {
     0: dict(sfx=["sirene@0.0", "wind@0.6"]),

@@ -238,6 +238,12 @@ def hat(img, cx, cy, r, lw, kind):
         for k in range(5):
             x_ = cx - r * 0.7 + k * r * 0.35
             d.line((x_, cy - r * 1.15, x_ + r * 0.1, cy - r * 0.67), fill=(190, 156, 86), width=max(1, lw // 2))
+    elif kind == "bone":   # boné de beisebol (aba reta pra frente), vermelho-escuro
+        d.chord((cx - r * 1.04, cy - r * 1.3, cx + r * 1.04, cy - r * 0.05), 180, 360, fill=(168, 38, 44), outline=LINE, width=lw)
+        d.line((cx, cy - r * 1.29, cx, cy - r * 0.68), fill=(120, 24, 30), width=max(1, lw // 2))
+        d.ellipse((cx - r * 0.1, cy - r * 1.34, cx + r * 0.1, cy - r * 1.2), fill=(120, 24, 30), outline=LINE, width=max(1, lw // 2))
+        d.chord((cx - r * 1.2, cy - r * 0.9, cx + r * 1.2, cy - r * 0.3), 0, 180, fill=(124, 26, 32), outline=LINE, width=max(1, lw // 2))
+        d.chord((cx - r * 0.9, cy - r * 1.15, cx - r * 0.1, cy - r * 0.6), 200, 290, fill=(196, 62, 66))
     elif kind == "cap":    # boné de polícia
         d.chord((cx - r * 0.98, cy - r * 1.25, cx + r * 0.98, cy - r * 0.15), 180, 360, fill=(56, 70, 100), outline=LINE, width=lw)
         d.rectangle((cx - r * 1.0, cy - r * 0.72, cx + r * 1.0, cy - r * 0.55), fill=(30, 30, 34), outline=LINE, width=max(1, lw // 2))

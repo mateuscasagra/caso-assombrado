@@ -6,6 +6,7 @@ por quadro a partir de ângulos -> braços, pernas, tronco e cabeça se movem de
 Unidades: tudo proporcional a H (altura do personagem).
 """
 import math
+import os
 from functools import lru_cache
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
@@ -13,7 +14,21 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 import chars as C
 
 LINE = C.LINE
-SS = 2   # supersampling do desenho por quadro
+SS = 2
+
+
+@lru_cache(maxsize=None)
+def _fonte(sz):
+    """Poppins Black (número da camiseta)"""
+    from PIL import ImageFont
+    p = os.path.dirname(os.path.abspath(__file__))
+    for _ in range(4):
+        f = os.path.join(p, "brand", "fonts", "Poppins-Black.ttf")
+        if os.path.exists(f):
+            return ImageFont.truetype(f, int(sz))
+        p = os.path.dirname(p)
+    return ImageFont.load_default()
+   # supersampling do desenho por quadro
 
 # proporções (frações de H, medidas a partir do chão)
 HEAD_R = 0.2
@@ -67,6 +82,8 @@ POSES = {
     "pilota":     dict(lean=0, tilt=4, la=(-48, 8), ra=(48, -8), ll=(-30, 34), rl=(30, -34)),
     "pilota_cel": dict(lean=0, tilt=8, la=(-48, 8), ra=(40, 115), ll=(-30, 34), rl=(30, -34)),
     "pedal":      dict(lean=-2, tilt=2, la=(-48, 8), ra=(48, -8), ll=(-30, 34), rl=(10, 60)),
+    "inclina_leve": dict(lean=0, tilt=9, la=(-8, -4), ra=(8, 4), ll=(-5, 0), rl=(5, 0)),
+    "cabeca_vira": dict(lean=0, tilt=-26, la=(-8, -4), ra=(8, 4), ll=(-5, 0), rl=(5, 0)),
     "senta_boca": dict(lean=-6, tilt=-4, la=(-40, 95), ra=(160, 140), ll=(-12, 0), rl=(12, 0)),
 }
 
@@ -297,6 +314,9 @@ def torso_part(spec, H):
         d.rounded_rectangle((hx + Hs * 0.03, sh + Hs * 0.07, hx + Hs * 0.075, sh + Hs * 0.115), int(Hs * 0.008),
                             fill=s.get("emblem", (40, 80, 160)), outline=LINE, width=max(1, lw // 3))
         d.line((pts[3][0] + Hs * 0.005, hy - Hs * 0.07, pts[2][0] - Hs * 0.005, hy - Hs * 0.07), fill=s.get("collar", (40, 80, 160)), width=max(2, lw))
+    if s.get("numero"):      # número de chamada na camiseta: numero=("21", (r, g, b))
+        txt, col = s["numero"]
+        d.text((hx - Hs * 0.012, sh + Hs * 0.2), txt, font=_fonte(Hs * 0.115), fill=col, anchor="mm")
     if s.get("mochila"):     # alças da mochila nos ombros
         mc = s["mochila"]
         for sg in (-1, 1):
@@ -429,7 +449,7 @@ def draw_actor(spec, H, pose, mood="calm", eyes="open", look=0.0, mouth_open=Fal
     capuz = back and dict(spec).get("hoodie")
     mochila_costas = back and dict(spec).get("mochila")
     if back:
-        spec = tuple((k, v) for k, v in spec if k not in ("uniform", "hoodie", "emblem", "collar", "earrings", "glasses", "mochila"))
+        spec = tuple((k, v) for k, v in spec if k not in ("uniform", "hoodie", "emblem", "collar", "earrings", "glasses", "mochila", "numero"))
     s = dict(spec)
     Hs = H * SS
     W = int(Hs * 1.3)
@@ -525,6 +545,15 @@ def draw_actor(spec, H, pose, mood="calm", eyes="open", look=0.0, mouth_open=Fal
             d.line((hx + math.sin(a) * Hs * 0.04, hy + math.cos(a) * Hs * 0.04, ex_, ey_), fill=LINE, width=int(lw * 4.2))
             d.line((hx + math.sin(a) * Hs * 0.04, hy + math.cos(a) * Hs * 0.04, ex_, ey_), fill=(196, 150, 96), width=int(lw * 2.4))
             d.ellipse((ex_ - lw * 2.2, ey_ - lw * 2.2, ex_ + lw * 2.2, ey_ + lw * 2.2), fill=(196, 150, 96), outline=LINE, width=max(1, lw // 2))
+        if prop == "prancheta" and key == "ra":     # prancheta de madeira com a folha do diário e a presilha
+            bw_, bh_ = Hs * 0.088, Hs * 0.13
+            px_, py_ = hx - bw_ * 0.1, hy - bh_ * 0.34
+            d.rectangle((px_ - bw_ / 2, py_ - bh_ / 2, px_ + bw_ / 2, py_ + bh_ / 2), fill=(150, 100, 58), outline=LINE, width=max(2, lw // 2))
+            d.rectangle((px_ - bw_ * 0.4, py_ - bh_ * 0.4, px_ + bw_ * 0.4, py_ + bh_ * 0.45), fill=(246, 244, 232))
+            for k_ in range(6):
+                yy_ = py_ - bh_ * 0.3 + k_ * bh_ * 0.12
+                d.line((px_ - bw_ * 0.3, yy_, px_ + bw_ * (0.3 - (k_ % 3) * 0.1), yy_), fill=(70, 80, 130), width=max(1, lw // 3))
+            d.rectangle((px_ - bw_ * 0.2, py_ - bh_ * 0.55, px_ + bw_ * 0.2, py_ - bh_ * 0.4), fill=(176, 176, 184), outline=LINE, width=max(1, lw // 3))
         if prop == "key" and key == "ra":
             kk = key_part(H)        # argola centrada na mão; a chave pende para baixo
             img.alpha_composite(kk, (int(hx - kk.width * 0.4), int(hy - kk.width * 0.25)))

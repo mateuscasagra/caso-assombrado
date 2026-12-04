@@ -1,19 +1,41 @@
 # -*- coding: utf-8 -*-
-"""Elenco do ep. 5 — O Outro: Léo (16 anos), O Outro (igual a ele, de moletom cinza), a mãe e a Dona Lurdes (702)."""
+"""Elenco do ep. "Trinta e oito entraram" (Parte 1): Léo (o narrador, 21), o Extra (igual a ele, com o 21 em vermelho),
+a professora Marta, o amigo Davi, a Yasmin (a 37) e a turma de uniforme (camiseta branca, bermuda azul-marinho)."""
 from chars import P
 
-# Léo: uniforme da escola (camiseta branca com gola e brasão azuis)
-LEO = P(skin=(242, 210, 182), hair="short", hair_col=(30, 22, 18), top_col=(236, 236, 232), bottom_col=(46, 54, 78),
-        shoe=(236, 236, 240), uniform=True, collar=(40, 80, 160), emblem=(40, 80, 160), mochila=(40, 44, 60))
-# O Outro: o mesmo rosto e o mesmo cabelo, mas com o SEU moletom cinza
-OUTRO = P(skin=(242, 210, 182), hair="short", hair_col=(30, 22, 18), top_col=(150, 152, 158), bottom_col=(46, 54, 78),
-          shoe=(236, 236, 240), hoodie=True)
-# Mãe: cabelo comprido castanho, blusa vinho
-MAE = P(skin=(238, 202, 172), hair="long", hair_col=(64, 40, 28), top_col=(150, 44, 62), bottom_col=(60, 52, 70),
-        shoe=(70, 50, 44), earrings=True)
-# Dona Lurdes, a vizinha do 702: senhora de coque grisalho e óculos
-LURDES = P(skin=(222, 192, 164), hair="bun", hair_col=(206, 206, 210), top_col=(150, 120, 170), bottom_col=(90, 76, 100),
-           shoe=(60, 50, 50), glasses=True)
-# O homem do 702 (o "filho" da Dona Lurdes): moço jovem, roupa antiga — não envelheceu nada em trinta anos
-HOMEM = P(skin=(234, 204, 176), hair="short", hair_col=(70, 48, 30), top_col=(150, 120, 90), bottom_col=(70, 70, 80),
-          shoe=(50, 40, 36))
+NAVY = (28, 36, 84)
+AZUL = (40, 80, 160)
+BRANCO = (236, 236, 232)
+
+
+def ALUNO(skin, hair, hair_col, **kw):
+    """aluno da turma: uniforme da escola estadual (camiseta branca com gola e brasão azuis, bermuda azul-marinho)"""
+    base = dict(skin=skin, hair=hair, hair_col=hair_col, top_col=BRANCO, bottom_col=NAVY, shoe=(232, 232, 236),
+                uniform=True, collar=AZUL, emblem=AZUL)
+    base.update(kw)
+    return P(**base)
+
+
+# Léo: o narrador, boné vermelho-escuro, mochila, número de chamada 21 na camiseta (azul-marinho)
+LEO = ALUNO((242, 208, 178), "short", (34, 24, 18), hat="bone", mochila=(196, 82, 44), numero=("21", NAVY))
+# Léo depois do susto: o 21 sumiu da camiseta
+LEO_SEM21 = ALUNO((242, 208, 178), "short", (34, 24, 18), hat="bone", mochila=(196, 82, 44))
+# O Extra: igual a todo mundo, só um pouco pálido demais, e o MESMO 21, em vermelho
+EXTRA = ALUNO((232, 206, 188), "short", (26, 20, 18), numero=("21", (214, 30, 36)))
+# Marta: professora, óculos, coque, blusa verde-azulada, saia escura, brincos
+MARTA = P(skin=(206, 158, 124), hair="bun", hair_col=(54, 38, 34), top_col=(46, 122, 132), bottom="skirt", bottom_col=(48, 48, 70),
+          shoe=(40, 34, 36), glasses=True, earrings=True)
+# Davi: o amigo, cabelo crespo, mochila azul
+DAVI = ALUNO((146, 100, 72), "curly", (22, 16, 14), mochila=(52, 88, 160))
+# Yasmin: a número 37, rabo de cavalo
+YASMIN = ALUNO((196, 146, 110), "pony", (62, 34, 30))
+# turma (variada: tom de pele, cabelo, mochila)
+T1 = ALUNO((246, 214, 188), "short", (92, 62, 36))
+T2 = ALUNO((212, 160, 122), "long", (30, 22, 20))
+T3 = ALUNO((120, 82, 58), "short", (18, 14, 12), mochila=(60, 120, 90))
+T4 = ALUNO((236, 198, 164), "pony", (150, 96, 44))
+T5 = ALUNO((166, 116, 84), "curly", (26, 20, 18))
+T6 = ALUNO((244, 208, 176), "bun", (70, 44, 34), mochila=(150, 60, 130))
+T7 = ALUNO((104, 70, 50), "long", (16, 12, 12))
+T8 = ALUNO((226, 184, 148), "short", (60, 40, 28), mochila=(70, 70, 90))
+TURMA = [T1, T2, T3, T4, T5, T6, T7, T8]
