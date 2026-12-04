@@ -54,5 +54,5 @@ FALAS = [
                        ("PAUSE", 0.5), ("X", "[whispers] Vinte e um. / Presente.")], hold=0.7),
     dict(cena=5, hold=0.6, end_fade=True,
          segs=[("PAUSE", 0.5), ("N", "Agora tem dois vinte e um nessa escola. / E só um deles sou eu."), ("PAUSE", 0.4),
-               ("N", "Quem você acha que é o extra? / Comenta o número dele. / A Parte dois sai amanhã.")]),
+               ("N", "Quem você acha que é o extra? / Comenta o número dele.")]),
 ]

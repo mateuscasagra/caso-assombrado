@@ -4318,7 +4318,7 @@ def music_triste(total):
 
 GAIN = dict(alerta=0.5, queda=0.45, ventilador=0.14, whoosh=0.26, boom=0.38, hit=0.3, sting=0.16, creak=0.3, heartbeat=0.32, crickets=0.05, click=0.5, jingle=0.4,
             steps=0.35, tick=0.25, cut=0.12, knock3=0.6, knocks=0.55, taps=0.45, scream=0.32, hum=0.16, plim=0.32, lock=0.55,
-            static=0.12, horn=0.5, vibe=0.5, escada=0.3, vidro=0.55, passos=0.5, gotas=0.3)
+            static=0.12, horn=0.5, vibe=0.5, escada=0.3, vidro=0.55, passos=0.5, gotas=0.3, wind=0.16)
 
 
 def build_audio(total):
@@ -4452,7 +4452,11 @@ def checar_deixas():
                 continue
             if k == "sfx":
                 for s in v:
-                    _, _, spec = s.partition("@")
+                    nome, _, spec = s.partition("@")
+                    if nome not in SFX9 and nome not in GAIN:
+                        erros.append(f"cena {sh.get('cena', sh['i'])}: o efeito '{nome}' não existe (crie-o em SFX_EXTRA/GAIN_EXTRA no sons.py)")
+                    elif nome in SFX9 and nome not in GAIN9 and nome not in GAIN:
+                        erros.append(f"cena {sh.get('cena', sh['i'])}: o efeito '{nome}' não tem volume (ponha em GAIN_EXTRA no sons.py)")
                     for parte in spec.split("~"):
                         if parte and not re.fullmatch(r"[\d.]+", parte):
                             tenta(sh, parte, f"sfx {s}")

@@ -7,6 +7,7 @@ Para cada item pronto_render (o mais urgente primeiro):
 Um item preso em "renderizando" há mais de render.travado_depois_de_horas volta para a fila.
 Depois de cada item, grava a fila no git (commit + push), para o progresso não se perder se o job cair.
 """
+import collections
 import datetime as dt
 import os
 import subprocess
@@ -51,15 +52,25 @@ def renderizar(it):
     canal.salvar(it)
     git_salvar(f"fila: {it['id']} renderizando")
     t0 = time.time()
+    fim = collections.deque(maxlen=25)            # últimas linhas da saída: vão para o campo erro da fila
+    env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUNBUFFERED="1")
     try:
         for cmd in it["render"]:
             print(f"[{it['id']}] $ {cmd}", flush=True)
-            subprocess.run(cmd, shell=True, cwd=pasta, check=True, timeout=canal.CFG["render"]["timeout_min"] * 60)
+            p = subprocess.Popen(cmd, shell=True, cwd=pasta, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                 text=True, encoding="utf-8", errors="replace")
+            for linha in p.stdout:
+                print(linha, end="", flush=True)
+                fim.append(linha.rstrip())
+            p.wait(timeout=canal.CFG["render"]["timeout_min"] * 60)
+            if p.returncode:
+                raise RuntimeError(f"'{cmd}' saiu com código {p.returncode}")
         if not os.path.exists(os.path.join(pasta, it["video"])):
             raise RuntimeError(f"o render terminou mas {it['video']} não existe")
     except Exception as e:
         it = canal.ler(it["id"])
-        it["status"], it["erro"] = "erro", f"render: {e}"[:500]
+        it["status"], it["erro"] = "erro", f"render: {e}"[:300]
+        it["erro_log"] = "\n".join(fim)[-2500:]
         it.setdefault("historico", []).append([canal.agora().isoformat(timespec="seconds"), "erro"])
         canal.salvar(it)
         git_salvar(f"fila: {it['id']} erro no render")

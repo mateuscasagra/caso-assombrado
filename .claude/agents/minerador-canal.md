@@ -17,4 +17,5 @@ Saída: escreva o arquivo indicado no pedido (ex.: `dados/briefing/AAAA-MM-DD/ca
 1. Os 3 melhores e os 3 piores vídeos, com o número que justifica.
 2. O que repetir (até 5 itens) e o que evitar (até 5 itens), cada um com a evidência.
 3. Temas já usados (para não repetir).
+4. **Continuação pedida** (regra 47 do guia): para cada vídeo no ar há 48 h ou mais, veja se ele engajou: views pelo menos 2x a mediana dos vídeos do mesmo formato com a mesma idade, ou % vista, likes/views ou comentários/views claramente acima da mediana. Se sim, escreva uma linha "Continuação pedida: <título> (<id da fila ou pasta eps/>), porque <números>". Se nenhum engajou, escreva "Continuação pedida: nenhuma". Na dúvida, nenhuma: Parte 2 sem público pedindo não sai.
 Sem dados suficientes? Diga isso e use a tabela do guia como base, sem inventar números.

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""IMAGEM do episódio "Trinta e oito entraram" (Parte 1), Short 1080x1920, cenário 2.5D do pátio da escola (cenas.py).
+"""IMAGEM do episódio "Trinta e oito entraram", Short 1080x1920, cenário 2.5D do pátio da escola (cenas.py).
 
 VISUAL = {cena: dict(bg=..., cam25=[...], foco=..., actors=[...], tensao=..., ...)}   (cena = a mesma chave de falas.FALAS)
   bg           "patio" (fim de tarde, postes acesos) | "noite" (postes apagados; a luz que volta é o desenho 'luzes')
@@ -8,7 +8,7 @@ VISUAL = {cena: dict(bg=..., cam25=[...], foco=..., actors=[...], tensao=..., ..
 Desenhos novos (registrados em DESENHOS): sombras (sombra comprida no chão, a do Extra cai pro lado contrário), luzes (poças dos
 postes, ligam/desligam), apagao (o escuro por cima de tudo), balanca (o ramo que balança no alto), diario (cartão do diário de
 classe / da prancheta no chão), prancheta (a prancheta caída), fila39 (a fila de 39 com etiquetas), balao (a fala do Extra),
-banner (PARTE 2 AMANHÃ).
+banner (SEGUE O CASO ASSOMBRADO).
 Posições do pátio: fila na frente (pés y=1960, h=440) com o Extra no fim, fila de trás (y=1780, h=380); Marta de costas à esquerda.
 Confira com: python ep.py --frames (quadros em build/frames/)."""
 import math
@@ -362,7 +362,7 @@ def d_balao(w, sh, a, t):
 
 
 def d_banner(w, sh, a, t):
-    """faixa vermelha 'PARTE 2 AMANHÃ · SEGUE' (chamada final), no alto do quadro, fora dos rostos"""
+    """faixa vermelha 'SEGUE O CASO ASSOMBRADO' (chamada final), no alto do quadro, fora dos rostos"""
     t0 = cue(sh, a["de"])
     k = ease((t - t0) / 0.25)
     if k <= 0:
@@ -583,5 +583,5 @@ VISUAL[5] = dict(
     bg="noite", tensao=0.9, foco=0.0, cta_short="w:Quem", cta_txt=("QUEM É O", "EXTRA?"), cta_y=490,
     cam25=[(0, 648, 1150, 1.06, 0.0), ("end", 648, 1112, 1.12, 0.0)],
     actors=[dict(desenho="luzes", on={1: [(0, 3.0), (3.1, 3.2), (3.6, 4.2), (4.3, 4.35), (5.0, "end")]}, d25=1.8),
-            dict(desenho="fila39", t0=0.3), dict(desenho="banner", de="w:Parte", texto="PARTE 2 AMANHÃ · SEGUE", pos=(648, 448)),
+            dict(desenho="fila39", t0=0.3), dict(desenho="banner", de="w:Comenta", texto="SEGUE O CASO ASSOMBRADO", pos=(648, 448)),
             dict(desenho="apagao", escuro=[(0, "end", 70)]), RAMO])

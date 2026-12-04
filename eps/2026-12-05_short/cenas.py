@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Cenários do episódio "Trinta e oito entraram" (Parte 1), desenhados 100% em código e em CAMADAS para o motor 2.5D
+"""Cenários do episódio "Trinta e oito entraram", desenhados 100% em código e em CAMADAS para o motor 2.5D
 (nada de Figma ou imagem de IA). Formato: Short (plano dos bonecos 1296x2304, fundo 1536 de largura, a câmera anda).
 
 O pátio da escola estadual no fim da tarde, em dois estados:

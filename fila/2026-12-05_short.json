@@ -8,7 +8,7 @@
     1080,
     1920
   ],
-  "status": "erro",
+  "status": "pronto_render",
   "pasta": "eps/2026-12-05_short",
   "tentativas_roteiro": 0,
   "historico": [
@@ -35,9 +35,13 @@
     [
       "2026-12-04T13:15:29-03:00",
       "erro"
+    ],
+    [
+      "2026-12-04T13:26:19-03:00",
+      "pronto_render"
     ]
   ],
-  "atualizado": "2026-12-04T13:15:29-03:00",
+  "atualizado": "2026-12-04T13:26:19-03:00",
   "curadoria": {
     "rodada": 2,
     "notas": [
@@ -109,7 +113,7 @@
       ]
     }
   ],
-  "titulo": "Trinta e oito entraram. Trinta e sete respondem. 😨 (Parte 1) #shorts",
+  "titulo": "Trinta e oito entraram. Trinta e sete respondem. 😨 #shorts",
   "capa": "capa.jpg",
   "descricao_arquivo": "descricao.txt",
   "tags": [
@@ -124,6 +128,5 @@
   "render": [
     "python cenas.py",
     "python ep.py"
-  ],
-  "erro": "render: Command 'python ep.py' returned non-zero exit status 1."
+  ]
 }

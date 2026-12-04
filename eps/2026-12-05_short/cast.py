@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Elenco do ep. "Trinta e oito entraram" (Parte 1): Léo (o narrador, 21), o Extra (igual a ele, com o 21 em vermelho),
+"""Elenco do ep. "Trinta e oito entraram": Léo (o narrador, 21), o Extra (igual a ele, com o 21 em vermelho),
 a professora Marta, o amigo Davi, a Yasmin (a 37) e a turma de uniforme (camiseta branca, bermuda azul-marinho)."""
 from chars import P
 

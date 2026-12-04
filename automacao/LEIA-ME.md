@@ -43,11 +43,12 @@ O canal produz e publica sozinho, com o PC desligado:
 ### 3. Rotina do Claude na nuvem
 A rotina diária das 04:00 roda o `automacao/ORQUESTRADOR.md` num ambiente de nuvem do Claude e dá push no `main`. Antes de eu criá-la:
 1. **Ligue o GitHub à sua conta do Claude:** https://claude.ai/connect-github (dê acesso ao repositório `caso-assombrado`). Sem isso a nuvem não consegue clonar o repositório.
-2. **Ambiente "Default"** (claude.ai/code → ambientes → Default → editar):
-   - **Acesso à rede: total** (ou ao menos `speech.platform.bing.com` para a edge-tts e `api.elevenlabs.io`). Sem isso o narrador não gera voz.
-   - **Variável de ambiente:** `ELEVENLABS_API_KEY` = a chave do ElevenLabs (a mesma do Secret do GitHub).
-   - **Script de configuração:** `(sudo apt-get update && sudo apt-get install -y ffmpeg) || (apt-get update && apt-get install -y ffmpeg); pip install numpy==2.4.3 pillow==12.1.1 edge-tts==7.3.1 requests`
-     (o orquestrador também confere isso no começo de cada rodada e instala o que faltar)
+2. **Ambiente da nuvem** (claude.ai/code): na tela de nova sessão, clique no primeiro botão da linha embaixo da caixa de mensagem (o seletor de ambiente) → **New environment**. Nome: `caso-assombrado`.
+   - **Network access:** **Full**. (No Limited, o narrador não alcança a edge-tts nem o ElevenLabs.)
+   - **Environment variables:** `ELEVENLABS_API_KEY=<a chave do ElevenLabs>` (a mesma do Secret do GitHub).
+   - **Setup script:** `apt-get update && apt-get install -y ffmpeg && pip install numpy==2.4.3 pillow==12.1.1 edge-tts==7.3.1 requests`
+     (o script roda como root; o orquestrador também confere as ferramentas no começo de cada rodada)
+   - **Add environment**. Para editar depois: no mesmo seletor, passe o mouse sobre o ambiente e clique na engrenagem.
 3. Me avise: eu crio a rotina (04:00 de Brasília = `0 7 * * *` em UTC) e rodo uma vez na hora para conferir.
 
 Na nuvem não há as fontes do Windows: os quadros de conferência (`--frames`) usam a Poppins no lugar delas. O vídeo final é renderizado no GitHub Actions (Windows), com as fontes certas.
