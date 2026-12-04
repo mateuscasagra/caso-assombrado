@@ -90,8 +90,12 @@ def resumo(ch, vids):
          "|---|---|---|---|---|---|---|---|---|---|---|"]
     for v in sorted(vids, key=lambda v: v["publicado"], reverse=True):
         q = ", ".join(f"{x['segundo']}s (-{x['queda'] * 100:.0f}%)" for x in v.get("maiores_quedas", [])[:3])
-        L.append(f"| {v['tipo']} | {v['titulo']} | {v['publicado'][:10]} | {v['duracao_s']}s | {v['views']} | {v.get('averageViewDuration', '-')}s | "
-                 f"{v.get('averageViewPercentage', '-')} | {v.get('retido_5pct', '-')} | {v.get('retido_50pct', '-')} | {v.get('subscribersGained', '-')} | {q} |")
+        def pct(x):
+            return f"{x * 100:.0f}%" if isinstance(x, (int, float)) else "-"
+        dmv = f"{v['averageViewDuration']}s" if "averageViewDuration" in v else "-"
+        pv = f"{v['averageViewPercentage']:.0f}%" if "averageViewPercentage" in v else "-"
+        L.append(f"| {v['tipo']} | {v['titulo']} | {v['publicado'][:10]} | {v['duracao_s']}s | {v['views']} | {dmv} | "
+                 f"{pv} | {pct(v.get('retido_5pct'))} | {pct(v.get('retido_50pct'))} | {v.get('subscribersGained', '-')} | {q} |")
     open(os.path.join(DADOS, "RESUMO_CANAL.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
 
 

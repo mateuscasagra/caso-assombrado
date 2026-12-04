@@ -24,8 +24,13 @@ def minerar():
             canais.append(dict(handle=h, erro="não encontrado"))
             continue
         ch = r[0]
-        its = api.playlistItems().list(part="contentDetails", playlistId=ch["contentDetails"]["relatedPlaylists"]["uploads"],
-                                       maxResults=30).execute()["items"]
+        try:
+            its = api.playlistItems().list(part="contentDetails", playlistId=ch["contentDetails"]["relatedPlaylists"]["uploads"],
+                                           maxResults=30).execute()["items"]
+        except Exception as e:  # canal sem vídeos públicos ou lista de uploads oculta
+            canais.append(dict(handle=h, nome=ch["snippet"]["title"], inscritos=ch["statistics"].get("subscriberCount"),
+                               erro=f"sem lista de vídeos ({str(e)[:80]})"))
+            continue
         ids = [i["contentDetails"]["videoId"] for i in its]
         vids = []
         for v in api.videos().list(part="snippet,statistics,contentDetails", id=",".join(ids)).execute().get("items", []) if ids else []:
