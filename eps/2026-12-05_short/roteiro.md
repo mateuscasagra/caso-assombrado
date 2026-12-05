@@ -1,5 +1,5 @@
 # Eu já tava DENTRO do carro quando o app avisou: "Seu motorista chegou" 😨
-Formato: short · Duração estimada: 0:56 · Narrador: narradora jovem em 1ª pessoa, tensa (Larissa, 19 anos; Aninha no ElevenLabs, ou `pt-BR-FranciscaNeural` +8%, +4Hz + `tense_voice` se faltar caractere); MOTORISTA = Thiago, baixo, calmo e lento demais; SEU VALDIR = Moutella (idoso, voz de telefone com filtro passa-banda) · Tema: original. Saindo de uma festa às 3:17, a Larissa entra no carro preto que parou na porta achando que era o do aplicativo; dentro dele, o app avisa que o motorista dela acabou de chegar. O carro nunca saiu do lugar: ninguém lá fora consegue ver o carro nem ela. · Por que este tema: mira **inscritos/dia (5,4 → 10,7, tabela de `dados/META.md`)**, que vêm só dos Shorts. Terror do dia a dia da Gen Z com app de corrida é a ideia 6 da concorrência (Lullorin "Dad takes the long way home", 33 mil/dia; Historick "estoy en la puerta", 684 mil) e é muito compartilhável ("manda pra amiga que volta de festa de Uber"). Gancho em 1ª pessoa com horário e detalhe concreto + 😨, o padrão dos Shorts que passaram de 1.000 views (canal.md §2). Tem perigo na tela no quadro 1 e nenhum contexto falado (retencao.md, regras 1 a 3). Com 56 s, fica abaixo do Short de 88 s, que reteve 33% no fim; quanto mais curto, mais gente fica até o fim (retencao.md §3, regra 5, e lição 1 da curadoria do roteiro 1). Cada cena traz uma informação nova e a história só anda pra frente (lições 2 e 3). Fim com virada concreta e visual (lição 4). Tema inédito: não está na tabela do guia, nem na `fila/`, nem nos briefings; é diferente da Pisadeira, do ET de Varginha (o longo do dia) e do Assobiador, e não tem imitador de familiar.
+Formato: short · Duração estimada: 0:52 · Narrador: narradora jovem em 1ª pessoa, tensa (Larissa, 19 anos; Aninha no ElevenLabs, ou `pt-BR-FranciscaNeural` +8%, +4Hz + `tense_voice` se faltar caractere); MOTORISTA = Thiago, baixo, calmo e lento demais; SEU VALDIR = Moutella (idoso, voz de telefone com filtro passa-banda) · Tema: original. Saindo de uma festa às 3:17, a Larissa entra no carro preto que parou na porta achando que era o do aplicativo; dentro dele, o app avisa que o motorista dela acabou de chegar. O carro nunca saiu do lugar: ninguém lá fora consegue ver o carro nem ela. · Por que este tema: mira **inscritos/dia (5,4 → 10,7, tabela de `dados/META.md`)**, que vêm só dos Shorts. Terror do dia a dia da Gen Z com app de corrida é a ideia 6 da concorrência (Lullorin "Dad takes the long way home", 33 mil/dia; Historick "estoy en la puerta", 684 mil) e é muito compartilhável ("manda pra amiga que volta de festa de Uber"). Gancho em 1ª pessoa com horário e detalhe concreto + 😨, o padrão dos Shorts que passaram de 1.000 views (canal.md §2). Tem perigo na tela no quadro 1 e nenhum contexto falado (retencao.md, regras 1 a 3). Com 52 s, fica abaixo do Short de 88 s, que reteve 33% no fim; quanto mais curto, mais gente fica até o fim (retencao.md §3, regra 5, e lição 1 da curadoria do roteiro 1). Cada cena traz uma informação nova e a história só anda pra frente (lições 2 e 3). Fim com virada concreta e visual (lição 4). Tema inédito: não está na tabela do guia, nem na `fila/`, nem nos briefings; é diferente da Pisadeira, do ET de Varginha (o longo do dia) e do Assobiador, e não tem imitador de familiar.
 
 ## Gancho (0–5 s)
 NARRAÇÃO: "Eu já tô dentro do carro do aplicativo... quando chega a notificação: Seu motorista chegou."
@@ -19,16 +19,17 @@ NARRAÇÃO: "Eu não falei o meu nome."
 TELA: no "Larissa", corte seco para o retrovisor: a boca do motorista falando, o resto do rosto parado. No "não falei o meu nome", close no rosto da Larissa (câmera abaixo do rosto, legenda no peito), `mood="scared"`, respiração curta.
 SOM: "CLAC" duplo das travas (onomatopeia "CLAC" na tela, perto da porta). Música cortada antes do "Larissa"; 0,5 s de silêncio antes do nome. Coração batendo baixo depois.
 
-## Cena 3 — A ligação (~10 s)
+## Cena 3 — A ligação (~7 s)
 NARRAÇÃO: "O celular toca. É o Seu Valdir."
-SEU VALDIR: "Moça, tô aqui na porta da festa, com o pisca-alerta ligado. / Cadê você?"
-LARISSA: "Num carro preto... / acabei de sair daí."
-SEU VALDIR: "Moça... / não saiu carro nenhum daqui."
-TELA: Larissa atende encolhida no canto do banco, a mão em concha na boca e no celular. No canto superior da tela, janelinha da ligação (`pip`): Seu Valdir, de corpo até a cintura, encostado no Mobi branco com o pisca-alerta piscando laranja, a fachada da festa atrás com luz rosa e roxa. Na pausa antes de "não saiu carro nenhum", ele olha a rua de um lado pro outro. No carro preto, o motorista continua parado no retrovisor, ouvindo.
-SOM: toque de celular curto (corta no atender). Voz do Valdir com filtro de telefone. Música de suspense volta baixa e é cortada na pausa antes de "não saiu carro nenhum". Pisca-alerta "tic-tac" na janelinha.
+SEU VALDIR: "Moça, tô aqui na porta da festa. / Cadê você?"
+LARISSA: "Eu tô no carro... / você não tá vendo?"
+TELA: Larissa atende encolhida no canto do banco, a mão em concha na boca e no celular. No canto superior da tela, janelinha da ligação (`pip`): Seu Valdir, de corpo até a cintura, encostado no Mobi branco com o pisca-alerta piscando laranja, a fachada da festa atrás com luz rosa e roxa. No "você não tá vendo?", ele olha a rua de um lado pro outro, confuso. No carro preto, o motorista continua parado no retrovisor, ouvindo.
+SOM: toque de celular curto (corta no atender). Voz do Valdir com filtro de telefone. Música de suspense volta baixa e é cortada depois do "você não tá vendo?". Pisca-alerta "tic-tac" na janelinha.
 
-## Cena 4 — A janela (~11 s)
-NARRAÇÃO: "Eu olho pela janela. As luzes param de passar... E a gente tá parado na porta da festa. Desde o começo. O Seu Valdir tá ali fora. Do lado do meu vidro."
+## Cena 4 — A janela (~6 s)
+NARRAÇÃO: "Eu olho pela janela."
+("PAUSE", ~2 s: silêncio, só a revelação na imagem)
+LARISSA (sussurro curto): "A gente nunca saiu."
 TELA: plano por cima do ombro da Larissa, para a janela lateral. As faixas de luz de poste ficam mais lentas, param e somem (animar as faixas que JÁ estão no vidro, nada de objeto novo). Atrás do vidro molhado aparece, nítida, a fachada da festa: portão com luz rosa e roxa, gente na calçada de costas, o Mobi branco com pisca-alerta. Seu Valdir de corpo inteiro na calçada, a meio metro do vidro, com o celular no ouvido, olhando a rua. O plano do pip da Cena 3 era este mesmo lugar: o carro preto estava ali o tempo todo e a janelinha nunca mostrou. Câmera faz dolly lento pra janela.
 SOM: o ronco do motor some de uma vez (o carro nunca estava ligado). Lá fora, o funk da festa abafado pelo vidro e o pisca-alerta. Coração mais alto.
 
@@ -52,10 +53,10 @@ SOM: o funk da festa abafado e, por cima, um último "plim" de notificação. Co
 - ~5 s: informação nova 1 (sem flashback): ela está no carro errado. O carro certo, com foto do motorista, está no mapa, e o motorista deste não tira o olho dela.
 - ~12 s: informação nova 2: as portas travam.
 - ~16 s: informação nova 3: ele sabe o nome dela, depois de 0,5 s de silêncio.
-- ~26 s: informação nova 4: no telefone, "não saiu carro nenhum daqui".
-- ~33 s: virada maior: as luzes param, eles nunca saíram da porta da festa e o Seu Valdir está a meio metro do vidro.
-- ~41 s: informação nova 5, com troca de ponto de vista: ele olha pra dentro e não vê a Larissa. A corrida é cancelada na tela.
-- ~48 s: virada final concreta e visual: o rosto do motorista aparece inteiro pela primeira vez (até então só os olhos no retrovisor), a chave gira e o carro sai de verdade.
-- ~52–56 s: pergunta + "segue o Caso Assombrado" (≤ 4 s). O último plano mostra que não sobrou carro nenhum no meio-fio. Não promete continuação (regra 47).
+- ~24 s: informação nova 4: no telefone, o Seu Valdir está na porta da festa e não vê carro nenhum ("você não tá vendo?"). A ligação não entrega a virada.
+- ~27 s: virada maior, só com imagem: "Eu olho pela janela." Depois vêm ~2 s de silêncio: as luzes param e aparece a porta da festa, com o Seu Valdir a meio metro do vidro. Então o sussurro "A gente nunca saiu."
+- ~33 s: informação nova 5, com troca de ponto de vista: ele olha pra dentro e não vê a Larissa. A corrida é cancelada na tela.
+- ~41 s: virada final concreta e visual: o rosto do motorista aparece inteiro pela primeira vez (até então só os olhos no retrovisor), a chave gira e o carro sai de verdade.
+- ~48–52 s: pergunta + "segue o Caso Assombrado" (≤ 4 s). O último plano mostra que não sobrou carro nenhum no meio-fio. Não promete continuação (regra 47).
 - Nenhuma fala passa de ~5 s sem imagem nova (cortes a cada 1–3 s). A ameaça aparece desde o quadro 1, mas cada cena revela uma coisa nova sobre ela (carro errado, travas, nome, ninguém vê o carro, o rosto), sem repetir imagem.
-- Texto: ~150 palavras faladas, ~56 s no ritmo do canal (o roteiro 1 tinha 195 palavras em 72 s). Não usa "matar" nem derivados (regra 37). Narradora no feminino ("moça"). Reticências só onde o roteiro já tem pausa (regra 20).
+- Texto: ~115 palavras faladas + ~2 s de silêncio na janela, ~52 s no ritmo do canal (o roteiro 1 tinha 195 palavras em 72 s). Não usa "matar" nem derivados (regra 37). Narradora no feminino ("moça"). Reticências só onde o roteiro já tem pausa (regra 20).
