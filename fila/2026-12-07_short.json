@@ -8,15 +8,71 @@
     1080,
     1920
   ],
-  "status": "curadoria",
+  "status": "producao",
   "pasta": "eps/2026-12-07_short",
   "tentativas_roteiro": 0,
   "historico": [
     [
       "2026-12-05T16:13:38-03:00",
       "curadoria"
+    ],
+    [
+      "2026-12-05T16:14:34-03:00",
+      "aprovado"
+    ],
+    [
+      "2026-12-05T16:14:34-03:00",
+      "producao"
     ]
   ],
-  "atualizado": "2026-12-05T16:13:38-03:00",
-  "relacionado": "2026-12-05_longo"
+  "atualizado": "2026-12-05T16:14:34-03:00",
+  "relacionado": "2026-12-05_longo",
+  "curadoria": {
+    "rodada": 1,
+    "notas": [
+      7.4,
+      7.4,
+      7.4
+    ],
+    "nota_media": 7.4,
+    "notas_baixas": 0,
+    "decisao": "APROVADO",
+    "retencao_media_pct": 82.0,
+    "retencao_media_segundos": 45,
+    "quedas": [
+      "Cena 2, ~13-20 s: nomear o Curupira cedo esfria a tensão",
+      "Cena 2, ~13-20 s: nomear o Curupira cedo esfria a tensão",
+      "Cena 2, ~13-20 s: nomear o Curupira cedo esfria a tensão"
+    ],
+    "ajustes": [
+      "Cortar 'É o Curupira' da cena 2 e revelar o nome só na cena 4; CTA colado na última fala quebra o clima",
+      "Cortar 'É o Curupira' da cena 2 e revelar o nome só na cena 4; CTA colado na última fala quebra o clima",
+      "Cortar 'É o Curupira' da cena 2 e revelar o nome só na cena 4; CTA colado na última fala quebra o clima"
+    ]
+  },
+  "curadoria_rodadas": [
+    {
+      "rodada": 1,
+      "notas": [
+        7.4,
+        7.4,
+        7.4
+      ],
+      "nota_media": 7.4,
+      "notas_baixas": 0,
+      "decisao": "APROVADO",
+      "retencao_media_pct": 82.0,
+      "retencao_media_segundos": 45,
+      "quedas": [
+        "Cena 2, ~13-20 s: nomear o Curupira cedo esfria a tensão",
+        "Cena 2, ~13-20 s: nomear o Curupira cedo esfria a tensão",
+        "Cena 2, ~13-20 s: nomear o Curupira cedo esfria a tensão"
+      ],
+      "ajustes": [
+        "Cortar 'É o Curupira' da cena 2 e revelar o nome só na cena 4; CTA colado na última fala quebra o clima",
+        "Cortar 'É o Curupira' da cena 2 e revelar o nome só na cena 4; CTA colado na última fala quebra o clima",
+        "Cortar 'É o Curupira' da cena 2 e revelar o nome só na cena 4; CTA colado na última fala quebra o clima"
+      ]
+    }
+  ]
 }
