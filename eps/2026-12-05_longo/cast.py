@@ -19,3 +19,6 @@ CAIO_ADULTO = P(skin=(214, 168, 132), hair="short", hair_col=(34, 24, 18), top_c
                 barba=(60, 44, 36), olheiras=True)
 # Filho do Caio, 12 anos: camiseta azul de acampamento
 FILHO = P(skin=(214, 168, 132), hair="short", hair_col=(34, 24, 18), top_col=(52, 104, 186), bottom_col=(60, 70, 60), shoe=(220, 220, 226))
+# Caio de chapéu de palha (o chapéu do avô), na manhã depois do tiro
+CAIO_CHAPEU = P(skin=(214, 168, 132), hair="messy", hair_col=(34, 24, 18), top_col=(196, 84, 64), stripe=(244, 236, 214), bottom_col=(70, 84, 110),
+                shoe=(214, 70, 60), hat="palha")

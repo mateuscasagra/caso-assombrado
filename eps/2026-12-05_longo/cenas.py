@@ -360,7 +360,7 @@ def quarto():
     # cortina de chita desbotada de cada lado
     for lado in (-1, 1):
         xb = jx0 - 40 if lado < 0 else jx1 + 40
-        pintar(t, P([(xb, jy0 - 50), (xb - lado * 150, jy0 - 50), (xb - lado * 100, jy1 + 60), (xb + lado * 6, jy1 + 40)]), (176, 100, 88), cor2=(130, 70, 66),
+        pintar(t, P([(xb, jy0 - 50), (xb - lado * 70, jy0 - 50), (xb - lado * 46, jy1 + 60), (xb + lado * 6, jy1 + 40)]), (176, 100, 88), cor2=(130, 70, 66),
                tex="tecido", seed=12 + lado, ao=0.3, contorno=2, var=0.25)
     pintar(t, R((jx0 - 200, jy0 - 70, jx1 + 200, jy0 - 50), 6), (66, 46, 34), tex="madeira", ao=0.1, contorno=2)
     # cômoda com a lamparina (esquerda) e o oratório pequeno na parede
