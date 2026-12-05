@@ -8,16 +8,20 @@
     1920,
     1080
   ],
-  "status": "curadoria",
+  "status": "erro",
   "pasta": "eps/2026-12-07_longo",
   "tentativas_roteiro": 0,
   "historico": [
     [
       "2026-12-05T11:21:07-03:00",
       "curadoria"
+    ],
+    [
+      "2026-12-05T11:24:20-03:00",
+      "erro"
     ]
   ],
-  "atualizado": "2026-12-05T11:22:31-03:00",
+  "atualizado": "2026-12-05T11:24:20-03:00",
   "curadoria": {
     "rodada": 1,
     "notas": [
@@ -83,5 +87,6 @@
         "Fechar a Cena 5 com gancho: dezessete dias depois um homem que tocou nessa criatura estaria morto. Corrigir marcadores de capítulo; total passa de 10 min."
       ]
     }
-  ]
+  ],
+  "erro": "Roteiro de Varginha (revisado, 8:48) parado: conferir fatos reais antes de produzir (sargento 36 anos/17 dias e se tocou na criatura, inquérito do Exército, hospital Humanitas, bombeiros 20/01 vs 21/01); curadoria rodada 2 pendente. Ver cabeçalho 'CONFERIR ANTES DE PRODUZIR' em eps/2026-12-07_longo/roteiro.md"
 }
