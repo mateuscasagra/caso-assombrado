@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""SOM do episódio (quem escreve: o agente sonoplasta). EXEMPLO do modelo: o começo do Short "O Outro".
+"""SOM do episódio (quem escreve: o agente sonoplasta). Short "As pegadas do meu irmão".
 
 SONS = {cena: dict(sfx=[...], music_off=True, triste=True)}   (cena = a mesma chave de falas.FALAS)
   "nome@0.3"            0,3 s depois do começo da cena
@@ -17,21 +17,31 @@ Mixagem (teto rígido, o motor aplica): efeitos 6,5 dB abaixo da voz e abaixados
 from motor import np, SR, noise, _bp, _env, _norm  # noqa: F401  (para sintetizar efeitos novos)
 
 SONS = {
-    0: dict(sfx=["click@0.1", "creak@0.25"]),
-    1: dict(sfx=["steps@0.3~w:surpresa"]),
-    2: dict(sfx=["sting@w:sua", "boom@w:sua"], music_off=True),
-    "titulo": dict(sfx=["boom"]),
-    4: dict(sfx=["creak@w:arrasta", "steps@w:Passos~w:corre", "steps@w:corre~end", "hit@w:corre"]),
-    5: dict(sfx=["heartbeat@0", "sting@0.4"]),
+    0: dict(sfx=["crickets@0", "click@2.2"]),
+    1: dict(sfx=["crickets@0", "steps@w:Eu~end", "respira@w:corri+0.3"]),
+    2: dict(sfx=["wind@0", "crickets@w:segui", "respira@w:mesmo"], music_off=True),
+    3: dict(sfx=["mato@w:esquerda", "assobio@w:trás+0.7", "asas@w:trás+0.9", "farfalha@w:Aqui"]),
+    4: dict(sfx=["steps@0.2~w:Achei", "heartbeat@w:Tranquilo", "sting@w:alguém", "boom@w:alguém"], music_off=True),
+    5: dict(sfx=["heartbeat@0", "assobio@end-1.6", "sting@end-1.0"], music_off=True),
+    6: dict(sfx=["assobio@w:segue~w:Assombrado"]),
 }
 
 
-def s_geladeira(dur=3.0):
-    """exemplo de efeito novo: zumbido grave de geladeira (não usado no exemplo)"""
+def s_assobio(dur=2.0):
+    """assobio fino e curto que sobe e desce"""
     t = np.arange(int(dur * SR)) / SR
-    x = np.sin(2 * np.pi * 60 * t) * 0.6 + np.sin(2 * np.pi * 120 * t) * 0.3 + _bp(noise(len(t), 7), 80, 400) * 0.2
-    return _norm((x * np.minimum(t / 0.3, 1)).astype(np.float32))
+    f = 2300 + 500 * np.sin(np.pi * t / dur) + 25 * np.sin(2 * np.pi * 6 * t)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(t / 0.15, 1) * np.minimum((dur - t) / 0.3, 1)
+    return _norm(x.astype(np.float32))
 
 
-SFX_EXTRA = dict(geladeira=s_geladeira)
-GAIN_EXTRA = dict(geladeira=0.15)
+def s_asas(dur=1.4):
+    """revoada: pancadas rapidas de asas"""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    x = _bp(noise(n, 5), 300, 2500) * (0.5 + 0.5 * np.sin(2 * np.pi * 13 * t)) ** 2
+    return _norm((x * np.minimum(t / 0.1, 1) * np.exp(-t / 0.7)).astype(np.float32))
+
+
+SFX_EXTRA = dict(assobio=s_assobio, asas=s_asas)
+GAIN_EXTRA = dict(assobio=0.12, asas=0.18)
