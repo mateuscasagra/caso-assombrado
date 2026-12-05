@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-05_longo",
+  "data": "2026-12-05",
+  "tipo": "longo",
+  "hora": "19:00",
+  "publicar_em": "2026-12-05T19:00:00-03:00",
+  "formato": [
+    1920,
+    1080
+  ],
+  "status": "roteiro",
+  "pasta": "eps/2026-12-05_longo",
+  "tentativas_roteiro": 0,
+  "historico": [],
+  "atualizado": "2026-12-04T23:19:20-03:00"
+}
