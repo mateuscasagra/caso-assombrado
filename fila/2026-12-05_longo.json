@@ -73,7 +73,7 @@
       "producao"
     ]
   ],
-  "atualizado": "2026-12-05T18:24:04-03:00",
+  "atualizado": "2026-12-05T18:34:24-03:00",
   "curadoria": {
     "rodada": 2,
     "notas": [
@@ -272,5 +272,29 @@
   "videos_reprovados": [
     "EG9NW4ajvIQ",
     "eA1j688PHik"
+  ],
+  "curadoria_animacao": {
+    "rodada": 1,
+    "notas": [
+      4.2,
+      3.8,
+      5.0
+    ],
+    "mediana": 4.2,
+    "decisao": "REFAZER",
+    "travas": []
+  },
+  "curadoria_animacao_rodadas": [
+    {
+      "rodada": 1,
+      "notas": [
+        4.2,
+        3.8,
+        5.0
+      ],
+      "mediana": 4.2,
+      "decisao": "REFAZER",
+      "travas": []
+    }
   ]
 }

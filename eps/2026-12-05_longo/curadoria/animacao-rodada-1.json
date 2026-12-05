@@ -1,0 +1,380 @@
+[
+ {
+  "nota": 4.2,
+  "resumo": "curador 1: graves de criatura (cenas 1, 5, 10, 14, 17) persistem; ver lista",
+  "ajustes": [
+   {
+    "gravidade": "grave",
+    "cena": "1",
+    "tempo": "0:49",
+    "o_que_se_ve": "close da janela: criatura na frente do caixilho/cortina, parece dentro do quarto; silhueta preta chapada",
+    "correcao": "camadas: fundo, criatura, vidro com reflexo, caixilho, cortina; textura e espinhos",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "grave",
+    "cena": "5",
+    "tempo": "3:02-3:15",
+    "o_que_se_ve": "criatura aparece do nada em 184 s sobre a cabra, translúcida, de perfil (fala diz de costas); lanterna sem braço",
+    "correcao": "criatura opaca de costas na sombra desde o 1º quadro; lanterna a revela; braço segurando a lanterna",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "grave",
+    "cena": "10",
+    "tempo": "5:40",
+    "o_que_se_ve": "criatura enorme, de ponta-cabeça, sem telhado, entre os dois, aparece de repente em 342 s",
+    "correcao": "contra-plongée com beira do telhado, criatura menor no alto desde o 1º quadro, entra descendo",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "grave",
+    "cena": "14",
+    "tempo": "7:33",
+    "o_que_se_ve": "criatura aparece do nada colada na fachada em 453 s, não no telhado/chaminé",
+    "correcao": "criatura no telhado/chaminé desde 448 s, escala pequena, fogo a revela",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "grave",
+    "cena": "17",
+    "tempo": "8:59",
+    "o_que_se_ve": "só cabeça e braços de bloco ao lado deles, sem corpo",
+    "correcao": "corpo inteiro ATRÁS do sofá, ombros/pescoço/espinhos/pele, mãos por cima do encosto (reuse a da cena 18)",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "6",
+    "tempo": "3:27",
+    "o_que_se_ve": "Caio corre parado; criatura pulando a cerca é mancha minúscula",
+    "correcao": "corrida com câmera, criatura inteira saltando a cerca, porta tremendo",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "16",
+    "tempo": "8:10-8:46",
+    "o_que_se_ve": "criatura de pé na sala quando a fala é sobre corredor; pernas amarelas do avô sobre o sofá; silhueta translúcida na cama",
+    "correcao": "corredor escuro com unhas/vulto; pernas atrás do sofá; criatura opaca",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "11",
+    "tempo": "6:09",
+    "o_que_se_ve": "pulo do telhado não aparece",
+    "correcao": "mostrar criatura caindo do telhado",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "2",
+    "tempo": "1:35",
+    "o_que_se_ve": "Caio parado ~15 s, sem enxada, cana não balança",
+    "correcao": "pegar a enxada, cana balançando, plano novo",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "19",
+    "tempo": "9:41",
+    "o_que_se_ve": "sulcos de calcanhar e porta aberta balançando não aparecem; 20 s parado",
+    "correcao": "desenhar sulcos e porta balançando, planos novos",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "18",
+    "tempo": "9:25",
+    "o_que_se_ve": "criatura ao lado do avô, cano não aponta a testa",
+    "correcao": "atrás do sofá, cano na testa, continuidade com a 17",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "1",
+    "tempo": "0:34",
+    "o_que_se_ve": "avô de macacão azul na cena 1 e camisa vermelha depois; criatura da janela chapada diferente da das outras cenas",
+    "correcao": "roupa única; mesma criatura, mais escura",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "9",
+    "tempo": "5:12",
+    "o_que_se_ve": "fala 'cocho atrás das nossas costas' mas o cocho está na frente",
+    "correcao": "narrador: 'bem na nossa frente' e regravar, ou reposicionar",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "polimento",
+    "cena": "7",
+    "tempo": "4:10",
+    "o_que_se_ve": "dissolve com avô fantasma; 12 s parado",
+    "correcao": "corte limpo + movimento",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "20",
+    "tempo": "10:49",
+    "o_que_se_ve": "espingarda num banco, fala diz enrolada num pano em cima; abertura parada 13 s",
+    "correcao": "prateleira alta com pano; movimento",
+    "responsavel": "animador"
+   }
+  ]
+ },
+ {
+  "nota": 3.8,
+  "resumo": "curador 2: graves de criatura (cenas 1, 5, 10, 14, 17) persistem; ver lista",
+  "ajustes": [
+   {
+    "gravidade": "grave",
+    "cena": "1",
+    "tempo": "0:49",
+    "o_que_se_ve": "close da janela: criatura na frente do caixilho/cortina, parece dentro do quarto; silhueta preta chapada",
+    "correcao": "camadas: fundo, criatura, vidro com reflexo, caixilho, cortina; textura e espinhos",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "grave",
+    "cena": "5",
+    "tempo": "3:02-3:15",
+    "o_que_se_ve": "criatura aparece do nada em 184 s sobre a cabra, translúcida, de perfil (fala diz de costas); lanterna sem braço",
+    "correcao": "criatura opaca de costas na sombra desde o 1º quadro; lanterna a revela; braço segurando a lanterna",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "grave",
+    "cena": "10",
+    "tempo": "5:40",
+    "o_que_se_ve": "criatura enorme, de ponta-cabeça, sem telhado, entre os dois, aparece de repente em 342 s",
+    "correcao": "contra-plongée com beira do telhado, criatura menor no alto desde o 1º quadro, entra descendo",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "grave",
+    "cena": "14",
+    "tempo": "7:33",
+    "o_que_se_ve": "criatura aparece do nada colada na fachada em 453 s, não no telhado/chaminé",
+    "correcao": "criatura no telhado/chaminé desde 448 s, escala pequena, fogo a revela",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "grave",
+    "cena": "17",
+    "tempo": "8:59",
+    "o_que_se_ve": "só cabeça e braços de bloco ao lado deles, sem corpo",
+    "correcao": "corpo inteiro ATRÁS do sofá, ombros/pescoço/espinhos/pele, mãos por cima do encosto (reuse a da cena 18)",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "6",
+    "tempo": "3:27",
+    "o_que_se_ve": "Caio corre parado; criatura pulando a cerca é mancha minúscula",
+    "correcao": "corrida com câmera, criatura inteira saltando a cerca, porta tremendo",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "16",
+    "tempo": "8:10-8:46",
+    "o_que_se_ve": "criatura de pé na sala quando a fala é sobre corredor; pernas amarelas do avô sobre o sofá; silhueta translúcida na cama",
+    "correcao": "corredor escuro com unhas/vulto; pernas atrás do sofá; criatura opaca",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "11",
+    "tempo": "6:09",
+    "o_que_se_ve": "pulo do telhado não aparece",
+    "correcao": "mostrar criatura caindo do telhado",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "2",
+    "tempo": "1:35",
+    "o_que_se_ve": "Caio parado ~15 s, sem enxada, cana não balança",
+    "correcao": "pegar a enxada, cana balançando, plano novo",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "19",
+    "tempo": "9:41",
+    "o_que_se_ve": "sulcos de calcanhar e porta aberta balançando não aparecem; 20 s parado",
+    "correcao": "desenhar sulcos e porta balançando, planos novos",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "18",
+    "tempo": "9:25",
+    "o_que_se_ve": "criatura ao lado do avô, cano não aponta a testa",
+    "correcao": "atrás do sofá, cano na testa, continuidade com a 17",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "1",
+    "tempo": "0:34",
+    "o_que_se_ve": "avô de macacão azul na cena 1 e camisa vermelha depois; criatura da janela chapada diferente da das outras cenas",
+    "correcao": "roupa única; mesma criatura, mais escura",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "9",
+    "tempo": "5:12",
+    "o_que_se_ve": "fala 'cocho atrás das nossas costas' mas o cocho está na frente",
+    "correcao": "narrador: 'bem na nossa frente' e regravar, ou reposicionar",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "polimento",
+    "cena": "7",
+    "tempo": "4:10",
+    "o_que_se_ve": "dissolve com avô fantasma; 12 s parado",
+    "correcao": "corte limpo + movimento",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "20",
+    "tempo": "10:49",
+    "o_que_se_ve": "espingarda num banco, fala diz enrolada num pano em cima; abertura parada 13 s",
+    "correcao": "prateleira alta com pano; movimento",
+    "responsavel": "animador"
+   }
+  ]
+ },
+ {
+  "nota": 5.0,
+  "resumo": "curador 3: graves de criatura (cenas 1, 5, 10, 14, 17) persistem; ver lista",
+  "ajustes": [
+   {
+    "gravidade": "grave",
+    "cena": "1",
+    "tempo": "0:49",
+    "o_que_se_ve": "close da janela: criatura na frente do caixilho/cortina, parece dentro do quarto; silhueta preta chapada",
+    "correcao": "camadas: fundo, criatura, vidro com reflexo, caixilho, cortina; textura e espinhos",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "grave",
+    "cena": "5",
+    "tempo": "3:02-3:15",
+    "o_que_se_ve": "criatura aparece do nada em 184 s sobre a cabra, translúcida, de perfil (fala diz de costas); lanterna sem braço",
+    "correcao": "criatura opaca de costas na sombra desde o 1º quadro; lanterna a revela; braço segurando a lanterna",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "grave",
+    "cena": "10",
+    "tempo": "5:40",
+    "o_que_se_ve": "criatura enorme, de ponta-cabeça, sem telhado, entre os dois, aparece de repente em 342 s",
+    "correcao": "contra-plongée com beira do telhado, criatura menor no alto desde o 1º quadro, entra descendo",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "grave",
+    "cena": "14",
+    "tempo": "7:33",
+    "o_que_se_ve": "criatura aparece do nada colada na fachada em 453 s, não no telhado/chaminé",
+    "correcao": "criatura no telhado/chaminé desde 448 s, escala pequena, fogo a revela",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "grave",
+    "cena": "17",
+    "tempo": "8:59",
+    "o_que_se_ve": "só cabeça e braços de bloco ao lado deles, sem corpo",
+    "correcao": "corpo inteiro ATRÁS do sofá, ombros/pescoço/espinhos/pele, mãos por cima do encosto (reuse a da cena 18)",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "6",
+    "tempo": "3:27",
+    "o_que_se_ve": "Caio corre parado; criatura pulando a cerca é mancha minúscula",
+    "correcao": "corrida com câmera, criatura inteira saltando a cerca, porta tremendo",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "16",
+    "tempo": "8:10-8:46",
+    "o_que_se_ve": "criatura de pé na sala quando a fala é sobre corredor; pernas amarelas do avô sobre o sofá; silhueta translúcida na cama",
+    "correcao": "corredor escuro com unhas/vulto; pernas atrás do sofá; criatura opaca",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "11",
+    "tempo": "6:09",
+    "o_que_se_ve": "pulo do telhado não aparece",
+    "correcao": "mostrar criatura caindo do telhado",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "2",
+    "tempo": "1:35",
+    "o_que_se_ve": "Caio parado ~15 s, sem enxada, cana não balança",
+    "correcao": "pegar a enxada, cana balançando, plano novo",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "19",
+    "tempo": "9:41",
+    "o_que_se_ve": "sulcos de calcanhar e porta aberta balançando não aparecem; 20 s parado",
+    "correcao": "desenhar sulcos e porta balançando, planos novos",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "18",
+    "tempo": "9:25",
+    "o_que_se_ve": "criatura ao lado do avô, cano não aponta a testa",
+    "correcao": "atrás do sofá, cano na testa, continuidade com a 17",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "1",
+    "tempo": "0:34",
+    "o_que_se_ve": "avô de macacão azul na cena 1 e camisa vermelha depois; criatura da janela chapada diferente da das outras cenas",
+    "correcao": "roupa única; mesma criatura, mais escura",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "9",
+    "tempo": "5:12",
+    "o_que_se_ve": "fala 'cocho atrás das nossas costas' mas o cocho está na frente",
+    "correcao": "narrador: 'bem na nossa frente' e regravar, ou reposicionar",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "polimento",
+    "cena": "7",
+    "tempo": "4:10",
+    "o_que_se_ve": "dissolve com avô fantasma; 12 s parado",
+    "correcao": "corte limpo + movimento",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "20",
+    "tempo": "10:49",
+    "o_que_se_ve": "espingarda num banco, fala diz enrolada num pano em cima; abertura parada 13 s",
+    "correcao": "prateleira alta com pano; movimento",
+    "responsavel": "animador"
+   }
+  ]
+ }
+]
