@@ -52,3 +52,5 @@ LIMITAÇÕES ACEITÁVEIS (as de notas_producao.md que não valem refazer): lista
 Critério do veredito: **REFAZER** se a nota geral for < 7, se houver qualquer ATENÇÃO no `--plan`, ou se 2 ou mais cenas tiverem defeito grave (cor chapada, ameaça que aparece do nada, rosto coberto por legenda, objeto flutuando, cena parada). Caso contrário **APROVADO**, mesmo com ajustes pequenos (liste-os como "polimento opcional").
 
 Regras: não edite `visual.py`, `cenas.py`, `cast.py`, `falas.py`, `sons.py`, `motor.py` nem a fila; só escreva o arquivo de relatório. Não faça commit. Seja específico (cena, quadro, o que está errado), nunca genérico ("melhorar cenário").
+
+**Texto na tela e legenda (feedback do dono, 05/12/2026: "cheia de erros de concordância"):** releia TODO texto que aparece no vídeo (rótulos de capítulo, cartões, relógios, manchetes, fichas, telas de celular, cartão final, legenda) em português correto: concordância de gênero e número, acentos, crase, pontuação. Nada de texto copiado do roteiro sem revisar (ex.: "ENCERRADO", "CAUSA NÃO ESCLARECIDA", "Mãe está digitando..."). Um erro aqui é defeito grave.

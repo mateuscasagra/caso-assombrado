@@ -20,3 +20,5 @@ Acabamento padrão (regra 46), sem ninguém pedir: nada de cor chapada (variaç�
 
 Conferência obrigatória: `python ep.py --frames` e **olhe os quadros** em `build/frames/`. Para cada quadro, confira a lista acima e corrija até passar. Anote em `eps/<id>/notas_producao.md` o que conferiu.
 Não mexa em `falas.py` nem em `sons.py`.
+
+**Texto na tela e legenda (feedback do dono, 05/12/2026: "cheia de erros de concordância"):** releia TODO texto que aparece no vídeo (rótulos de capítulo, cartões, relógios, manchetes, fichas, telas de celular, cartão final, legenda) em português correto: concordância de gênero e número, acentos, crase, pontuação. Nada de texto copiado do roteiro sem revisar (ex.: "ENCERRADO", "CAUSA NÃO ESCLARECIDA", "Mãe está digitando..."). Um erro aqui é defeito grave.

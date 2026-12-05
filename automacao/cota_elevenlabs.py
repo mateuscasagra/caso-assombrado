@@ -11,6 +11,12 @@ import sys
 
 import requests
 
+# Na nuvem o proxy exige o CA bundle; sem isso a consulta falhava e o narrador caía no edge-tts por engano.
+_CA = "/root/.ccr/ca-bundle.crt"
+if os.path.exists(_CA):
+    os.environ.setdefault("REQUESTS_CA_BUNDLE", _CA)
+    os.environ.setdefault("SSL_CERT_FILE", _CA)
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
