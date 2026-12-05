@@ -600,5 +600,5 @@ VISUAL = {
                     dict(desenho="mae", d25=1.0, x=672, y=1850, h=1100, de=0.0,
                          vis=[(0, 0.16), ("end-1.27", 0.16), ("end-1.25", 1.3)],
                          mov=[(0, 690, 1810, 1060), ("w:Segue", 672, 1850, 1100)]),
-                    dict(desenho="zap_chao", d25=1.0, pos=(640, 2050), esc=0.5, ang=-16.0, de=0.0, novo="end-1.25")]),
+                    dict(desenho="zap_chao", d25=1.0, pos=(640, 2000), esc=0.3, ang=-16.0, de=0.0, novo="end-1.25")]),
 }

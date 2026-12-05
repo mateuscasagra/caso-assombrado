@@ -26,3 +26,9 @@
 - A marca d'água do motor encosta no "ATENDE?" (ela fica fixa em cima à direita); o texto está deslocado pra esquerda (cta_x=0.4) pra não cobri-la.
 - O motor 2.5D só aceita um cenário por cena: o close do WhatsApp é inserto opaco (`ins_zap`) por cima do plano.
 - Não renderizei o vídeo final e não fiz commit.
+
+## Refação (feedback de 05/12/2026)
+- Cena 6: a mulher entra de corpo inteiro em `end-1.25` (camisola lilás, pele cinza-esverdeada, olheiras, cabeça inclinada, olhos fixos), de pé no chão do corredor, com a porta aberta atrás e a sombra de contato. Rosto em y ≈ 680 a 1000, acima de CAP_Y ≈ 1480; o cartão "VOCÊ ATENDE?" termina em y ≈ 600 e não cobre o rosto; a legenda cai no vestido. Cena 5 segue só com pés e barra da camisola (conferido nos quadros).
+- Escala: o celular caído estava do tamanho de metade da perna da mulher; reduzi (esc 0,5 -> 0,3, pos y 2000) para ficar coerente com o corpo e ainda legível.
+- Texto revisado (falas.py, telas do celular, cartão, legenda, descricao.txt, título do roteiro): sem erro de concordância, acento ou pontuação. A descrição dizia "interfone da portaria desligado", contra a fala "interfone do seu andar fora do ar desde as nove": corrigido para "o interfone do andar dela estava fora do ar desde as nove". Nenhuma fala mudou: não precisou regerar voz nem consultar cota ElevenLabs.
+- Coerência imagem x história (regra 48e), conferida em folhas_animacao.py: horários (22:47 no micro-ondas, áudio 22:46, "faz um minuto", novo áudio 22:49), fone pendurado depois que ela baixa, porta fechada -> entreaberta -> aberta, noite em todas as cenas, mãe presa no trânsito (mensagens 22:31/22:32) sem desmentir a narração. Ponto aceito: na cena 5 a mão da Bia (enorme, em primeiro plano) aparece vazia; o celular só reaparece caindo na 6.

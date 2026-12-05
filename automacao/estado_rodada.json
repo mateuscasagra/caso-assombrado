@@ -1,8 +1,8 @@
 {
   "inicio": "2026-12-05T15:28:08-03:00",
   "fim": null,
-  "passo": "refazer longo+short em andamento",
-  "ultimo_sinal": "2026-12-05T15:29:41-03:00",
+  "passo": "curadoria animacao short",
+  "ultimo_sinal": "2026-12-05T15:31:36-03:00",
   "disparo_em": "2026-12-05T15:27:28-03:00",
   "disparo_resposta": "HTTP 200: {\"claude_code_session_id\":\"cse_012ovVXbAqzUneW7R2b2TPC2\",\"claude_code_session_url\":\"https://claude.ai/code/cse_012ovVXbAqzUneW7R2b2TPC2\",\"type\":\"routine_fire\"}"
 }
