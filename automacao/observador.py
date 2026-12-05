@@ -76,6 +76,10 @@ def main():
     linhas = [f"Observador do limite — {canal.agora():%d/%m/%Y %H:%M}"]
     vai, motivo = decidir()
     linhas.append(("RELIGAR: " if vai else "nada a fazer: ") + motivo)
+    if vai and not seco and not (os.environ.get("CLAUDE_ROTINA_TOKEN") and CFG.get("rotina_id")):
+        linhas.append("(sem o Secret CLAUDE_ROTINA_TOKEN: não dá para religar; veja automacao/LEIA-ME.md, seção 3a)")
+        resumo(linhas)
+        return
     if vai and not seco:
         ok, resp = disparar()
         linhas.append(("rotina religada. " if ok else "FALHOU ao religar. ") + resp)
