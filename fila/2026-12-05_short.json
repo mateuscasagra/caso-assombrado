@@ -25,7 +25,7 @@
       "producao"
     ]
   ],
-  "atualizado": "2026-12-04T23:28:40-03:00",
+  "atualizado": "2026-12-05T10:02:35-03:00",
   "relacionado": "lJuGWvp5NJs",
   "curadoria": {
     "rodada": 1,
@@ -122,6 +122,38 @@
         "Corte a Cena 1 para 3 s, só a vó no batente e a Bia rindo; entre direto em 'Três da manhã. Unha arranhando a telha.'",
         "No gancho mostre só as unhas e o cabelo, sem corpo inteiro; Cena 1 com 3 s.",
         "Funda Cenas 1 e 2 em ~7 s, uma frase da vó, e corte a descrição repetida da velha no guarda-roupa."
+      ]
+    },
+    {
+      "rodada": 1,
+      "notas": [
+        7.0,
+        7.0,
+        7.0
+      ],
+      "nota_media": 7.0,
+      "notas_baixas": 0,
+      "decisao": "APROVADO",
+      "retencao_media_pct": 76.7,
+      "retencao_media_segundos": 43,
+      "quedas": [
+        {
+          "onde": "Cena 3, ~0:19-0:29",
+          "por_que": "Quatro falas seguidas, e 'não saiu carro nenhum daqui' entrega a reviravolta antes da Cena 4."
+        },
+        {
+          "onde": "Cena 4, ~31-36 s",
+          "por_que": "A narração explica o que a imagem já mostra."
+        },
+        {
+          "onde": "Cena 4, ~28-36 s",
+          "por_que": "A ligação já entrega que o carro nunca saiu; a narração explica de novo."
+        }
+      ],
+      "ajustes": [
+        "Cena 3 com duas falas: Valdir 'Moça, tô aqui na porta da festa. Cadê você?' / Larissa 'Eu tô... no carro. Você tá me vendo?'; tire 'não saiu carro nenhum'.",
+        "Cena 4 só com 'Eu olho pela janela.', revelação na imagem e no som, e após 2 s de silêncio ela sussurra 'A gente nunca saiu.'",
+        "Corte 'E a gente tá parado na porta da festa. Desde o começo.' e deixe só imagem e som."
       ]
     },
     {
