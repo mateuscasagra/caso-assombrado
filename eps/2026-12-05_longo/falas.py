@@ -21,11 +21,11 @@ roteiro; o gancho é 0 e o cartão de título é "titulo").
 Marcações entre colchetes ([laughs], [whispers]) só funcionam no ElevenLabs: na edge-tts, escreva a risada por extenso ou tire.
 Confira com: python ep.py --plan
 
-Este episódio: sem cartão de título (o capítulo é só o rótulo no canto). Motor edge-tts (sem chave do ElevenLabs nesta
-rodada); as vozes edge seguem o vid-7 (mesma história no Short). O "F" (filho ao telefone) recebe o filtro de telefone
+Este episódio: sem cartão de título (o capítulo é só o rótulo no canto). Motor ElevenLabs (refeito em 05/12/2026 após reprovação da edge-tts);
+as vozes seguem o vid-7 (mesma história no Short). O "F" (filho ao telefone) recebe o filtro de telefone
 no sons.py, não aqui.
 """
-MOTOR_VOZ = "edge"
+MOTOR_VOZ = "elevenlabs"
 
 VOZES = {
     # N = o Caio adulto narrando, tenso e baixo, de quem ainda tem medo
