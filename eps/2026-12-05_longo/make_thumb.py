@@ -24,8 +24,9 @@ sys.argv = ["ep.py", "--plan"]
 import ep  # noqa: E402,F401  (configura o motor com o cenas.py e o visual.py do episódio)
 import motor as E  # noqa: E402
 import cenas as C  # noqa: E402
-from cast import LEO, OUTRO  # noqa: E402
 from rig import POSES, draw_actor  # noqa: E402
+from cast import CAIO, VO  # noqa: E402
+import visual as V  # noqa: E402
 
 OW, OH = E.OW, E.OH
 AMARELO = (255, 204, 32)
@@ -34,37 +35,30 @@ AMARELO = (255, 204, 32)
 # CENA: um quadro do motor (como em visual.py). BRILHO: (x, y, raio) do brilho vermelho atrás da ameaça, em fração da tela.
 # FRENTE: você em primeiro plano (pés abaixo da tela). TEXTO: (linha, cor, y). TX/LARG: centro e largura máxima do texto
 # (fração da largura; no 16:9 o texto fica num terço e a ameaça no outro: nada de texto no rosto). SELO: faixa vermelha (ou None).
-if E.CURTO:
-    VARIANTES = {
-        "": dict(CENA=dict(bg="corredor", foco=0.0, cam25=[(0, 720, 1000, 1.45, 0.2)],
-                           actors=[E.ACT(OUTRO, E._fx(732), E._fy(C.CO_VAO[3] - 4), 470, [(0, "stand")], mood="grin", noblink=True,
-                                         escuro=0.25, d25=1.8)]),
-                 BRILHO=(0.5, 0.47, 420), FRENTE=dict(spec=LEO, h=1500, pose="flinch", mood="terrified", x=0.3, pes=OH + 640),
-                 TEXTO=(("ELE TEM", E.WHITE, 340), ("A MINHA VOZ", AMARELO, 500)), TX=0.5, LARG=1.0,
-                 SELO="CHEGUEI MAIS CEDO", SELO_XY=(0.5, 120)),
-    }
-else:
-    VX = (C.SA_VAO[0] + C.SA_VAO[2]) / 2
-    SALA = dict(bg="sala", foco=0.0, cam25=[(0, VX - 250, 600, 1.5, 0.2)])
-    VARIANTES = {
-        # A — a ameaça revelada: o Outro sorrindo no vão aceso
-        "a": dict(CENA=dict(SALA, actors=[E.ACT(OUTRO, E._fx(VX + 10), E._fy(C.SA_VAO[3] - 4), 560, [(0, "stand")], mood="grin",
-                                                noblink=True, escuro=0.25, d25=1.6)]),
-                  BRILHO=(0.78, 0.45, 380), FRENTE=dict(spec=LEO, h=1300, pose="flinch", mood="terrified", x=0.2, pes=OH + 560),
-                  TEXTO=(("ELE TEM", E.WHITE, 260), ("A MINHA VOZ", AMARELO, 410)), TX=0.4, LARG=0.62,
-                  SELO="CHEGUEI MAIS CEDO", SELO_XY=(0.4, 105)),
-        # B — o momento do susto: só o vulto escuro no vão, você em pânico
-        "b": dict(CENA=dict(SALA, actors=[dict(desenho="vulto25", d25=1.6, vao=C.SA_VAO)]),
-                  BRILHO=(0.78, 0.45, 420), FRENTE=dict(spec=LEO, h=1300, pose="flinch", mood="terrified", x=0.22, pes=OH + 520),
-                  TEXTO=(("TEM ALGUÉM", E.WHITE, 260), ("NA COZINHA", (255, 60, 40), 410)), TX=0.42, LARG=0.64,
-                  SELO="EU ESTAVA SOZINHO", SELO_XY=(0.42, 105)),
-        # C — o dilema: os dois iguais, sem dizer quem é quem
-        "c": dict(CENA=dict(SALA, actors=[E.ACT(OUTRO, E._fx(VX + 10), E._fy(C.SA_VAO[3] - 4), 560, [(0, "stand")], mood="worried",
-                                                look=0.5, d25=1.6)]),
-                  BRILHO=(0.78, 0.45, 300), FRENTE=dict(spec=LEO, h=1300, pose="stand", mood="worried", x=0.2, pes=OH + 700),
-                  TEXTO=(("QUAL É O", E.WHITE, 170), ("VERDADEIRO?", AMARELO, 320)), TX=0.42, LARG=0.64,
-                  SELO=None, SELO_XY=(0.42, 105)),
-    }
+CORPO, OLHOS = V.SILHUETA_JANELA(H=330, pos=(790, 700))
+VARIANTES = {
+    # A - a ameaca revelada: o Chupa-Cabra de corpo inteiro no curral, de dentes de agulha, e o Caio apavorado na frente
+    "a": dict(CENA=dict(bg="curral_noite", foco=0.0, cam25=[(0, 1500, 800, 1.5, 0.1)],
+                        actors=[V.CRIA((1750, 1170), H=520, flip=False, escuro=0.0, boca=0.6, vel=3, espinhos=0)]),
+              BRILHO=(0.72, 0.5, 420), FRENTE=dict(spec=CAIO, h=1250, pose="flinch", mood="terrified", x=0.2, pes=OH + 520),
+              TEXTO=(("ELA QUER", E.WHITE, 230), ("O MAIS NOVO", AMARELO, 390)), TX=0.31, LARG=0.58,
+              SELO="CASO REAL · 1997", SELO_XY=(0.31, 90)),
+    # B - o momento do susto: o vulto de olhos vermelhos arranhando o vidro da janela
+    "b": dict(CENA=dict(bg="quarto", foco=0.0, cam25=[(0, 420, 560, 1.7, 0.1)],
+                        actors=[CORPO, dict(desenho="vidro", box=V.QJ, riscos=[0.0], d25=1.6), OLHOS]),
+              BRILHO=(0.72, 0.4, 380), FRENTE=dict(spec=CAIO, h=1250, pose="flinch", mood="terrified", x=0.2, pes=OH + 560),
+              TEXTO=(("ARRANHOU", E.WHITE, 230), ("A JANELA", (255, 60, 40), 390)), TX=0.31, LARG=0.58,
+              SELO="1ª NOITE NO SÍTIO", SELO_XY=(0.31, 90)),
+    # C - o dilema: o Vô de espingarda, a criatura no sofá, e a regra
+    "c": dict(CENA=dict(bg="sala_noite", foco=0.0, cam25=[(0, 1250, 780, 1.25, 0.1)],
+                        actors=[dict(desenho="porta", sprite="sala_porta", d25=1.6),
+                                dict(desenho="penumbra", forca=130, buracos=[(1500, 500, 420), (2050, 600, 300)], d25=1.3),
+                                V.CRIA((1450, 1120), H=400, pose="em_pe", escuro=0.2, boca=0.5, vel=3, d25=1.15), V.SOFA,
+                                V.A(VO, 1980, [(0, "point_l")], h=720, y=1235, flip=True, prop="espingarda", mood="scared")]),
+              BRILHO=(0.6, 0.4, 420), FRENTE=dict(spec=CAIO, h=1250, pose="flinch", mood="terrified", x=0.2, pes=OH + 560),
+              TEXTO=(("NÃO ATIRE", E.WHITE, 230), ("NELA", AMARELO, 390)), TX=0.31, LARG=0.58,
+              SELO="A REGRA DO VÔ", SELO_XY=(0.31, 90)),
+}
 
 
 def capa(v):

@@ -8,7 +8,7 @@
     1920,
     1080
   ],
-  "status": "producao",
+  "status": "pronto_render",
   "pasta": "eps/2026-12-05_longo",
   "tentativas_roteiro": 1,
   "historico": [
@@ -31,9 +31,13 @@
     [
       "2026-12-04T23:46:49-03:00",
       "producao"
+    ],
+    [
+      "2026-12-05T10:55:14-03:00",
+      "pronto_render"
     ]
   ],
-  "atualizado": "2026-12-04T23:46:49-03:00",
+  "atualizado": "2026-12-05T10:55:14-03:00",
   "curadoria": {
     "rodada": 2,
     "notas": [
@@ -195,5 +199,34 @@
         "Troque o banheiro por uma imitação da voz do avô chamando do terreiro, enquanto o ronco dele continua na sala."
       ]
     }
+  ],
+  "titulo": "Algo atacava os bichos do meu avô... mas era a MIM que ela queria 😨",
+  "titulos_ab": [
+    "Algo atacava os bichos do meu avô... mas era a MIM que ela queria 😨",
+    "Algo ARRANHOU a janela do meu quarto e tinha olhos vermelhos 😨",
+    "Por que meu avô PROIBIU de atirar no Chupa-Cabra? 😨"
+  ],
+  "capa": "capa_a.jpg",
+  "capas_ab": [
+    "capa_a.jpg",
+    "capa_b.jpg",
+    "capa_c.jpg"
+  ],
+  "descricao_arquivo": "descricao.txt",
+  "tags": [
+    "terror",
+    "chupa-cabra",
+    "chupacabra",
+    "historias de terror",
+    "creepypasta",
+    "animacao",
+    "terror rural",
+    "lenda brasileira",
+    "caso real"
+  ],
+  "video": "video.mp4",
+  "render": [
+    "python cenas.py",
+    "python ep.py"
   ]
 }
