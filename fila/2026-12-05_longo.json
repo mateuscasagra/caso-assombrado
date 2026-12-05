@@ -8,7 +8,7 @@
     1920,
     1080
   ],
-  "status": "curadoria",
+  "status": "producao",
   "pasta": "eps/2026-12-05_longo",
   "tentativas_roteiro": 1,
   "historico": [
@@ -23,39 +23,47 @@
     [
       "2026-12-04T23:40:20-03:00",
       "curadoria"
+    ],
+    [
+      "2026-12-04T23:46:49-03:00",
+      "aprovado"
+    ],
+    [
+      "2026-12-04T23:46:49-03:00",
+      "producao"
     ]
   ],
-  "atualizado": "2026-12-04T23:40:44-03:00",
+  "atualizado": "2026-12-04T23:46:49-03:00",
   "curadoria": {
-    "rodada": 1,
+    "rodada": 2,
     "notas": [
-      6.4,
-      6.6,
-      6.5
+      7.4,
+      7.3,
+      7.0
     ],
-    "nota_media": 6.5,
+    "nota_media": 7.23,
     "notas_baixas": 0,
-    "decisao": "REVISAR",
-    "retencao_media_pct": 44.0,
-    "retencao_media_segundos": 238,
+    "decisao": "APROVADO",
+    "retencao_media_pct": 50.7,
+    "retencao_media_segundos": 289,
     "quedas": [
       {
-        "onde": "Cenas 8 e 9, a tocaia (~3:50-4:30)",
-        "por_que": "O vídeo para para esperar e repete o padrão (olhos vermelhos, silêncio dos bichos) sem perigo novo."
+        "onde": "Cena 7, ~3:35-4:15",
+        "por_que": "Cena de dia sem perigo, com o vô já entregando a regra de não atirar, que a Cena 13 repete."
       },
       {
-        "onde": "Cenas 8-9, ~4:20-5:00",
-        "por_que": "Repete o padrão conhecido com o avô só esperando."
+        "onde": "Cena 13, ~4:00-4:40",
+        "por_que": "O vô explica a regra parado e entrega o final antes da hora."
       },
       {
-        "onde": "Cena 5 e Cenas 7-8, ~2:40-4:30",
-        "por_que": "A revelação do curral não é novidade porque a criatura já apareceu inteira, e as Cenas 7-8 repetem o padrão sem escalada."
+        "onde": "Cenas 3 e 4, ~2:00-2:50",
+        "por_que": "Explicação sem perigo e a saída do Caio pro banheiro soa forçada."
       }
     ],
     "ajustes": [
-      "Corte 'Uma hora. Duas...' e troque a Cena 9 por uma ameaça nova e concreta (o cocho range atrás deles: algo pisou nas costas deles); a tocaia vira armadilha.",
-      "Cena 8 com ~10 s, direto nos olhos na cana, e o avô antes, baixo: 'Se ela vier, não deixa eu atirar, Caio. Por nada.' (pergunta que segura até a Cena 13).",
-      "Abra só com os pontinhos vermelhos e os riscos; corpo inteiro só na Cena 5; depois, uma parte nova por cena (a mão, os dentes)."
+      "Corte as falas finais da Cena 7 e termine em 'Esperando.'; a regra de não atirar só aparece na Cena 13.",
+      "Quebre a explicação em duas, com perigo no meio (riscos do lado de dentro da janela da sala), e só na Cena 16 o vô sussurra a regra inteira.",
+      "Troque o banheiro por uma imitação da voz do avô chamando do terreiro, enquanto o ronco dele continua na sala."
     ]
   },
   "curadoria_rodadas": [
@@ -153,6 +161,38 @@
         "Corte 'Uma hora. Duas...' e troque a Cena 9 por uma ameaça nova e concreta (o cocho range atrás deles: algo pisou nas costas deles); a tocaia vira armadilha.",
         "Cena 8 com ~10 s, direto nos olhos na cana, e o avô antes, baixo: 'Se ela vier, não deixa eu atirar, Caio. Por nada.' (pergunta que segura até a Cena 13).",
         "Abra só com os pontinhos vermelhos e os riscos; corpo inteiro só na Cena 5; depois, uma parte nova por cena (a mão, os dentes)."
+      ]
+    },
+    {
+      "rodada": 2,
+      "notas": [
+        7.4,
+        7.3,
+        7.0
+      ],
+      "nota_media": 7.23,
+      "notas_baixas": 0,
+      "decisao": "APROVADO",
+      "retencao_media_pct": 50.7,
+      "retencao_media_segundos": 289,
+      "quedas": [
+        {
+          "onde": "Cena 7, ~3:35-4:15",
+          "por_que": "Cena de dia sem perigo, com o vô já entregando a regra de não atirar, que a Cena 13 repete."
+        },
+        {
+          "onde": "Cena 13, ~4:00-4:40",
+          "por_que": "O vô explica a regra parado e entrega o final antes da hora."
+        },
+        {
+          "onde": "Cenas 3 e 4, ~2:00-2:50",
+          "por_que": "Explicação sem perigo e a saída do Caio pro banheiro soa forçada."
+        }
+      ],
+      "ajustes": [
+        "Corte as falas finais da Cena 7 e termine em 'Esperando.'; a regra de não atirar só aparece na Cena 13.",
+        "Quebre a explicação em duas, com perigo no meio (riscos do lado de dentro da janela da sala), e só na Cena 16 o vô sussurra a regra inteira.",
+        "Troque o banheiro por uma imitação da voz do avô chamando do terreiro, enquanto o ronco dele continua na sala."
       ]
     }
   ]
