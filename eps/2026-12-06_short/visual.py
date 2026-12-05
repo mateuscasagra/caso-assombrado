@@ -593,7 +593,7 @@ VISUAL = {
     # CHAMADA no meio. No último segundo, chega o áudio novo 0:09 (22:49): corte, a câmera sobe e a mãe inteira aparece (pele
     # cinza-esverdeada, olheiras, cabeça inclinada, olhando pra câmera)
     6: dict(bg="corredor", tensao=1.0, foco=0.0, cta_short="w:Se", cta_txt=("VOCÊ", "ATENDE?"), cta_y=150, cta_x=0.4,
-            cam25=SEQ(("end-1.26", (680, 1700, 1.85, 0.0), (680, 1720, 2.0, 0.04)),
+            cam25=SEQ(("end-1.25", (680, 1700, 1.85, 0.0), (680, 1720, 2.0, 0.04)),
                       ("end", (648, 1152, 1.0, 0.0), (648, 1135, 1.05, 0.0))),
             actors=[dict(desenho="porta", parte="fundo", d25=1.8, abre=[(0, 0.8)]),
                     dict(desenho="porta", parte="folha", d25=1.8, abre=[(0, 0.8)]),

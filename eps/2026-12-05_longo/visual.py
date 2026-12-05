@@ -1182,7 +1182,7 @@ VISUAL[3] = dict(
 
 # ------------------------------------------------------------------ CENA 4: sala -> cozinha -> terreiro, segunda noite (1:40)
 VISUAL[4] = dict(
-    bg="sala_noite", tensao=0.55, foco=0, clock_card=0.3, clock_text="1:40", clock_s=0.5, clock_x=0.86, clock_y=190,
+    bg="sala_noite", tensao=0.55, foco=0, clock_card=0.3, clock_text="01:40", clock_s=0.5, clock_x=0.86, clock_y=190,
     cam25=[(0, 1000, 700, 1.15, 0.0), ("w:peguei-0.01", 1000, 700, 1.15, 0.0), ("w:peguei", 800, 820, 1.6, 0.1), ("w:destranquei-0.01", 800, 820, 1.6, 0.1),
            ("w:destranquei", 700, 760, 1.6, 0.1), ("w:lua-0.01", 700, 760, 1.6, 0.1), ("w:lua", 900, 860, 1.3, 0.1), ("w:pararam-0.8", 1400, 860, 1.3, 0.1),
            ("end", 1450, 860, 1.5, 0.12)],
@@ -1276,7 +1276,7 @@ VISUAL[8] = dict(
 
 # ------------------------------------------------------------------ CENA 9: três da manhã — os cachorros calam, o cocho range, a baba (3:00)
 VISUAL[9] = dict(
-    bg="curral_noite", tensao=0.9, foco=0, clock_card=0.2, clock_text="3:00", clock_s=0.5, clock_x=0.86, clock_y=190,
+    bg="curral_noite", tensao=0.9, foco=0, clock_card=0.2, clock_text="03:00", clock_s=0.5, clock_x=0.86, clock_y=190,
     cam25=[(0, 1350, 860, 1.4, 0.0), ("w:pararam", 1700, 1000, 1.9, 0.1), ("w:cocho-0.01", 1700, 1000, 1.9, 0.1), ("w:rangeu-0.4", 1100, 1260, 2.2, 0.1),
            ("w:meu-0.01", 1100, 1260, 2.2, 0.1), ("w:meu", 1100, 840, 1.4, 0.05), ("w:baba-0.01", 1100, 840, 1.4, 0.05), ("w:baba-0.5", 1000, 900, 2.8, 0.12),
            ("end", 1000, 880, 3.0, 0.15)],
@@ -1327,7 +1327,7 @@ VISUAL[12] = dict(
 TRANCOS = [("w:pulou", "w:pulou+0.5"), ("w:abriu", "w:abriu+0.4"), ("w:cicatrizes", "w:cicatrizes+0.5"), ("w:atirou", "w:atirou+0.4"), ("w:parafuso", "w:parafuso+0.6"),
            ("w:sempre", "w:sempre+0.4"), ("w:novo", "w:novo+0.4")]
 VISUAL[13] = dict(
-    bg="sala_noite", tensao=0.9, foco=0, clock_card=0.3, clock_text="3:12", clock_s=0.5, clock_x=0.86, clock_y=190,
+    bg="sala_noite", tensao=0.9, foco=0, clock_card=0.3, clock_text="03:12", clock_s=0.5, clock_x=0.86, clock_y=190,
     cam25=[(0, 1150, 780, 1.4, 0.0), ("w:pulou-0.01", 1150, 780, 1.4, 0.0), ("w:pulou", 1250, 800, 1.5, 0.08), ("w:cicatrizes-0.01", 1250, 800, 1.5, 0.08),
            ("w:cicatrizes", 1500, 900, 2.8, 0.12), ("w:quando-0.01", 1500, 900, 2.8, 0.12), ("w:quando", 1350, 800, 1.6, 0.06),
            ("w:parafuso-0.01", 1350, 800, 1.6, 0.06), ("w:parafuso", 1330, 1180, 2.8, 0.1), ("w:quem-0.01", 1330, 1180, 2.8, 0.1),
@@ -1378,7 +1378,7 @@ VISUAL[15] = dict(
 # ------------------------------------------------------------------ CENA 16: CAPÍTULO 5 — o corredor, ela fareja a cama (3:31)
 PEN16 = dict(desenho="penumbra", forca=175, buracos=[(1500, 500, 420), (320, 600, 260), (2050, 600, 300)], de="w:apagou", fade=0.6, d25=0.97)
 VISUAL[16] = dict(
-    bg="sala_noite", tensao=0.95, foco=0, clock_card=0.3, clock_text="3:31", clock_s=0.5, clock_x=0.86, clock_y=190,
+    bg="sala_noite", tensao=0.95, foco=0, clock_card=0.3, clock_text="03:31", clock_s=0.5, clock_x=0.86, clock_y=190,
     cam25=[(0, 900, 760, 1.4, 0.0), ("w:unhas-0.01", 900, 760, 1.4, 0.0), ("w:unhas", 1800, 470, 1.5, 0.08), ("w:faltavam-0.01", 1800, 470, 1.5, 0.08),
            ("w:faltavam", 1300, 800, 1.5, 0.05), ("w:tapei-0.01", 1300, 800, 1.5, 0.05), ("w:tapei", 1180, 840, 2.4, 0.1), ("w:colocou-0.01", 1180, 840, 2.4, 0.1),
            ("w:colocou", 1500, 860, 2.7, 0.1), ("w:passou-0.01", 1220, 860, 2.7, 0.1), ("w:passou", 1500, 1120, 1.7, 0.1), ("w:quarto-0.01", 1500, 1120, 1.7, 0.1),

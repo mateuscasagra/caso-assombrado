@@ -28,7 +28,7 @@ SONS = {
     # silêncio de 0,5 s, porta rangendo devagar, mãe "Filha?" fatiada; sting grave no "pra ninguém"
     5: dict(sfx=["creak@0.45", "sting@w:pra", "boom@w:pra", "heartbeat@w:ninguém+0.3~end"], music_off=True),
     # celular cai; pausa; "plim" de áudio novo no silêncio final; música corta antes
-    6: dict(sfx=["queda@0.1", "plim@end-0.75"]),
+    6: dict(sfx=["queda@0.1", "plim@end-1.25"]),
 }
 
 MUSICA_CORTE = {
