@@ -8,7 +8,7 @@
     1080,
     1920
   ],
-  "status": "pronto_render",
+  "status": "renderizando",
   "pasta": "eps/2026-12-07_short",
   "tentativas_roteiro": 0,
   "historico": [
@@ -27,9 +27,13 @@
     [
       "2026-12-05T17:10:40-03:00",
       "pronto_render"
+    ],
+    [
+      "2026-12-05T17:32:20-03:00",
+      "renderizando"
     ]
   ],
-  "atualizado": "2026-12-05T17:10:40-03:00",
+  "atualizado": "2026-12-05T17:32:20-03:00",
   "relacionado": "2026-12-05_longo",
   "curadoria": {
     "rodada": 1,
