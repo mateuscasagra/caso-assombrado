@@ -258,10 +258,14 @@ def d_maos(w, sh, a, t):
     d = ImageDraw.Draw(w)
     for sg in (-1, 1):
         hx = x + sg * sep / 2
-        d.polygon([(hx - 36 * s, y - 10 * s), (hx + 36 * s, y - 10 * s), (hx + 32 * s, y + 10 * s), (hx - 32 * s, y + 10 * s)], fill=PELE, outline=LINE)       # dorso baixo
+        if a.get("curl"):                                # vem de trás do encosto: braço fino sobe, o dorso da mão apoia na borda e os dedos dobram por cima
+            d.polygon([(hx - 20 * s, y - 330 * s), (hx + 20 * s, y - 330 * s), (hx + 30 * s, y - 40 * s), (hx - 30 * s, y - 40 * s)], fill=PELE_ESC, outline=LINE)
+            d.polygon([(hx - 46 * s, y - 60 * s), (hx + 46 * s, y - 60 * s), (hx + 40 * s, y + 8 * s), (hx - 40 * s, y + 8 * s)], fill=PELE, outline=LINE)
+        else:
+            d.polygon([(hx - 36 * s, y - 10 * s), (hx + 36 * s, y - 10 * s), (hx + 32 * s, y + 10 * s), (hx - 32 * s, y + 10 * s)], fill=PELE, outline=LINE)       # dorso baixo
         for j in range(4):
             fx = hx + (j - 1.5) * 25 * s
-            L = (200 + 25 * (j % 2)) * s * (0.4 + 0.6 * k)
+            L = (200 + 25 * (j % 2)) * s * (0.4 + 0.6 * k) * (0.42 if a.get("curl") else 1.0)
             pts = [(fx, y + 6 * s), (fx + sg * 3 * s, y + L * 0.4), (fx + sg * 10 * s, y + L * 0.75), (fx + sg * 5 * s, y + L)]
             d.line(pts, fill=LINE, width=int(12 * s), joint="curve")
             d.line(pts, fill=PELE, width=int(7 * s), joint="curve")
@@ -310,6 +314,7 @@ def d_pegada(w, sh, a, t):
         d.polygon([(tx - 5, ty - 12), (tx + 5, ty - 12), (tx, ty - 42)], fill=(20, 14, 14, 255))
     d.ellipse((cx - 44, cy - 18, cx + 44, cy + 46), fill=(40, 28, 24, 235))
     if a.get("fresca"):
+        d.ellipse((cx - 70, cy - 70, cx + 70, cy + 60), outline=(150, 180, 230, 140), width=6)       # brilho de terra úmida em volta
         d.arc((cx - 40, cy - 14, cx + 40, cy + 42), 200, 320, fill=(200, 220, 255, 190), width=5)
         d.ellipse((cx - 6, cy - 8, cx + 6, cy + 2), fill=(220, 230, 255, 170))
     im = im.filter(ImageFilter.GaussianBlur(1.2))
@@ -466,6 +471,12 @@ def d_porta(w, sh, a, t):
             dx += math.sin(t * 61) * 7 * (1 - u * 0.5) * a.get("forca", 1.0)
             dy += math.sin(t * 43) * 4 * a.get("forca", 1.0)
     im = im.copy()
+    for t0, t1 in a.get("pula", []):                       # a folha pula na dobradiça: gira uns graus e cai
+        t0, t1 = cue(sh, t0), cue(sh, t1)
+        if t0 <= t < t1:
+            u = (t - t0) / (t1 - t0)
+            im = im.rotate(7 * math.sin(math.pi * u) ** 0.6, center=(0, im.height * 0.5), resample=Image.BICUBIC)
+            dy -= 16 * math.sin(math.pi * u)
     if a.get("marcas") is not None and t >= cue(sh, a["marcas"]):
         n = min(9, int((t - cue(sh, a["marcas"])) * 4) + 3)
         d = ImageDraw.Draw(im)
@@ -540,18 +551,39 @@ def d_fogao(w, sh, a, t):
     fogo = a.get("fogo") and cue(sh, a["fogo"][0]) <= t < cue(sh, a["fogo"][1])
     if fogo:
         u = (t - cue(sh, a["fogo"][0]))
-        k = min(1.0, u / 0.25)
-        for j in range(9):
-            fx = bx0 + 20 + j * (bx1 - bx0 - 40) / 8
-            hgt = (150 + 90 * math.sin(t * 17 + j * 2.1)) * k + 40
-            d.polygon([(fx - 24, by1 - 6), (fx + 24, by1 - 6), (fx + 8, by1 - hgt * 0.6), (fx, by1 - hgt)], fill=(255, 150 + (j % 3) * 30, 40, 235))
-        _glow(w, cx, by0 + 40, 520, (255, 140, 50), 0.7 * k)
-        _glow(w, cx, by0 - 200, 260, (255, 190, 90), 0.6 * k)
+        k = min(1.0, u / 0.35)
+        d.rectangle((bx0 + 6, by0 + 30, bx1 - 6, by1 + 6), fill=(30, 10, 8, 255))                 # a boca do fogão, escura por dentro
+        _glow(w, cx, by1 - 60, 420, (255, 120, 40), 0.75 * k)
+        _glow(w, cx, by0 - 120, 340, (255, 170, 70), 0.55 * k)
+        fl = Image.new("RGBA", w.size, (0, 0, 0, 0))
+        fd = ImageDraw.Draw(fl)
+        for cam_, (cor, esc) in enumerate((((210, 50, 20, 235), 1.0), ((255, 140, 30, 240), 0.72), ((255, 226, 120, 245), 0.42))):
+            for j in range(7):
+                fx = bx0 + 24 + j * (bx1 - bx0 - 48) / 6
+                ph = t * (11 + j) + j * 2.3
+                hgt = (200 + 130 * math.sin(ph) * math.sin(ph * 0.43 + 1) + 40 * (j % 3)) * k * esc + 30
+                if j in (0, 6):
+                    hgt *= 0.65
+                wd = 26 * (1.15 - 0.25 * cam_)
+                lean = math.sin(ph * 0.7) * 34
+                pts = [(fx - wd, by1 - 4), (fx - wd * 1.1, by1 - hgt * 0.35), (fx - wd * 0.5 + lean * 0.4, by1 - hgt * 0.7), (fx + lean, by1 - hgt),
+                       (fx + wd * 0.5 + lean * 0.4, by1 - hgt * 0.68), (fx + wd * 1.1, by1 - hgt * 0.33), (fx + wd, by1 - 4)]
+                fd.polygon(pts, fill=cor)
+        w.alpha_composite(fl.filter(ImageFilter.GaussianBlur(2.2)))
+        rng = np.random.default_rng(int(t * 12))
+        for _ in range(14):                                                                         # brasas voando pra chaminé
+            ph = rng.random()
+            px, py = cx + rng.normal(0, 60), by0 - ph * 300
+            d.ellipse((px - 4, py - 4, px + 4, py + 4), fill=(255, 200, 90, int(255 * (1 - ph))))
     else:
-        _glow(w, cx, by1 - 40, 130 * p, (255, 110, 40), 0.55 * p)
-        d.ellipse((bx0 + 24, by1 - 40, bx1 - 24, by1 - 6), fill=(255, int(100 + 50 * p), 40, 255))
-        for j in range(6):
-            d.ellipse((bx0 + 36 + j * 26, by1 - 30 + (j % 2) * 6, bx0 + 56 + j * 26, by1 - 12), fill=(255, 190, 70, int(180 * p)))
+        d.rectangle((bx0 + 6, by0 + 30, bx1 - 6, by1 + 6), fill=(26, 10, 8, 255))                 # a boca do fogão, escura por dentro
+        _glow(w, cx, by1 - 24, 150 * p, (255, 110, 40), 0.5 * p)
+        rng = np.random.default_rng(7)
+        for j in range(16):                                                                         # leito de brasas: pedaços de lenha com brilho que pulsa
+            bx = bx0 + 18 + (j % 8) * 22 + rng.integers(-4, 4)
+            by = by1 - 12 - (j // 8) * 14 + rng.integers(-3, 3)
+            q = 0.5 + 0.5 * math.sin(t * 3.1 + j * 1.7)
+            d.rounded_rectangle((bx - 11, by - 7, bx + 11, by + 7), 4, fill=(int(150 + 90 * q), int(40 + 60 * q), 20, 255))
     if a.get("cinza") is not None and t >= cue(sh, a["cinza"]) and (not a.get("fim_cinza") or t < cue(sh, a["fim_cinza"])):
         rng = np.random.default_rng(int(t * 20))
         u = t - cue(sh, a["cinza"])
@@ -789,14 +821,34 @@ def d_riscos_madeira(w, sh, a, t):
 
 
 def d_chapeu(w, sh, a, t):
-    """chapéu de palha virado no chão (pos, s)"""
+    """chapéu de palha caído no chão, de lado: aba larga achatada e a copa alta em cúpula, com a fita e a palha trançada (pos, s)"""
     x, y = a["pos"]
     s = a.get("s", 1.0)
     d = ImageDraw.Draw(w)
-    d.ellipse((x - 120 * s, y - 28 * s, x + 120 * s, y + 28 * s), fill=(0, 0, 0, 70))
-    d.ellipse((x - 110 * s, y - 40 * s, x + 110 * s, y + 20 * s), fill=(214, 182, 104, 255), outline=LINE, width=4)
-    d.ellipse((x - 62 * s, y - 28 * s, x + 62 * s, y + 8 * s), fill=(150, 112, 60, 255), outline=LINE, width=3)
-    d.ellipse((x - 54 * s, y - 24 * s, x + 54 * s, y + 4 * s), fill=(120, 84, 44, 255))
+    d.ellipse((x - 130 * s, y - 20 * s, x + 130 * s, y + 30 * s), fill=(0, 0, 0, 80))
+    d.ellipse((x - 116 * s, y - 36 * s, x + 116 * s, y + 14 * s), fill=(214, 182, 104, 255), outline=LINE, width=4)
+    d.chord((x - 64 * s, y - 112 * s, x + 64 * s, y + 6 * s), 180, 360, fill=(226, 196, 120, 255), outline=LINE, width=4)
+    d.rectangle((x - 62 * s, y - 40 * s, x + 62 * s, y - 20 * s), fill=(120, 60, 40, 255), outline=LINE, width=2)
+    for k in range(6):
+        d.arc((x - 64 * s + k * 20 * s, y - 112 * s, x - 10 * s + k * 20 * s, y - 20 * s), 200, 340, fill=(180, 146, 80, 255), width=2)
+    for k in range(14):
+        ang = k * 0.45
+        d.line((x + math.cos(ang) * 90 * s, y - 12 * s + math.sin(ang) * 14 * s, x + math.cos(ang) * 112 * s, y - 12 * s + math.sin(ang) * 20 * s), fill=(176, 142, 78, 255), width=2)
+
+
+def d_porta_frente(w, sh, a, t):
+    """a porta da frente aberta de manhã, balançando na dobradiça com o vento (cenas.SL_PORTA): a folha abre e fecha uns graus, a luz do dia entra"""
+    x0, y0, x1, y1 = C.SL_PORTA
+    k = 0.5 + 0.5 * math.sin(t * 1.7) * math.sin(t * 0.6 + 1)
+    wd = 70 + 70 * k
+    d = ImageDraw.Draw(w)
+    d.polygon([(x0, y0), (x0 - wd, y0 - 20 - 14 * k), (x0 - wd, y1 + 30 + 10 * k), (x0, y1)], fill=(104, 72, 48, 255), outline=LINE)
+    for j in range(1, 4):
+        d.line((x0 - wd * j / 4, y0 - 20 - 14 * k + (y1 - y0) * 0.0, x0 - wd * j / 4, y1 + 30 + 10 * k), fill=(72, 48, 34, 255), width=3)
+    d.ellipse((x0 - wd + 12, 600, x0 - wd + 32, 620), fill=(190, 160, 90, 255), outline=LINE, width=2)
+
+
+DESENHOS.update(porta_frente=d_porta_frente)
 
 
 def d_espingarda_chao(w, sh, a, t):
@@ -890,23 +942,155 @@ def d_rotulo(w, sh, a, t):
 DESENHOS["rotulo"] = d_rotulo
 
 
+@lru_cache(maxsize=4)
+def _pescoco_base():
+    """close-up do pescoço do Vô (2304x1296): queixo com barba branca, pescoço do mesmo tom do rosto, gola de camisa xadrez aberta em duas abas,
+    as duas cicatrizes redondas, brancas, de borda enrugada e brilhante. Luz de lampião à esquerda, luar azul à direita."""
+    Wd, Ht = 2304, 1296
+    S = 2
+    pele = (226, 172, 138)
+    rng = np.random.default_rng(11)
+    yy, xx = np.mgrid[0:Ht, 0:Wd].astype(np.float32)
+    base = np.zeros((Ht, Wd, 3), np.float32)
+    base[...] = (34, 22, 24)
+    base += (np.exp(-(((xx - 300) / 700) ** 2 + ((yy - 520) / 650) ** 2))[..., None] * np.array([150, 80, 34], np.float32))
+    base += (np.exp(-(((xx - 2150) / 600) ** 2 + ((yy - 300) / 700) ** 2))[..., None] * np.array([30, 50, 110], np.float32))
+    im = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+    big = Image.new("RGBA", (Wd * S, Ht * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(big)
+    cx = 1250 * S
+    lw = 7 * S
+
+    def P_(pts):
+        return [(x * S, y * S) for x, y in pts]
+    # ombros e camisa xadrez (atrás do pescoço)
+    d.polygon(P_([(380, 1296), (560, 860), (900, 760), (1600, 760), (1960, 860), (2160, 1296)]), fill=(150, 52, 44, 255), outline=LINE)
+    # pescoço (cilindro levemente aberto pra baixo) e queixo
+    d.polygon(P_([(930, 0), (1580, 0), (1560, 520), (1640, 900), (880, 900), (940, 520)]), fill=pele + (255,), outline=LINE)
+    d.ellipse(P_([(780, -380), (1720, 280)]) [0] + P_([(780, -380), (1720, 280)])[1], fill=pele + (255,), outline=LINE, width=lw)    # queixo
+    for k in range(260):                                                                                 # barba branca rala
+        x = 820 + rng.random() * 860
+        y = rng.random() * 230
+        if ((x - 1250) / 470) ** 2 + ((y + 50) / 330) ** 2 < 1.0:
+            d.line(P_([(x, y), (x + rng.uniform(-6, 6), y + rng.uniform(14, 34))]), fill=(228, 228, 232, 255), width=3 * S)
+    # sombra do queixo no pescoço
+    sh_ = Image.new("RGBA", big.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh_).ellipse(P_([(840, 130), (1660, 470)])[0] + P_([(840, 130), (1660, 470)])[1], fill=(90, 40, 30, 120))
+    big.alpha_composite(sh_.filter(ImageFilter.GaussianBlur(40 * S)))
+    d = ImageDraw.Draw(big)
+    # rugas do pescoço e pomo de adão
+    for yv in (330, 420, 500):
+        d.arc(P_([(950, yv - 60), (1550, yv + 60)])[0] + P_([(950, yv - 60), (1550, yv + 60)])[1], 20, 160, fill=(170, 110, 90, 255), width=3 * S)
+    # gola: duas abas abertas, forro claro por dentro
+    d.polygon(P_([(930, 660), (760, 700), (700, 940), (1030, 1000), (1190, 830)]), fill=(168, 62, 52, 255), outline=LINE)
+    d.polygon(P_([(1570, 660), (1740, 700), (1800, 940), (1470, 1000), (1310, 830)]), fill=(168, 62, 52, 255), outline=LINE)
+    d.polygon(P_([(930, 660), (990, 700), (1190, 830), (1030, 1000), (1000, 900)]), fill=(214, 120, 100, 255), outline=LINE)
+    d.polygon(P_([(1570, 660), (1510, 700), (1310, 830), (1470, 1000), (1500, 900)]), fill=(214, 120, 100, 255), outline=LINE)
+    d.polygon(P_([(1030, 1000), (1190, 830), (1250, 1000), (1250, 1296), (1000, 1296)]), fill=(150, 52, 44, 255), outline=LINE)       # abertura da camisa
+    d.polygon(P_([(1470, 1000), (1310, 830), (1250, 1000), (1250, 1296), (1500, 1296)]), fill=(150, 52, 44, 255), outline=LINE)
+    for k in range(14):                                                                                  # xadrez
+        xk = 700 + k * 80
+        d.line(P_([(xk, 1010), (xk + 30, 1296)]), fill=(120, 38, 34, 200), width=5 * S)
+    for yk in (1060, 1140, 1220):
+        d.line(P_([(660, yk), (1840, yk)]), fill=(120, 38, 34, 200), width=5 * S)
+    # as duas cicatrizes redondinhas, enrugadas, a pouco menos de 4 cm uma da outra
+    for (sx, sy, rr) in ((1415, 420, 46), (1445, 545, 44)):
+        for ring, (rad, cor) in enumerate(((rr + 14, (250, 222, 210, 255)), (rr, (238, 196, 184, 255)))):
+            d.ellipse(P_([(sx - rad, sy - rad * 0.92), (sx + rad, sy + rad * 0.92)])[0] + P_([(sx - rad, sy - rad * 0.92), (sx + rad, sy + rad * 0.92)])[1],
+                      fill=cor, outline=(150, 96, 84, 255), width=3 * S)
+        d.ellipse(P_([(sx - rr * 0.42, sy - rr * 0.42), (sx + rr * 0.42, sy + rr * 0.42)])[0] + P_([(sx - rr * 0.42, sy - rr * 0.42), (sx + rr * 0.42, sy + rr * 0.42)])[1],
+                  fill=(112, 44, 48, 255), outline=(60, 20, 24, 255), width=2 * S)
+        for kk in range(14):                                                                              # rugas em volta
+            ang = kk * 0.45
+            d.line(P_([(sx + math.cos(ang) * (rr + 4), sy + math.sin(ang) * (rr + 4) * 0.92),
+                       (sx + math.cos(ang) * (rr + 24), sy + math.sin(ang) * (rr + 24) * 0.92)]), fill=(178, 120, 104, 255), width=3 * S)
+        d.arc(P_([(sx - rr - 10, sy - rr - 10), (sx + rr + 10, sy + rr + 10)])[0] + P_([(sx - rr - 10, sy - rr - 10), (sx + rr + 10, sy + rr + 10)])[1],
+              200, 290, fill=(255, 246, 240, 255), width=4 * S)                                           # brilho da borda
+    big = big.resize((Wd, Ht), Image.LANCZOS)
+    im.alpha_composite(big)
+    arr = np.asarray(im, np.float32)
+    arr[..., :3] *= (0.55 + 0.6 * np.exp(-(((xx - 1150) / 1100) ** 2 + ((yy - 560) / 700) ** 2)))[..., None]
+    arr[..., :3] += rng.normal(0, 3.5, arr[..., :3].shape)
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGBA")
+
+
 def d_cicatrizes(w, sh, a, t):
-    """a gola da camisa aberta e as duas cicatrizes redondas, brancas, enrugadas, no pescoço do Vô (pos = pescoço, s)"""
+    """close-up cheio (corte): o pescoço do Vô com a gola aberta e as duas cicatrizes redondas (de..some). Respira devagar."""
+    if not _quando(sh, a, t):
+        return
+    im = _pescoco_base()
+    u = (t - cue(sh, a["de"])) if a.get("de") is not None else 0.0
+    dy = int(math.sin(t * 1.9) * 5)
+    z = 1.0 + 0.04 * min(u / 5.0, 1.0)                        # empurrão lento da câmera
+    if z > 1.001:
+        im = im.resize((int(im.width * z), int(im.height * z)), Image.BILINEAR)
+        im = im.crop(((im.width - WW) // 2, (im.height - C.H) // 2, (im.width - WW) // 2 + WW, (im.height - C.H) // 2 + C.H))
+    w.alpha_composite(im, (0, dy)) if dy >= 0 else w.alpha_composite(im.crop((0, -dy, im.width, im.height)), (0, 0))
+
+
+def d_brilho(w, sh, a, t):
+    """luz colorida que pisca por cima dos bonecos: pos, r, cor, k, pisca"""
+    if not _quando(sh, a, t):
+        return
+    x, y = a["pos"]
+    k = a.get("k", 0.4) * (1 + a.get("pisca", 0.0) * math.sin(t * 17) * math.sin(t * 5.3))
+    _glow(w, x, y, a.get("r", 300), a.get("cor", (255, 150, 60)), max(0.0, min(k, 0.95)))
+
+
+def d_lata(w, sh, a, t):
+    """lata de querosene na mão (pos = a mão), virada pra boca do fogão; o fio de querosene cai da boca da lata (cai=px) e respinga"""
     if not _quando(sh, a, t):
         return
     x, y = a["pos"]
     s = a.get("s", 1.0)
     d = ImageDraw.Draw(w)
-    d.polygon([(x - 46 * s, y - 20 * s), (x + 46 * s, y - 20 * s), (x + 16 * s, y + 70 * s), (x - 16 * s, y + 70 * s)], fill=(226, 172, 138, 255), outline=LINE)
-    d.polygon([(x - 60 * s, y - 30 * s), (x - 90 * s, y + 20 * s), (x - 40 * s, y + 60 * s)], fill=(150, 52, 44, 255), outline=LINE)
-    d.polygon([(x + 60 * s, y - 30 * s), (x + 90 * s, y + 20 * s), (x + 40 * s, y + 60 * s)], fill=(150, 52, 44, 255), outline=LINE)
-    for dx, dy in ((-16, 0), (22, 8)):
-        cx, cy = x + dx * s, y + dy * s
-        d.ellipse((cx - 14 * s, cy - 14 * s, cx + 14 * s, cy + 14 * s), fill=(244, 232, 226, 255), outline=(150, 100, 90, 255), width=2)
-        d.ellipse((cx - 6 * s, cy - 6 * s, cx + 6 * s, cy + 6 * s), fill=(120, 60, 60, 255))
-        for k in range(6):
-            ang = k * 1.05
-            d.line((cx + math.cos(ang) * 8 * s, cy + math.sin(ang) * 8 * s, cx + math.cos(ang) * 17 * s, cy + math.sin(ang) * 17 * s), fill=(190, 150, 140, 255), width=2)
+    ang = -28 + math.sin(t * 6) * 2
+    lay = Image.new("RGBA", (260, 260), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(lay)
+    ld.rounded_rectangle((60, 90, 170, 210), 12, fill=(176, 40, 36, 255), outline=LINE, width=4)
+    ld.rectangle((70, 100, 160, 112), fill=(220, 90, 80, 255))
+    ld.line((88, 130, 142, 190), fill=(120, 24, 24, 255), width=5)
+    ld.polygon([(150, 100), (205, 70), (214, 84), (166, 118)], fill=(150, 150, 156, 255), outline=LINE)        # bico
+    ld.arc((70, 50, 150, 110), 180, 360, fill=LINE, width=6)                                                  # alça
+    lay = lay.rotate(ang, center=(115, 150), resample=Image.BICUBIC)
+    lay = lay.resize((int(260 * s), int(260 * s)), Image.LANCZOS)
+    w.alpha_composite(lay, (int(x - 115 * s), int(y - 150 * s)))
+    bx, by = x + 94 * s, y - 62 * s
+    cai = a.get("cai", 170)
+    for j in range(3):                                                                                       # fio de querosene
+        off = math.sin(t * 20 + j) * 2
+        d.line((bx + off, by, bx + 14 + off, by + cai), fill=(236, 230, 150, 210), width=5 if j == 1 else 3)
+    for j in range(5):
+        px = bx + 14 + (j - 2) * 14 + math.sin(t * 15 + j) * 6
+        py = by + cai - 6 - abs(math.sin(t * 13 + j * 1.7)) * 26
+        d.ellipse((px - 4, py - 4, px + 4, py + 4), fill=(236, 230, 150, 200))
+
+
+def d_nevoa(w, sh, a, t):
+    """neblina/poeira no ar que vai passando (animação do breu): manchas claras e motes à deriva. pos0..pos1 = faixa em y"""
+    if not _quando(sh, a, t):
+        return
+    key = ("nevoa", a.get("seed", 1))
+    if key not in motor_cache:
+        rng = np.random.default_rng(a.get("seed", 1))
+        lay = Image.new("RGBA", (C.WW * 2, 220), (0, 0, 0, 0))
+        ld = ImageDraw.Draw(lay)
+        for _ in range(26):
+            x, y, rx, ry = rng.uniform(0, C.WW * 2), rng.uniform(40, 180), rng.uniform(160, 420), rng.uniform(20, 60)
+            ld.ellipse((x - rx, y - ry, x + rx, y + ry), fill=(150, 170, 220, int(rng.uniform(14, 34))))
+        motor_cache[key] = lay.filter(ImageFilter.GaussianBlur(22))
+    lay = motor_cache[key]
+    y0 = a.get("y", 1000)
+    off = int((t * a.get("vel", 18)) % C.WW)
+    w.alpha_composite(lay.crop((off, 0, off + C.WW, 220)), (0, y0))
+    rng = np.random.default_rng(int(t * 3) + 5)
+    d = ImageDraw.Draw(w)
+    cx, cy = a.get("foco", (1100, 900))
+    for k in range(30):                                                                                      # motes no facho
+        ph = (t * 0.07 * (1 + k % 3) + k * 0.137) % 1.0
+        px = cx - 320 + ((k * 211) % 640) + math.sin(t * 0.8 + k) * 18
+        py = cy + 260 - ph * 520
+        d.ellipse((px - 2.5, py - 2.5, px + 2.5, py + 2.5), fill=(230, 236, 255, int(130 * math.sin(math.pi * ph))))
 
 
 def d_embaco_vidro_chao(w, sh, a, t):
@@ -1032,7 +1216,82 @@ def d_porta_abre(w, sh, a, t):
     w.alpha_composite(lay.filter(ImageFilter.GaussianBlur(16)))
 
 
-DESENHOS.update(porta_abre=d_porta_abre)
+def d_colo(w, sh, a, t):
+    """a manta xadrez sobre as pernas do Vô dormindo na poltrona e a espingarda deitada no colo, subindo e descendo com o ronco (pos = quadril)"""
+    if not _quando(sh, a, t):
+        return
+    x, y = a["pos"]
+    dy = math.sin(t * 1.5) * 4
+    d = ImageDraw.Draw(w)
+    d.polygon([(x - 120, y - 4 + dy), (x + 130, y - 8 + dy), (x + 150, y + 150), (x + 100, y + 190), (x - 110, y + 190), (x - 150, y + 140)],
+              fill=(104, 66, 54, 255), outline=LINE)
+    for k in range(6):
+        d.line((x - 130 + k * 46, y + dy, x - 140 + k * 48, y + 180), fill=(70, 40, 36, 200), width=6)
+    for k in range(4):
+        d.line((x - 140, y + 30 + k * 40, x + 140, y + 24 + k * 40), fill=(150, 104, 80, 190), width=5)
+    gx0, gy0, gx1, gy1 = x - 190, y + 14 + dy, x + 230, y - 26 + dy
+    d.polygon([(gx0 - 30, gy0 - 16), (gx0 + 70, gy0 - 8), (gx0 + 74, gy0 + 20), (gx0 - 26, gy0 + 34)], fill=(122, 76, 44, 255), outline=LINE)           # coronha
+    d.line((gx0 + 60, gy0 + 6, gx1, gy1), fill=LINE, width=18)
+    d.line((gx0 + 60, gy0 + 6, gx1, gy1), fill=(84, 84, 92, 255), width=10)
+    d.line((gx0 + 70, gy0 + 2, gx0 + 190, gy0 - 6 + (gy1 - gy0) * 0.3), fill=(122, 76, 44, 255), width=14)                                           # fuste de madeira
+    d.line((gx0 + 150, gy0 - 4, gx1 - 6, gy1 - 3), fill=(170, 170, 180, 255), width=3)
+    for hx, hy in ((x - 60, y - 4 + dy), (x + 40, y - 12 + dy)):                                                                                     # as mãos soltas sobre ela
+        d.ellipse((hx - 22, hy - 20, hx + 22, hy + 20), fill=(226, 172, 138, 255), outline=LINE, width=3)
+
+
+def d_tranca(w, sh, a, t):
+    """a tranca de madeira atravessando a porta da frente (cenas.SL_PORTA): a barra desliza pros dois suportes de ferro (de = deixa)"""
+    if not _quando(sh, a, t):
+        return
+    x0, y0, x1, y1 = C.SL_PORTA
+    u = ease((t - cue(sh, a["de"])) / 0.45) if a.get("de") is not None else 1.0
+    yc = 640
+    d = ImageDraw.Draw(w)
+    for xx in (x0 - 34, x1 + 4):                                         # suportes de ferro
+        d.rounded_rectangle((xx, yc - 46, xx + 40, yc + 46), 8, fill=(54, 52, 56, 255), outline=LINE, width=3)
+    bx0 = x0 - 70 + (1 - u) * 520
+    d.rounded_rectangle((bx0, yc - 22, bx0 + (x1 - x0) + 140, yc + 22), 8, fill=(112, 76, 48, 255), outline=LINE, width=4)
+    for k in range(5):
+        d.line((bx0 + 20 + k * 70, yc - 14, bx0 + 60 + k * 70, yc - 8), fill=(76, 50, 32, 255), width=3)
+    if u < 1:
+        d.ellipse((bx0 - 8, yc - 12, bx0 + 16, yc + 12), fill=(40, 28, 22, 255))
+
+
+def d_recarga(w, sh, a, t):
+    """close das mãos do Vô enfiando dois cartuchos vermelhos na espingarda e fechando-a devagar (pos = centro, de/some)"""
+    if not _quando(sh, a, t):
+        return
+    px, py = a["pos"]
+    u = (t - cue(sh, a["de"])) if a.get("de") is not None else 0.0
+    x, y = 380, 130
+    lay = Image.new("RGBA", (760, 260), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    d.rounded_rectangle((x - 330, y - 70, x + 330, y + 70), 30, fill=(8, 8, 16, 215))                 # janela escura do close
+    d.polygon([(x - 300, y + 18), (x - 190, y - 36), (x - 40, y - 30), (x - 40, y + 40), (x - 270, y + 56)], fill=(124, 78, 46, 255), outline=LINE)   # coronha
+    d.rectangle((x - 70, y - 40, x + 70, y + 26), fill=(150, 150, 160, 255), outline=LINE, width=3)                                                # caixa da culatra
+    d.line((x + 70, y - 14, x + 320, y - 24), fill=LINE, width=26)
+    d.line((x + 70, y - 14, x + 320, y - 24), fill=(86, 86, 94, 255), width=16)
+    for k in range(2):
+        q = min(max((u - 0.4 - k * 0.9) / 0.6, 0), 1)                                                   # cada cartucho desce na sua vez
+        cy = y - 120 + q * 96 - (1 - q) * 20 * k
+        cx = x - 20 + k * 36
+        d.rounded_rectangle((cx - 15, cy - 38, cx + 15, cy + 18), 5, fill=(196, 40, 36, 255), outline=LINE, width=3)
+        d.rectangle((cx - 15, cy + 10, cx + 15, cy + 28), fill=(214, 170, 70, 255), outline=LINE, width=3)
+    fech = min(max((u - 2.2) / 1.2, 0), 1)
+    d.polygon([(x - 62, y - 62 + 40 * fech), (x + 66, y - 70 + 44 * fech), (x + 66, y - 36), (x - 62, y - 36)], fill=(110, 110, 120, 255), outline=LINE)   # a báscula fecha
+    for sg, hx in ((-1, x - 150), (1, x + 150)):
+        d.ellipse((hx - 62, y - 24 - (28 if sg < 0 and u < 3 else 0), hx + 62, y + 66), fill=(226, 172, 138, 255), outline=LINE, width=4)
+        for j in range(4):
+            d.ellipse((hx - 56 + j * 28, y - 46, hx - 30 + j * 28, y - 8), fill=(226, 172, 138, 255), outline=LINE, width=3)
+    k_ = a.get("s", 0.62)
+    lay = lay.resize((int(760 * k_), int(260 * k_)), Image.LANCZOS)
+    w.alpha_composite(lay, (int(px - lay.width / 2), int(py - lay.height / 2)))
+
+
+DESENHOS.update(recarga=d_recarga)
+DESENHOS.update(tranca=d_tranca)
+DESENHOS.update(colo=d_colo)
+DESENHOS.update(porta_abre=d_porta_abre, brilho=d_brilho, lata=d_lata, nevoa=d_nevoa, cicatrizes=d_cicatrizes)
 DESENHOS.update(cenario=d_cenario, camada=d_camada, penumbra=d_penumbra, preto=d_preto, faiscas=d_faiscas, janela_aberta=d_janela_aberta, pes=d_pes)
 
 
@@ -1181,61 +1440,70 @@ VISUAL[3] = dict(
         COVER("terreiro_noite", "w:noite")])
 
 # ------------------------------------------------------------------ CENA 4: sala -> cozinha -> terreiro, segunda noite (1:40)
+AMB = dict(mask="amb_luar", amin=96)                      # o breu da lanterna nunca fecha em preto: sobra o luar nas silhuetas
 VISUAL[4] = dict(
-    bg="sala_noite", tensao=0.55, foco=0, clock_card=0.3, clock_text="01:40", clock_s=0.5, clock_x=0.86, clock_y=190,
+    bg="sala_noite", tensao=0.55, foco=0, clock_card=0.3, clock_text="01:40", clock_s=0.5, clock_x=0.86, clock_y=190, amb=AMB,
     cam25=[(0, 1000, 700, 1.15, 0.0), ("w:peguei-0.01", 1000, 700, 1.15, 0.0), ("w:peguei", 800, 820, 1.6, 0.1), ("w:destranquei-0.01", 800, 820, 1.6, 0.1),
            ("w:destranquei", 700, 760, 1.6, 0.1), ("w:lua-0.01", 700, 760, 1.6, 0.1), ("w:lua", 900, 860, 1.3, 0.1), ("w:pararam-0.8", 1400, 860, 1.3, 0.1),
            ("end", 1450, 860, 1.5, 0.12)],
-    beam=[(0, 0.5, 0.8, 6000), ("w:lua-0.05", 0.5, 0.8, 6000), ("w:lua", 0.39, 0.88, 330), ("w:décimo", 0.5, 0.88, 330), ("w:vigésimo", 0.62, 0.88, 330),
-          ("w:pararam", 0.7, 0.88, 330)],
+    beam=[(0, 0.5, 0.8, 6000), ("w:lua-0.05", 0.5, 0.8, 6000), ("w:lua", 0.39, 0.88, 520), ("w:décimo", 0.5, 0.88, 560), ("w:vigésimo", 0.62, 0.88, 560),
+          ("w:pararam", 0.7, 0.88, 560)],
     tag=("10", (0.5, 0.62), "w:décimo"), tags=[("20", 3, "w:vigésimo")],
     actors=[
-        A(VO, 700, [(0, "sit")], h=VO_H, y=C.CHAO - 8, corte_y=1052, prop="espingarda", eyes_at=0.01, noblink=True, mood="calm", vivo=True),
-        dict(desenho="camada", layer="sala_noite_poltrona"),
+        dict(layer="sala_noite_poltrona"),
+        A(VO, 700, [(0, "sit")], h=VO_H, y=C.CHAO - 8, corte_y=1052, eyes_at=0.01, noblink=True, mood="calm", vivo=True),
+        dict(desenho="colo", pos=(700, 1040), some="w:destranquei"),
         A(CAIO, 1000, [(0, "stand"), ("w:peguei", "reach")], h=CAIO_H, y=1195, prop="lanterna", prop_from="w:peguei", look=0.6, mood="worried", some="w:destranquei", vivo=True),
         COVER("cozinha_fundo", "w:destranquei", some="w:lua"),
         dict(desenho="porta", sprite="cozinha_porta", abre=("w:saí", "w:saí+0.9"), de="w:destranquei", some="w:lua"),
         A(CAIO, 430, [(0, "reach")], h=CAIO_H, y=1195, de="w:destranquei", some="w:lua", prop="lanterna", look=-0.6, mood="worried"),
         COVER("terreiro_noite", "w:lua"),
+        dict(desenho="nevoa", y=1000, vel=22, foco=(1000, 1000), seed=4, de="w:lua"),
         A(CAIO, 650, [(0, "stand")], h=CAIO_H, y=1180, de="w:lua", prop="lanterna", costas=True,
           walk=("w:palmo", "w:pararam", _fx(650), _fx(1500)), mood="worried")])
 
 # ------------------------------------------------------------------ CENA 5: o curral — a criatura com luz pela primeira vez
 CABRA5 = dict(desenho="cabra", pos=(1500, 1150), s=1.2, furinhos=False)
 VISUAL[5] = dict(
-    bg="curral_noite", tensao=0.8, foco=0,
+    bg="curral_noite", tensao=0.8, foco=0, amb=AMB,
     cam25=[(0, 800, 760, 1.2, 0.0), ("w:cabra-0.01", 800, 760, 1.2, 0.0), ("w:cabra", 1250, 900, 1.45, 0.08), ("w:coisa", 1400, 860, 1.6, 0.1),
            ("w:espinho-0.01", 1400, 860, 1.6, 0.1), ("w:espinho", 1450, 900, 2.2, 0.12), ("w:barulho-0.01", 1450, 900, 2.2, 0.12),
            ("w:barulho", 1400, 960, 2.6, 0.12), ("w:tremeu-0.01", 1400, 960, 2.6, 0.12), ("w:tremeu", 650, 850, 2.4, 0.1),
            ("w:parou-0.01", 650, 850, 2.4, 0.1), ("w:parou", 1000, 840, 1.6, 0.15), ("end", 1250, 860, 1.9, 0.2)],
-    beam=[(0, 0.30, 0.88, 330), ("w:cabra", 0.62, 0.89, 300), ("w:coisa-0.2", 0.62, 0.89, 300), ("w:coisa", 0.63, 0.72, 380),
-          ("w:tremeu-0.3", 0.63, 0.72, 380), ("w:tremeu", 0.31, 0.66, 420), ("w:parou-0.2", 0.31, 0.66, 420), ("w:parou", 0.62, 0.72, 400),
-          ("end", 0.62, 0.72, 420)],
+    beam=[(0, 0.30, 0.88, 520), ("w:cabra", 0.62, 0.89, 480), ("w:coisa-0.2", 0.62, 0.89, 480), ("w:coisa", 0.63, 0.72, 560),
+          ("w:tremeu-0.3", 0.63, 0.72, 560), ("w:tremeu", 0.31, 0.66, 600), ("w:parou-0.2", 0.31, 0.66, 600), ("w:parou", 0.62, 0.72, 580),
+          ("end", 0.62, 0.72, 600)],
     red_flash="w:virou",
-    actors=[CABRA5,
+    actors=[dict(desenho="nevoa", y=1010, vel=26, foco=(1300, 1000), seed=7),
+            CABRA5,
             # de costas, agachada sobre a cabra: primeiro só o vulto (meia-luz), depois a pele cinza e a fileira de espinhos
-            CRIA((1430, 1170), H=400, flip=True, escuro=0.82, de="w:coisa", some="w:pele", olho_k=0.6, boca=0.1),
+            CRIA((1430, 1170), H=400, flip=True, escuro=0.55, de="w:coisa", some="w:pele", olho_k=0.6, boca=0.1),
             CRIA((1430, 1170), H=400, flip=True, escuro=0.0, de="w:pele", some="w:virou", espinhos="w:espinho", boca=0.1, vel=8),
             # ela gira o pescoço e encara a câmera (olhos acesos, boca fechada, na meia-sombra)
-            CRIA((1430, 1170), H=400, flip=False, escuro=0.45, de="w:virou", boca=0.0, vel=3),
+            CRIA((1430, 1170), H=400, flip=False, escuro=0.3, de="w:virou", boca=0.0, vel=3),
             A(CAIO, 620, [(0, "point_r")], h=CAIO_H, y=1195, prop="lanterna", mood="scared", look=0.8, noblink=True, vivo=True,
               costas=False)])
 
-# ------------------------------------------------------------------ CENA 6: a corrida; a porta da cozinha; "TUM"
+# ------------------------------------------------------------------ CENA 6: a corrida no terreiro; só entra na cozinha quando o Vô o puxa; "TUM"
+PORTA_LUZ = dict(desenho="brilho", pos=(890, 720), r=330, cor=(255, 170, 80), k=0.9, pisca=0.06, d25=2.0)
 VISUAL[6] = dict(
     bg="terreiro_noite", tensao=1.0, foco=0, pops=[("TUM", "w:bateu", 0.17, 0.40), ("TUM", "w:junto", 0.2, 0.46)],
-    cam25=[(0, 1300, 780, 1.1, 0.0), ("w:lanterna", 1250, 860, 1.25, 0.06), ("w:porta-0.01", 1250, 860, 1.25, 0.06),
-           ("w:porta", 700, 800, 1.5, 0.1), ("w:bateu-0.01", 700, 800, 1.5, 0.1), ("w:bateu", 480, 760, 1.8, 0.15), ("end", 560, 780, 1.6, 0.1)],
+    cam25=[(0, 1750, 800, 1.2, 0.0), ("w:lanterna", 1500, 830, 1.25, 0.06), ("w:porta-0.01", 1500, 830, 1.25, 0.06),
+           ("w:porta", 1200, 830, 1.35, 0.1), ("w:avô-0.01", 1000, 830, 1.35, 0.1), ("w:avô", 620, 800, 1.7, 0.12), ("w:bateu-0.01", 620, 800, 1.7, 0.12),
+           ("w:bateu", 480, 760, 1.8, 0.15), ("end", 560, 780, 1.6, 0.1)],
+    beam=[(0, 0.5, 0.8, 6000), ("w:lanterna-0.05", 0.5, 0.8, 6000), ("w:lanterna", 0.5, 0.85, 760), ("w:porta", 0.4, 0.85, 900), ("w:avô-0.01", 0.3, 0.85, 1100)],
     fx=dict(shake=("w:bateu", "w:junto+0.9")),
-    actors=[CRIA((2000, 1000), H=360, escuro=1.0, anda=(0, "w:porta", (1250, 1160), 460), pula="w:pular", vel=14),
-            A(CAIO, 1500, [(0, "run")], h=CAIO_H, y=1190, prop="lanterna", prop_until="w:caiu", mood="scared",
-              mov=[(0, _fx(1500), _fy(980), 300), ("w:porta", _fx(1000), _fy(1200), 540)], passos=(0, "w:porta"), noblink=True),
-            COVER("cozinha_fundo", "w:porta"),
-            dict(desenho="porta", sprite="cozinha_porta", de="w:porta", abre=("w:porta", "w:porta+0.4", "w:bateu", "w:bateu+0.12"),
+    actors=[dict(desenho="nevoa", y=1030, vel=30, foco=(1300, 1000), seed=9, some="w:avô"),
+            PORTA_LUZ,
+            CRIA((2600, 1010), H=380, escuro=0.4, anda=(0, "w:avô", (2050, 1150), 440), pula="w:pular", vel=14, some="w:avô"),
+            A(CAIO, 1900, [(0, "run")], h=CAIO_H, y=1195, prop="lanterna", prop_until="w:caiu", mood="scared", flip=True,
+              mov=[(0, _fx(2000), _fy(1195), CAIO_H), ("w:avô", _fx(820), _fy(1195), CAIO_H)], passos=(0, "w:avô"), noblink=True, some="w:avô"),
+            COVER("cozinha_fundo", "w:avô"),
+            dict(desenho="porta", sprite="cozinha_porta", de="w:avô", abre=("w:avô", "w:avô+0.4", "w:bateu", "w:bateu+0.12"),
                  treme=[("w:bateu", "w:junto+1.0")], forca=2.0, poeira="w:bateu"),
-            A(CAIO, 640, [(0, "run"), ("w:avô", "flinch")], h=CAIO_H, y=1195, de="w:porta", mood="scared",
-              mov=[("w:porta", _fx(330), _fy(1000), 360), ("w:avô", _fx(620), _fy(1195), CAIO_H)], passos=("w:porta", "w:avô")),
-            A(VO, 450, [(0, "stand"), ("w:pelo", "reach")], h=VO_H, y=1215, de="w:avô", mood="determined", talk_voice="V", look=0.5)])
+            A(CAIO, 360, [(0, "run"), ("w:pelo", "flinch")], h=CAIO_H, y=1195, de="w:avô", mood="scared",
+              mov=[("w:avô", _fx(240), _fy(1195), CAIO_H), ("w:pelo", _fx(400), _fy(1195), CAIO_H)], passos=("w:avô", "w:pelo")),
+            A(VO, 820, [(0, "stand"), ("w:pelo", "reach")], h=VO_H, y=1215, de="w:avô", mood="determined", talk_voice="V", look=-0.6)])
 
 # ------------------------------------------------------------------ CENA 7: manhã, as pegadas, o guarda-roupa, a espingarda
 VISUAL[7] = dict(
@@ -1262,15 +1530,16 @@ VISUAL[7] = dict(
 
 # ------------------------------------------------------------------ CENA 8: CAPÍTULO 3 — a tocaia vira armadilha (00:30)
 VISUAL[8] = dict(
-    bg="curral_noite", tensao=0.75, foco=0, clock_card=0.3, clock_text="00:30", clock_s=0.5, clock_x=0.86, clock_y=190,
-    cam25=[(0, 1250, 800, 1.2, 0.0), ("w:eu-0.01", 1250, 800, 1.2, 0.0), ("w:acendi", 1000, 1080, 2.0, 0.1), ("w:fresca-0.01", 1000, 1080, 2.0, 0.1),
-           ("w:fresca", 1010, 1150, 2.7, 0.1), ("w:ela-0.01", 1010, 1150, 2.7, 0.1), ("w:ela", 1200, 800, 1.5, 0.05), ("w:apaga", 1300, 820, 1.7, 0.1),
+    bg="curral_noite", tensao=0.75, foco=0, clock_card=0.3, clock_text="00:30", clock_s=0.5, clock_x=0.86, clock_y=190, amb=AMB,
+    cam25=[(0, 1250, 800, 1.2, 0.0), ("w:eu-0.01", 1250, 800, 1.2, 0.0), ("w:acendi", 1050, 960, 1.5, 0.1), ("w:fresca-0.01", 1050, 960, 1.5, 0.1),
+           ("w:fresca", 1010, 1160, 2.4, 0.1), ("w:ela-0.01", 1010, 1160, 2.4, 0.1), ("w:ela", 1200, 800, 1.5, 0.05), ("w:apaga", 1300, 820, 1.7, 0.1),
            ("end", 1400, 860, 1.5, 0.1)],
-    beam=[(0, 0.44, 0.9, 6000), ("w:acendi-0.1", 0.44, 0.9, 6000), ("w:acendi", 0.44, 0.92, 300), ("w:terra", 0.44, 0.92, 300),
-          ("w:terra+0.6", 0.44, 0.92, 300), ("w:terra+0.7", 0.44, 0.92, 6000)],
-    actors=[dict(desenho="cachorros", pos=(1700, 1140), s=0.72),
-            dict(desenho="pegada", pos=(1020, 1205), s=1.2, fresca=True, ang=-90, de="w:pegada"),
-            A(VO, 1250, [(0, "agacha")], h=VO_H, y=1195, prop="espingarda", look=0.8, mood="worried", talk_voice="V", vivo=True),
+    beam=[(0, 0.44, 0.9, 6000), ("w:acendi-0.1", 0.44, 0.9, 6000), ("w:acendi", 0.44, 0.92, 520), ("w:terra", 0.44, 0.92, 520),
+          ("w:terra+0.6", 0.44, 0.92, 520), ("w:terra+0.7", 0.44, 0.92, 6000)],
+    actors=[dict(desenho="nevoa", y=1000, vel=16, foco=(1000, 1100), seed=12),
+            dict(desenho="cachorros", pos=(1700, 1140), s=0.72),
+            dict(desenho="pegada", pos=(1020, 1205), s=1.5, fresca=True, ang=-90, de="w:pegada"),
+            A(VO, 1250, [(0, "point_r")], h=VO_H, y=1215, prop="espingarda", look=0.8, mood="worried", talk_voice="V", vivo=True),
             A(CAIO, 950, [(0, "agacha")], h=CAIO_H, y=1210, look=0.8, mood="worried", prop="lanterna", vivo=True),
             dict(desenho="camada", layer="curral_cocho")])
 
@@ -1281,122 +1550,150 @@ VISUAL[9] = dict(
            ("w:meu-0.01", 1100, 1260, 2.2, 0.1), ("w:meu", 1100, 840, 1.4, 0.05), ("w:baba-0.01", 1100, 840, 1.4, 0.05), ("w:baba-0.5", 1000, 900, 2.8, 0.12),
            ("end", 1000, 880, 3.0, 0.15)],
     actors=[dict(desenho="cachorros", pos=(1700, 1140), s=0.72, calam="w:pararam"),
-            A(VO, 1300, [(0, "agacha"), ("w:virou", "point_r")], h=VO_H, y=1195, prop="espingarda", look=0.8, mood="worried", vivo=True),
+            A(VO, 1300, [(0, "point_r")], h=VO_H, y=1215, prop="espingarda", look=0.8, mood="worried", vivo=True),
             A(CAIO, 1000, [(0, "agacha")], h=CAIO_H, y=1210, costas=True, mood="scared", vivo=True),
             dict(desenho="camada", layer="curral_cocho", sacode="w:rangeu"),
             dict(desenho="baba", pos=(1004, 690), cai=120, de="w:baba")])
 
-# ------------------------------------------------------------------ CENA 10: o telhado — ela de cabeça pra baixo a um palmo do rosto
-TEL = (1250, 545)           # a beira do telhado do curral (parede d=1.5)
+# ------------------------------------------------------------------ CENA 10: o telhado — ela de cabeça pra baixo, de corpo inteiro, a um palmo do rosto
+TEL = (1480, 470)           # a beira do telhado do curral: os pés presos na calha, o corpo inteiro pendurado pra baixo
 VISUAL[10] = dict(
-    bg="curral_noite", tensao=1.0, foco=0, red_flash="w:vermelhos",
-    cam25=[(0, 1152, 700, 1.1, 0.0), ("w:apontou-0.01", 1152, 700, 1.1, 0.0), ("w:apontou", 1152, 760, 1.25, 0.05), ("w:vermelhos", 1152, 640, 1.5, 0.08),
-           ("w:pendurada", 1152, 640, 1.6, 0.1), ("w:palmo-0.01", 1152, 640, 1.6, 0.1), ("w:palmo", 1050, 700, 2.6, 0.12), ("w:mirou-0.01", 1050, 700, 2.6, 0.12),
-           ("w:mirou", 1200, 880, 1.8, 0.1), ("w:empurrei", 1150, 900, 2.2, 0.1), ("w:entra-0.01", 1150, 900, 2.2, 0.1), ("w:entra", 1200, 850, 2.0, 0.1), ("end", 1200, 850, 2.3, 0.14)],
-    beam=[(0, 0.54, 0.42, 6000), ("w:apontou-0.1", 0.54, 0.42, 6000), ("w:apontou", 0.54, 0.45, 280), ("w:palmo", 0.46, 0.42, 300),
-          ("w:mirou", 0.54, 0.44, 300), ("w:mirou+0.5", 0.56, 0.66, 480), ("end", 0.56, 0.66, 480)],
-    actors=[CRIA(TEL, H=270, pende=True, escuro=0.15, de="w:vermelhos", boca=0.05, vel=6, d25=1.5),
-            A(VO, 1350, [(0, "stand"), ("w:apontou", "mira_alto")], h=VO_H, y=1215, prop="lanterna", some="w:mirou", mood="terrified", look=-0.3, vivo=True),
-            A(VO, 1350, [(0, "point_r")], h=VO_H, y=1215, prop="espingarda", de="w:mirou", mood="worried", look=-0.3, talk_voice="V"),
-            A(CAIO, 1050, [(0, "stand"), ("w:empurrei", "empurra")], h=CAIO_H, y=1195, mood="terrified", look=0.3, vivo=True),
-            dict(desenho="cabeca", pos=(1050, 590), s=0.55, gira=180, escuro=0.25, de="w:palmo", some="w:mirou", boca=0.0)])
+    bg="curral_noite", tensao=1.0, foco=0, red_flash="w:vermelhos", amb=AMB,
+    cam25=[(0, 1382, 760, 1.05, 0.0), ("w:apontou-0.01", 1382, 760, 1.05, 0.0), ("w:apontou", 1382, 740, 1.15, 0.05), ("w:vermelhos", 1410, 700, 1.3, 0.08),
+           ("w:pendurada", 1410, 700, 1.35, 0.1), ("w:palmo-0.01", 1410, 700, 1.35, 0.1), ("w:palmo", 1330, 760, 1.6, 0.12), ("w:mirou-0.01", 1330, 760, 1.6, 0.12),
+           ("w:mirou", 1430, 800, 1.45, 0.1), ("w:empurrei", 1380, 880, 1.7, 0.1), ("w:entra-0.01", 1380, 880, 1.7, 0.1), ("w:entra", 1430, 850, 1.55, 0.1), ("end", 1430, 850, 1.7, 0.14)],
+    beam=[(0, 0.64, 0.42, 6000), ("w:apontou-0.1", 0.64, 0.42, 6000), ("w:apontou", 0.64, 0.5, 700), ("w:palmo", 0.6, 0.52, 760),
+          ("w:mirou", 0.64, 0.54, 760), ("w:mirou+0.5", 0.64, 0.6, 840), ("end", 0.64, 0.6, 840)],
+    actors=[dict(desenho="nevoa", y=1000, vel=14, foco=(1250, 800), seed=21),
+            CRIA(TEL, H=470, pende=True, escuro=0.0, de="w:vermelhos", boca=0.05, vel=6, olho2=0.09),
+            A(VO, 1830, [(0, "stand"), ("w:apontou", "mira_alto")], h=VO_H, y=1215, prop="lanterna", some="w:mirou", mood="terrified", look=-0.3, vivo=True),
+            A(VO, 1830, [(0, "point_r")], h=VO_H, y=1215, prop="espingarda", de="w:mirou", mood="worried", look=-0.3, talk_voice="V"),
+            A(CAIO, 1030, [(0, "stand"), ("w:empurrei", "empurra")], h=CAIO_H, y=1195, mood="terrified", look=0.3, vivo=True),
+            dict(desenho="brilho", pos=(1480, 880), r=420, cor=(255, 40, 30), k=0.22, de="w:vermelhos", pisca=0.3)])
 
 # ------------------------------------------------------------------ CENA 11: a porta (do lado de dentro) arranhada
 VISUAL[11] = dict(
     bg="terreiro_noite", tensao=1.0, foco=0,
-    cam25=[(0, 1500, 780, 1.2, 0.0), ("w:trancou-0.01", 1500, 780, 1.2, 0.05), ("w:trancou", 960, 700, 1.25, 0.05), ("w:força-0.5", 960, 700, 1.3, 0.1), ("end", 960, 700, 1.4, 0.14)],
+    cam25=[(0, 1500, 780, 1.2, 0.0), ("w:trancou-0.01", 1500, 780, 1.2, 0.05), ("w:trancou", 640, 700, 1.6, 0.08), ("w:aí-0.01", 640, 700, 1.6, 0.08),
+           ("w:aí", 760, 700, 1.3, 0.08), ("w:força-0.5", 760, 700, 1.35, 0.1), ("end", 780, 700, 1.45, 0.14)],
     fx=dict(shake=("w:aí", "end")),
-    actors=[CRIA((2260, 696), H=190, pende=True, escuro=1.0, d25=2.0),
+    actors=[CRIA((2260, 696), H=190, pende=True, escuro=0.5, d25=2.0),
             A(VO, 1800, [(0, "run")], h=520, y=1195, costas=True, mov=[(0, _fx(1900), _fy(1195), 560), ("w:trancou", _fx(1000), _fy(980), 340)], passos=(0, "w:trancou")),
             A(CAIO, 2000, [(0, "run")], h=430, y=1195, costas=True, mov=[(0, _fx(2050), _fy(1195), 440), ("w:trancou", _fx(1150), _fy(1000), 280)], passos=(0, "w:trancou")),
             COVER("sala_noite", "w:trancou"),
             dict(desenho="porta", sprite="sala_porta", treme=[("w:aí", "end")], forca=1.2, marcas="w:arranhar", fresta="w:força", poeira="w:aí"),
-            A(VO, 760, [(0, "stand")], h=VO_H, y=1215, de="w:trancou", mood="terrified", look=-0.7, vivo=True, flip=True),
-            A(CAIO, 1080, [(0, "flinch")], h=CAIO_H, y=1195, de="w:trancou", mood="scared", look=-0.7, vivo=True, flip=True)])
+            dict(desenho="tranca", de="w:trancou+0.3"),
+            A(VO, 720, [(0, "stand")], h=VO_H, y=1215, de="w:trancou", mood="terrified", look=0.7, vivo=True, costas=True),
+            A(CAIO, 1060, [(0, "flinch")], h=CAIO_H, y=1195, de="w:trancou", mood="scared", look=-0.7, vivo=True, flip=True)])
 
-# ------------------------------------------------------------------ CENA 12: atrás do sofá, a porta tremendo
-SOFA = dict(layer="sala_noite_sofa", d25=1.15)
+# ------------------------------------------------------------------ CENA 12: atrás do sofá (o sofá na frente dos corpos: só cabeça e ombros aparecem), a porta tremendo
+SOFA = dict(desenho="camada", layer="sala_noite_sofa", d25=0.97)          # costas do sofá, na frente de quem se esconde
+VO_SOFA = dict(h=VO_H, y=1260, mood="terrified", look=-0.6, prop="espingarda", vivo=True)
 VISUAL[12] = dict(
     bg="sala_noite", tensao=0.85, foco=0, fx=dict(shake=(0, "end")),
-    cam25=[(0, 1150, 760, 1.35, 0.0), ("end", 1250, 800, 1.6, 0.1)],
-    actors=[dict(desenho="porta", sprite="sala_porta", treme=[(0, "end")], forca=0.8, marcas=0, fresta=0, d25=1.6), SOFA,
-            A(VO, 1500, [(0, "agacha")], h=VO_H, y=1225, mood="terrified", look=-0.6, prop="espingarda", vivo=True),
-            A(CAIO, 1180, [(0, "agacha")], h=CAIO_H, y=1225, mood="scared", look=-0.6, talk_voice="C", vivo=True)])
+    cam25=[(0, 1150, 780, 1.35, 0.0), ("end", 1250, 800, 1.6, 0.1)],
+    actors=[dict(desenho="porta", sprite="sala_porta", treme=[(0, "end")], forca=0.8, marcas=0, fresta=0, d25=1.6),
+            dict(desenho="tranca", d25=1.6),
+            A(VO, 1500, [(0, "point_r")], **VO_SOFA),
+            A(CAIO, 1130, [(0, "stand")], h=CAIO_H, y=1200, mood="scared", look=-0.6, talk_voice="C", vivo=True),
+            SOFA])
 
-# ------------------------------------------------------------------ CENA 13: dois furinhos (3:12) — a porta cedendo durante as falas
+# ------------------------------------------------------------------ CENA 13: dois furinhos (3:12) — a porta cedendo; a cena corta entre a porta, o Vô, o pescoço, o parafuso, o Caio e o relógio
 TRANCOS = [("w:pulou", "w:pulou+0.5"), ("w:abriu", "w:abriu+0.4"), ("w:cicatrizes", "w:cicatrizes+0.5"), ("w:atirou", "w:atirou+0.4"), ("w:parafuso", "w:parafuso+0.6"),
            ("w:sempre", "w:sempre+0.4"), ("w:novo", "w:novo+0.4")]
 VISUAL[13] = dict(
     bg="sala_noite", tensao=0.9, foco=0, clock_card=0.3, clock_text="03:12", clock_s=0.5, clock_x=0.86, clock_y=190,
-    cam25=[(0, 1150, 780, 1.4, 0.0), ("w:pulou-0.01", 1150, 780, 1.4, 0.0), ("w:pulou", 1250, 800, 1.5, 0.08), ("w:cicatrizes-0.01", 1250, 800, 1.5, 0.08),
-           ("w:cicatrizes", 1500, 900, 2.8, 0.12), ("w:quando-0.01", 1500, 900, 2.8, 0.12), ("w:quando", 1350, 800, 1.6, 0.06),
-           ("w:parafuso-0.01", 1350, 800, 1.6, 0.06), ("w:parafuso", 1330, 1180, 2.8, 0.1), ("w:quem-0.01", 1330, 1180, 2.8, 0.1),
-           ("w:quem", 1350, 800, 1.5, 0.05), ("w:era-0.01", 1350, 800, 1.5, 0.05), ("w:era", 1180, 880, 2.3, 0.1), ("w:dia-0.01", 1180, 880, 2.3, 0.1),
-           ("w:dia", 1350, 800, 1.5, 0.05), ("w:aguentar-0.01", 1350, 800, 1.5, 0.05), ("w:aguentar", 1170, 430, 3.0, 0.1), ("end", 1170, 440, 3.2, 0.15)],
+    cam25=[(0, 1200, 780, 1.45, 0.0), ("w:pulou-0.01", 1200, 780, 1.45, 0.0), ("w:pulou", 420, 640, 2.1, 0.1), ("w:abriu-0.01", 380, 640, 2.4, 0.12),
+           ("w:abriu", 1480, 800, 2.2, 0.1), ("w:cicatrizes-0.01", 1480, 800, 2.4, 0.1),
+           ("w:cicatrizes", 1152, 648, 1.0, 0.0), ("w:quando-0.01", 1152, 648, 1.0, 0.0),
+           ("w:quando", 1330, 800, 1.5, 0.06), ("w:parafuso-0.01", 1330, 800, 1.6, 0.06), ("w:parafuso", 880, 900, 1.55, 0.1), ("w:quem-0.01", 880, 900, 1.6, 0.1),
+           ("w:quem", 1480, 800, 1.9, 0.08), ("w:era-0.01", 1480, 800, 2.0, 0.08), ("w:era", 1130, 800, 2.7, 0.1), ("w:dia-0.01", 1130, 800, 3.0, 0.1),
+           ("w:dia", 1330, 800, 1.5, 0.06), ("w:aguentar-0.01", 1330, 800, 1.6, 0.06), ("w:aguentar", 1170, 430, 3.0, 0.1), ("end", 1170, 440, 3.3, 0.15)],
     fx=dict(shake=("w:pulou", "w:pulou+0.5")),
-    actors=[dict(desenho="porta", sprite="sala_porta", treme=TRANCOS, forca=1.4, marcas=0, fresta="w:atirou", d25=1.6),
-            dict(desenho="pendulo", treme=TRANCOS, d25=1.6), SOFA,
-            A(VO, 1500, [(0, "agacha")], h=VO_H, y=1225, mood="worried", look=-0.4, talk_voice="V", vivo=True),
-            dict(desenho="cicatrizes", pos=(1500, 842), s=0.6, de="w:cicatrizes", some="w:quando"),
-            A(CAIO, 1180, [(0, "agacha"), ("w:cicatrizes", "chin")], h=CAIO_H, y=1225, mood="scared", look=-0.5, talk_voice="C", vivo=True),
-            dict(desenho="parafuso", pos=(1350, 1215), de="w:parafuso")])
+    actors=[dict(desenho="porta", sprite="sala_porta", treme=TRANCOS, forca=1.4, marcas=0, fresta="w:atirou", pula=[("w:pulou", "w:pulou+0.7")], d25=1.6),
+            dict(desenho="tranca", d25=1.6),
+            dict(desenho="pendulo", treme=TRANCOS, d25=1.6),
+            dict(desenho="parafuso", pos=(560, 1200), de="w:parafuso"),
+            A(VO, 1500, [(0, "point_r")], some="w:abriu", **VO_SOFA),
+            A(VO, 1500, [(0, "chin")], h=VO_H, y=1260, de="w:abriu", some="w:quando", mood="worried", look=-0.4, talk_voice="V", vivo=True),
+            A(VO, 1500, [(0, "point_r")], de="w:quando", talk_voice="V", **VO_SOFA),
+            A(CAIO, 1130, [(0, "stand"), ("w:era", "chin")], h=CAIO_H, y=1200, mood="scared", look=-0.5, talk_voice="C", vivo=True),
+            SOFA,
+            dict(desenho="cicatrizes", de="w:cicatrizes", some="w:quando", d25=0.95)])
 
-# ------------------------------------------------------------------ CENA 14: o fogão a lenha — o pé de três dedos e o fogo
+# ------------------------------------------------------------------ CENA 14: o fogão a lenha — o pé de três dedos, o querosene e o fogo
 VISUAL[14] = dict(
     bg="sala_noite", tensao=0.9, foco=0,
     cam25=[(0, 1250, 760, 1.4, 0.0), ("w:silêncio-0.01", 1250, 760, 1.4, 0.0), ("w:silêncio", 1280, 800, 1.5, 0.06), ("w:fogão-0.01", 1280, 800, 1.5, 0.06),
            ("w:fogão", 1250, 720, 1.5, 0.08), ("w:descendo", 1250, 760, 2.1, 0.12), ("w:meu-0.01", 1250, 760, 2.1, 0.12), ("w:meu", 1050, 800, 1.4, 0.06),
            ("w:riscou", 1200, 760, 1.9, 0.1), ("w:gritou-0.01", 1200, 760, 1.9, 0.1), ("w:gritou", 800, 520, 1.6, 0.05), ("end", 820, 540, 1.8, 0.1)],
     fx=dict(shake=("w:gritou", "w:gritou+0.8")),
-    actors=[dict(desenho="porta", sprite="sala_porta", treme=[(0, "w:parou")], forca=1.2, marcas=0, d25=1.6), SOFA,
-            A(VO, 1450, [(0, "stand")], h=VO_H, y=1215, mood="terrified", look=-0.2, prop="espingarda", some="w:fogão", vivo=True),
-            A(CAIO, 1100, [(0, "stand")], h=CAIO_H, y=1195, mood="scared", look=-0.2, some="w:fogão", vivo=True),
+    actors=[dict(desenho="porta", sprite="sala_porta", treme=[(0, "w:parou")], forca=1.2, marcas=0, d25=1.6),
+            dict(desenho="tranca", d25=1.6),
+            A(VO, 1480, [(0, "point_r")], some="w:fogão", **VO_SOFA),
+            A(CAIO, 1130, [(0, "stand")], h=CAIO_H, y=1200, mood="scared", look=-0.2, some="w:fogão", vivo=True),
+            dict(desenho="camada", layer="sala_noite_sofa", d25=0.97, some="w:fogão"),
             COVER("cozinha_fundo", "w:fogão", some="w:gritou"),
             dict(desenho="fogao", cinza="w:caiu", fim_cinza="w:meu", pe=("w:descendo", "w:meu"), fogo=("w:riscou", "w:gritou"), de="w:fogão"),
             A(VO, 760, [(0, "stand"), ("w:jogou", "empurra"), ("w:riscou", "reach")], h=VO_H, y=1215, de="w:fogão", some="w:gritou", mood="determined",
               look=0.7, vivo=True),
+            dict(desenho="lata", pos=(1030, 836), s=1.0, de="w:jogou", some="w:riscou"),
+            dict(desenho="brilho", pos=(900, 760), r=520, cor=(255, 140, 50), k=0.5, pisca=0.2, de="w:riscou", some="w:gritou"),
             COVER("terreiro_noite", "w:gritou"),
             dict(desenho="faiscas", pos=(700, 330), de="w:gritou"),
-            CRIA((700, 340), H=190, escuro=1.0, de="w:gritou+0.3", anda=("w:gritou+0.3", "end", (1150, 760), 190), vel=14)])
+            CRIA((700, 340), H=190, escuro=0.5, de="w:gritou+0.3", anda=("w:gritou+0.3", "end", (1150, 760), 190), vel=14)])
 
-# ------------------------------------------------------------------ CENA 15: ela já estava dentro de casa
+# ------------------------------------------------------------------ CENA 15: ela já estava dentro de casa (o Vô e o Caio ficam na cozinha/sala; o quarto aparece vazio)
 VISUAL[15] = dict(
     bg="cozinha", tensao=0.85, foco=0,
-    cam25=[(0, 1250, 720, 1.5, 0.0), ("w:aí-0.01", 1250, 720, 1.5, 0.0), ("w:aí", 1660, 700, 1.8, 0.1), ("w:abriu", 1660, 640, 2.0, 0.12),
-           ("w:janela-0.01", 1660, 640, 2.0, 0.12), ("w:janela", 950, 700, 1.5, 0.06), ("w:fugido-0.01", 950, 700, 1.5, 0.06), ("w:fugido", 1200, 800, 1.5, 0.06),
-           ("w:dentro-0.01", 1200, 800, 1.5, 0.06), ("w:dentro", 1400, 840, 2.6, 0.1), ("end", 1400, 840, 2.8, 0.14)],
-    actors=[dict(desenho="fogao", cinza=None, fogo=None),
+    cam25=[(0, 1250, 720, 1.5, 0.0), ("w:aí-0.01", 1250, 720, 1.5, 0.0), ("w:aí", 1560, 760, 1.5, 0.1), ("w:abriu", 1700, 700, 1.9, 0.12),
+           ("w:janela-0.01", 1700, 700, 1.9, 0.12), ("w:janela", 950, 700, 1.5, 0.06), ("w:fugido-0.01", 950, 700, 1.5, 0.06), ("w:fugido", 1200, 800, 1.5, 0.06),
+           ("w:dentro-0.01", 1200, 800, 1.5, 0.06), ("w:dentro", 1400, 820, 2.5, 0.1), ("end", 1400, 830, 2.7, 0.14)],
+    actors=[dict(desenho="fogao", cinza=None, fogo=None, some="w:aí"),
+            dict(desenho="brilho", pos=(1160, 840), r=380, cor=(255, 120, 40), k=0.22, pisca=0.3, some="w:aí"),
+            A(VO, 1450, [(0, "stand")], h=VO_H, y=1215, mood="worried", look=0.5, prop="espingarda", vivo=True, some="w:aí"),
+            A(CAIO, 1000, [(0, "stand")], h=CAIO_H, y=1195, mood="scared", look=0.5, vivo=True, some="w:aí"),
+            # a sala, com o corredor ao fundo: a porta do quarto abre sozinha e o luar do quarto vaza pelo vão
             COVER("sala_noite", "w:aí", some="w:janela"),
             dict(desenho="porta", sprite="sala_porta_fundo", abre=("w:abriu", "w:abriu+1.6"), de="w:aí", some="w:janela"),
-            COVER("quarto_fundo", "w:janela"),
-            dict(desenho="janela_aberta", de="w:janela"),
-            dict(desenho="trilha", pos0=(1000, 1090), pos1=(1580, 1010), n=5, s=0.9, de="w:janela"),
-            A(VO, 1400, [(0, "stand")], h=VO_H, y=1215, moods=[(0, "worried"), ("w:aí", "terrified"), ("w:dentro", "scared")], look=0.5, prop="espingarda",
-              noblink=False, vivo=True),
-            A(CAIO, 1000, [(0, "stand")], h=CAIO_H, y=1195, de=0, mood="scared", look=0.5, vivo=True, some="w:aí")])
+            A(VO, 1300, [(0, "stand")], h=VO_H, y=1215, de="w:aí", some="w:janela", moods=[(0, "worried"), ("w:abriu", "terrified")], look=0.7,
+              prop="espingarda", vivo=True),
+            A(CAIO, 900, [(0, "stand")], h=CAIO_H, y=1195, de="w:aí", some="w:janela", mood="scared", look=0.7, vivo=True),
+            # o quarto da primeira noite, vazio: a janela que não fecha, a cortina voando, o rastro
+            COVER("quarto_fundo", "w:janela", some="w:fugido"),
+            dict(desenho="janela_aberta", de="w:janela", some="w:fugido"),
+            dict(desenho="trilha", pos0=(1000, 1090), pos1=(1580, 1010), n=5, s=0.9, de="w:janela", some="w:fugido"),
+            # volta pra sala: o Vô, de frente, percebendo
+            COVER("sala_noite", "w:fugido"),
+            dict(desenho="porta", sprite="sala_porta_fundo", abre=("w:abriu", "w:abriu+1.6"), de="w:fugido"),
+            A(VO, 1400, [(0, "stand")], h=VO_H, y=1215, de="w:fugido", moods=[(0, "scared"), ("w:dentro", "terrified")], look=0.6, prop="espingarda", vivo=True),
+            A(CAIO, 950, [(0, "stand")], h=CAIO_H, y=1195, de="w:fugido", mood="scared", look=0.6, vivo=True)])
 
-# ------------------------------------------------------------------ CENA 16: CAPÍTULO 5 — o corredor, ela fareja a cama (3:31)
-PEN16 = dict(desenho="penumbra", forca=175, buracos=[(1500, 500, 420), (320, 600, 260), (2050, 600, 300)], de="w:apagou", fade=0.6, d25=0.97)
+# ------------------------------------------------------------------ CENA 16: CAPÍTULO 5 — o breu, o corredor, ela fareja a cama (3:31)
+PEN16 = dict(desenho="penumbra", forca=222, buracos=[(1500, 500, 460), (320, 600, 260), (2050, 600, 340)], de="w:apagou", fade=0.25, d25=0.97)
+LUAR16 = dict(desenho="brilho", pos=(1500, 520), r=520, cor=(90, 130, 255), k=0.34, de="w:apagou", d25=0.96)
 VISUAL[16] = dict(
     bg="sala_noite", tensao=0.95, foco=0, clock_card=0.3, clock_text="03:31", clock_s=0.5, clock_x=0.86, clock_y=190,
     cam25=[(0, 900, 760, 1.4, 0.0), ("w:unhas-0.01", 900, 760, 1.4, 0.0), ("w:unhas", 1800, 470, 1.5, 0.08), ("w:faltavam-0.01", 1800, 470, 1.5, 0.08),
-           ("w:faltavam", 1300, 800, 1.5, 0.05), ("w:tapei-0.01", 1300, 800, 1.5, 0.05), ("w:tapei", 1180, 840, 2.4, 0.1), ("w:colocou-0.01", 1180, 840, 2.4, 0.1),
-           ("w:colocou", 1500, 860, 2.7, 0.1), ("w:passou-0.01", 1220, 860, 2.7, 0.1), ("w:passou", 1500, 1120, 1.7, 0.1), ("w:quarto-0.01", 1500, 1120, 1.7, 0.1),
-           ("w:quarto", 1250, 700, 1.4, 0.06), ("w:fungando", 1500, 800, 1.8, 0.1), ("w:aí-0.01", 1500, 800, 1.8, 0.1), ("w:aí", 1450, 760, 1.5, 0.08), ("end", 1450, 760, 2.0, 0.14)],
+           ("w:faltavam", 1300, 800, 1.5, 0.05), ("w:tapei-0.01", 1300, 800, 1.5, 0.05), ("w:tapei", 1150, 800, 2.4, 0.1), ("w:colocou-0.01", 1150, 800, 2.4, 0.1),
+           ("w:colocou", 1500, 900, 2.4, 0.1), ("w:passou-0.01", 1500, 900, 2.4, 0.1), ("w:passou", 1500, 1120, 1.7, 0.1), ("w:quarto-0.01", 1500, 1120, 1.7, 0.1),
+           ("w:quarto", 1250, 700, 1.4, 0.06), ("w:fungando", 1500, 800, 1.8, 0.1), ("w:aí-0.01", 1500, 800, 1.8, 0.1), ("w:aí", 1550, 610, 1.15, 0.08), ("end", 1550, 600, 1.3, 0.12)],
     actors=[dict(desenho="porta", sprite="sala_porta", d25=1.6),
             dict(desenho="porta", sprite="sala_porta_fundo", abre=(0, 0.1), d25=1.6),
-            CRIA((2050, 880), H=360, pose="em_pe", escuro=1.0, de="w:unhas", some="w:faltavam", anda=("w:unhas", "w:chiado", (2050, 900), 420), vel=4, d25=1.6),
-            SOFA,
-            dict(desenho="pes", de="w:passou", ate="w:quarto", x0=2100, x1=700, y=1235, s=1.1),
-            A(VO, 700, [(0, "reach"), ("w:voltou", "stand"), ("w:colocou", "reach")], h=VO_H, y=1215, prop="espingarda", prop_from="w:colocou", mood="terrified", look=0.5,
-              walk=("w:voltou", "w:colocou", _fx(700), _fx(1500)), vivo=True),
-            A(CAIO, 900, [(0, "stand"), ("w:tapei", "cobre_boca")], h=CAIO_H, y=1195, mood="terrified", look=0.5, noblink=True,
-              walk=("w:voltou", "w:tapei", _fx(900), _fx(1180)), vivo=True),
+            dict(desenho="camada", layer="sala_noite_sofa", d25=0.97, de=0, some="w:quarto"),
+            A(VO, 450, [(0, "reach"), ("w:voltou", "stand"), ("w:colocou", "point_r")], h=VO_H, y=1255, prop="espingarda", prop_from="w:colocou", mood="terrified", look=0.5,
+              walk=("w:voltou", "w:colocou", _fx(450), _fx(1500)), vivo=True, some="w:quarto"),
+            A(CAIO, 650, [(0, "stand"), ("w:tapei", "cobre_boca")], h=CAIO_H, y=1200, mood="terrified", look=0.5, noblink=True, prop="mao_boca", prop_from="w:tapei",
+              walk=("w:voltou", "w:tapei", _fx(650), _fx(1130)), vivo=True, some="w:quarto"),
+            CRIA((2050, 880), H=380, pose="em_pe", escuro=0.6, de="w:unhas", some="w:faltavam", anda=("w:unhas", "w:chiado", (2050, 900), 440), vel=4, d25=0.96),
+            dict(desenho="recarga", pos=(1500, 1010), de="w:colocou", some="w:passou", d25=0.96),
+            dict(desenho="pes", de="w:passou", ate="w:quarto", x0=2100, x1=700, y=1245, s=1.1, d25=0.96),
             COVER("quarto_fundo", "w:quarto"),
             dict(desenho="cama", de="w:quarto"),
-            CRIA((1560, 800), H=420, flip=True, escuro=1.0, de="w:quarto", some="w:aí", vel=4),
-            CRIA((1700, 905), H=560, pose="em_pe", escuro=1.0, de="w:aí", vel=4),
-            PEN16])
+            CRIA((1560, 800), H=420, flip=True, escuro=0.55, de="w:quarto", some="w:aí", vel=4),
+            CRIA((1650, 905), H=430, pose="em_pe", escuro=0.5, de="w:aí", vel=4),
+            PEN16, LUAR16,
+            dict(desenho="nevoa", y=1000, vel=12, foco=(1400, 900), seed=33, de="w:apagou", d25=0.96)])
 
 # ------------------------------------------------------------------ CENA 17: por cima do sofá — as mãos, a cabeça, a boca aberta
 VISUAL[17] = dict(
@@ -1408,10 +1705,10 @@ VISUAL[17] = dict(
             dict(desenho="penumbra", forca=140, buracos=[(1500, 500, 420), (2050, 600, 300)], d25=1.3),
             dict(desenho="cabeca", pos=(1350, 1010), s=0.8, desce=("w:cabeça", -300), abre="w:abriu", boca_max=0.9, dentes=True, escuro=0.15, de="w:cabeça", d25=1.15,
                  vai=("w:descendo", -240, 70)),
+            A(VO, 1640, [(0, "point_r")], h=VO_H, y=1255, mood="terrified", look=-0.3, prop="espingarda", vivo=True),
+            A(CAIO, 960, [(0, "stand")], h=CAIO_H, y=1200, mood="terrified", look=-0.3, noblink=True, vivo=True),
             SOFA,
-            dict(desenho="maos", pos=(1350, 884), sep=400, s=1.05, de="w:mãos", d25=1.15),
-            A(VO, 1760, [(0, "agacha")], h=VO_H, y=1235, mood="terrified", look=-0.3, prop="espingarda", vivo=True),
-            A(CAIO, 930, [(0, "agacha")], h=CAIO_H, y=1235, mood="terrified", look=-0.3, noblink=True, vivo=True)])
+            dict(desenho="maos", pos=(1350, 884), sep=400, s=1.05, de="w:mãos", curl=True, d25=0.96)])
 
 # ------------------------------------------------------------------ CENA 18: o tiro
 VISUAL[18] = dict(
@@ -1421,9 +1718,9 @@ VISUAL[18] = dict(
     actors=[dict(desenho="porta", sprite="sala_porta", d25=1.6),
             dict(desenho="penumbra", forca=130, buracos=[(1500, 500, 420), (2050, 600, 300)], d25=1.3),
             CRIA((1560, 1100), H=470, pose="em_pe", escuro=0.3, boca=0.5, vel=4, d25=1.15),
+            A(VO, 1120, [(0, "stand"), ("w:levantou", "point_r")], h=VO_H + 20, y=1262, costas=True, prop="espingarda", mood="determined", vivo=True),
+            A(CAIO, 740, [(0, "stand"), ("w:vô", "reach")], h=CAIO_H, y=1200, mood="scared", eyes_at="w:fecha", talk_voice="C", look=0.6, vivo=True),
             SOFA,
-            A(VO, 1120, [(0, "stand"), ("w:levantou", "point_r")], h=VO_H + 60, y=1250, costas=True, prop="espingarda", mood="determined", vivo=True),
-            A(CAIO, 740, [(0, "agacha"), ("w:vô", "reach")], h=CAIO_H, y=1230, mood="scared", eyes_at="w:fecha", talk_voice="C", look=0.6, vivo=True),
             dict(desenho="preto", de="w:tiro+0.14", d25=0.9)])
 
 # ------------------------------------------------------------------ CENA 19: o amanhecer
@@ -1432,13 +1729,14 @@ VISUAL[19] = dict(
     cam25=[(0, 1100, 760, 1.3, 0.0), ("w:porta-0.01", 1100, 760, 1.3, 0.0), ("w:porta", 800, 700, 1.5, 0.06), ("w:terreiro-0.01", 800, 700, 1.5, 0.06),
            ("w:terreiro", 1250, 1000, 1.5, 0.1), ("w:rastro", 1400, 1020, 1.6, 0.12), ("w:sulcos", 1580, 1000, 1.7, 0.12), ("w:nunca-0.01", 1580, 1000, 1.7, 0.12),
            ("w:nunca", 1300, 880, 1.2, 0.0), ("end", 1300, 900, 1.1, 0.0)],
-    actors=[dict(desenho="clarao", box=(170, 260, 1300, 1250)),
-            dict(layer="sala_manha_sofa", d25=1.15),
-            A(CAIO, 1400, [(0, "agacha"), ("w:abri+1.5", "stand")], h=CAIO_H, y=1230, mood="worried", look=-0.6, some="w:terreiro", vivo=True),
+    actors=[dict(desenho="porta_frente", d25=1.6, some="w:terreiro"),
+            dict(desenho="clarao", box=(170, 260, 1300, 1250)),
+            A(CAIO, 1300, [(0, "stand")], h=CAIO_H, y=1215, mood="worried", look=-0.6, some="w:terreiro", vivo=True),
+            dict(desenho="camada", layer="sala_manha_sofa", d25=0.97, some="w:terreiro"),
             COVER("terreiro_dia", "w:terreiro"),
             dict(desenho="espingarda_chao", pos=(1000, 1150), s=1.0, de="w:terreiro"),
-            dict(desenho="chapeu", pos=(1420, 1120), s=1.0, de="w:terreiro", some="w:nunca"),
-            dict(desenho="trilha", pos0=(1180, 1085), pos1=(1700, 1075), n=6, s=0.75, sulcos=True, de="w:rastro"),
+            dict(desenho="chapeu", pos=(1380, 1235), s=1.0, de="w:terreiro", some="w:nunca"),
+            dict(desenho="trilha", pos0=(1180, 1085), pos1=(1700, 1075), n=6, s=0.6, sulcos=True, de="w:rastro"),
             dict(desenho="cana", layer="cana_dia", de="w:terreiro"),
             A(CAIO_CHAPEU, 1480, [(0, "stand")], h=380, y=1110, costas=True, de="w:nunca", mood="worried", vivo=True)])
 
@@ -1463,6 +1761,6 @@ VISUAL[20] = dict(
 
 # ------------------------------------------------------------------ CENA 21: final e chamada (o terço direito é o Caio, o esquerdo é o cartão)
 VISUAL[21] = dict(
-    bg="apto", tensao=0.9, foco=0, cta_short="w:você", cta_txt=("VOCÊ", "ATIRARIA?"), cta_y=330, cta_x=0.27,
+    bg="apto", tensao=0.9, foco=0, cta_short="w:você", cta_txt=("VOCÊ", "ATIRAVA?"), cta_y=330, cta_x=0.27,
     cam25=[(0, 1250, 760, 1.15, 0.0), ("end", 1250, 760, 1.25, 0.04)],
-    actors=[A(CAIO_ADULTO, 1990, [(0, "stand")], h=700, y=1215, prop="espingarda", mood="worried", look=-0.2, noblink=True, vivo=True)])
+    actors=[A(CAIO_ADULTO, 1850, [(0, "stand")], h=700, y=1215, prop="espingarda", mood="worried", look=-0.2, noblink=True, vivo=True)])

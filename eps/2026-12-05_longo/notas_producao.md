@@ -47,3 +47,18 @@ Arquivos: `cast.py`, `cenas.py`, `visual.py` (+ `criatura.py`, copiado do vid-7)
   hora/luz batem com a fala (noite 0-1 e 4-6, manhã 2-3, 7 e 19; 8-18 noite); espingarda/lanterna na mão; chapéu do Vô no chão na 19 e na cabeça do Caio depois; escala Caio/Vô/criatura coerente.
 - `python ep.py --plan` sem ATENÇÃO (22 cenas, 658,0 s); `cenas.py`, `--frames` e folhas rodados e olhados (cenas 0, 1, 4, 5, 10, 13, 17, 18, 19, 20, 21 em detalhe).
 - Ponto fraco conhecido: na cena 17 o cano da espingarda do Vô cruza na frente do rosto dele (apoiada no ombro), não aponta para o Caio.
+
+## Revisão 2 (curadoria de animação, rodada 1, nota 5,9) — correções feitas em 05/12/2026
+- Sofá na frente dos corpos (12, 13, 14, 16, 17, 18): `SOFA` agora é `camada` em d25=0.97 (por cima dos bonecos); só cabeça e ombros aparecem; pés/sombras sumiram. Cena 19: Caio atrás do sofá da manhã, pés no chão.
+- Cano da espingarda fora do rosto do Vô: pose `point_r` (mão na altura do ombro, cano sobe pela direita) nas cenas 8, 9, 10, 12-18; sem `agacha` com arma.
+- Cena 6: terreiro até o Vô aparecer (porta da cozinha com luz laranja, Caio correndo, criatura longe pulando a cerca); só corta pra cozinha no `w:avô`; Caio e Vô separados.
+- Cena 15: Vô e Caio ficam na cozinha/sala; o quarto da primeira noite aparece vazio (janela aberta, cortina, rastro); volta pra sala no "dentro de casa".
+- Cena 10: criatura de corpo inteiro de cabeça pra baixo, clara, olhos acesos, perto do rosto do Caio; facho mais aberto + `amb`.
+- Cenas 4, 5, 8: `amb` (máscara `amb_luar.png`, gerada em cenas.py) e facho maior: sai do preto; névoa/motes animados (`d_nevoa`); cena 4: manta e espingarda deitada no colo do Vô (`d_colo`).
+- Cena 16: breu azul a partir de "apagou" (penumbra 222 + luar azul), Caio com `mao_boca`, close de recarga (`d_recarga`), criatura menos chapada, enquadramento do final sem cortar a cabeça.
+- Cena 13 em 7 planos: sofá, porta pulando na dobradiça, Vô, insert do pescoço (`d_cicatrizes` refeito), Caio + parafuso quicando, Vô, Caio, relógio com pêndulo.
+- Cena 14: fogo de chamas em três camadas dentro da boca do fogão, brasas, lata de querosene com fio e respingo (`d_lata`), luz laranja sobre o Vô.
+- Vô de costas (11, 18): cabelo cinza com fios e dobra da nuca (rig.py `head_back_part`), não é mais bola branca; cena 11 mostra a tranca de madeira (`d_tranca`).
+- Cena 19: chapéu com copa, pegadas menores, porta da frente balançando (`d_porta_frente`). Cena 21: Caio recuado 140 px; cartão "VOCÊ ATIRAVA?" alinhado com a voz ("Atirava?").
+- Texto da tela revisado de novo. `--plan` sem ATENÇÃO (658,0 s).
+- Ficou de fora: lata/cartucho como prop de mão do rig (são desenhos); cena 3 (riscos/rótulo) e 20 (pip) sem mudança; a porta da frente da cena 19 aparece só como folha estreita à esquerda.

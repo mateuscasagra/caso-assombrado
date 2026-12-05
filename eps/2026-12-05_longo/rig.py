@@ -234,7 +234,16 @@ def head_back_part(spec, H):
     cab = Image.new("L", img.size, 0)
     ImageDraw.Draw(cab).ellipse((cx - r, cy - r, cx + r, cy + r), fill=255)
     m = ImageChops.multiply(m, cab)
+    if min(hcol) > 200:                                             # cabelo branco de velho: cinza-claro com fios, não uma bola lisa
+        hcol = (176, 176, 186)
     C._shade(img, m, hcol, C._darker(hcol, 0.7))
+    if s.get("hair") == "short" and s.get("barba") is not None and min(s.get("hair_col", (0, 0, 0))) > 200:
+        dd = ImageDraw.Draw(img)
+        for k in range(9):                                          # fios ralos e repartição à mostra
+            a = math.pi * (1.1 + 0.8 * k / 8)
+            dd.line((cx + math.cos(a) * r * 0.2, cy - r * 0.55 + math.sin(a) * r * 0.1, cx + math.cos(a) * r * 0.95, cy + math.sin(a) * r * 0.9),
+                    fill=(120, 120, 130), width=max(2, lw // 2))
+        dd.arc((cx - r * 0.55, cy - r * 0.2, cx + r * 0.55, cy + r * 0.62), 20, 160, fill=(110, 80, 70), width=max(2, lw // 2))      # dobra da nuca
     if s.get("hair") == "messy":                                    # tufos espetados para fora
         for k in range(11):
             a = math.pi * (1.05 + 0.9 * k / 10)

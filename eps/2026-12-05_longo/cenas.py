@@ -1030,7 +1030,17 @@ C25 = dict(
     quarto_vo=dict(fundo="quarto_vo_fundo", chao=_INT, sprites=(("quarto_vo_frente", 0.6, 0),), desfoque=7),
     apto=dict(fundo="apto_fundo", chao=_INT, sprites=(), desfoque=7),
 )
-TODOS = dict(quarto=quarto, terreiro_dia=lambda: terreiro(False), terreiro_noite=lambda: terreiro(True),
+def amb_luar():
+    """máscara de 'luz do luar' pro motor (amb): 255 = enxerga no escuro. O céu e o chão ao longe ficam mais claros que o primeiro plano,
+    então o breu da lanterna nunca vira preto total: dá pra ler a casa, o curral e a silhueta das árvores."""
+    yy = np.linspace(0, 1, H + 400, dtype=np.float32)[:, None]            # com folga: a câmera 2.5D passa um pouco do plano
+    xx = np.linspace(0, 1, WW + 1200, dtype=np.float32)[None, :]
+    m = 255 * (0.82 + 0.18 * np.exp(-((yy - 0.45) / 0.35) ** 2)) * (0.9 + 0.1 * np.sin(xx * 9) ** 2)
+    Image.fromarray(np.clip(m, 0, 255).astype(np.uint8), "L").save(os.path.join(OUT, "amb_luar.png"))
+    print("ok amb_luar")
+
+
+TODOS = dict(amb_luar=amb_luar, quarto=quarto, terreiro_dia=lambda: terreiro(False), terreiro_noite=lambda: terreiro(True),
              curral_noite=lambda: curral(True), curral_dia=lambda: curral(False), parede_janela=parede_janela,
              sala_noite=lambda: sala(True), sala_manha=lambda: sala(False), cozinha=cozinha, quarto_vo=quarto_vo,
              apto=apto, alojamento=alojamento)
