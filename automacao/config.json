@@ -26,5 +26,6 @@
     "@povclosecalls", "@Trz_ftb_yck", "@historick97", "@Lullorin", "@ModoCriminalMX"
   ],
   "youtube": {"categoria": "24", "idioma": "pt-BR", "inicio_canal": "2026-11-01"},
+  "observador": {"ligado": true, "rotina_id": "trig_016f95QrVK3Cu4GkisaRAzPW", "espera_entre_disparos_min": 60},
   "render": {"timeout_min": 330, "travado_depois_de_horas": 6}
 }

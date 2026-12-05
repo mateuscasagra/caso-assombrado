@@ -5,7 +5,10 @@ Cada vaga da agenda (um vídeo num dia/horário) vira um arquivo fila/<id>.json,
 
 Uso:
   python automacao/canal.py agenda [--dias N]        vagas dos próximos N dias (padrão 7)
-  python automacao/canal.py faltando [--dias N]      vagas de amanhã até N dias (padrão = folga_dias) ainda sem vídeo pronto
+  python automacao/canal.py faltando [--dias N]      vagas de hoje até N dias à frente (padrão = folga_dias) ainda sem vídeo pronto
+                                                    (as de hoje entram para uma rodada interrompida terminar o que parou)
+  python automacao/canal.py rodada inicio|passo|fim [texto]   sinal de vida da rodada do Claude (automacao/estado_rodada.json)
+  python automacao/canal.py rodada ativa             diz se outra rodada está viva (sai com 0 se está, 1 se não)
   python automacao/canal.py status                   situação da fila
   python automacao/canal.py novo <id>                cria o item da fila para a vaga <id>
   python automacao/canal.py preparar <id>            copia o modelo/ para eps/<id>/ (sem caches) e ajusta o formato
@@ -128,13 +131,55 @@ def preparar(id_):
 def faltando(dias=None):
     dias = CFG["folga_dias"] if dias is None else dias
     out = []
-    for v in vagas(hoje() + dt.timedelta(days=1), hoje() + dt.timedelta(days=dias)):
+    for v in vagas(hoje(), hoje() + dt.timedelta(days=dias)):
         it = ler(v["id"])
         st = it["status"] if it else None
         if st in PRONTOS or st in NA_MAO_DO_RENDER:
             continue
+        if v["data"] == hoje().isoformat() and not it and agora() >= dt.datetime.fromisoformat(v["publicar_em"]):
+            continue    # vaga de hoje que nem começou e cujo horário já passou: não vale correr atrás
         out.append(dict(v, status=st))
     return out
+
+
+ESTADO = os.path.join(AQUI, "estado_rodada.json")
+VIVA_MIN = 120   # sem sinal por mais que isso, a rodada morreu (quase sempre: limite do Claude acabou)
+
+
+def estado():
+    return json.load(open(ESTADO, encoding="utf-8")) if os.path.exists(ESTADO) else {}
+
+
+def salvar_estado(e):
+    with open(ESTADO, "w", encoding="utf-8") as f:
+        json.dump(e, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def rodada_viva(e=None):
+    e = estado() if e is None else e
+    if not e.get("ultimo_sinal") or e.get("fim"):
+        return False
+    return agora() - dt.datetime.fromisoformat(e["ultimo_sinal"]) < dt.timedelta(minutes=VIVA_MIN)
+
+
+def rodada(acao, texto=""):
+    e, t = estado(), agora().isoformat(timespec="seconds")
+    if acao == "ativa":
+        viva = rodada_viva(e)
+        print("viva" if viva else "parada", e.get("passo", ""), e.get("ultimo_sinal", ""))
+        sys.exit(0 if viva else 1)
+    if acao == "inicio":
+        e.update(inicio=t, fim=None, passo=texto or "inicio")
+    elif acao == "passo":
+        e["passo"] = texto
+    elif acao == "fim":
+        e.update(fim=t, passo=texto or "fim")
+    else:
+        sys.exit(__doc__)
+    e["ultimo_sinal"] = t
+    salvar_estado(e)
+    print(f"rodada {acao}: ok")
 
 
 def _valor(s):
@@ -160,6 +205,8 @@ def main(a):
         print(json.dumps(novo(a[1]), ensure_ascii=False, indent=2))
     elif cmd == "preparar":
         print(preparar(a[1]))
+    elif cmd == "rodada":
+        rodada(a[1], " ".join(a[2:]))
     elif cmd == "set":
         it = ler(a[1]) or sys.exit(f"{a[1]} não existe na fila")
         for kv in a[2:]:

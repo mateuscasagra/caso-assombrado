@@ -1,0 +1,40 @@
+name: observador do limite do Claude
+
+# A cada 30 min: se há vaga por fazer e a rodada do Claude parou (o limite acabou no meio),
+# religa a rotina do Claude pela API. Enquanto o limite estiver esgotado, tenta de novo a cada hora.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: observador
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  observa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: confere a rodada e religa se preciso
+        env:
+          CLAUDE_ROTINA_TOKEN: ${{ secrets.CLAUDE_ROTINA_TOKEN }}
+          PYTHONIOENCODING: utf-8
+        run: python automacao/observador.py
+      - name: guarda a hora do disparo
+        if: always()
+        run: |
+          git config user.name "caso-assombrado-bot"
+          git config user.email "caso-assombrado-bot@users.noreply.github.com"
+          git add automacao/estado_rodada.json 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "observador: religou a rotina do Claude [skip ci]"
+          for i in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((i*10)); done
+          exit 1

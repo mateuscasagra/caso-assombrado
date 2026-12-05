@@ -7,8 +7,9 @@ Você coordena os agentes. Não escreva roteiro, voz, som, cenário ou capa voc�
 ## 0. Preparar
 1. `git pull`. Leia o `CLAUDE.md`, a seção 0 do `GUIA_CANAL_CASO_ASSOMBRADO.md` e **`dados/META.md`** (posição na meta de monetização: o gargalo e as prioridades do dia valem para todos os agentes; passe isso a cada um no pedido).
    Na nuvem, confira as ferramentas: `ffmpeg -version` (faltando: `sudo apt-get install -y ffmpeg`) e `pip install -q -r requirements.txt -r automacao/requirements.txt`.
-2. `python automacao/canal.py faltando` → vagas de amanhã até `folga_dias` que ainda não estão prontas. Lista vazia? Termine.
-3. Itens parados em `erro`: leia o campo `erro`. Se for erro de render no código do episódio, corrija e volte para `pronto_render`. Se não der para corrigir, deixe como está (o vigia avisa o dono).
+2. **Uma rodada por vez:** `python automacao/canal.py rodada ativa`. Se responder `viva` (outra rodada deu sinal há menos de 2 h e não terminou), termine na hora sem mexer em nada. Se não, `python automacao/canal.py rodada inicio`, commit e push.
+3. `python automacao/canal.py faltando` → vagas de **hoje** até `folga_dias` que ainda não estão prontas. As de hoje aparecem quando uma rodada anterior parou no meio (limite do Claude): **continue de onde parou**, aproveitando o que já está no git (não refaça roteiro, curadoria, narração ou arquivos de agente já entregues; leia o `historico` da fila e os arquivos em `eps/<id>/`). Lista vazia? `canal.py rodada fim`, commit, push e termine.
+4. Itens parados em `erro`: leia o campo `erro`. Se for erro de render no código do episódio, corrija e volte para `pronto_render`. Se não der para corrigir, deixe como está (o vigia avisa o dono).
 
 ## 1. Mineração (uma vez por dia)
 Se ainda não existir `dados/briefing/<hoje>/`, chame **em paralelo** `minerador-canal`, `minerador-retencao` e `minerador-concorrencia`, pedindo que cada um grave `dados/briefing/<hoje>/canal.md`, `retencao.md` e `concorrencia.md`. Os dados brutos (`dados/RESUMO_*.md`, `dados/META.md`) chegam às 02:00 pelo workflow `mineracao`. Se o dono deixou um export novo do painel dele em `dados/meta/painel_*.json` (mais novo que a mineração), rode `python automacao/meta.py --painel <arquivo>` antes.
@@ -16,7 +17,7 @@ Se ainda não existir `dados/briefing/<hoje>/`, chame **em paralelo** `minerador
 ## 2. Para cada vaga que falta, da mais urgente para a menos urgente
 **Meta (seção 0 do guia):** vaga de **longo vem antes** de vaga de Short no mesmo dia, mas nenhum dia fica sem Short (é ele que traz os inscritos). **Shorts = inscritos:** todo Short é uma história própria, escolhida para viralizar e trazer inscritos (é dele que vêm os inscritos, e quem se inscreve passa a ver os longos). Não faça Short que só divulga longo. Ao criar uma vaga de Short, ponha o último longo já no ar (ou agendado antes do Short) como `relacionado`: `python automacao/canal.py set <id_short> relacionado=<id_do_longo>`; o dono liga o "vídeo relacionado" no Studio.
 
-Grave e dê push depois de cada etapa (`git add -A && git commit -m "fila: <id> <etapa>" && git push`). Se o limite de uso acabar no meio, o trabalho feito não se perde e o vigia das 21:00 avisa o dono.
+Grave e dê push depois de cada etapa (`python automacao/canal.py rodada passo "<id> <etapa>" && git add -A && git commit -m "fila: <id> <etapa>" && git push`). Dê também o sinal de vida (`rodada passo`, commit com `[skip ci]` e push) **antes de chamar cada agente**: o observador do limite (GitHub Actions, a cada 30 min) entende que a rodada morreu se ficar 2 h sem sinal, e religa a rotina. Se o limite de uso acabar no meio, o trabalho feito não se perde: o observador religa a rotina assim que o limite virar, e ela continua daqui.
 
 ### 2.1 Roteiro
 `python automacao/canal.py novo <id>`. Chame o `roteirista`: "escreva o roteiro de <id>". Depois: `python automacao/canal.py set <id> status=curadoria`.
@@ -41,4 +42,4 @@ Grave e dê push depois de cada etapa (`git add -A && git commit -m "fila: <id> 
 5. `python automacao/canal.py set <id> status=pronto_render video=video.mp4 render='["python cenas.py","python ep.py"]'`, commit (com `eps/<id>/voz_cache/`) e push. O push dispara o GitHub Actions, que renderiza e agenda no YouTube.
 
 ## 3. Fechar
-Rode `python automacao/canal.py status` e termine com um resumo curto: o que ficou pronto, o que ficou faltando e por quê, e a linha do gargalo de `dados/META.md`.
+Rode `python automacao/canal.py rodada fim`, commit e push (sem isso o observador acha que a rodada morreu e religa a rotina). Depois `python automacao/canal.py status` e termine com um resumo curto: o que ficou pronto, o que ficou faltando e por quê, e a linha do gargalo de `dados/META.md`.
