@@ -488,11 +488,19 @@ def terreiro(noite):
     # canavial: moitas altas na linha da cerca (camada própria, ondula no motor) e primeiro plano desfocado
     cana_pintar(nome.replace("terreiro", "cana"), noite)
     t3 = Tela(W, H, (0, 0, 0))
-    ms = []
-    capim(t3, -40, W + 40, H + 30, 330, (20, 36, 28) if noite else (60, 86, 50), 71, 0.55, 8, luar=(150, 180, 230) if noite else (200, 210, 160))
-    m = Image.fromarray((np.asarray(Image.fromarray((t3.a.sum(axis=2) > 5).astype(np.uint8) * 255))).astype(np.uint8))
+    _frente_capim(t3, noite, 71)
+    m = Image.fromarray((t3.a.sum(axis=2) > 5).astype(np.uint8) * 255)
     escurecer(t3, 0.8 if noite else 0.9, (0.9, 0.95, 1.05))
     _sprite(t3, [m], nome + "_frente", blur=7)
+
+
+def _frente_capim(t3, noite, seed):
+    """primeiro plano desfocado: tufos de capim só nos cantos e uma franja baixa (nada tapa a ação no meio do quadro)"""
+    cor = (20, 34, 28) if noite else (60, 86, 50)
+    luar = (150, 180, 230) if noite else (200, 210, 160)
+    capim(t3, -40, 330, H + 40, 200, cor, seed, 0.10, 7, luar=luar)
+    capim(t3, 2380, W + 40, H + 40, 190, cor, seed + 1, 0.10, 7, luar=luar)
+    capim(t3, -40, W + 40, H + 30, 70, cor, seed + 2, 0.18, 6, luar=luar)
 
 
 def cana_pintar(nome, noite):
@@ -500,7 +508,7 @@ def cana_pintar(nome, noite):
     c = Camada()
     t = c.t
     rng = np.random.default_rng(8)
-    tons = ((52, 100, 56), (70, 120, 60), (92, 130, 64), (40, 80, 50)) if not noite else ((24, 50, 56), (30, 64, 62), (36, 58, 80), (20, 40, 50))
+    tons = ((48, 88, 52), (62, 104, 56), (80, 112, 60), (38, 72, 46)) if not noite else ((24, 50, 56), (30, 64, 62), (36, 58, 80), (20, 40, 50))
     luar = (170, 200, 250) if noite else (210, 220, 150)
 
     def des(d):
@@ -592,7 +600,7 @@ def curral(noite):
             pintar(c.t, m3, (60, 44, 34), tex="madeira_v", seed=62, ao=0.3, contorno=2)
         c.salvar("curral_cocho", lambda tt: (escurecer(tt, 0.7, (0.88, 0.94, 1.1)), grade(tt)))
     t3 = Tela(W, H, (0, 0, 0))
-    capim(t3, -40, W + 40, H + 30, 250, (20, 34, 28) if noite else (60, 86, 50), 72, 0.45, 8, luar=(150, 180, 230) if noite else (200, 210, 160))
+    _frente_capim(t3, noite, 72)
     m = Image.fromarray((t3.a.sum(axis=2) > 5).astype(np.uint8) * 255)
     escurecer(t3, 0.8 if noite else 0.9, (0.9, 0.95, 1.05))
     _sprite(t3, [m], nome + "_frente", blur=8)
@@ -1002,18 +1010,18 @@ _INT = ((0, 1.6), (900, 1.6), (CHAO, 1.0), (1296, 0.92))
 _EXT = ((0, 2.6), (300, 2.0), (780, 2.0), (CHAO, 1.0), (1296, 0.92))
 C25 = dict(
     quarto=dict(fundo="quarto_fundo", chao=_INT, sprites=(("quarto_frente", 0.6, 0),), desfoque=7),
-    terreiro_dia=dict(fundo="terreiro_dia", chao=_EXT, sprites=(("terreiro_dia_frente", 0.55, 0),), desfoque=7),
-    terreiro_noite=dict(fundo="terreiro_noite", chao=_EXT, sprites=(("terreiro_noite_frente", 0.55, 0),), desfoque=7),
+    terreiro_dia=dict(fundo="terreiro_dia", chao=_EXT, sprites=(("terreiro_dia_frente", 0.8, 0),), desfoque=7),
+    terreiro_noite=dict(fundo="terreiro_noite", chao=_EXT, sprites=(("terreiro_noite_frente", 0.8, 0),), desfoque=7),
     curral_noite=dict(fundo="curral_noite", chao=((0, 2.2), (500, 1.5), (880, 1.5), (CHAO, 1.0), (1296, 0.92)),
-                      sprites=(("curral_noite_frente", 0.55, 0),), desfoque=7),
+                      sprites=(("curral_noite_frente", 0.8, 0),), desfoque=7),
     curral_dia=dict(fundo="curral_dia", chao=((0, 2.2), (500, 1.5), (880, 1.5), (CHAO, 1.0), (1296, 0.92)),
-                    sprites=(("curral_dia_frente", 0.55, 0),), desfoque=7),
+                    sprites=(("curral_dia_frente", 0.8, 0),), desfoque=7),
     parede_janela=dict(fundo="parede_janela", chao=((0, 1.4), (940, 1.4), (CHAO, 1.0), (1296, 0.92)), sprites=(), desfoque=6),
     sala_noite=dict(fundo="sala_noite", chao=_INT, sprites=(("sala_noite_frente", 0.6, 0),), desfoque=7),
     sala_manha=dict(fundo="sala_manha", chao=_INT, sprites=(("sala_manha_frente", 0.6, 0),), desfoque=7),
     cozinha=dict(fundo="cozinha_fundo", chao=_INT, sprites=(("cozinha_frente", 0.6, 0),), desfoque=7),
     quarto_vo=dict(fundo="quarto_vo_fundo", chao=_INT, sprites=(("quarto_vo_frente", 0.6, 0),), desfoque=7),
-    apto=dict(fundo="apto_fundo", chao=_INT, sprites=(("apto_frente", 0.6, 0),), desfoque=7),
+    apto=dict(fundo="apto_fundo", chao=_INT, sprites=(), desfoque=7),
 )
 TODOS = dict(quarto=quarto, terreiro_dia=lambda: terreiro(False), terreiro_noite=lambda: terreiro(True),
              curral_noite=lambda: curral(True), curral_dia=lambda: curral(False), parede_janela=parede_janela,
