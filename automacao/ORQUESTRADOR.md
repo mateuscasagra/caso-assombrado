@@ -36,6 +36,7 @@ Grave e dê push depois de cada etapa (`python automacao/canal.py rodada passo "
 2. `narrador` → `falas.py` (o resto depende dos tempos da voz). As vozes do ElevenLabs ficam em `eps/<id>/voz_cache/` e **vão no commit** (o render no Actions reaproveita, sem pagar de novo).
 3. Em paralelo: `sonoplasta` → `sons.py` e `animador` → `cast.py`, `cenas.py`, `visual.py`. Depois do animador (a capa usa os cenários): `capista` → `make_thumb.py`, as capas (longo: `capa_a/b/c.jpg` para o teste A/B; Short: `capa.jpg`), os títulos e `descricao.txt`.
 4. **Controle de qualidade** (você mesmo, em `eps/<id>/`):
+   - **Curadoria da animação:** chame o agente `curador-animacao` ("confira a animação de <id>"). Ele grava `eps/<id>/curadoria/animacao-rodada-N.md`. `REFAZER` → devolva as correções ao `animador`; no máximo 2 voltas, depois siga e anote em `notas_producao.md`.
    - `python ep.py --plan`: duração dentro da meta (Short ≤ 180 s, longo ≥ 480 s, mire 540–600 s; longo com menos de 480 s volta para o roteirista) e nenhuma linha "ATENÇÃO" (deixa `w:palavra` que não existe na fala, cena sem visual).
    - `python cenas.py && python ep.py --frames`: olhe os quadros em `build/frames/` e confira o checklist da seção 12 do guia e a regra 46. Problema? Devolva ao agente responsável com o quadro e o defeito. No máximo 2 voltas; depois, siga e anote em `notas_producao.md`.
    - Título, descrição e capa existem e estão na fila. Longo: as 3 capas (`capa_a/b/c.jpg`, ganchos diferentes) e os 3 títulos (`titulos_ab`), cada título casando com a sua capa.
