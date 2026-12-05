@@ -50,7 +50,12 @@ def decidir():
     if canal.rodada_viva(e):
         return False, f"rodada do Claude viva (último sinal {e.get('ultimo_sinal')}, etapa: {e.get('passo')})"
     if e.get("fim") and dt.datetime.fromisoformat(e["fim"]).date() == agora.date():
-        return False, f"a rodada de hoje terminou normalmente às {e['fim']} (o que sobrou fica para a rotina das 04:00)"
+        fim = dt.datetime.fromisoformat(e["fim"])
+        novas = [v for v in pend if (canal.ler(v["id"]) or {}).get("atualizado")
+                 and dt.datetime.fromisoformat(canal.ler(v["id"])["atualizado"]) > fim]
+        if not novas:
+            return False, f"a rodada de hoje terminou normalmente às {e['fim']} (o que sobrou fica para a rotina das 04:00)"
+        pend = novas    # trabalho novo depois do fim (ex.: o dono pediu para refazer um vídeo): religa
     ult = e.get("disparo_em")
     if ult and agora - dt.datetime.fromisoformat(ult) < dt.timedelta(minutes=ESPERA_MIN):
         return False, f"já religuei às {ult}; espero {ESPERA_MIN} min antes de tentar de novo"

@@ -1,8 +1,11 @@
 name: observador do limite do Claude
 
-# A cada 30 min: se há vaga por fazer e a rodada do Claude parou (o limite acabou no meio),
+# A cada 30 min e a cada mudança na fila: se há vaga por fazer e a rodada do Claude parou (o limite acabou no meio),
 # religa a rotina do Claude pela API. Enquanto o limite estiver esgotado, tenta de novo a cada hora.
 on:
+  push:
+    branches: [main]
+    paths: ["fila/**"]    # na hora em que a fila muda (ex.: pedido de refazer), sem esperar o agendamento do GitHub
   schedule:
     - cron: "7,37 * * * *"
   workflow_dispatch:
