@@ -458,6 +458,8 @@ Tudo é **sintetizado em código** (numpy) dentro do `ep3.py`, a partir da linha
 
 **Automático:** whoosh baixo em todo corte e boom em todo capítulo.
 
+**Passa-faixa `_bp(x, lo, hi)` (corrigido em 05/12/2026):** até essa data o `_bp` do `motor.py` devolvia **zero** (o `lp()` é média móvel de `int(1/a)` amostras e o `_bp` passava `a = exp(-2πf/SR)` ≈ 0,7–0,99, janela 1 nos dois ramos), então `palmas`, `clac`, `acende`, `sopro`, `respira`, `disco*`, `mato`, `engasga`, `digita` e `farfalha` saíam mudos, `fosforo`/`quebra` saíam como chiado de arredondamento, e o tec-tec da `macaneta` e a catraca da `manivela` sumiam. Agora é um Butterworth de ordem 2 em cada lado, fase zero, por FFT (`_bp(x, lo, hi)` com lo/hi em Hz; dá para usar direto nos efeitos do `sons.py`, sem `_fbp` próprio). Na `macaneta` e na `manivela` o corpo (rangido/dínamo) ficou no **mesmo nível de antes** e o tec-tec/catraca entram por cima, para não invalidar `GAIN_EXTRA` já afinado. Ao mexer em efeito pronto, meça antes/depois (RMS e pico com o ganho) e rode o render: a linha "efeito mais alto" tem de continuar ≤ -6,5 dB.
+
 ### Mixagem (`build_audio`)
 
 1. Narração em trilha própria (com `tense_voice` ou `mimic` conforme a voz).

@@ -4105,11 +4105,21 @@ def _env(n, a=0.005, r=0.08):
     return (np.minimum(t / max(a, 1e-4), 1) * np.exp(-t / max(r, 1e-4))).astype(np.float32)
 
 
-def _bp(x, lo, hi):
-    """passa-faixa simples (dois passa-baixas)"""
-    a_hi = math.exp(-2 * math.pi * hi / SR)
-    a_lo = math.exp(-2 * math.pi * lo / SR)
-    return (lp(x, a_hi) - lp(x, a_lo)).astype(np.float32)
+def _bp(x, lo, hi, ordem=2):
+    """passa-faixa de verdade entre lo e hi (Hz): Butterworth de ordem 2 em cada lado, fase zero, via FFT.
+    (A versão antiga fazia lp(x, a_hi) - lp(x, a_lo) com a = exp(-2*pi*f/SR) ~ 0,7..0,99; o lp() é uma
+    média móvel de int(1/a) amostras, então os dois ramos davam janela 1 = o próprio sinal e a diferença
+    era ZERO: palmas, clac, disco, digita, farfalha, engasga... saíam mudos.)"""
+    x = np.asarray(x, np.float32)
+    n = len(x)
+    if n == 0:
+        return x.copy()
+    nf = 1 << int(math.ceil(math.log2(n + int(0.05 * SR))))     # folga contra a volta circular da FFT
+    f = np.fft.rfftfreq(nf, 1 / SR)
+    fs = np.maximum(f, 1e-3)
+    h = 1 / np.sqrt(1 + (fs / max(hi, 1.0)) ** (2 * ordem)) / np.sqrt(1 + (max(lo, 1e-3) / fs) ** (2 * ordem))
+    h[0] = 0.0
+    return np.fft.irfft(np.fft.rfft(x, nf) * h, nf)[:n].astype(np.float32)
 
 
 def s_palmas(dur=2.4):
@@ -4148,10 +4158,12 @@ def s_manivela(dur=1.6):
         m = int(0.012 * SR)
         i = int(s * SR)
         e = min(n, i + m)
-        out[i:e] += (_bp(noise(m, int(s * 997)), 1500, 5000) * _env(m, 0.0005, 0.004))[: e - i]
-    din = np.sin(2 * np.pi * (180 + 40 * np.sin(2 * np.pi * 1.3 * t)) * t) * 0.25
+        out[i:e] += (_norm(_bp(noise(m, int(s * 997)), 1500, 5000) * _env(m, 0.0005, 0.004)))[: e - i]
+    din = np.sin(2 * np.pi * (180 + 40 * np.sin(2 * np.pi * 1.3 * t)) * t)
     env = np.minimum(t / 0.1, 1) * np.minimum((dur - t) / 0.2, 1)
-    return _norm((out + din) * env)
+    # o dínamo fica no mesmo nível de antes (pico 1) e a catraca entra por cima, um pouco abaixo dele:
+    # assim os GAIN_EXTRA de manivela já afinados continuam valendo
+    return ((din + out * 0.7) * env).astype(np.float32)
 
 
 def s_clac():
@@ -4195,13 +4207,16 @@ def s_macaneta(dur=1.4):
     n = int(d * SR)
     t = np.arange(n) / SR
     f = 900 + 300 * np.sin(2 * np.pi * 0.7 * t)
-    x = (np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.3 + 0.7 * (noise(n, 13) > 0.6)) * 0.3).astype(np.float32)
+    fade = np.minimum(t / 0.05, 1) * np.minimum((d - t) / 0.1, 1)
+    x = _norm((np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.3 + 0.7 * (noise(n, 13) > 0.6)) * fade).astype(np.float32))
     for s in (d * 0.45, d * 0.52, d * 0.58):
         m = int(0.03 * SR)
         i = int(s * SR)
         e = min(n, i + m)
-        x[i:e] += (_bp(noise(m, int(s * 100)), 800, 4000) * _env(m, 0.0005, 0.006))[: e - i]
-    return _norm(x * np.minimum(t / 0.05, 1) * np.minimum((d - t) / 0.1, 1))
+        # o rangido fica no mesmo nível de antes (pico 1); o tec-tec entra por cima (pico ~0,8), sem baixar o rangido,
+        # assim os GAIN_EXTRA de macaneta já afinados continuam valendo
+        x[i:e] += (_norm(_bp(noise(m, int(s * 100)), 800, 4000) * _env(m, 0.0005, 0.006)) * 0.8)[: e - i]
+    return x.astype(np.float32)
 
 
 def s_respira(dur=6.0):
