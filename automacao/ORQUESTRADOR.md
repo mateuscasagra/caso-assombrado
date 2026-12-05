@@ -9,7 +9,7 @@ Você coordena os agentes. Não escreva roteiro, voz, som, cenário ou capa voc�
    Na nuvem, confira as ferramentas: `ffmpeg -version` (faltando: `sudo apt-get install -y ffmpeg`) e `pip install -q -r requirements.txt -r automacao/requirements.txt`.
 2. **Uma rodada por vez:** `python automacao/canal.py rodada ativa`. Se responder `viva` (outra rodada deu sinal há menos de 2 h e não terminou), termine na hora sem mexer em nada. Se não, `python automacao/canal.py rodada inicio`, commit e push.
 3. `python automacao/canal.py faltando` → vagas de **hoje** até `folga_dias` que ainda não estão prontas. As de hoje aparecem quando uma rodada anterior parou no meio (limite do Claude): **continue de onde parou**, aproveitando o que já está no git (não refaça roteiro, curadoria, narração ou arquivos de agente já entregues; leia o `historico` da fila e os arquivos em `eps/<id>/`). Lista vazia? `canal.py rodada fim`, commit, push e termine.
-4. Se existir `eps/<id>/REFAZER.md`, o dono reprovou o vídeo: leia, refaça só o que ele pede (mantendo o roteiro) e passe pelo `curador-animacao`.
+4. Se existir `eps/<id>/REFAZER.md`, o dono reprovou o vídeo: leia, refaça só o que ele pede (mantendo o roteiro) e passe pelo painel de 3 curadores da animação (2.3, passo 4).
 5. Itens parados em `erro`: leia o campo `erro`. Se for erro de render no código do episódio, corrija e volte para `pronto_render`. Se não der para corrigir, deixe como está (o vigia avisa o dono).
 
 ## 1. Mineração (uma vez por dia)
@@ -37,9 +37,15 @@ Grave e dê push depois de cada etapa (`python automacao/canal.py rodada passo "
 2. `narrador` → `falas.py` (o resto depende dos tempos da voz). As vozes do ElevenLabs ficam em `eps/<id>/voz_cache/` e **vão no commit** (o render no Actions reaproveita, sem pagar de novo).
 3. Em paralelo: `sonoplasta` → `sons.py` e `animador` → `cast.py`, `cenas.py`, `visual.py`. Depois do animador (a capa usa os cenários): `capista` → `make_thumb.py`, as capas (longo: `capa_a/b/c.jpg` para o teste A/B; Short: `capa.jpg`), os títulos e `descricao.txt`.
 4. **Controle de qualidade** (você mesmo, em `eps/<id>/`):
-   - **Curadoria da animação:** chame o agente `curador-animacao` ("confira a animação de <id>"). Ele grava `eps/<id>/curadoria/animacao-rodada-N.md`. `REFAZER` → devolva as correções ao `animador`; no máximo 2 voltas, depois siga e anote em `notas_producao.md`.
+   - **Curadoria da animação (3 curadores, como a do roteiro; decisão do dono, 05/12/2026), rodada N = 1, 2, 3:**
+     1. Dentro de `eps/<id>/`: `python cenas.py` e `python ../../automacao/folhas_animacao.py` (gera `build/curadoria_anim/`, uma folha por cena).
+     2. Chame **3 vezes em paralelo** o agente `curador-animacao` ("confira a animação de <id>, rodada N"). Cada um devolve um JSON. Não passe a um a resposta do outro.
+     3. Junte as 3 respostas numa lista em `eps/<id>/curadoria/animacao-rodada-N.json` e rode `python automacao/curadoria_animacao.py <id> N`:
+        - **APROVADO** (mediana ≥ 7, sem onomatopeia na fala) → siga.
+        - **REFAZER** → mande ao `animador` **todos** os ajustes graves e médios dos 3 curadores (e ao `narrador`/`sonoplasta` os que forem deles, como som escrito na fala), peça que ele confira cada um nas folhas novas antes de devolver, e volte ao passo 1 com N+1.
+        - **REPROVADO** (3ª rodada abaixo de 7) → o script já pôs `status=erro`: o vídeo **não vai para o YouTube**. Commit, push e siga para a próxima vaga.
+     O render (`render_fila.py`) recusa qualquer item sem `curadoria_animacao.decisao = APROVADO`.
    - `python ep.py --plan`: duração dentro da meta (Short ≤ 180 s, longo ≥ 480 s, mire 540–600 s; longo com menos de 480 s volta para o roteirista) e nenhuma linha "ATENÇÃO" (deixa `w:palavra` que não existe na fala, cena sem visual).
-   - `python cenas.py && python ep.py --frames`: olhe os quadros em `build/frames/` e confira o checklist da seção 12 do guia e a regra 46. Problema? Devolva ao agente responsável com o quadro e o defeito. No máximo 2 voltas; depois, siga e anote em `notas_producao.md`.
    - Título, descrição e capa existem e estão na fila. Longo: as 3 capas (`capa_a/b/c.jpg`, ganchos diferentes) e os 3 títulos (`titulos_ab`), cada título casando com a sua capa.
 5. `python automacao/canal.py set <id> status=pronto_render video=video.mp4 render='["python cenas.py","python ep.py"]'`, commit (com `eps/<id>/voz_cache/`) e push. O push dispara o GitHub Actions, que renderiza e agenda no YouTube.
 

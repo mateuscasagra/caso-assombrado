@@ -8,7 +8,7 @@
     1920,
     1080
   ],
-  "status": "agendado",
+  "status": "producao",
   "pasta": "eps/2026-12-05_longo",
   "tentativas_roteiro": 1,
   "historico": [
@@ -67,9 +67,13 @@
     [
       "2026-12-05T17:30:41-03:00",
       "agendado"
+    ],
+    [
+      "2026-12-05T18:24:04-03:00",
+      "producao"
     ]
   ],
-  "atualizado": "2026-12-05T17:30:41-03:00",
+  "atualizado": "2026-12-05T18:24:04-03:00",
   "curadoria": {
     "rodada": 2,
     "notas": [
@@ -262,8 +266,11 @@
     "python ep.py"
   ],
   "render_minutos": 76.2,
-  "video_id": "eA1j688PHik",
   "atrasado": false,
   "etiqueta_ia": true,
-  "erro": ""
+  "erro": "reprovado pelo dono (2ª vez): refazer animação e onomatopeia na fala; ver eps/2026-12-05_longo/REFAZER.md",
+  "videos_reprovados": [
+    "EG9NW4ajvIQ",
+    "eA1j688PHik"
+  ]
 }

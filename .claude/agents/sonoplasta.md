@@ -17,3 +17,6 @@ Tarefa: escrever `eps/<id>/sons.py` com `SONS = {cena: dict(sfx=[...], music_off
 
 Regras de mixagem (teto rígido): efeitos **≥ 6,5 dB abaixo da voz** e abaixados enquanto alguém fala; música ~20 dB abaixo da voz. Depois do render, o `ep.py` imprime "efeito mais alto X dB vs fala média". X precisa ser ≤ -6,5; se não for, baixe o ganho em `GAIN_EXTRA` (efeito seu) ou passe um ganho menor para o efeito pronto em `GAIN_EXTRA` (mesmo nome).
 Não mexa em `falas.py` nem em `visual.py`.
+
+**Som é seu, não da voz (feedback do dono, 05/12/2026):** arranhão, unha no assoalho, batida, passos, chiado são efeitos em `sons.py`, sincronizados com a palavra da narração que descreve o som. Se achar onomatopeia em `falas.py` ("Tec. Tec. Tec."), avise que o narrador tem de tirar e ponha o efeito no lugar.
+

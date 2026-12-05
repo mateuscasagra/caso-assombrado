@@ -41,6 +41,15 @@ def pendentes():
         if it["status"] == "renderizando" and canal.agora() - dt.datetime.fromisoformat(it["atualizado"]) > limite:
             it["status"] = "pronto_render"
         if it["status"] in ("pronto_render", "renderizado"):  # renderizado sem upload: o .mp4 não sobrevive ao job, renderiza de novo
+            if (it.get("curadoria_animacao") or {}).get("decisao") != "APROVADO":
+                # trava do dono (05/12/2026): sem os 3 curadores de animação aprovando (mediana >= 7), não vai para o YouTube
+                it["status"] = "erro"
+                it["erro"] = "sem curadoria da animação aprovada (3 curadores, mediana >= 7): não renderizo nem envio"
+                it.setdefault("historico", []).append([canal.agora().isoformat(timespec="seconds"), "erro"])
+                canal.salvar(it)
+                git_salvar(f"fila: {it['id']} barrado sem curadoria da animação")
+                print(f"[{it['id']}] barrado: {it['erro']}")
+                continue
             out.append(it)
     return sorted(out, key=lambda it: it["publicar_em"])
 

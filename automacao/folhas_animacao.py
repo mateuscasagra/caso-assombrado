@@ -6,8 +6,8 @@ Uso (dentro de eps/<id>/, depois de `python cenas.py`):
     (--voz-falsa: sem rede para a voz, usa tempos estimados, como o qc_voz_falsa.py)
 Grava build/curadoria_anim/cena_NN.jpg e build/curadoria_anim/indice.md.
 
-Cada folha mostra a cena em 4 momentos (15%, 40%, 65%, 90%) e um PAR de quadros com 0,5 s de diferença no meio da
-cena (para ver o que está se mexendo: estrada passando no vidro = carro andando), com o texto falado na cena embaixo.
+Cada folha mostra a cena em ordem, um quadro a cada ~2,5 s (4 a 16), e pares de quadros com 0,5 s de diferença
+(para ver o que está se mexendo: estrada passando no vidro = carro andando), com o texto falado na cena embaixo.
 O agente `curador-animacao` lê as folhas e procura erros de coerência entre a imagem e a história.
 """
 import os
@@ -20,7 +20,6 @@ import motor  # noqa: E402
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
 SAIDA = os.path.join(motor.BUILD, "curadoria_anim")
-MOMENTOS = (0.15, 0.40, 0.65, 0.90)
 
 
 def fonte(t):
@@ -38,40 +37,47 @@ def miniatura(img, larg):
 
 def folha(sh):
     g = motor.caption_groups(sh["words"])
-    n, fps = sh["nframes"], motor.FPS if hasattr(motor, "FPS") else 30
-    quadros = [(f"{sh['start'] + sh['dur'] * m:.1f}s", min(n - 1, int(n * m))) for m in MOMENTOS]
-    meio = min(n - 1, int(n * 0.5))
-    par = [(f"{sh['start'] + meio / fps:.1f}s", meio), (f"+0,5 s", min(n - 1, meio + fps // 2))]
+    n, fps = sh["nframes"], motor.FPS
+    k = max(4, min(16, round(sh["dur"] / 2.5)))            # um quadro a cada ~2,5 s (pega o que surge do nada)
+    momentos = [(m + 0.5) / k for m in range(k)]
+    quadros = [(f"{sh['start'] + sh['dur'] * m:.1f}s", min(n - 1, int(n * m))) for m in momentos]
+    pares = []
+    for m in (0.33, 0.66) if sh["dur"] > 8 else (0.5,):     # pares com 0,5 s de diferença: o que mudou está se mexendo
+        i0 = min(n - 1, int(n * m))
+        pares += [(f"{sh['start'] + i0 / fps:.1f}s (par)", i0), (f"+0,5 s", min(n - 1, i0 + fps // 2))]
     vertical = motor.OH > motor.OW
     larg = 300 if vertical else 460
-    imgs = [(t, miniatura(motor.render_frame(sh, i, g), larg)) for t, i in quadros + par]
+    cols = 4
+    imgs = [(t, miniatura(motor.render_frame(sh, i, g), larg)) for t, i in quadros + pares]
     h = imgs[0][1].height
     pad, rot = 12, 30
     fl, ft = fonte(22), fonte(26)
     texto = " ".join(str(sg[1]) for sg in sh.get("segs", []) if sg[0] != "PAUSE").replace("/", " ").replace("**", "")
-    linhas = textwrap.wrap(texto, 150 if not vertical else 120)[:8]
-    W = pad + 4 * (larg + pad)
-    H = 50 + 2 * (h + rot + pad) + 30 + 30 * len(linhas) + pad
+    linhas = textwrap.wrap(texto, 150 if not vertical else 120)[:10]
+    lin_q = -(-len(quadros) // cols)
+    lin_p = -(-len(pares) // cols)
+    W = pad + cols * (larg + pad)
+    H = 50 + (lin_q + lin_p) * (h + rot + pad) + 40 + 30 + 30 * len(linhas) + pad
     out = Image.new("RGB", (W, H), (24, 24, 28))
     d = ImageDraw.Draw(out)
-    d.text((pad, 10), f"Cena {sh.get('cena')} (#{sh['i']}): {sh['start']:.1f}s a {sh['start'] + sh['dur']:.1f}s", fill=(255, 220, 120), font=ft)
+    d.text((pad, 10), f"Cena {sh.get('cena')} (#{sh['i']}): {sh['start']:.1f}s a {sh['start'] + sh['dur']:.1f}s"
+                      f"  ({len(quadros)} momentos em ordem + pares de movimento)", fill=(255, 220, 120), font=ft)
     y = 50
-    for k, (t, im) in enumerate(imgs[:4]):
-        x = pad + k * (larg + pad)
-        d.text((x, y), t, fill=(200, 200, 200), font=fl)
-        out.paste(im, (x, y + rot))
-    y += h + rot + pad
-    for k, (t, im) in enumerate(imgs[4:]):
-        x = pad + k * (larg + pad)
-        d.text((x, y), t, fill=(200, 200, 200), font=fl)
-        out.paste(im, (x, y + rot))
-    xt = pad + 2 * (larg + pad)
-    for k, ln in enumerate(("<- PAR PARA VER MOVIMENTO", "os dois quadros têm 0,5 s de", "diferença: o que mudou entre", "eles está se mexendo (fundo", "passando no vidro = veículo", "andando)")):
-        d.text((xt, y + rot + 30 * k), ln, fill=(140, 200, 255), font=fl)
-    y += h + rot + pad
+
+    def grade(lista, y, cor):
+        for k_, (t, im) in enumerate(lista):
+            x = pad + (k_ % cols) * (larg + pad)
+            yy = y + (k_ // cols) * (h + rot + pad)
+            d.text((x, yy), t, fill=cor, font=fl)
+            out.paste(im, (x, yy + rot))
+        return y + (-(-len(lista) // cols)) * (h + rot + pad)
+    y = grade(imgs[:len(quadros)], y, (200, 200, 200))
+    d.text((pad, y), "PARES PARA VER MOVIMENTO (0,5 s de diferença entre os dois de cada par: o que mudou está se mexendo; "
+                     "fundo passando no vidro = veículo andando)", fill=(140, 200, 255), font=fl)
+    y = grade(imgs[len(quadros):], y + 40, (140, 200, 255))
     d.text((pad, y), "Falado nesta cena:", fill=(140, 200, 255), font=fl)
-    for k, ln in enumerate(linhas):
-        d.text((pad, y + 30 + 30 * k), ln, fill=(235, 235, 235), font=fl)
+    for k_, ln in enumerate(linhas):
+        d.text((pad, y + 30 + 30 * k_), ln, fill=(235, 235, 235), font=fl)
     return out
 
 

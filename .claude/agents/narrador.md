@@ -15,3 +15,6 @@ Tarefa: escrever `eps/<id>/falas.py` com:
 
 Confira: `cd eps/<id> && python ep.py --plan` (gera as vozes e mostra a duração; as do ElevenLabs ficam em `voz_cache/` e vão para o git, então não apague essa pasta). Short: 60–150 s (teto 180 s). Longo: no mínimo 480 s. Fora disso, corte ou alongue o texto com o mínimo de mudança e anote em `eps/<id>/notas_producao.md`.
 Não mexa em `visual.py` nem em `sons.py`.
+
+**Nunca escreva som para a voz ler (feedback do dono, 05/12/2026):** nada de onomatopeia na fala ("Tec. Tec. Tec.", "toc toc", "nhec", "crec"). A voz lê como palavra (o ElevenLabs leu "tecnologia, tecnologia, tecnologia"). Narre o som em palavras ("eu ouvi as unhas no assoalho") e deixe o som em si para o `sonoplasta` (anote a deixa em `notas_producao.md`). A `curadoria_animacao.py` reprova o episódio se achar onomatopeia em `falas.py`.
+
