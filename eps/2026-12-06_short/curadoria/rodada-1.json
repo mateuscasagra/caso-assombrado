@@ -1,0 +1,38 @@
+[
+ {
+  "nota": 7.4,
+  "retencao_estimada_pct": 82,
+  "retencao_estimada_segundos": 48,
+  "ponto_de_queda": {
+   "onde": "Cena 5, ~38-44 s",
+   "por_que": "A criatura aparece inteira e fala, o mistério vira só susto."
+  },
+  "ajuste": "Na Cena 5 só sombra dos pés e voz fatiada; corte direto para a Cena 6 com o áudio de 0:09.",
+  "gancho_inicial": "forte",
+  "comentario": "Gancho forte; escalada limpa."
+ },
+ {
+  "nota": 7.4,
+  "retencao_estimada_pct": 82,
+  "retencao_estimada_segundos": 48,
+  "ponto_de_queda": {
+   "onde": "Cena 5, ~38-45 s",
+   "por_que": "Monstro explícito resolve a tensão antes do fim."
+  },
+  "ajuste": "Cena 5 sem mostrar a mulher; rosto só no último segundo da Cena 6.",
+  "gancho_inicial": "forte",
+  "comentario": "Gancho forte; escalada limpa."
+ },
+ {
+  "nota": 7.4,
+  "retencao_estimada_pct": 82,
+  "retencao_estimada_segundos": 48,
+  "ponto_de_queda": {
+   "onde": "Cena 5, ~40-45 s",
+   "por_que": "Revelação cedo demais."
+  },
+  "ajuste": "Guarde a imagem completa para a Cena 6, quando chega o áudio de 0:09.",
+  "gancho_inicial": "forte",
+  "comentario": "Gancho forte; escalada limpa."
+ }
+]

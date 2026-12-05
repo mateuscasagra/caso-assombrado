@@ -8,15 +8,89 @@
     1080,
     1920
   ],
-  "status": "curadoria",
+  "status": "producao",
   "pasta": "eps/2026-12-06_short",
   "tentativas_roteiro": 0,
   "historico": [
     [
       "2026-12-05T10:56:40-03:00",
       "curadoria"
+    ],
+    [
+      "2026-12-05T10:57:14-03:00",
+      "aprovado"
+    ],
+    [
+      "2026-12-05T10:57:14-03:00",
+      "producao"
     ]
   ],
-  "atualizado": "2026-12-05T10:56:40-03:00",
-  "relacionado": "lJuGWvp5NJs"
+  "atualizado": "2026-12-05T10:57:14-03:00",
+  "relacionado": "lJuGWvp5NJs",
+  "curadoria": {
+    "rodada": 1,
+    "notas": [
+      7.4,
+      7.4,
+      7.4
+    ],
+    "nota_media": 7.4,
+    "notas_baixas": 0,
+    "decisao": "APROVADO",
+    "retencao_media_pct": 82.0,
+    "retencao_media_segundos": 48,
+    "quedas": [
+      {
+        "onde": "Cena 5, ~38-44 s",
+        "por_que": "A criatura aparece inteira e fala, o mistério vira só susto."
+      },
+      {
+        "onde": "Cena 5, ~38-45 s",
+        "por_que": "Monstro explícito resolve a tensão antes do fim."
+      },
+      {
+        "onde": "Cena 5, ~40-45 s",
+        "por_que": "Revelação cedo demais."
+      }
+    ],
+    "ajustes": [
+      "Na Cena 5 só sombra dos pés e voz fatiada; corte direto para a Cena 6 com o áudio de 0:09.",
+      "Cena 5 sem mostrar a mulher; rosto só no último segundo da Cena 6.",
+      "Guarde a imagem completa para a Cena 6, quando chega o áudio de 0:09."
+    ]
+  },
+  "curadoria_rodadas": [
+    {
+      "rodada": 1,
+      "notas": [
+        7.4,
+        7.4,
+        7.4
+      ],
+      "nota_media": 7.4,
+      "notas_baixas": 0,
+      "decisao": "APROVADO",
+      "retencao_media_pct": 82.0,
+      "retencao_media_segundos": 48,
+      "quedas": [
+        {
+          "onde": "Cena 5, ~38-44 s",
+          "por_que": "A criatura aparece inteira e fala, o mistério vira só susto."
+        },
+        {
+          "onde": "Cena 5, ~38-45 s",
+          "por_que": "Monstro explícito resolve a tensão antes do fim."
+        },
+        {
+          "onde": "Cena 5, ~40-45 s",
+          "por_que": "Revelação cedo demais."
+        }
+      ],
+      "ajustes": [
+        "Na Cena 5 só sombra dos pés e voz fatiada; corte direto para a Cena 6 com o áudio de 0:09.",
+        "Cena 5 sem mostrar a mulher; rosto só no último segundo da Cena 6.",
+        "Guarde a imagem completa para a Cena 6, quando chega o áudio de 0:09."
+      ]
+    }
+  ]
 }
