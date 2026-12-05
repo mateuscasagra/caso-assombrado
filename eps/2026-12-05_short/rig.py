@@ -68,6 +68,8 @@ POSES = {
     "pilota_cel": dict(lean=0, tilt=8, la=(-48, 8), ra=(40, 115), ll=(-30, 34), rl=(30, -34)),
     "pedal":      dict(lean=-2, tilt=2, la=(-48, 8), ra=(48, -8), ll=(-30, 34), rl=(10, 60)),
     "senta_boca": dict(lean=-6, tilt=-4, la=(-40, 95), ra=(160, 140), ll=(-12, 0), rl=(12, 0)),
+    "encolhe_cel": dict(lean=-8, tilt=-8, la=(-30, 120), ra=(150, 150), ll=(-12, 0), rl=(12, 0)),   # encolhida, celular colado na orelha
+    "bate_vidro": dict(lean=12, tilt=8, la=(-40, 60), ra=(95, -10), ll=(-14, 6), rl=(14, -4)),       # mão aberta batendo no vidro
 }
 
 
@@ -204,6 +206,26 @@ def head_part(spec, H, mood, eyes, look, mouth_open):
         d = ImageDraw.Draw(img)
         for dx in (-1, 1):
             d.ellipse((cx + dx * r * 1.0 - r * 0.09, cy + r * 0.25, cx + dx * r * 1.0 + r * 0.09, cy + r * 0.43), outline=(240, 190, 60), width=lw)
+    if s.get("manchas"):                          # manchas na pele (o motorista): borrões escuros esverdeados, sem cobrir os olhos
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        dl = ImageDraw.Draw(lay)
+        for dx, dy, rr in ((-0.62, 0.28, 0.16), (0.55, -0.52, 0.13), (0.7, 0.42, 0.1), (-0.3, -0.62, 0.09), (0.12, 0.78, 0.12), (-0.78, -0.15, 0.08)):
+            dl.ellipse((cx + fr * (dx - rr), fcy + fr * (dy - rr * 0.8), cx + fr * (dx + rr), fcy + fr * (dy + rr * 0.8)), fill=s["manchas"] + (110,))
+        lay = lay.filter(ImageFilter.GaussianBlur(max(1, fr * 0.03)))
+        m = Image.new("L", img.size, 0)
+        ImageDraw.Draw(m).ellipse((cx - r + lw, cy - r + lw, cx + r - lw, cy + r - lw), fill=255)
+        lay.putalpha(ImageChops.multiply(lay.getchannel("A"), m))
+        img.alpha_composite(lay)
+    if s.get("glitter"):                          # glitter de festa nas maçãs do rosto
+        import random
+        rnd = random.Random(11)
+        d = ImageDraw.Draw(img)
+        for _ in range(26):
+            sg = rnd.choice((-1, 1))
+            x = cx + sg * fr * rnd.uniform(0.45, 0.8)
+            y = fcy + fr * rnd.uniform(0.12, 0.42)
+            e = max(1.0, fr * rnd.uniform(0.012, 0.03))
+            d.ellipse((x - e, y - e, x + e, y + e), fill=rnd.choice(((255, 236, 160), (255, 180, 230), (200, 230, 255), (255, 255, 255))))
     if s.get("hat"):
         C.hat(img, cx, cy, r, lw, s["hat"])
     return img, cx, cy
@@ -242,6 +264,13 @@ def head_back_part(spec, H):
             tx, ty = cx + math.cos(a + 0.12) * r * 1.22, cy + math.sin(a + 0.12) * r * 1.22
             d.polygon([(x - r * 0.12, y), (tx, ty), (x + r * 0.12, y + r * 0.04)], fill=hcol, outline=LINE)
     ImageDraw.Draw(img).ellipse((cx - r, cy - r, cx + r, cy + r), outline=LINE, width=lw)
+    if s.get("hat") == "bone_app":                                  # boné escuro visto de trás: copa + abertura da regulagem
+        d = ImageDraw.Draw(img)
+        d.chord((cx - r * 1.04, cy - r * 1.26, cx + r * 1.04, cy - r * 0.0), 180, 360, fill=(52, 56, 66), outline=LINE, width=lw)
+        d.chord((cx - r * 0.85, cy - r * 1.16, cx + r * 0.1, cy - r * 0.4), 200, 260, fill=(80, 84, 96))
+        d.line((cx, cy - r * 1.26, cx, cy - r * 0.45), fill=(30, 30, 36), width=max(1, lw // 2))
+        d.chord((cx - r * 0.26, cy - r * 0.42, cx + r * 0.26, cy + r * 0.02), 180, 360, fill=s.get("hair_col", (40, 26, 18)), outline=LINE, width=max(1, lw // 2))
+        d.line((cx - r * 0.28, cy - r * 0.2, cx + r * 0.28, cy - r * 0.2), fill=(70, 72, 80), width=max(2, lw // 2))   # tira de regulagem
     if s.get("hat") == "moto":                                      # capacete de moto visto de trás
         d = ImageDraw.Draw(img)
         d.ellipse((cx - r * 1.24, cy - r * 1.36, cx + r * 1.24, cy + r * 1.1), fill=(200, 28, 38), outline=LINE, width=lw)

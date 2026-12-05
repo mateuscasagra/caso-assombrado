@@ -1,19 +1,18 @@
 # -*- coding: utf-8 -*-
-"""Elenco do ep. 5 — O Outro: Léo (16 anos), O Outro (igual a ele, de moletom cinza), a mãe e a Dona Lurdes (702)."""
+"""Elenco do Short "Seu motorista chegou" (2026-12-05): Larissa (19), o motorista do carro preto, o Seu Valdir (Mobi branco)
+e duas pessoas na porta da festa. Acessórios novos (no chars.py/rig.py desta pasta): hat="bone_app" (boné com o logo
+"LEVA J" descascado, de frente e de costas), manchas=<cor> (manchas na pele), glitter=True (glitter nas maçãs do rosto)."""
 from chars import P
 
-# Léo: uniforme da escola (camiseta branca com gola e brasão azuis)
-LEO = P(skin=(242, 210, 182), hair="short", hair_col=(30, 22, 18), top_col=(236, 236, 232), bottom_col=(46, 54, 78),
-        shoe=(236, 236, 240), uniform=True, collar=(40, 80, 160), emblem=(40, 80, 160), mochila=(40, 44, 60))
-# O Outro: o mesmo rosto e o mesmo cabelo, mas com o SEU moletom cinza
-OUTRO = P(skin=(242, 210, 182), hair="short", hair_col=(30, 22, 18), top_col=(150, 152, 158), bottom_col=(46, 54, 78),
-          shoe=(236, 236, 240), hoodie=True)
-# Mãe: cabelo comprido castanho, blusa vinho
-MAE = P(skin=(238, 202, 172), hair="long", hair_col=(64, 40, 28), top_col=(150, 44, 62), bottom_col=(60, 52, 70),
-        shoe=(70, 50, 44), earrings=True)
-# Dona Lurdes, a vizinha do 702: senhora de coque grisalho e óculos
-LURDES = P(skin=(222, 192, 164), hair="bun", hair_col=(206, 206, 210), top_col=(150, 120, 170), bottom_col=(90, 76, 100),
-           shoe=(60, 50, 50), glasses=True)
-# O homem do 702 (o "filho" da Dona Lurdes): moço jovem, roupa antiga — não envelheceu nada em trinta anos
-HOMEM = P(skin=(234, 204, 176), hair="short", hair_col=(70, 48, 30), top_col=(150, 120, 90), bottom_col=(70, 70, 80),
-          shoe=(50, 40, 36))
+# Larissa: pele morena clara, cabelo liso comprido, top de festa rosa-magenta, saia jeans escura, tênis branco, glitter, brincos
+LARISSA = P(skin=(204, 156, 120), hair="long", hair_col=(26, 18, 14), top_col=(196, 50, 128), bottom_col=(44, 48, 74),
+            shoe=(236, 236, 240), earrings=True, glitter=True)
+# o motorista: boné escuro com o logo descascado, jaqueta preta, pele cinza-esverdeada com manchas, olheiras fundas
+MOTORISTA = P(skin=(158, 168, 146), hair="short", hair_col=(20, 18, 16), top_col=(34, 36, 42), bottom_col=(30, 30, 34),
+              shoe=(20, 20, 22), hat="bone_app", olheiras=True, manchas=(84, 104, 80))
+# Seu Valdir: idoso simpático, cabelo e bigode grisalhos, camisa polo azul, calça bege (reaproveita o bigode do avô do vid-7)
+VALDIR = P(skin=(206, 160, 124), hair="short", hair_col=(196, 196, 200), top_col=(58, 104, 156), bottom_col=(150, 128, 96),
+           shoe=(86, 58, 40), bigode=(222, 222, 226), collar=True)
+# gente na porta da festa (vistos de costas)
+FESTA1 = P(skin=(120, 82, 60), hair="curly", hair_col=(20, 16, 14), top_col=(230, 210, 60), bottom_col=(40, 40, 50), shoe=(240, 240, 240))
+FESTA2 = P(skin=(236, 200, 170), hair="pony", hair_col=(120, 70, 40), top_col=(40, 150, 140), bottom_col=(30, 30, 40), shoe=(30, 30, 34))

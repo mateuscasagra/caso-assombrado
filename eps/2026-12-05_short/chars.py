@@ -221,6 +221,21 @@ def hair_front(img, cx, cy, r, lw, style, col):
         pass
 
 
+
+@lru_cache(maxsize=None)
+def _fonte_logo(tam):
+    """Poppins Black para logos pequenos (boné); procura a pasta brand/fonts subindo a partir daqui"""
+    import os
+    from PIL import ImageFont
+    p = os.path.dirname(os.path.abspath(__file__))
+    for _ in range(4):
+        f = os.path.join(p, "brand", "fonts", "Poppins-Black.ttf")
+        if os.path.exists(f):
+            return ImageFont.truetype(f, tam)
+        p = os.path.dirname(p)
+    return ImageFont.load_default()
+
+
 def hat(img, cx, cy, r, lw, kind):
     d = ImageDraw.Draw(img)
     if kind == "helmet":   # capacete militar
@@ -268,6 +283,16 @@ def hat(img, cx, cy, r, lw, kind):
         d.arc((cx - r * 1.08, cy - r * 1.22, cx + r * 1.08, cy + r * 0.9), 205, 335, fill=(250, 250, 250), width=max(3, lw))   # faixa branca
         d.chord((cx - r * 0.98, cy - r * 1.08, cx + r * 0.98, cy - r * 0.34), 180, 360, fill=(40, 44, 58), outline=LINE, width=max(1, lw // 2))
         d.line((cx - r * 0.8, cy - r * 0.86, cx - r * 0.2, cy - r * 0.98), fill=(120, 130, 160), width=max(2, lw // 2))
+    elif kind == "bone_app":   # boné escuro de motorista de app, com o logo "LEVA J" laranja descascado (sem a última letra)
+        copa = (cx - r * 1.03, cy - r * 1.26, cx + r * 1.03, cy - r * 0.02)
+        d.chord(copa, 180, 360, fill=(34, 36, 42), outline=LINE, width=lw)
+        d.chord((cx - r * 0.85, cy - r * 1.16, cx + r * 0.2, cy - r * 0.4), 200, 260, fill=(58, 60, 68))          # brilho do tecido
+        d.line((cx, cy - r * 1.26, cx, cy - r * 0.64), fill=(20, 20, 24), width=max(1, lw // 2))                   # costura
+        d.chord((cx - r * 1.12, cy - r * 0.86, cx + r * 1.12, cy - r * 0.36), 0, 180, fill=(22, 22, 26), outline=LINE, width=lw)   # aba
+        f = _fonte_logo(max(8, int(r * 0.34)))
+        d.text((cx, cy - r * 0.86), "LEVA J", font=f, fill=(206, 104, 44), anchor="mm")
+        for k, (dx, dy, rr) in enumerate(((-0.32, -0.9, 0.08), (0.18, -0.84, 0.06), (0.4, -0.92, 0.05), (-0.05, -0.8, 0.05))):
+            d.ellipse((cx + r * (dx - rr), cy + r * (dy - rr * 0.7), cx + r * (dx + rr), cy + r * (dy + rr * 0.7)), fill=(34, 36, 42))   # descascado
     elif kind == "quepe":  # quepe de oficial
         d.polygon([(cx - r * 1.05, cy - r * 0.62), (cx + r * 1.05, cy - r * 0.62), (cx + r * 1.25, cy - r * 1.15), (cx - r * 1.25, cy - r * 1.15)],
                   fill=(70, 84, 50), outline=LINE)
