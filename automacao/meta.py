@@ -8,7 +8,7 @@ Grava dados/META.md, que os agentes leem antes de qualquer roteiro, capa ou brie
 O minerar_canal.py roda isto sozinho no fim.
 
 Meta (decisão do dono, 04/12/2026): monetizar em 3 meses = 1.000 inscritos e 4.000 h de longos.
-Para isso: 10 inscritos/dia, 3 longos/semana com 2.500 views válidas cada e retenção (% vista) de 36%.
+Para isso: 10 inscritos/dia, 4 longos/semana com 2.500 views válidas cada e retenção (% vista) de 36%.
 """
 import datetime as dt
 import json

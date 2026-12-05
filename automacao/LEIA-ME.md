@@ -68,4 +68,4 @@ Defina `"inicio_automacao": "AAAA-MM-DD"` no `config.json` (o primeiro dia que p
 - **Limite do Claude:** se acabar no meio do dia, o trabalho já feito fica salvo no git e o vigia das 21:00 avisa.
 
 ## Meta de monetização
-A meta (10 inscritos/dia, 3 longos/semana, 2.500 views válidas e 36% de retenção por longo, prazo 04/03/2027) está em `config.json` → `meta`. A posição sai todo dia em `dados/META.md`. Para usar o export do seu painel de métricas: salve o JSON em `dados/meta/painel_<data>.json`, faça commit e push; a rotina roda `python automacao/meta.py --painel <arquivo>`.
+A meta (10 inscritos/dia, 4 longos/semana, 2.500 views válidas e 36% de retenção por longo, prazo 04/03/2027) está em `config.json` → `meta`. A posição sai todo dia em `dados/META.md`. Para usar o export do seu painel de métricas: salve o JSON em `dados/meta/painel_<data>.json`, faça commit e push; a rotina roda `python automacao/meta.py --painel <arquivo>`.
