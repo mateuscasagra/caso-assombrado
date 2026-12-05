@@ -1,11 +1,11 @@
-# Elas viram ALGO agachado no muro... e o Exército apareceu em 3 horas 👽 O ET de Varginha
-Formato: longo · Duração estimada: 8:48 · Narrador: Paulo Becker (ElevenLabs), terceira pessoa, voz baixa e tensa de quem conta um caso real (reserva: `pt-BR-AntonioNeural`); LILIANE e VALQUÍRIA = Aninha e Lucinda (ElevenLabs, jovens, dicção de Minas); KÁTIA = Aninha com o tom um pouco mais grave; MÃE (Luíza) = Lucinda; SOLDADO = Thiago; BOMBEIRO = Marcos · Tema: caso real brasileiro, versão completa do Short "ET de Varginha" (28/11, 149 s). Em 20/01/1996, três jovens cortam caminho por um terreno baldio e encontram uma criatura agachada no muro. O Short inteiro cabe aqui (o muro, os olhos vermelhos, a corrida, "a gente viu o capeta", os caminhões, o policial que adoeceu, a versão oficial) e o longo acrescenta o que o Short não tinha: o cheiro, o capim amassado, o que a mãe encontrou no dia seguinte, o sargento e a versão do inquérito contra o que as três descrevem. · Por que este tema: mira o gargalo **views dos longos (14 de 2.500 válidas)** e a **retenção dos longos (24,8% → 36%)** de `dados/META.md`. Prioridade 1 do META: longo = versão completa de Short acima da mediana. O Short de Varginha tem 1.394 views, 94% retido em 5% (a melhor abertura do canal) e 7,8 inscritos por 1.000 views, o maior entre os Shorts com volume (`canal.md` §1, §6; `retencao.md` §2). Ainda não tem longo (o de 05/12 foi o Chupa-Cabra; Assobiador também segue sem longo e fica para depois). Lenda brasileira com lugar e data bate com o que mais inscreve (`canal.md` §7; `concorrencia.md` §2, StickBait "lenda + lugar/ano"). Caso real, sem crédito de terceiros. Lições de retenção aplicadas: perigo na tela em 2 s, zero cartão de título, primeiro mistério antes de 30 s, promessa concreta no fim da Cena 4 e da Cena 5, pergunta ou perigo novo a cada ~30 s.
+# Elas viram ALGO agachado no muro... e o Exército chegou no mesmo dia 👽 O ET de Varginha
+Formato: longo · Duração estimada: 8:48 · Narrador: Paulo Becker (ElevenLabs), terceira pessoa, voz baixa e tensa de quem conta um caso real (reserva: `pt-BR-AntonioNeural`); LILIANE e VALQUÍRIA = Aninha e Lucinda (ElevenLabs, jovens, dicção de Minas); KÁTIA = Aninha com o tom um pouco mais grave; MÃE (Luíza) = Lucinda; SOLDADO = Thiago; BOMBEIRO = Marcos · Tema: caso real brasileiro, versão completa do Short "ET de Varginha" (28/11, 149 s). Em 20/01/1996, três jovens cortam caminho por um terreno baldio e encontram uma criatura agachada no muro. O Short inteiro cabe aqui (o muro, os olhos vermelhos, a corrida, "a gente viu o capeta", os caminhões, o policial que adoeceu, a versão oficial) e o longo acrescenta o que o Short não tinha: o cheiro, o capim amassado, o que a mãe encontrou no dia seguinte, o policial e a versão do Exército contra o que as três descrevem. · Por que este tema: mira o gargalo **views dos longos (14 de 2.500 válidas)** e a **retenção dos longos (24,8% → 36%)** de `dados/META.md`. Prioridade 1 do META: longo = versão completa de Short acima da mediana. O Short de Varginha tem 1.394 views, 94% retido em 5% (a melhor abertura do canal) e 7,8 inscritos por 1.000 views, o maior entre os Shorts com volume (`canal.md` §1, §6; `retencao.md` §2). Ainda não tem longo (o de 05/12 foi o Chupa-Cabra; Assobiador também segue sem longo e fica para depois). Lenda brasileira com lugar e data bate com o que mais inscreve (`canal.md` §7; `concorrencia.md` §2, StickBait "lenda + lugar/ano"). Caso real, sem crédito de terceiros. Lições de retenção aplicadas: perigo na tela em 2 s, zero cartão de título, primeiro mistério antes de 30 s, promessa atribuída no fim da Cena 4 e da Cena 5, pergunta ou perigo novo a cada ~30 s.
 
-**CONFERIR ANTES DE PRODUZIR (escritos de memória, sem fonte verificada):** (a) o inquérito do Exército e sua conclusão ("homem com problemas mentais coberto de lama") e quem o conduziu; (b) a data e a duração da doença do sargento (aqui "dezessete dias", idade 36, posto de sargento, mão queimando) e se ele realmente tocou na criatura ou se isso é só o relato que circulou (o Exército e a PM têm versão diferente, e o nome/posto e a data da morte reais podem não bater); (c) o hospital (Humanitas) e a rota do comboio; (d) o horário "três horas depois" (promessa do título) e o dia dos bombeiros no Jardim Andere (o relato mais comum os põe em 20/01 de manhã, não em 21/01). Se qualquer item não se confirmar, trocar o número/data por "dias depois" / "semanas depois" e manter a atribuição "segundo o relato". Ver também a linha "Fontes" nas notas.
+Fatos: atribuídos aos relatos; não verificados em fonte primária.
 
-Capítulos (só o rótulo "CAPÍTULO N — NOME" no canto superior esquerdo, sobre a cena, sem cartão de título): 1 O MURO (0:00) · 2 O QUE ELAS VIRAM (3:00) · 3 OS CAMINHÕES (4:02) · 4 O SARGENTO (4:50) · 5 A VERSÃO OFICIAL (6:30).
-Personagens: LILIANE (16 anos, pele morena, cabelo preso, blusa de uniforme de loja, saia jeans), VALQUÍRIA (14 anos, irmã, cabelo solto, camiseta e bermuda), KÁTIA (20 anos, cabelo curto, vestido de estampa pequena, bolsa a tiracolo), MÃE LUÍZA (40 e poucos, avental), SOLDADO, BOMBEIRO, SARGENTO (farda da PM). CRIATURA: usar o motor de `vid-7/criatura.py` adaptado: baixa (altura de uma criança grande), pele marrom oleosa e brilhante, cabeça grande e alongada com TRÊS PROTUBERÂNCIAS no alto, olhos vermelhos enormes e sem pálpebra, braços finos, pernas finas dobradas, sem boca visível. Ela NÃO tem espinhos nem dentes (é frágil, não é monstro: o medo vem de ela ser ALGO que não devia existir).
-Nota de fidelidade: nomes, local, data e o resumo dos fatos seguem os depoimentos e a imprensa da época; as cenas são recriadas. A descrição diz "recriação baseada em depoimentos". Tudo o que é boato ou versão vem com a fonte dentro da frase ("segundo as três", "segundo o relato que circulou na polícia", "segundo o Exército"), nunca "dizem que". Fontes por fato: cheiro, olhos, calombos e corrida = depoimento das três; capim amassado e mancha = relato da mãe; bombeiros e comboio = relato de moradores; sargento = relato que circulou na polícia; inquérito = versão do Exército.
+Capítulos (só o rótulo "CAPÍTULO N — NOME" no canto superior esquerdo, sobre a cena, sem cartão de título): 1 O MURO (0:00) · 2 O QUE ELAS VIRAM (3:00) · 3 OS CAMINHÕES (4:02) · 4 O POLICIAL (4:50) · 5 A VERSÃO OFICIAL (6:30).
+Personagens: LILIANE (jovem, pele morena, cabelo preso, blusa de uniforme de loja, saia jeans), VALQUÍRIA (adolescente, irmã, cabelo solto, camiseta e bermuda), KÁTIA (jovem, cabelo curto, vestido de estampa pequena, bolsa a tiracolo), MÃE LUÍZA (avental), SOLDADO, BOMBEIRO, POLICIAL (farda da PM). CRIATURA: usar o motor de `vid-7/criatura.py` adaptado: baixa (altura de uma criança grande), pele marrom oleosa e brilhante, cabeça grande e alongada com TRÊS PROTUBERÂNCIAS no alto, olhos vermelhos enormes e sem pálpebra, braços finos, pernas finas dobradas, sem boca visível. Ela NÃO tem espinhos nem dentes (é frágil, não é monstro: o medo vem de ela ser ALGO que não devia existir).
+Nota de fidelidade: nomes, local, data e o resumo dos fatos seguem os depoimentos e a imprensa da época; as cenas são recriadas. A descrição diz "recriação baseada em depoimentos". Tudo o que é boato ou versão vem com a fonte dentro da frase ("segundo as três", "segundo o relato que circulou na polícia", "segundo o Exército"), nunca "dizem que". Fontes por fato: cheiro, olhos, calombos e corrida = depoimento das três; capim amassado e mancha = relato da mãe; bombeiros e comboio = relato de moradores; policial = relato que circulou na polícia; conclusão do homem de lama = versão do Exército.
 
 ## Gancho (0–6 s)
 NARRAÇÃO: "Sábado, vinte de janeiro de mil novecentos e noventa e seis. Três moças param no meio de um terreno baldio... porque tem alguma coisa agachada no muro. E ela está olhando pra elas."
@@ -45,7 +45,7 @@ KÁTIA (tremendo): "Vamos embora. Agora."
 NARRAÇÃO: "Elas correram. Sem olhar pra trás. Pelo mato molhado, o capim chicoteando as pernas, os chinelos soltando. Liliane arrastando a irmã pela mão. E atrás delas, ouviram um som... um zumbido. Cada vez mais agudo."
 TELA: cortes de 1 a 1,5 s: pés no barro, o capim passando, o portão da rua crescendo, a Valquíria olhando pra trás por cima do ombro e, no fundo desfocado, a criatura de pé pela primeira vez, mais alta do que parecia, os olhos vermelhos acesos. As três explodem pela rua, a poça espirrando.
 SOM: passos rápidos, respiração, zumbido agudo crescendo, a batida do coração. Corte seco no portão.
-NARRAÇÃO: "O que elas não sabiam... é que, segundo o relato de moradores, três horas depois aquele terreno estaria cercado pelo Exército."
+NARRAÇÃO: "O que elas não sabiam... é que, segundo o relato de moradores, ainda naquele dia aquele terreno estaria cercado pelo Exército."
 TELA: as três paradas na rua, ofegantes, olhando de volta pro terreno. Do capim alto, bem ao longe, um clarão vermelho de dois olhos acende e apaga. Corte para o preto.
 SOM: zumbido cai. Boom grave no "Exército". Silêncio de 0,5 s.
 
@@ -53,7 +53,7 @@ SOM: zumbido cai. Boom grave no "Exército". Silêncio de 0,5 s.
 NARRAÇÃO: "Em casa, chegaram tão pálidas que a mãe achou que tinha morrido alguém."
 TELA: rótulo de capítulo ainda do 1. Cozinha simples de casa de periferia mineira (fogão a gás, panela no fogo, calendário, santo, rádio). A MÃE LUÍZA de avental deixa a colher cair. Liliane e Valquíria entram ofegantes, barro até os joelhos. Kátia na porta, a mão no peito.
 VALQUÍRIA (quase chorando): "Mãe... a gente viu o capeta."
-NARRAÇÃO: "E havia uma coisa que nem a mãe sabia ainda. Dezessete dias depois, segundo o relato que circulou na polícia, um homem de trinta e seis anos estaria morto... por ter encostado na mesma criatura."
+NARRAÇÃO: "E havia uma coisa que nem a mãe sabia ainda. Dias depois, segundo o relato que circulou na polícia, um policial estaria morto... por ter encostado na mesma criatura."
 TELA: close da Valquíria, a lágrima. A mãe segurando o rosto da filha. Na janela, o sol baixo e, bem ao fundo, a silhueta de um homem de farda de costas, a mão estendida, que some. Corte seco.
 SOM: panela chiando, rádio cortando no silêncio. Boom grave em "estaria morto".
 
@@ -73,35 +73,35 @@ TELA: plano longo da rua: dois bombeiros carregando entre eles uma rede grande; 
 SOM: rádio com chiado, motor, vozes abafadas de moradores. Corte seco com a porta fechando.
 
 ## Cena 8 — Os caminhões (~48 s)
-NARRAÇÃO: "Mas volte àquela noite de sábado. Três horas depois do muro, segundo moradores, caminhões do Exército cruzaram Varginha, um atrás do outro, com a carga coberta por uma lona."
-TELA: rótulo "CAPÍTULO 3 — OS CAMINHÕES" + relógio "20/01 · noite". Avenida de Varginha ao anoitecer, poste acendendo, três caminhões verdes em fila, faróis baixos, soldados sentados na caçamba, lona amarrada em cima de uma carga alta e irregular. Moradores na calçada olhando. Close de uma criança apontando pra lona.
-NARRAÇÃO: "As ruas ficaram vazias de repente. Viaturas fecharam esquinas. E o comboio, segundo as testemunhas, seguiu pro Hospital Humanitas."
-TELA: o comboio dobrando uma esquina, uma viatura atravessada fechando a rua; um policial com a mão levantada. Corte: fachada do Hospital Humanitas à noite, portão aberto, luz amarela, os caminhões entrando.
+NARRAÇÃO: "Mas volte àquele sábado. Ainda naquele dia, segundo moradores, caminhões do Exército cruzaram Varginha, um atrás do outro, com a carga coberta por uma lona."
+TELA: rótulo "CAPÍTULO 3 — OS CAMINHÕES" + relógio "20/01 · fim de tarde". Avenida de Varginha ao anoitecer, poste acendendo, três caminhões verdes em fila, faróis baixos, soldados sentados na caçamba, lona amarrada em cima de uma carga alta e irregular. Moradores na calçada olhando. Close de uma criança apontando pra lona.
+NARRAÇÃO: "As ruas ficaram vazias de repente. Viaturas fecharam esquinas. E o comboio, segundo as testemunhas, seguiu pra um hospital da cidade."
+TELA: o comboio dobrando uma esquina, uma viatura atravessada fechando a rua; um policial com a mão levantada. Corte: fachada de um hospital à noite, sem nome na placa, portão aberto, luz amarela, os caminhões entrando.
 SOLDADO (na calçada, seco): "Circulando. Aqui não tem nada pra ver."
 NARRAÇÃO: "Nada pra ver. Mas a cidade inteira viu."
 SOM: motores pesados, ranger do comboio, rádio de viatura. Silêncio de 0,4 s antes do "Nada pra ver."
 
 ## Cena 9 — Sem luva (~38 s)
-NARRAÇÃO: "E naquele mesmo dia, um policial militar entrou no mato onde as três moças tinham visto aquilo."
-TELA: rótulo "CAPÍTULO 4 — O SARGENTO". Terreno baldio à noite, mesma trilha, agora com lanterna e fita zebrada, viatura com o giroflex azul ao fundo. Um policial andando devagar pelo capim, a luz varrendo o muro e parando nele.
-NARRAÇÃO: "Segundo o relato que correu na polícia, ele e os colegas encontraram uma criatura parecida, encolhida perto de um muro. E um deles, o sargento, tocou nela. Sem luva."
-TELA: o facho da lanterna fixa no vulto agachado, de costas, cabeça comprida; só a silhueta e os dois olhos vermelhos. Um segundo policial recua. O sargento estende a mão nua e toca o ombro dela. Close na mão e no ombro oleoso, a luz tremendo.
+NARRAÇÃO: "E, segundo o relato que correu na polícia, naquele mesmo dia um policial militar entrou no mato onde as três moças tinham visto aquilo."
+TELA: rótulo "CAPÍTULO 4 — O POLICIAL". Terreno baldio à noite, mesma trilha, agora com lanterna e fita zebrada, viatura com o giroflex azul ao fundo. Um policial andando devagar pelo capim, a luz varrendo o muro e parando nele.
+NARRAÇÃO: "Ele e os colegas teriam encontrado uma criatura parecida, encolhida perto de um muro. E um deles tocou nela. Sem luva."
+TELA: o facho da lanterna fixa no vulto agachado, de costas, cabeça comprida; só a silhueta e os dois olhos vermelhos. Um segundo policial recua. O policial estende a mão nua e toca o ombro dela. Close na mão e no ombro oleoso, a luz tremendo.
 SOM: grilos, rádio chiando, zumbido agudo da criatura que sobe baixinho e cai. Silêncio de 0,5 s antes de "Sem luva". Boom grave no fim.
 
-## Cena 10 — O sargento (~65 s)
-NARRAÇÃO: "Ele tinha trinta e seis anos. Era forte. E, segundo a família, voltou pra casa com a mão queimando."
-TELA: sala simples da casa do sargento à noite, ele de farda, sentado no sofá, olhando a palma da mão, vermelha. A esposa traz uma bacia de água fria. Close da mão avermelhada, uma bolha pequena aparecendo.
+## Cena 10 — O policial (~65 s)
+NARRAÇÃO: "Ele era um homem forte. E, segundo o relato da família, voltou pra casa com a mão queimando."
+TELA: sala simples da casa do policial à noite, ele de farda, sentado no sofá, olhando a palma da mão, vermelha. A esposa traz uma bacia de água fria. Close da mão avermelhada, uma bolha pequena aparecendo.
 NARRAÇÃO: "No começo, uma dor leve na mão. Depois, febre. Depois, feridas pelo corpo. E o homem forte foi parar no hospital, com médicos sem entender o que ele tinha."
 TELA: cortes de 3 s: ele na cama com febre e suor; um médico olhando a mão; uma ficha de hospital, "INFECÇÃO — CAUSA NÃO ESCLARECIDA" em letra de máquina (rótulo amarelo). Ele de olhos fundos, cada vez mais magro.
-NARRAÇÃO: "Dezessete dias depois, segundo o relato, ele morreu. A causa oficial: uma infecção. O que causou a infecção... a versão oficial nunca disse."
+NARRAÇÃO: "Semanas depois, segundo o relato, ele morreu. A causa, segundo esse mesmo relato: uma infecção. O que causou a infecção... a versão oficial nunca disse."
 TELA: a esposa com o terço no corredor do hospital; a porta do quarto abrindo, o médico balançando a cabeça. Corte seco pro preto de dois segundos.
 NARRAÇÃO: "E foi aí que a cidade começou a juntar as peças. O cheiro. Os caminhões. O hospital. O policial. E um silêncio de quem sabia mais do que contava."
-TELA: no preto, cinco rótulos amarelos acendem um a um, ligados por barbante vermelho: "MURO", "BOMBEIROS", "CAMINHÕES", "HOSPITAL", "SARGENTO". Clique em cada um.
+TELA: no preto, cinco rótulos amarelos acendem um a um, ligados por barbante vermelho: "MURO", "BOMBEIROS", "CAMINHÕES", "HOSPITAL", "POLICIAL". Clique em cada um.
 SOM: tique-taque de relógio, respiração difícil, máquina de hospital apitando. Silêncio no preto. Cliques secos nos rótulos. Música de suspense triste, curta.
 
 ## Cena 11 — A versão oficial (~62 s)
-NARRAÇÃO: "O Exército deu a sua resposta. Segundo o inquérito, os militares ouviram as três moças, a mãe, os vizinhos. E concluíram: não houve criatura."
-TELA: rótulo "CAPÍTULO 5 — A VERSÃO OFICIAL". Sala de interrogatório sem graça: mesa de metal, ventilador de teto, um coronel de óculos folheando uma pasta, Liliane sentada, torcendo a bainha da blusa. Close na mão da Liliane, depois no coronel carimbando "ENCERRADO". Na praça, ao fundo, a manchete "ET EM VARGINHA?" num jornal dobrado.
+NARRAÇÃO: "O Exército deu a sua resposta. Segundo a versão do Exército, os militares ouviram as três moças, a mãe, os vizinhos. E concluíram: não houve criatura."
+TELA: rótulo "CAPÍTULO 5 — A VERSÃO OFICIAL". Sala de interrogatório sem graça: mesa de metal, ventilador de teto, um oficial de óculos folheando uma pasta, Liliane sentada, torcendo a bainha da blusa. Close na mão da Liliane, depois no oficial carimbando "ENCERRADO". Na praça, ao fundo, a manchete "ET EM VARGINHA?" num jornal dobrado.
 NARRAÇÃO: "Segundo a versão do Exército, o que elas viram foi uma pessoa. Um homem com problemas mentais, coberto de lama, que andava pelo bairro."
 TELA: um homem sujo de lama andando pelo capim, ombros curvados, de costas; ele para no muro e agacha. Lado a lado, dois quadros: à esquerda o "homem de lama" (boneco comum, pele pintada de barro), à direita a CRIATURA do depoimento, com os três calombos e os olhos vermelhos.
 NARRAÇÃO: "Só que as três nunca aceitaram essa versão."
@@ -118,8 +118,8 @@ TELA: a praça de Varginha de dia, turistas tirando foto, a caixa d'água em for
 NARRAÇÃO: "Só que por baixo da brincadeira, o terreno do muro continua lá. E, segundo quem passa por ele, nunca teve nada plantado."
 TELA: o terreno de dia, o muro caiado, capim crescendo por todo lado, menos num círculo pequeno, no formato de alguém agachado, onde a terra está nua. Câmera sobe e para num detalhe: no tijolo, na altura de um joelho, a mancha escura.
 SOM: xícaras, sino de igreja, risada de criança. Música cortada em "nunca teve nada plantado". Vento. Sting seco na mancha.
-NARRAÇÃO: "Se eram só três moças que viram um homem sujo de lama... por que, naquela noite, as ruas foram fechadas? Por que um policial saudável morreu em dezessete dias, sem explicação? E por que dois olhos vermelhos ainda aparecem nos sonhos de quem viu?"
-TELA: o muro à noite, mesma composição do gancho, mas vazio. O capim se mexe sozinho a um passo do muro. Três cortes lentos: a rua fechada (cena 8), o sargento com a mão avermelhada (cena 10), a criatura virando a cabeça (cena 2). No último, os olhos vermelhos se acendem sozinhos no escuro do muro vazio e a câmera entra neles.
+NARRAÇÃO: "Se eram só três moças que viram um homem sujo de lama... por que, naquela noite, as ruas foram fechadas? Por que um policial forte, segundo o relato, adoeceu e morreu semanas depois, sem explicação? E por que dois olhos vermelhos ainda aparecem nos sonhos de quem viu?"
+TELA: o muro à noite, mesma composição do gancho, mas vazio. O capim se mexe sozinho a um passo do muro. Três cortes lentos: a rua fechada (cena 8), o policial com a mão avermelhada (cena 10), a criatura virando a cabeça (cena 2). No último, os olhos vermelhos se acendem sozinhos no escuro do muro vazio e a câmera entra neles.
 SOM: zumbido agudo crescente, corte seco. Silêncio total de 1 s.
 
 ## Cena 13 — Final e chamada (~6 s)
@@ -132,13 +132,13 @@ Marcadores batem com a soma das cenas: 0:06 + 30 + 52 + 38 + 40 + 18 + 32 + 30 +
 - 0:00–0:02: criatura de corpo inteiro agachada no muro, olhos vermelhos nítidos, três moças congeladas. Sem cartão de título.
 - 0:06: primeiro mistério no gancho (alguém agachado olhando). Zero contexto falado antes. 0:30: cheiro de amônia e pássaros calando (segundo mistério, antes dos 30 s).
 - 0:36: "um menino"; 0:55 joelhos pro lado errado e os três calombos; 1:15 a cabeça vira e os olhos vermelhos (virada 1).
-- 1:26: ela não ataca, parece fraca, estende o braço (virada 2). 2:02 corrida com o zumbido atrás. 2:30: PROMESSA 1 (três horas depois, o Exército cercaria o terreno).
-- 2:42: "a gente viu o capeta"; 2:50: PROMESSA 2 (dezessete dias depois, um homem morto por tocar na criatura). Cada uma é uma pergunta aberta que só se paga adiante.
+- 1:26: ela não ataca, parece fraca, estende o braço (virada 2). 2:02 corrida com o zumbido atrás. 2:30: PROMESSA 1 (ainda naquele dia, o Exército cercaria o terreno, segundo moradores).
+- 2:42: "a gente viu o capeta"; 2:50: PROMESSA 2 (dias depois, um policial morto por tocar na criatura, segundo o relato). Cada uma é uma pergunta aberta que só se paga adiante.
 - 3:00: a mãe acha o capim amassado e a mancha; 3:20: o vizinho faz sinal pra ela sair e a viatura espera na esquina (perigo novo).
-- 3:32: os bombeiros e a rede com algo pequeno (virada 3: não foram só elas). 4:02: gancho do capítulo 3 paga a PROMESSA 1: caminhões e ruas fechadas, 3 h depois do muro.
-- 4:50: o policial no mato, o sargento toca sem luva (gancho do capítulo 4).
-- 5:25–6:30: REVELAÇÃO MAIOR (depois dos 5 min): o sargento adoece e morre em 17 dias, sem causa esclarecida (paga a PROMESSA 2). 6:10: quadro de rótulos liga as peças (sem recapitular em outra cena).
-- 6:30: inquérito e a conclusão do homem de lama; 7:15: "Era uma pessoa que tinha três chifres?" (refutação).
+- 3:32: os bombeiros e a rede com algo pequeno (virada 3: não foram só elas). 4:02: gancho do capítulo 3 paga a PROMESSA 1: caminhões e ruas fechadas, no mesmo dia.
+- 4:50: o policial no mato, um deles toca sem luva (gancho do capítulo 4).
+- 5:25–6:30: REVELAÇÃO MAIOR (depois dos 5 min): o policial adoece e morre semanas depois, segundo o relato, sem causa esclarecida (paga a PROMESSA 2). 6:10: quadro de rótulos liga as peças (sem recapitular em outra cena).
+- 6:30: versão do Exército e a conclusão do homem de lama; 7:15: "Era uma pessoa que tinha três chifres?" (refutação).
 - 7:32: as três, 30 anos depois, "eu sinto o cheiro até hoje". 8:00: o terreno com o círculo sem capim e a mancha (virada final no presente). 8:15: as três perguntas (uma só vez) e os olhos acendendo no muro vazio.
 - 8:42–8:48: CTA ligado ao tema ("Acha que o Exército disse a verdade?") + "segue o Caso Assombrado" (≤ 4 s). Fim aberto, sem promessa de continuação (regra 47).
 - Nenhum trecho de narração passa de ~8 s sem imagem nova: cortes a cada 2 a 4 s, close nos objetos citados.

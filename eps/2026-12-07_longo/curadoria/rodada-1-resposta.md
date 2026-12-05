@@ -12,5 +12,5 @@
 - Não pus a promessa do Exército com afirmação seca. Está atribuída ao relato de moradores, porque não há fonte verificada de que a hora seja exata.
 - Não passei de 9 min. A faixa pedida era 8:30–9:45 e o corte da recapitulação e da repetição tirou o excesso.
 
-## Atenção
-A Cena 10 e a promessa da Cena 5 repetem "dezessete dias" de memória. Se a conferência não confirmar, trocar por "semanas depois" e manter a atribuição.
+## Atualização (fatos não verificados)
+Removido o bloco "CONFERIR ANTES DE PRODUZIR"; ficou a linha "Fatos: atribuídos aos relatos; não verificados em fonte primária". Trocados: "dezessete dias"/idade/posto do sargento por "dias/semanas depois" e "o policial"; "três horas" (e o título) por "ainda naquele dia"/"o Exército chegou no mesmo dia", atribuído a moradores; Hospital Humanitas por "um hospital da cidade"; "inquérito"/coronel por "versão do Exército"/oficial. Duração estimada mantida em 8:48 (nenhuma cena cortada).
