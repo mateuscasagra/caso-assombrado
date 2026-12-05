@@ -1,19 +1,14 @@
 # -*- coding: utf-8 -*-
-"""Elenco do ep. 5 — O Outro: Léo (16 anos), O Outro (igual a ele, de moletom cinza), a mãe e a Dona Lurdes (702)."""
+"""Elenco do Short "As pegadas do meu irmão": Dani (16 anos, 1ª pessoa), Caio (irmão, 8 anos, descalço) e a Vovó (só na lembrança).
+O Curupira não é um boneco do rig: é desenhado em visual.py (d_curupira), porque os pés dele ficam virados pra trás."""
 from chars import P
 
-# Léo: uniforme da escola (camiseta branca com gola e brasão azuis)
-LEO = P(skin=(242, 210, 182), hair="short", hair_col=(30, 22, 18), top_col=(236, 236, 232), bottom_col=(46, 54, 78),
-        shoe=(236, 236, 240), uniform=True, collar=(40, 80, 160), emblem=(40, 80, 160), mochila=(40, 44, 60))
-# O Outro: o mesmo rosto e o mesmo cabelo, mas com o SEU moletom cinza
-OUTRO = P(skin=(242, 210, 182), hair="short", hair_col=(30, 22, 18), top_col=(150, 152, 158), bottom_col=(46, 54, 78),
-          shoe=(236, 236, 240), hoodie=True)
-# Mãe: cabelo comprido castanho, blusa vinho
-MAE = P(skin=(238, 202, 172), hair="long", hair_col=(64, 40, 28), top_col=(150, 44, 62), bottom_col=(60, 52, 70),
-        shoe=(70, 50, 44), earrings=True)
-# Dona Lurdes, a vizinha do 702: senhora de coque grisalho e óculos
-LURDES = P(skin=(222, 192, 164), hair="bun", hair_col=(206, 206, 210), top_col=(150, 120, 170), bottom_col=(90, 76, 100),
-           shoe=(60, 50, 50), glasses=True)
-# O homem do 702 (o "filho" da Dona Lurdes): moço jovem, roupa antiga — não envelheceu nada em trinta anos
-HOMEM = P(skin=(234, 204, 176), hair="short", hair_col=(70, 48, 30), top_col=(150, 120, 90), bottom_col=(70, 70, 80),
-          shoe=(50, 40, 36))
+# Dani: pele morena, cabelo cacheado preso, camiseta, bermuda, tênis sujo de barro
+DANI = P(skin=(168, 118, 86), hair="curly", hair_col=(38, 24, 18), top_col=(78, 138, 170), bottom="shorts", bottom_col=(150, 130, 96),
+         shoe=(176, 156, 126))
+# Caio: 8 anos, pele morena, camiseta de time (vermelha com listra), bermuda, DESCALÇO (o pé tem a cor da pele; o chinelo ficou no açude)
+CAIO = P(skin=(176, 124, 90), hair="short", hair_col=(30, 20, 16), top_col=(196, 40, 48), stripe=(240, 240, 236), bottom="shorts",
+         bottom_col=(46, 66, 130), shoe=(176, 124, 90), head=1.12)
+# Vovó (lembrança): cabelo branco em coque, óculos, vestido de chita com xale
+VOVO = P(skin=(212, 168, 138), hair="bun", hair_col=(232, 230, 234), top_col=(134, 74, 96), bottom_col=(104, 58, 78), colete=(214, 176, 120), glasses=True, shoe=(70, 54, 48),
+         trim=(226, 190, 120))
