@@ -70,13 +70,13 @@ SONS = {
     13: dict(sfx=["arranha_porta@0.0~end", "tum@w:pulou+0.1", "sting@w:furinhos+0.4", "boom@w:lugar+0.5",
                   "parafuso@w:quicou", "tick@w:dia~end"]),
     # arranhão para, telha no tec-tec, cinza, fósforo, vush da chama, grito de chaleira sob a voz
-    14: dict(sfx=["telha@w:ouvi+0.3~w:telhado+0.5", "cinza@w:cinza+0.1", "fosforo@w:riscou+0.1", "vush@w:riscou+0.55",
+    14: dict(sfx=["batida_telhado@w:batidas~w:telhado+0.4", "cinza@w:cinza+0.1", "fosforo@w:riscou+0.1", "vush@w:riscou+0.55",
                   "chaleira@w:gritou+0.15"]),
     # brasas estalando, silêncio, rangido longo da porta, boom no "dentro de casa"
     15: dict(sfx=["brasas@0.0~w:Silêncio+0.3", "sopro@w:soltou+0.2", "rangido@w:abriu~w:Sozinha",
                   "wind@w:janela~w:volta", "boom@w:casa+0.2"]),
     # unhas no assoalho, chiado crescendo, raspar no forro, coração alto, cartuchos, fungada; sem música
-    16: dict(sfx=["tec@w:unhas+0.2~w:Faltavam", "chiado@w:chiado~w:Faltavam", "raspa@w:forro",
+    16: dict(sfx=["unha_lenta@w:corredor+0.05~w:chiado", "chiado@w:chiado~w:Faltavam", "raspa@w:forro",
                   "heartbeat@w:Faltavam~end", "cartuchos@w:cartuchos+0.2", "tec@w:passou~w:quarto+0.5",
                   "creak@w:ranger-0.2", "fungada@w:fungando-0.1", "sting@w:voltou+0.1"], music_off=True),
     # silêncio quase total: respiração úmida, couro do sofá, passos que param, dentes de agulha
@@ -649,7 +649,42 @@ def s_telha(dur=3.0):
     return _norm(_fim(out))
 
 
-SFX_EXTRA = dict(arranhao=s_arranhao, cacarejo=s_cacarejo, trinco=s_trinco, pa=s_pa, cabras=s_cabras, chinelo=s_chinelo,
+def s_batida_telhado(dur=3.0):
+    """batidas leves e espaçadas no telhado (surdas, madeira/telha, sem ritmo certo)"""
+    n = min(max(dur, 0.8), 8.0)
+    out = _out(n)
+    rng = np.random.default_rng(1405)
+    s = 0.15
+    while s < n - 0.3:
+        m = int(0.18 * SR)
+        tt = np.arange(m) / SR
+        f = rng.uniform(150, 210)
+        x = (np.sin(2 * np.pi * f * tt) * np.exp(-tt * 28)
+             + _fbp(noise(m, int(s * 100) + 1405), 300, 1400) * np.exp(-tt * 55) * 0.6)
+        _cola(out, x.astype(np.float32) * rng.uniform(0.6, 1.0), s)
+        s += rng.choice([0.9, 1.3, 1.7])
+    return _norm(_fim(out))
+
+
+def s_unha_lenta(dur=6.0):
+    """unha raspando devagar no assoalho: um arranhão curto por vez, cada vez mais forte e mais perto"""
+    n = min(max(dur, 1.5), 12.0)
+    out = _out(n)
+    rng = np.random.default_rng(1605)
+    s, k = 0.1, 0
+    while s < n - 0.4:
+        a = 0.2 + 0.8 * (s / n)
+        m = int(rng.uniform(0.22, 0.34) * SR)
+        tt = np.arange(m) / SR
+        env = np.minimum(tt * 40, 1) * np.exp(-tt * 7)
+        x = _fbp(noise(m, 1605 + k), 1500, 6000) * env * (0.6 + 0.4 * np.sin(2 * np.pi * 38 * tt) ** 2)
+        _cola(out, x.astype(np.float32) * a, s)
+        s += max(0.55, 1.2 - 0.7 * (s / n)) + rng.uniform(0, 0.15)
+        k += 1
+    return _norm(_fim(out))
+
+
+SFX_EXTRA = dict(batida_telhado=s_batida_telhado, unha_lenta=s_unha_lenta, arranhao=s_arranhao, cacarejo=s_cacarejo, trinco=s_trinco, pa=s_pa, cabras=s_cabras, chinelo=s_chinelo,
                  succao=s_succao, chiado=s_chiado, rosnado=s_rosnado, latidos=s_latidos, latidos_tel=s_latidos_tel,
                  choro=s_choro, pingo=s_pingo, tec=s_tec, tum=s_tum, porta_treme=s_porta_treme, arranha_porta=s_arranha_porta,
                  tiro=s_tiro, galo=s_galo, passaros=s_passaros, chaleira=s_chaleira, brasas=s_brasas, fungada=s_fungada,
@@ -667,7 +702,7 @@ def s_grito():
 
 
 # ganhos calibrados para o pico de cada efeito ficar ~9-12 dB abaixo da fala (o teto do motor segura em -6,5 dB)
-GAIN_EXTRA = dict(arranhao=0.1, cacarejo=0.042, trinco=0.084, pa=0.06, cabras=0.045, chinelo=0.072, succao=0.06, chiado=0.042,
+GAIN_EXTRA = dict(batida_telhado=0.07, unha_lenta=0.07, arranhao=0.1, cacarejo=0.042, trinco=0.084, pa=0.06, cabras=0.045, chinelo=0.072, succao=0.06, chiado=0.042,
                   rosnado=0.072, latidos=0.042, latidos_tel=0.042, choro=0.036, pingo=0.084, tec=0.084, tum=0.108,
                   porta_treme=0.06, arranha_porta=0.13, tiro=0.12, galo=0.03, passaros=0.03, chaleira=0.03, brasas=0.042,
                   fungada=0.06, couro=0.054, cartuchos=0.042, parafuso=0.048, ofega=0.048, respiracao=0.054, lanterna=0.054,
