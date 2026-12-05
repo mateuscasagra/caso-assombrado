@@ -1,5 +1,5 @@
 # O ET de Varginha: a história COMPLETA que o Exército não conta 👽
-Formato: longo · Duração estimada: 9:40 · Narrador: Paulo Becker (ElevenLabs, tenso, de quem conta algo que ainda dá medo); Kátia = Christine; Liliane = Tatiana; Valquíria = Aninha; dona Luiza (mãe) = Lucinda; seu Eurico = Moutella; bombeiro = Marcos; soldado Chereze = Thiago; parceiro da viatura = Weverton (sem subir o tom); homem de terno = Victor Hugo, baixo e calmo · Tema: caso real de Varginha (MG, 20/01/1996) contado inteiro e em ordem de suspense: o objeto sobre o sítio de madrugada, a criatura capturada pelos bombeiros de manhã, as três meninas no muro à tarde, a segunda criatura na viatura à noite, o soldado que adoeceu, os bichos do zoológico, os homens de terno na casa da família e a versão oficial · Por que este tema: ataca o gargalo de `dados/META.md`, **views válidas dos longos (14 → 2.500)** e **retenção (24,8% → 36%)**. É a versão completa do Short que mais trouxe inscritos (ET de Varginha: 1.406 views, 7,8 inscritos/1.000, 94% retidos em 5%), então quem se inscreveu por ele recebe o longo no feed. Caso real brasileiro que a Gen Z conhece (canal.md §2). O Short coube em 2:29; o longo conta tudo o que ficou de fora (sítio, bombeiros, viatura, hospital, zoológico, homens de terno, inquérito). Título no padrão StickBait "[lenda] + lugar/ano" + "história completa" (concorrencia.md §2, longos). Abertura sem cartão de título e com perigo em 2 s (retencao.md, regras 1 a 3).
+Formato: longo · Duração estimada: 9:45 · Narrador: Paulo Becker (ElevenLabs, tenso, de quem conta algo que ainda dá medo); Kátia = Christine; Liliane = Tatiana; Valquíria = Aninha; dona Luiza (mãe) = Lucinda; seu Eurico = Moutella; bombeiro = Marcos; soldado Chereze = Thiago; parceiro da viatura = Weverton (sem subir o tom); homem de terno = Victor Hugo, baixo e calmo · Tema: caso real de Varginha (MG, 20/01/1996) contado inteiro e em ordem de suspense: o objeto sobre o sítio de madrugada, a criatura capturada pelos bombeiros de manhã, as três meninas no muro à tarde, a segunda criatura na viatura à noite, o soldado que adoeceu, os bichos do zoológico, os homens de terno na casa da família e a versão oficial · Por que este tema: ataca o gargalo de `dados/META.md`, **views válidas dos longos (14 → 2.500)** e **retenção (24,8% → 36%)**. É a versão completa do Short que mais trouxe inscritos (ET de Varginha: 1.406 views, 7,8 inscritos/1.000, 94% retidos em 5%), então quem se inscreveu por ele recebe o longo no feed. Caso real brasileiro que a Gen Z conhece (canal.md §2). O Short coube em 2:29; o longo conta tudo o que ficou de fora (sítio, bombeiros, viatura, hospital, zoológico, homens de terno, inquérito). Título no padrão StickBait "[lenda] + lugar/ano" + "história completa" (concorrencia.md §2, longos). Abertura sem cartão de título e com perigo em 2 s (retencao.md, regras 1 a 3).
 
 > Cuidados do caso real: tudo o que é relato aparece como relato ("segundo a família", "funcionários contam", "gente da cidade jura"). O rapaz do inquérito não é nomeado. Sem "matar/morto/morreu" (regra 37): o soldado "não resistiu" e os bichos "amanheceram sem respirar". Pele das três meninas e da mãe: morena (`skin` escuro, variar entre elas). Rótulos de capítulo no canto superior esquerdo, entrando por 1 s **sobre a cena**, sem cartão de título e sem corte de ritmo.
 
@@ -129,12 +129,12 @@ NARRAÇÃO: "Hoje, Varginha tem caixa d'água em forma de disco voador. Tem ET n
 TELA: rótulo "CAPÍTULO 7 · TRINTA ANOS DEPOIS" por 1 s. Praça de Varginha de dia, cores vivas mas sujas (caixa d'água em disco voador com ferrugem, ponto de ônibus com ET verde de fibra, turistas tirando foto com celular). Corte: as três, adultas, sentadas no mesmo sofá, sérias, sem sorrir, enquanto os turistas riem lá fora pela janela.
 SOM: trânsito, criança rindo ao longe; música para no "Nem por dinheiro".
 
-## Cena 20 — Terreno baldio, noite de chuva, hoje (~24 s)
-NARRAÇÃO: "No Jardim Andere, tem morador antigo que ainda evita aquele muro quando chove. Porque, de vez em quando... o cheiro de amônia volta."
+## Cena 21 — Terreno baldio, noite de chuva, hoje (~26 s)
+NARRAÇÃO: "No Jardim Andere, tem morador antigo que ainda evita aquele muro quando chove. Dizem que é só o esgoto. Pode ser. Mas, de vez em quando... o cheiro de amônia volta."
 TELA: o mesmo terreno do gancho, agora à noite, chuva fina, poste de sódio falhando, prédio novo ao fundo com janelas acesas (camadas: prédios azulados, árvores com borda de luar, capim escuro). Um morador de capa de chuva passa na calçada, para, cheira o ar, e atravessa a rua para o outro lado. A câmera fica e desce devagar até o pé do muro. No escuro, de corpo inteiro e mal recortada contra o reflexo da poça, uma silhueta pequena agachada. Dois olhos vermelhos abrem.
 SOM: chuva; o zumbido de enxame volta bem baixo; silêncio total de 0,6 s; sting grave nos olhos.
 
-## Cena 21 — Pergunta e chamada (~6 s)
+## Cena 22 — Pergunta e chamada (~6 s)
 NARRAÇÃO: "Se você visse aquilo no muro... chegava perto ou corria? Comenta. E segue o Caso Assombrado."
 TELA: os olhos vermelhos continuam no lado direito do quadro; no terço esquerdo, cartão "CHEGAVA PERTO OU CORRIA?" (amarelo) + "SIGA @CasoAssombrados" (vermelho), fora de qualquer rosto. Sem "parte 2", sem promessa.
 SOM: zumbido some; música corta no "segue". CTA ≤ 4 s depois da pergunta.
@@ -154,14 +154,15 @@ SOM: zumbido some; música corta no "segue". CTA ≤ 4 s depois da pergunta.
 - **~6:15:** virada, os exames somem e os bichos do zoológico amanhecem sem respirar.
 - **~6:45: revelação maior (depois dos 5 min):** os quatro homens de terno oferecem dinheiro para as meninas desmentirem; a mãe fecha a porta e eles continuam parados.
 - **~7:25 (Cap. 6):** comboio para Campinas.
-- **~7:50:** virada, a versão oficial ("um rapaz do bairro") desmentida por Kátia.
-- **~8:25:** mural das perguntas sem resposta, linha vermelha arrebentando.
-- **~8:50 (Cap. 7):** trinta anos depois; ~9:15: o cheiro volta e os olhos abrem no muro (fecha no mesmo plano do gancho).
-- **~9:35:** pergunta + "segue o Caso Assombrado" (≤ 4 s). Total ≈ 9:40.
+- **~7:50:** o investigador e o militar que fecha a porta ("Eu tenho família. Esquece isso.").
+- **~8:25:** virada, a versão oficial ("um rapaz do bairro") desmentida por Kátia.
+- **~9:00:** mural das perguntas sem resposta, linha vermelha arrebentando.
+- **~9:20 (Cap. 7):** trinta anos depois; ~9:50: o cheiro volta e os olhos abrem no muro (fecha no mesmo plano do gancho).
+- **~10:15:** pergunta + "segue o Caso Assombrado" (≤ 4 s). Soma das cenas ≈ 10:20; a narração real deve dar ~9:30–10:00 (ajustar pelo `--plan` depois da voz).
 - Cada cena tem 3 a 6 cortes ou ações descritos na TELA: nenhum trecho de narração passa de ~8 s sem imagem nova. Rótulos de capítulo entram por 1 s sobre a cena, sem cartão.
-- Narração: ~1.330 palavras (narrador + falas), na faixa de 9–10 min com as pausas e silêncios marcados.
+- Narração: ~1.300 palavras (narrador + falas), ~9 min de fala a 145 palavras/min + ~30 s de pausas e silêncios marcados.
 
 ## Títulos e capas (sugestão para o teste A/B)
 - A (ameaça): "O ET de Varginha: a história COMPLETA que o Exército não conta 👽" (capa: criatura agachada no muro, olhos vermelhos, Kátia em pânico no primeiro plano; texto "ELES LEVARAM / OUTRA").
-- B (susto): "O soldado pegou o ET de Varginha SEM LUVAS... 23 dias depois 😨" (capa: Chereze segurando a criatura pelos braços no farol da viatura).
+- B (susto): "O soldado pegou o ET de Varginha SEM LUVAS... e não resistiu 😨" (capa: Chereze segurando a criatura pelos braços no farol da viatura).
 - C (dilema): "Ofereceram dinheiro pra elas MENTIREM sobre o ET de Varginha 👽" (capa: quatro homens de terno no portão, dona Luiza e as meninas na janela).

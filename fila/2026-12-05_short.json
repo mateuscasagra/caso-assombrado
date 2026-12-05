@@ -10,40 +10,45 @@
   ],
   "status": "roteiro",
   "pasta": "eps/2026-12-05_short",
-  "tentativas_roteiro": 0,
-  "historico": [],
-  "atualizado": "2026-12-04T23:22:39-03:00",
+  "tentativas_roteiro": 1,
+  "historico": [
+    [
+      "2026-12-04T23:25:01-03:00",
+      "roteiro"
+    ]
+  ],
+  "atualizado": "2026-12-04T23:25:01-03:00",
   "relacionado": "lJuGWvp5NJs",
   "curadoria": {
-    "rodada": 1,
+    "rodada": 2,
     "notas": [
-      7.0,
       6.8,
-      6.6
+      6.6,
+      6.8
     ],
-    "nota_media": 6.8,
+    "nota_media": 6.73,
     "notas_baixas": 0,
-    "decisao": "REVISAR",
-    "retencao_media_pct": 64.7,
-    "retencao_media_segundos": 57,
+    "decisao": "DESCARTADO",
+    "retencao_media_pct": 63.3,
+    "retencao_media_segundos": 46,
     "quedas": [
       {
-        "onde": "Cena 1, ~6-17 s",
-        "por_que": "O gancho já mostrou a Pisadeira inteira em cima do peito, então a janta e o aviso da vó viram explicação lenta e a regra fica óbvia antes da hora."
+        "onde": "Cena 1, ~6-12 s",
+        "por_que": "Depois do gancho forte volta pra janta; o público sente que o perigo parou e que a velha já foi mostrada."
       },
       {
-        "onde": "Cena 4, ~0:38-0:50",
-        "por_que": "Depois do clímax a vó só explica a lenda, sem perigo novo."
+        "onde": "Cena 1 e início da Cena 2, ~6-18 s",
+        "por_que": "O gancho já mostrou a velha no peito; o flashback e a nova aparição repetem o perigo já visto."
       },
       {
-        "onde": "Cena 4, ~42-54 s",
-        "por_que": "A vó para tudo pra explicar a lenda, repetindo o aviso da Cena 1 e esfriando a tensão."
+        "onde": "Cenas 1 e 2, ~6-22 s",
+        "por_que": "Volta pra janta e mostra a mesma velha de novo no guarda-roupa; o público sente que já viu a revelação."
       }
     ],
     "ajustes": [
-      "No gancho, mostre só o rosto paralisado da Bia e duas unhas amareladas e curvas nos ombros dela, sem a velha de corpo inteiro; guarde a revelação inteira para a Cena 2; corte a Cena 1 para 5 s, só com a fala da vó e a Bia rindo.",
-      "Corte a Cena 4 para ~5 s sem explicação: Bia mostra a marca e a vó, olhando pro telhado, diz 'Hoje você dorme de lado. Se ela te virar, ela termina o que começou.' Corte direto pra Cena 5.",
-      "Corte a explicação da vó na Cena 4 (~5 s): marca roxa, vó branca segura o terço e diz só 'Hoje você dorme de lado.' Corte seco pra Cena 5."
+      "Corte a Cena 1 para 3 s, só a vó no batente e a Bia rindo; entre direto em 'Três da manhã. Unha arranhando a telha.'",
+      "No gancho mostre só as unhas e o cabelo, sem corpo inteiro; Cena 1 com 3 s.",
+      "Funda Cenas 1 e 2 em ~7 s, uma frase da vó, e corte a descrição repetida da velha no guarda-roupa."
     ]
   },
   "curadoria_rodadas": [
@@ -77,6 +82,38 @@
         "No gancho, mostre só o rosto paralisado da Bia e duas unhas amareladas e curvas nos ombros dela, sem a velha de corpo inteiro; guarde a revelação inteira para a Cena 2; corte a Cena 1 para 5 s, só com a fala da vó e a Bia rindo.",
         "Corte a Cena 4 para ~5 s sem explicação: Bia mostra a marca e a vó, olhando pro telhado, diz 'Hoje você dorme de lado. Se ela te virar, ela termina o que começou.' Corte direto pra Cena 5.",
         "Corte a explicação da vó na Cena 4 (~5 s): marca roxa, vó branca segura o terço e diz só 'Hoje você dorme de lado.' Corte seco pra Cena 5."
+      ]
+    },
+    {
+      "rodada": 2,
+      "notas": [
+        6.8,
+        6.6,
+        6.8
+      ],
+      "nota_media": 6.73,
+      "notas_baixas": 0,
+      "decisao": "DESCARTADO",
+      "retencao_media_pct": 63.3,
+      "retencao_media_segundos": 46,
+      "quedas": [
+        {
+          "onde": "Cena 1, ~6-12 s",
+          "por_que": "Depois do gancho forte volta pra janta; o público sente que o perigo parou e que a velha já foi mostrada."
+        },
+        {
+          "onde": "Cena 1 e início da Cena 2, ~6-18 s",
+          "por_que": "O gancho já mostrou a velha no peito; o flashback e a nova aparição repetem o perigo já visto."
+        },
+        {
+          "onde": "Cenas 1 e 2, ~6-22 s",
+          "por_que": "Volta pra janta e mostra a mesma velha de novo no guarda-roupa; o público sente que já viu a revelação."
+        }
+      ],
+      "ajustes": [
+        "Corte a Cena 1 para 3 s, só a vó no batente e a Bia rindo; entre direto em 'Três da manhã. Unha arranhando a telha.'",
+        "No gancho mostre só as unhas e o cabelo, sem corpo inteiro; Cena 1 com 3 s.",
+        "Funda Cenas 1 e 2 em ~7 s, uma frase da vó, e corte a descrição repetida da velha no guarda-roupa."
       ]
     }
   ]
