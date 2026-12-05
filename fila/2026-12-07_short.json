@@ -8,7 +8,7 @@
     1080,
     1920
   ],
-  "status": "producao",
+  "status": "pronto_render",
   "pasta": "eps/2026-12-07_short",
   "tentativas_roteiro": 0,
   "historico": [
@@ -23,9 +23,13 @@
     [
       "2026-12-05T16:14:34-03:00",
       "producao"
+    ],
+    [
+      "2026-12-05T17:10:40-03:00",
+      "pronto_render"
     ]
   ],
-  "atualizado": "2026-12-05T16:42:02-03:00",
+  "atualizado": "2026-12-05T17:10:40-03:00",
   "relacionado": "2026-12-05_longo",
   "curadoria": {
     "rodada": 1,
@@ -85,5 +89,10 @@
     "historias de terror",
     "folclore",
     "animacao"
+  ],
+  "video": "video.mp4",
+  "render": [
+    "python cenas.py",
+    "python ep.py"
   ]
 }
