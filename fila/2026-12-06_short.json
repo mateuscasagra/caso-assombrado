@@ -8,7 +8,7 @@
     1080,
     1920
   ],
-  "status": "agendado",
+  "status": "producao",
   "pasta": "eps/2026-12-06_short",
   "tentativas_roteiro": 0,
   "historico": [
@@ -39,9 +39,13 @@
     [
       "2026-12-05T12:15:55-03:00",
       "agendado"
+    ],
+    [
+      "2026-12-05T12:56:50-03:00",
+      "producao"
     ]
   ],
-  "atualizado": "2026-12-05T12:33:32-03:00",
+  "atualizado": "2026-12-05T12:56:50-03:00",
   "relacionado": "lJuGWvp5NJs",
   "curadoria": {
     "rodada": 1,
@@ -131,5 +135,5 @@
   "video_id": "966VpOROifg",
   "atrasado": false,
   "etiqueta_ia": true,
-  "erro": ""
+  "erro": "refazer: mulher aparecer de corpo inteiro no final (só pés) e 1 erro de concordância; ver eps/2026-12-06_short/REFAZER.md"
 }
