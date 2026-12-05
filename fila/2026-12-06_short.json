@@ -8,7 +8,7 @@
     1080,
     1920
   ],
-  "status": "producao",
+  "status": "pronto_render",
   "pasta": "eps/2026-12-06_short",
   "tentativas_roteiro": 0,
   "historico": [
@@ -23,9 +23,13 @@
     [
       "2026-12-05T10:57:14-03:00",
       "producao"
+    ],
+    [
+      "2026-12-05T11:18:31-03:00",
+      "pronto_render"
     ]
   ],
-  "atualizado": "2026-12-05T10:57:14-03:00",
+  "atualizado": "2026-12-05T11:18:31-03:00",
   "relacionado": "lJuGWvp5NJs",
   "curadoria": {
     "rodada": 1,
@@ -92,5 +96,23 @@
         "Guarde a imagem completa para a Cena 6, quando chega o áudio de 0:09."
       ]
     }
+  ],
+  "titulo": "O porteiro avisou: \"Sua mãe subiu.\" Ela estava no trânsito 😨 #shorts",
+  "capa": "capa.jpg",
+  "descricao_arquivo": "descricao.txt",
+  "tags": [
+    "terror",
+    "historias de terror",
+    "animacao",
+    "shorts",
+    "interfone",
+    "porteiro",
+    "mae",
+    "caso assombrado"
+  ],
+  "video": "video.mp4",
+  "render": [
+    "python cenas.py",
+    "python ep.py"
   ]
 }
