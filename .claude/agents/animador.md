@@ -22,3 +22,6 @@ Conferência obrigatória: `python ep.py --frames` e **olhe os quadros** em `bui
 Não mexa em `falas.py` nem em `sons.py`.
 
 **Texto na tela e legenda (feedback do dono, 05/12/2026: "cheia de erros de concordância"):** releia TODO texto que aparece no vídeo (rótulos de capítulo, cartões, relógios, manchetes, fichas, telas de celular, cartão final, legenda) em português correto: concordância de gênero e número, acentos, crase, pontuação. Nada de texto copiado do roteiro sem revisar (ex.: "ENCERRADO", "CAUSA NÃO ESCLARECIDA", "Mãe está digitando..."). Um erro aqui é defeito grave.
+
+**Coerência com a história (feedback do dono, 05/12/2026; regra 48e do guia):** a imagem nunca desmente a narração nem o mundo real. Antes de entregar, confira cena a cena: (1) o estado da cena (parado ou andando, porta aberta ou fechada, hora, chuva) bate com o que é dito ali **e nas cenas seguintes** (ex.: se depois ela diz "a gente nunca saiu", o carro não pode aparecer andando antes); (2) objetos e mecanismos só onde existem e funcionando como no real (trava de carro na porta, não no vidro); (3) escala coerente (um carro é bem maior que uma pessoa; longe = menor). Gere as folhas (`python ../../automacao/folhas_animacao.py`) e olhe todas.
+
