@@ -69,6 +69,7 @@ POSES = {
     "pedal":      dict(lean=-2, tilt=2, la=(-48, 8), ra=(48, -8), ll=(-30, 34), rl=(10, 60)),
     "senta_boca": dict(lean=-6, tilt=-4, la=(-40, 95), ra=(160, 140), ll=(-12, 0), rl=(12, 0)),
     "encolhe_cel": dict(lean=-8, tilt=-8, la=(-30, 120), ra=(150, 150), ll=(-12, 0), rl=(12, 0)),   # encolhida, celular colado na orelha
+    "fone":       dict(lean=0, tilt=5, la=(-12, -6), ra=(150, 150), ll=(-6, 0), rl=(6, 0)),            # celular na orelha, de pé
     "bate_vidro": dict(lean=12, tilt=8, la=(-40, 60), ra=(95, -10), ll=(-14, 6), rl=(14, -4)),       # mão aberta batendo no vidro
 }
 
