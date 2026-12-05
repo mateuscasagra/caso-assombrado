@@ -25,37 +25,37 @@
       "curadoria"
     ]
   ],
-  "atualizado": "2026-12-04T23:40:20-03:00",
+  "atualizado": "2026-12-04T23:40:44-03:00",
   "curadoria": {
-    "rodada": 2,
+    "rodada": 1,
     "notas": [
-      7.2,
-      6.8,
-      6.8
+      6.4,
+      6.6,
+      6.5
     ],
-    "nota_media": 6.93,
+    "nota_media": 6.5,
     "notas_baixas": 0,
-    "decisao": "DESCARTADO",
-    "retencao_media_pct": 46.7,
-    "retencao_media_segundos": 252,
+    "decisao": "REVISAR",
+    "retencao_media_pct": 44.0,
+    "retencao_media_segundos": 238,
     "quedas": [
       {
-        "onde": "Cenas 3 a 5, ~1:30-3:30",
-        "por_que": "Mais de 100 s de flashback expositivo sem as meninas em perigo nem a criatura ameaçando ninguém."
+        "onde": "Cenas 8 e 9, a tocaia (~3:50-4:30)",
+        "por_que": "O vídeo para para esperar e repete o padrão (olhos vermelhos, silêncio dos bichos) sem perigo novo."
       },
       {
-        "onde": "Cenas 2-3, ~0:25-1:15",
-        "por_que": "Logo depois do gancho recua no tempo e entrega contexto sem ameaça às meninas."
+        "onde": "Cenas 8-9, ~4:20-5:00",
+        "por_que": "Repete o padrão conhecido com o avô só esperando."
       },
       {
-        "onde": "Cenas 3 a 5, ~1:00-2:30",
-        "por_que": "Volta 12 horas para três cenas de exposição sem ameaça direta."
+        "onde": "Cena 5 e Cenas 7-8, ~2:40-4:30",
+        "por_que": "A revelação do curral não é novidade porque a criatura já apareceu inteira, e as Cenas 7-8 repetem o padrão sem escalada."
       }
     ],
     "ajustes": [
-      "Corte a Cena 5 pela metade, termine a Cena 2 com uma pergunta aberta e leve 'quem pusesse a mão nela ia pagar caro' para o fim da Cena 3.",
-      "Cena 3 com no máximo 15 s, terminando com ameaça ligada ao muro; encurtar a Cena 2 tirando data e hora por extenso.",
-      "Cenas 3 e 5 com ~15 s cada, cada uma terminando com frase que aponta para o perigo da próxima."
+      "Corte 'Uma hora. Duas...' e troque a Cena 9 por uma ameaça nova e concreta (o cocho range atrás deles: algo pisou nas costas deles); a tocaia vira armadilha.",
+      "Cena 8 com ~10 s, direto nos olhos na cana, e o avô antes, baixo: 'Se ela vier, não deixa eu atirar, Caio. Por nada.' (pergunta que segura até a Cena 13).",
+      "Abra só com os pontinhos vermelhos e os riscos; corpo inteiro só na Cena 5; depois, uma parte nova por cena (a mão, os dentes)."
     ]
   },
   "curadoria_rodadas": [
@@ -121,6 +121,38 @@
         "Corte a Cena 5 pela metade, termine a Cena 2 com uma pergunta aberta e leve 'quem pusesse a mão nela ia pagar caro' para o fim da Cena 3.",
         "Cena 3 com no máximo 15 s, terminando com ameaça ligada ao muro; encurtar a Cena 2 tirando data e hora por extenso.",
         "Cenas 3 e 5 com ~15 s cada, cada uma terminando com frase que aponta para o perigo da próxima."
+      ]
+    },
+    {
+      "rodada": 1,
+      "notas": [
+        6.4,
+        6.6,
+        6.5
+      ],
+      "nota_media": 6.5,
+      "notas_baixas": 0,
+      "decisao": "REVISAR",
+      "retencao_media_pct": 44.0,
+      "retencao_media_segundos": 238,
+      "quedas": [
+        {
+          "onde": "Cenas 8 e 9, a tocaia (~3:50-4:30)",
+          "por_que": "O vídeo para para esperar e repete o padrão (olhos vermelhos, silêncio dos bichos) sem perigo novo."
+        },
+        {
+          "onde": "Cenas 8-9, ~4:20-5:00",
+          "por_que": "Repete o padrão conhecido com o avô só esperando."
+        },
+        {
+          "onde": "Cena 5 e Cenas 7-8, ~2:40-4:30",
+          "por_que": "A revelação do curral não é novidade porque a criatura já apareceu inteira, e as Cenas 7-8 repetem o padrão sem escalada."
+        }
+      ],
+      "ajustes": [
+        "Corte 'Uma hora. Duas...' e troque a Cena 9 por uma ameaça nova e concreta (o cocho range atrás deles: algo pisou nas costas deles); a tocaia vira armadilha.",
+        "Cena 8 com ~10 s, direto nos olhos na cana, e o avô antes, baixo: 'Se ela vier, não deixa eu atirar, Caio. Por nada.' (pergunta que segura até a Cena 13).",
+        "Abra só com os pontinhos vermelhos e os riscos; corpo inteiro só na Cena 5; depois, uma parte nova por cena (a mão, os dentes)."
       ]
     }
   ]
