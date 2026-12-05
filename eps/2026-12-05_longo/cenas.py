@@ -281,7 +281,7 @@ def parede_caiada(t, box, seed, cor=(212, 204, 182), suja=0.45):
     rng = np.random.default_rng(seed)
     for _ in range(9):
         bx, by = rng.uniform(x0 + 30, x1 - 80), rng.uniform(y0 + 40, y1 - 80)
-        pol = [(bx + rng.uniform(-40, 40), by + rng.uniform(-30, 30)) for _ in range(6)]
+        pol = [(bx + rng.uniform(-22, 22), by + rng.uniform(-16, 16)) for _ in range(6)]
         pol.sort(key=lambda p: math.atan2(p[1] - by, p[0] - bx))
         pintar(t, P(pol), (150, 104, 82), cor2=(120, 80, 62), tex="reboco", seed=seed + 7, ao=0.25, contorno=0, var=0.2)
     rachaduras(t, box, 8, seed)
@@ -435,7 +435,8 @@ def terreiro(noite):
     for _ in range(26):
         x, y = rng.uniform(0, W), rng.uniform(hor + 60, H)
         rx = rng.uniform(80, 260) * (0.4 + (y - hor) / (H - hor))
-        pintar(t, E((x - rx, y - rx * 0.12, x + rx, y + rx * 0.12)), tuple(int(v * rng.uniform(0.75, 1.15)) for v in cor_t[0]), ao=0.0, contorno=0, var=0.2)
+        f_ = rng.uniform(0.85, 1.12)
+        pintar(t, E((x - rx, y - rx * 0.12, x + rx, y + rx * 0.12)), tuple(int(v * f_) for v in cor_t[0]), ao=0.0, contorno=0, var=0.2)
     capim(t, 0, W, hor + 40, 40, (70, 96, 66) if not noite else (28, 44, 56), 5, 0.6, 2, luar=(160, 190, 230) if noite else None)
     # a casa: parede caiada, telhado de telha, janelas, porta da cozinha, varanda
     cx0, cy0, cx1, cy1 = TE_CASA
@@ -617,3 +618,408 @@ def parede_janela():
     fim(t, "parede_janela", 0.98, (0.97, 0.98, 1.02), (200, 30, 0.4), 0.32, 4, 7)
 
 
+# ================================================================== SALA DO SÍTIO (noite com lampião / manhã)
+def _sala_base(t, noite):
+    piso = 900
+    pc = (206, 190, 150) if noite else (222, 206, 168)
+    pintar(t, R((0, 0, W, piso)), pc, cor2=tuple(int(v * 0.74) for v in pc), tex="reboco", seed=101, escala=1.4, grad=(1.0, 0.82), ao=0.0, contorno=0, var=0.18, gasto=0.55)
+    pintar(t, R((0, 640, W, piso)), (74, 104, 84), cor2=(54, 80, 66), tex="reboco", seed=102, grad=(1.0, 0.8), ao=0.0, contorno=0, var=0.16, gasto=0.55)   # barra verde
+    linhas(t, lambda d: d.line((0, 640, W, 640), fill=(40, 60, 48, 255), width=6))
+    rachaduras(t, (0, 100, W, 640), 12, 103)
+    pintar(t, R((0, 0, W, 70)), (84, 60, 44), tex="madeira", seed=104, ao=0.0, contorno=0, var=0.14)       # forro de madeira
+    linhas(t, lambda d: [d.line((x, 0, x, 70), fill=(50, 34, 26, 160), width=2) for x in range(0, W, 60)])
+    pintar(t, R((0, piso, W, H)), (122, 82, 56), tex="madeira", seed=105, escala=1.3, grad=(0.62, 1.05), ao=0.0, contorno=0, var=0.2, gasto=0.4)
+    vx, vy = 1344, 430
+
+    def tacos(d):
+        for k in range(-30, 31):
+            xe = vx + k * 110
+            d.line((xe, piso, vx + (xe - vx) * (H + 200 - vy) / (piso - vy), H + 200), fill=(70, 44, 30, 150), width=3)
+        for f in (0.07, 0.17, 0.32, 0.55):
+            d.line((0, piso + (H - piso) * f, W, piso + (H - piso) * f), fill=(70, 44, 30, 80), width=2)
+    linhas(t, tacos)
+    pintar(t, R((0, piso - 16, W, piso + 6)), (60, 42, 34), tex="madeira", seed=106, ao=0.1, contorno=2)
+    pintar(t, P([(700, 1010), (1900, 1010), (2080, 1250), (560, 1250)]), (120, 44, 46), cor2=(88, 30, 38), tex="tapete", seed=107, escala=0.9, ao=0.25, contorno=2, var=0.2, gasto=0.4)
+    # porta da frente: vão (a folha é uma peça animada à parte, "sala_porta")
+    x0, y0, x1, y1 = SL_PORTA
+    pintar(t, R((x0 - 26, y0 - 26, x1 + 26, y1)), (84, 58, 40), tex="madeira_v", seed=110, ao=0.3, contorno=3, var=0.2, gasto=0.4)
+    if noite:
+        pintar(t, R((x0, y0, x1, y1)), (40, 56, 110), cor2=(18, 24, 54), ao=0.0, contorno=0, var=0.06)
+        luz(t, (x0 + x1) / 2, 600, 260, (110, 140, 240), 0.3, ry=420)
+    else:
+        pintar(t, R((x0, y0, x1, y1)), (255, 238, 190), cor2=(214, 220, 190), ao=0.0, contorno=0, var=0.05)
+        pintar(t, P(_silh(x0, x1, 760, 240, 111, 26)), (96, 120, 90), ao=0.0, contorno=0, var=0.1)
+        pintar(t, R((x0, 760, x1, y1)), (170, 140, 104), tex="reboco", seed=112, ao=0.0, contorno=0, var=0.2)
+    # nicho do santo + vela, relógio de parede (caixa; o pêndulo é animado), estante com o rádio, janela com cortina de chita
+    quadro_santo(t, (560, 330, 680, 510))
+    rx0, ry0, rx1, ry1 = SL_RELOGIO
+    pintar(t, R((rx0, ry0, rx1, ry1), 14), (92, 60, 40), tex="madeira", seed=115, ao=0.35, contorno=3, var=0.18, gasto=0.3)
+    pintar(t, E((rx0 + 20, ry0 + 20, rx1 - 20, ry0 + 100)), (234, 226, 200), ao=0.15, contorno=3, var=0.05)
+    linhas(t, lambda d: [d.line((rx0 + 70, ry0 + 60, rx0 + 70, ry0 + 32), fill=(20, 16, 14, 255), width=4), d.line((rx0 + 70, ry0 + 60, rx0 + 92, ry0 + 62), fill=(20, 16, 14, 255), width=4)])
+    pintar(t, R((rx0 + 24, ry0 + 116, rx1 - 24, ry1 - 22), 8), (28, 20, 18), ao=0.3, contorno=2, var=0.05)     # janela do pêndulo
+    pintar(t, R((760, 560, 1010, 900)), (84, 58, 40), tex="madeira", seed=116, ao=0.3, contorno=3, var=0.2, gasto=0.4)
+    pintar(t, R((775, 705, 995, 885)), (66, 44, 32), tex="madeira", seed=117, ao=0.4, contorno=2, var=0.15)
+    pintar(t, R((790, 470, 960, 560), 10), (130, 90, 56), tex="madeira", seed=118, ao=0.3, contorno=3)               # rádio de madeira
+    pintar(t, E((810, 490, 870, 540)), (210, 186, 120), ao=0.2, contorno=2)
+    pintar(t, E((890, 490, 930, 530)), (60, 40, 30), ao=0.2, contorno=2)
+    pintar(t, R((780, 572, 990, 586)), (190, 190, 180), tex="tecido", seed=119, ao=0.1, contorno=1)
+    jx0, jy0, jx1, jy1 = 1340, 300, 1660, 700
+    pintar(t, R((jx0 - 28, jy0 - 28, jx1 + 28, jy1 + 28)), (100, 72, 50), tex="madeira", seed=120, ao=0.35, contorno=3, var=0.2)
+    if noite:
+        pintar(t, R((jx0, jy0, jx1, jy1)), (16, 24, 62), cor2=(64, 92, 140), ao=0.0, contorno=0, var=0.04)
+        lua(t, 1560, 400, 26, k=0.6)
+        morro(t, 640, 130, (30, 44, 84), (40, 56, 96), 121, jx0, jx1, clip=R((jx0, jy0, jx1, jy1)))
+        luz(t, 1500, 800, 360, (120, 150, 255), 0.25, ry=120)
+    else:
+        pintar(t, R((jx0, jy0, jx1, jy1)), (190, 204, 214), cor2=(236, 232, 214), ao=0.0, contorno=0, var=0.05)
+        morro(t, 650, 120, (120, 140, 150), (150, 166, 170), 121, jx0, jx1, clip=R((jx0, jy0, jx1, jy1)))
+    pintar(t, R(((jx0 + jx1) / 2 - 8, jy0, (jx0 + jx1) / 2 + 8, jy1)), (112, 82, 56), tex="madeira", ao=0.2, contorno=2)
+    pintar(t, R((jx0, (jy0 + jy1) / 2 - 8, jx1, (jy0 + jy1) / 2 + 8)), (112, 82, 56), tex="madeira", ao=0.2, contorno=2)
+    for lado in (-1, 1):
+        xb = jx0 - 30 if lado < 0 else jx1 + 30
+        pintar(t, P([(xb, jy0 - 40), (xb - lado * 130, jy0 - 40), (xb - lado * 90, jy1 + 50), (xb + lado * 6, jy1 + 30)]), (176, 96, 86), cor2=(132, 66, 62), tex="tecido", seed=122 + lado, ao=0.3, contorno=2, var=0.25)
+    # boca do corredor dos quartos: escuro, piso em perspectiva, portas dos quartos e, no fundo, a porta do quarto dos fundos (animada)
+    cx0, cy0, cx1, cy1 = SL_COR
+    pintar(t, R((cx0 - 30, cy0 - 30, cx1 + 30, cy1)), (82, 60, 44), tex="madeira_v", seed=130, ao=0.3, contorno=3, var=0.2)
+    pintar(t, R((cx0, cy0, cx1, cy1)), (30, 26, 34), cor2=(16, 14, 20), ao=0.3, contorno=0, var=0.08)
+    pintar(t, P([(cx0, cy1), (cx1, cy1), (cx1 - 70, cy1 - 150), (cx0 + 70, cy1 - 150)]), (70, 46, 34), cor2=(40, 28, 24), tex="madeira", seed=131, ao=0.0, contorno=0, var=0.1)
+    pintar(t, R((cx0 + 70, cy0 + 90, cx1 - 70, cy1 - 150)), (40, 34, 44), ao=0.2, contorno=0, var=0.05)
+    for sx in (cx0 + 40, cx1 - 100):
+        pintar(t, R((sx, cy0 + 130, sx + 60, cy1 - 160)), (56, 40, 32), tex="madeira_v", seed=132, ao=0.3, contorno=2)      # portas laterais dos quartos
+    # "quarto dos fundos": o fundo do corredor, com luar azul entrando por uma fresta (a folha é "sala_porta_fundo")
+    pintar(t, R((2000, 460, 2100, 750)), (24, 30, 70) if noite else (60, 70, 100), ao=0.0, contorno=0, var=0.05)
+    luz(t, 2050, 600, 120, (110, 140, 255), 0.35, ry=200)
+    # quadros da família e um lampião (a luz quente da sala) / planta
+    quadro_foto(t, (2250, 330, 2530, 540))
+    if noite:
+        mesinha_lampiao(t, 560, 900)
+    luz(t, 1500, 1010, 600, (110, 140, 240) if noite else (255, 236, 190), 0.2, ry=140)
+    if noite:
+        luz(t, 650, 700, 700, (255, 170, 90), 0.4, ry=500)
+        luz(t, 650, 1010, 520, (255, 160, 80), 0.26, ry=120)
+        luz(t, 1500, 480, 340, (130, 160, 255), 0.26, ry=380)
+        luz(t, 320, 600, 260, (110, 140, 240), 0.3, ry=420)
+    else:
+        luz(t, 320, 640, 300, (255, 236, 190), 0.5, ry=460)
+        luz(t, 520, 1100, 500, (255, 230, 170), 0.35, ry=160)
+        luz(t, 1500, 480, 340, (255, 240, 200), 0.3, ry=380)
+
+
+def _silh(x0, x1, base, alt, seed, dente=26):
+    rng = np.random.default_rng(seed)
+    pts = [(x0, base)]
+    x = x0
+    while x < x1:
+        pts += [(x, base - alt * (0.55 + 0.45 * rng.random()))]
+        x += dente * rng.uniform(0.7, 1.4)
+    return pts + [(x1, base - alt * 0.7), (x1, base)]
+
+
+def quadro_foto(t, box):
+    x0, y0, x1, y1 = box
+    pintar(t, R(box, 4), (96, 68, 46), tex="madeira", seed=140, ao=0.35, contorno=3, var=0.15)
+    pintar(t, R((x0 + 16, y0 + 16, x1 - 16, y1 - 16)), (196, 186, 160), cor2=(150, 140, 120), ao=0.3, contorno=2, var=0.08)
+    cx = (x0 + x1) / 2
+    for dx, col in ((-46, (110, 70, 50)), (46, (60, 70, 100))):          # retrato antigo de duas pessoas
+        pintar(t, E((cx + dx - 22, y0 + 60, cx + dx + 22, y0 + 112)), (204, 168, 130), ao=0.1, contorno=2)
+        pintar(t, P([(cx + dx - 36, y1 - 20), (cx + dx + 36, y1 - 20), (cx + dx + 26, y0 + 120), (cx + dx - 26, y0 + 120)]), col, ao=0.2, contorno=2)
+
+
+def mesinha_lampiao(t, x, base):
+    pintar(t, R((x - 90, base - 150, x + 90, base - 130)), (110, 76, 50), tex="madeira", seed=150, ao=0.2, contorno=3)
+    pintar(t, R((x - 70, base - 130, x + 70, base)), (90, 60, 42), tex="madeira_v", seed=151, ao=0.35, contorno=3, var=0.2)
+    lamparina(t, x, base - 150, 1.2)
+
+
+def sala(noite):
+    nome = "sala_noite" if noite else "sala_manha"
+    t = Tela(W, H, (30, 30, 40))
+    _sala_base(t, noite)
+    # a porta da frente na manhã: aberta pra dentro, folha de lado
+    if not noite:
+        x0, y0, x1, y1 = SL_PORTA
+        pintar(t, P([(x0, y0), (x0 - 100, y0 - 30), (x0 - 100, y1 + 40), (x0, y1)]), (96, 66, 44), cor2=(70, 48, 34), tex="madeira_v", seed=160, ao=0.3, contorno=3, var=0.2, gasto=0.4)
+        neblina(t, 700, 830, (230, 232, 230), 0.4, 161)
+    fim(t, nome, 0.84 if noite else 0.96, (0.92, 0.95, 1.06) if noite else (1.0, 0.99, 0.95), (190, 34, 0.55), 0.34, 4, 9 + noite)
+    # folha da porta da frente (peça animada: treme, tranca pula, lascas) — só à noite
+    if noite:
+        x0, y0, x1, y1 = SL_PORTA
+        t2 = Tela(W, H, (0, 0, 0))
+        m = R((x0 - 4, y0 - 4, x1 + 4, y1 + 4))
+        pintar(t2, m, (100, 68, 46), cor2=(74, 50, 36), tex="madeira_v", seed=170, grad=(1.05, 0.75), ao=0.3, contorno=3, var=0.2, gasto=0.45)
+        for yy in (y0 + 90, y1 - 120):
+            pintar(t2, R((x0, yy - 18, x1, yy + 18)), (86, 58, 40), tex="madeira", seed=171, ao=0.3, contorno=2)
+        pintar(t2, R((x1 - 64, 520, x1 - 36, 700), 6), (170, 150, 110), tex="metal", ao=0.1, contorno=2)       # tranca
+        pintar(t2, R((x0 + 60, 520, x1 - 100, 534)), (60, 50, 46), tex="metal", ao=0.0, contorno=1)
+        luz(t2, 300, 600, 300, (255, 170, 90), 0.2, ry=400)
+        luz(t2, 320, 560, 200, (90, 120, 230), 0.18, ry=400)
+        escurecer(t2, 0.86, (0.92, 0.95, 1.06))
+        _sprite(t2, [m], "sala_porta")
+        # folha da porta do quarto dos fundos (fechada), pro motor abrir
+        t4 = Tela(W, H, (0, 0, 0))
+        m4 = R((1990, 450, 2110, 760))
+        pintar(t4, m4, (78, 56, 40), tex="madeira_v", seed=172, ao=0.3, contorno=3, var=0.2, gasto=0.4)
+        escurecer(t4, 0.5, (0.9, 0.95, 1.08))
+        _sprite(t4, [m4], "sala_porta_fundo")
+    # camadas do plano dos bonecos: costas do sofá (napa gasta) e a poltrona do Vô
+    c = Camada()
+    sx0, sx1 = SL_SOFA
+    topo = 880
+    m = c.m(R((sx0, topo, sx1, 1296), 46, WW))
+    sombra(c.t, m, 0, 30, 30, 0.5)
+    pintar(c.t, m, (96, 56, 44), cor2=(64, 36, 30), tex="tecido", seed=180, grad=(1.1, 0.7), ao=0.4, contorno=4, var=0.2, gasto=0.7, lado=-0.4)
+    n = 3
+    for k in range(n):
+        ax = sx0 + 40 + (sx1 - sx0 - 80) * k / n
+        bx = sx0 + 40 + (sx1 - sx0 - 80) * (k + 1) / n
+        pintar(c.t, R((ax + 6, topo + 30, bx - 6, 1296), 38, WW), (112, 66, 50), tex="tecido", seed=181 + k, grad=(1.1, 0.7), ao=0.45, contorno=3, var=0.2, gasto=0.7)
+        for yy in range(topo + 120, 1296, 110):
+            c.m(E((ax + (bx - ax) / 2 - 8, yy - 8, ax + (bx - ax) / 2 + 8, yy + 8), WW))
+            linhas(c.t, lambda d, xx=ax + (bx - ax) / 2, yy=yy: d.ellipse((xx - 8, yy - 8, xx + 8, yy + 8), fill=(60, 34, 28, 255)))
+    pintar(c.t, R((sx0 - 70, topo + 70, sx0 + 30, 1296), 30, WW), (84, 48, 40), tex="tecido", seed=185, grad=(1.1, 0.7), ao=0.4, contorno=4, gasto=0.7)   # braços
+    pintar(c.t, R((sx1 - 30, topo + 70, sx1 + 70, 1296), 30, WW), (84, 48, 40), tex="tecido", seed=186, grad=(1.1, 0.7), ao=0.4, contorno=4, gasto=0.7)
+    c.m(R((sx0 - 70, topo + 70, sx0 + 30, 1296), 30, WW))
+    c.m(R((sx1 - 30, topo + 70, sx1 + 70, 1296), 30, WW))
+    # remendo e rachadura na napa + luz do lampião de um lado e do luar do outro
+    rachaduras(c.t, (sx0 + 40, topo + 40, sx1 - 40, 1200), 7, 187, cor=(40, 20, 18), alpha=190)
+    luz(c.t, 700, 1000, 800, (255, 170, 90), 0.18 if noite else 0.0, ry=500)
+    luz(c.t, 1800, 1000, 800, (110, 140, 240), 0.14 if noite else 0.0, ry=500)
+    c.salvar(nome + "_sofa", lambda tt: (escurecer(tt, 0.8 if noite else 0.95, (0.92, 0.95, 1.06)), grade(tt)))
+    if noite:
+        c = Camada()
+        px0, px1, ptopo, pas = 520, 900, 760, 1040          # poltrona do Vô (de frente), a frente dela cobre as pernas dele
+        m = c.m(R((px0 + 50, ptopo, px1 - 50, 1180), 40, WW))
+        pintar(c.t, m, (84, 70, 50), tex="tecido", seed=190, grad=(1.1, 0.7), ao=0.4, contorno=4, var=0.18, gasto=0.6)
+        m = c.m(R((px0, pas - 80, px0 + 90, 1240), 30, WW))
+        pintar(c.t, m, (70, 58, 42), tex="tecido", seed=191, ao=0.4, contorno=4, gasto=0.6)
+        m = c.m(R((px1 - 90, pas - 80, px1, 1240), 30, WW))
+        pintar(c.t, m, (70, 58, 42), tex="tecido", seed=192, ao=0.4, contorno=4, gasto=0.6)
+        m = c.m(R((px0 + 70, pas + 10, px1 - 70, 1230), 24, WW))
+        pintar(c.t, m, (98, 82, 58), tex="tecido", seed=193, grad=(1.1, 0.7), ao=0.4, contorno=3, gasto=0.6)
+        luz(c.t, 700, 1000, 500, (255, 170, 90), 0.25, ry=300)
+        c.salvar("sala_noite_poltrona", lambda tt: (escurecer(tt, 0.82, (0.92, 0.95, 1.06)), grade(tt)))
+    # primeiro plano desfocado: planta/vaso à direita e o braço de uma cadeira à esquerda
+    t3 = Tela(W, H, (0, 0, 0))
+    ms = []
+    pol = R((-60, 900, 150, H + 80), 60)
+    pintar(t3, pol, (70, 40, 36), tex="tecido", seed=195, ao=0.35, contorno=3, var=0.2)
+    ms.append(pol)
+    escurecer(t3, 0.5 if noite else 0.8, (0.86, 0.9, 1.1))
+    _sprite(t3, ms, nome + "_frente", blur=9)
+
+
+# ================================================================== COZINHA (noite)
+def cozinha():
+    piso = 900
+    t = Tela(W, H, (30, 30, 40))
+    pintar(t, R((0, 0, W, piso)), (196, 176, 138), cor2=(150, 130, 100), tex="reboco", seed=201, escala=1.4, grad=(1.0, 0.8), ao=0.0, contorno=0, var=0.2, gasto=0.7)
+    pintar(t, R((0, 560, W, piso)), (180, 190, 176), tex="reboco", seed=202, grad=(1.0, 0.8), ao=0.0, contorno=0, var=0.16, gasto=0.6)         # azulejo velho
+    linhas(t, lambda d: [d.line((x, 560, x, piso), fill=(120, 128, 120, 150), width=2) for x in range(0, W, 60)] + [d.line((0, y, W, y), fill=(120, 128, 120, 150), width=2) for y in range(560, piso, 60)])
+    pintar(t, R((0, 0, W, 70)), (70, 50, 40), tex="madeira", seed=203, ao=0.0, contorno=0, var=0.14)
+    pintar(t, R((0, piso, W, H)), (150, 74, 60), cor2=(104, 50, 44), tex="reboco", seed=204, escala=1.0, grad=(0.6, 1.0), ao=0.0, contorno=0, var=0.28, gasto=0.6)       # cimento queimado vermelho
+    linhas(t, lambda d: [d.line((0, piso + (H - piso) * f, W, piso + (H - piso) * f), fill=(90, 44, 38, 110), width=2) for f in (0.12, 0.3, 0.55)])
+    pintar(t, R((0, piso - 16, W, piso + 6)), (70, 48, 38), ao=0.1, contorno=2)
+    # porta do terreiro (vão; a folha "cozinha_porta" é animada) com a chave/maçaneta
+    x0, y0, x1, y1 = CZ_PORTA
+    pintar(t, R((x0 - 26, y0 - 26, x1 + 26, y1)), (84, 58, 40), tex="madeira_v", seed=210, ao=0.3, contorno=3, var=0.2, gasto=0.4)
+    pintar(t, R((x0, y0, x1, y1)), (38, 54, 108), cor2=(16, 22, 50), ao=0.0, contorno=0, var=0.06)
+    luz(t, (x0 + x1) / 2, 640, 240, (110, 140, 240), 0.32, ry=380)
+    # fogão a lenha de tijolo/ferro, boca com brasa, chapa, chaminé até o teto
+    fx0, fy0, fx1, fy1 = CZ_FOGAO
+    pintar(t, R((fx0 + 150, 70, fx0 + 290, 700)), (150, 70, 54), cor2=(106, 48, 40), tex="reboco", seed=220, escala=0.5, ao=0.3, contorno=3, var=0.3, gasto=0.6)       # chaminé
+    linhas(t, lambda d: [d.line((fx0 + 150, y, fx0 + 290, y), fill=(60, 30, 26, 160), width=2) for y in range(80, 700, 36)])
+    sombra(t, R((fx0, 700, fx1, fy1)), 20, 20, 20, 0.5)
+    pintar(t, R((fx0, 700, fx1, fy1)), (140, 64, 50), cor2=(94, 44, 38), tex="reboco", seed=221, escala=0.5, ao=0.3, contorno=3, var=0.3, gasto=0.6)
+    pintar(t, R((fx0 - 20, 680, fx1 + 20, 712), 6), (44, 40, 40), tex="metal", seed=222, ao=0.2, contorno=3)              # chapa de ferro
+    for k in range(4):
+        pintar(t, E((fx0 + 60 + k * 150, 672, fx0 + 130 + k * 150, 690)), (24, 22, 22), ao=0.0, contorno=1)           # bocas da chapa
+    bx0, by0, bx1, by1 = CZ_BOCA
+    pintar(t, R((bx0 - 14, by0 - 14, bx1 + 14, by1 + 14), 10), (36, 32, 32), tex="metal", seed=223, ao=0.3, contorno=3)
+    pintar(t, R((bx0, by0, bx1, by1), 6), (30, 12, 8), ao=0.0, contorno=0, var=0.0)                                   # a boca (a brasa é animada)
+    pintar(t, R((fx0 + 40, 880, fx1 - 40, fy1 + 10)), (60, 44, 36), tex="madeira", seed=224, ao=0.3, contorno=2)       # lenha embaixo
+    for k in range(6):
+        pintar(t, E((fx0 + 70 + k * 100, 840, fx0 + 130 + k * 100, 890)), (120, 84, 56), tex="madeira", seed=225 + k, ao=0.3, contorno=2)
+    # prateleira com filtro de barro, panelas de alumínio penduradas, mesa de madeira com toalha de oleado, panelas
+    pintar(t, R((1700, 380, 2250, 404), 4), (110, 78, 52), tex="madeira", seed=230, ao=0.3, contorno=3)
+    pintar(t, P([(1760, 300), (1860, 300), (1880, 380), (1740, 380)]), (178, 98, 70), cor2=(130, 70, 54), tex="reboco", seed=231, ao=0.2, contorno=3, var=0.25)    # filtro de barro
+    pintar(t, R((1752, 262, 1868, 300), 8), (160, 86, 62), tex="reboco", seed=232, ao=0.3, contorno=3)
+    for k, x in enumerate((1950, 2060, 2170)):
+        pintar(t, E((x - 44, 330, x + 44, 380)), (196, 196, 200), cor2=(130, 130, 136), tex="metal", seed=233 + k, ao=0.3, contorno=3)
+        linhas(t, lambda d, x=x: d.line((x, 300, x, 336), fill=(40, 30, 24, 255), width=3))
+    pintar(t, R((1700, 640, 2260, 664), 4), (126, 90, 60), tex="madeira", seed=240, ao=0.3, contorno=3)
+    pintar(t, R((1730, 664, 1760, 900)), (96, 66, 46), tex="madeira_v", seed=241, ao=0.3, contorno=3)
+    pintar(t, R((2200, 664, 2230, 900)), (96, 66, 46), tex="madeira_v", seed=242, ao=0.3, contorno=3)
+    pintar(t, R((1700, 640, 2260, 654)), (196, 60, 56), cor2=(160, 40, 44), tex="tecido", seed=243, ao=0.2, contorno=2, var=0.2)
+    pintar(t, E((1800, 590, 1900, 640)), (206, 206, 210), tex="metal", seed=244, ao=0.3, contorno=3)
+    # lampião no canto + luzes: brasa laranja do fogão, luar azul pela porta
+    lamparina(t, 1650, 640, 1.0)
+    luz(t, (bx0 + bx1) / 2, 790, 420, (255, 130, 50), 0.4, ry=300)
+    luz(t, (bx0 + bx1) / 2, 1020, 500, (255, 120, 50), 0.28, ry=120)
+    luz(t, 1650, 600, 500, (255, 170, 90), 0.3, ry=380)
+    luz(t, 390, 1040, 400, (110, 140, 240), 0.3, ry=110)
+    fim(t, "cozinha_fundo", 0.82, (0.92, 0.95, 1.06), (190, 34, 0.55), 0.36, 4, 12)
+    # folha da porta do terreiro
+    t2 = Tela(W, H, (0, 0, 0))
+    m = R((x0 - 4, y0 - 4, x1 + 4, y1 + 4))
+    pintar(t2, m, (104, 72, 50), cor2=(74, 50, 36), tex="madeira_v", seed=250, grad=(1.05, 0.75), ao=0.3, contorno=3, var=0.2, gasto=0.45)
+    for yy in (y0 + 90, y1 - 120):
+        pintar(t2, R((x0, yy - 18, x1, yy + 18)), (88, 60, 42), tex="madeira", seed=251, ao=0.3, contorno=2)
+    pintar(t2, R((x1 - 70, 560, x1 - 40, 600), 4), (200, 180, 120), tex="metal", ao=0.1, contorno=2)
+    pintar(t2, E((x1 - 66, 610, x1 - 44, 632)), (30, 26, 24), ao=0.0, contorno=1)
+    luz(t2, 400, 640, 300, (255, 150, 70), 0.2, ry=400)
+    escurecer(t2, 0.82, (0.92, 0.95, 1.06))
+    _sprite(t2, [m], "cozinha_porta")
+    t3 = Tela(W, H, (0, 0, 0))
+    ms = [R((2400, 700, W + 60, H + 80), 50)]
+    pintar(t3, ms[0], (66, 44, 34), tex="madeira", seed=255, ao=0.35, contorno=3, var=0.2)
+    escurecer(t3, 0.5, (0.86, 0.9, 1.1))
+    _sprite(t3, ms, "cozinha_frente", blur=9)
+
+
+# ================================================================== QUARTO DO VÔ (manhã)
+def quarto_vo():
+    piso = 900
+    t = Tela(W, H, (30, 30, 40))
+    pintar(t, R((0, 0, W, piso)), (176, 168, 140), cor2=(130, 124, 104), tex="papel_parede", seed=301, escala=1.2, grad=(1.0, 0.82), ao=0.0, contorno=0, var=0.16, gasto=0.55)
+    pintar(t, R((0, 0, W, 70)), (84, 60, 44), tex="madeira", seed=302, ao=0.0, contorno=0, var=0.14)
+    pintar(t, R((0, piso, W, H)), (110, 76, 52), tex="madeira", seed=303, escala=1.3, grad=(0.62, 1.05), ao=0.0, contorno=0, var=0.2, gasto=0.4)
+    vx, vy = 1344, 430
+    linhas(t, lambda d: [d.line((vx + k * 110, piso, vx + (vx + k * 110 - vx) * (H + 200 - vy) / (piso - vy), H + 200), fill=(70, 44, 30, 140), width=3) for k in range(-30, 31)])
+    pintar(t, R((0, piso - 16, W, piso + 6)), (60, 42, 34), tex="madeira", seed=304, ao=0.1, contorno=2)
+    # janela com cortina (luz fria de manhã nublada), cama de solteiro com colcha de crochê, crucifixo
+    jx0, jy0, jx1, jy1 = 400, 300, 760, 700
+    pintar(t, R((jx0 - 28, jy0 - 28, jx1 + 28, jy1 + 28)), (100, 72, 50), tex="madeira", seed=305, ao=0.35, contorno=3, var=0.2)
+    pintar(t, R((jx0, jy0, jx1, jy1)), (190, 204, 216), cor2=(226, 226, 214), ao=0.0, contorno=0, var=0.05)
+    morro(t, 640, 120, (120, 140, 152), (150, 166, 172), 306, jx0, jx1, clip=R((jx0, jy0, jx1, jy1)))
+    pintar(t, R(((jx0 + jx1) / 2 - 8, jy0, (jx0 + jx1) / 2 + 8, jy1)), (112, 82, 56), tex="madeira", ao=0.2, contorno=2)
+    for lado in (-1, 1):
+        xb = jx0 - 30 if lado < 0 else jx1 + 30
+        pintar(t, P([(xb, jy0 - 40), (xb - lado * 120, jy0 - 40), (xb - lado * 80, jy1 + 40), (xb + lado * 6, jy1 + 20)]), (190, 170, 120), cor2=(150, 130, 90), tex="tecido", seed=307 + lado, ao=0.3, contorno=2, var=0.22)
+    pintar(t, R((900, 560, 1300, 900), 8), (98, 70, 48), tex="madeira", seed=310, ao=0.35, contorno=3, var=0.2, gasto=0.4)    # cama
+    pintar(t, R((920, 640, 1280, 780), 20), (200, 190, 160), tex="tecido", seed=311, ao=0.35, contorno=3, var=0.2)
+    pintar(t, R((1000, 330, 1020, 450)), (80, 56, 40), ao=0.2, contorno=2)
+    pintar(t, R((970, 380, 1050, 398)), (80, 56, 40), ao=0.2, contorno=2)
+    # guarda-roupa de madeira escura com duas portas (uma é animada, "qv_porta") e a caixa de cartucho lá em cima
+    x0, y0, x1, y1 = QV_ARMARIO
+    sombra(t, R((x0, y0, x1, y1)), 24, 10, 24, 0.5)
+    pintar(t, R((x0, y0, x1, y1), 6), (58, 38, 28), cor2=(40, 26, 22), tex="madeira_v", seed=320, grad=(1.1, 0.75), ao=0.4, contorno=3, var=0.22, gasto=0.5)
+    pintar(t, R((x0 + 22, y0 + 26, (x0 + x1) // 2 - 6, y1 - 60)), (66, 44, 32), tex="madeira_v", seed=321, ao=0.4, contorno=3, var=0.14)
+    pintar(t, R(((x0 + x1) // 2 + 6, y0 + 26, x1 - 22, y1 - 60)), (66, 44, 32), tex="madeira_v", seed=322, ao=0.4, contorno=3, var=0.14)
+    for xx in ((x0 + x1) // 2 - 26, (x0 + x1) // 2 + 14):
+        pintar(t, R((xx, 600, xx + 12, 680), 4), (190, 170, 110), tex="metal", ao=0.1, contorno=2)
+    pintar(t, R((x0 + 10, y1 - 50, x0 + 70, y1)), (44, 30, 24), ao=0.2, contorno=2)
+    pintar(t, R((x1 - 70, y1 - 50, x1 - 10, y1)), (44, 30, 24), ao=0.2, contorno=2)
+    luz(t, 580, 520, 520, (225, 235, 255), 0.35, ry=460)
+    luz(t, 580, 1080, 560, (220, 230, 250), 0.22, ry=130)
+    luz(t, 1800, 780, 360, (255, 190, 120), 0.14, ry=380)
+    fim(t, "quarto_vo_fundo", 0.96, (0.97, 0.98, 1.03), (200, 30, 0.4), 0.34, 4, 13)
+    t3 = Tela(W, H, (0, 0, 0))
+    ms = [R((-60, 860, 130, H + 80), 40)]
+    pintar(t3, ms[0], (72, 50, 40), tex="madeira", seed=330, ao=0.35, contorno=3, var=0.2)
+    escurecer(t3, 0.7, (0.9, 0.95, 1.06))
+    _sprite(t3, ms, "quarto_vo_frente", blur=9)
+
+
+# ================================================================== APARTAMENTO / ALOJAMENTO (hoje)
+def apto():
+    piso = 900
+    t = Tela(W, H, (30, 30, 40))
+    pintar(t, R((0, 0, W, piso)), (96, 100, 120), cor2=(66, 70, 92), tex="reboco", seed=401, escala=1.6, grad=(1.0, 0.85), ao=0.0, contorno=0, var=0.14, gasto=0.15)
+    pintar(t, R((0, piso, W, H)), (84, 70, 64), cor2=(50, 42, 44), tex="madeira", seed=402, escala=1.3, grad=(0.6, 1.05), ao=0.0, contorno=0, var=0.16)
+    pintar(t, R((0, piso - 22, W, piso + 4)), (180, 180, 190), tex="reboco", seed=403, ao=0.1, contorno=2)
+    # janela com persiana (luz da cidade azul entrando em listras) e prédios ao longe com janelinhas acesas
+    jx0, jy0, jx1, jy1 = 240, 200, 760, 700
+    pintar(t, R((jx0 - 20, jy0 - 20, jx1 + 20, jy1 + 20)), (60, 60, 70), tex="metal", seed=404, ao=0.3, contorno=3)
+    pintar(t, R((jx0, jy0, jx1, jy1)), (26, 36, 84), cor2=(110, 130, 190), ao=0.0, contorno=0, var=0.05)
+    rng = np.random.default_rng(405)
+    for k in range(7):
+        bx = jx0 + k * 80 + rng.uniform(-10, 10)
+        bh = rng.uniform(120, 300)
+        pintar(t, R((bx, jy1 - bh, bx + 78, jy1)), (24 + k * 3, 30 + k * 2, 60), ao=0.0, contorno=0, var=0.1)
+        for _ in range(int(bh / 24)):
+            wx, wy = bx + rng.uniform(8, 60), jy1 - rng.uniform(10, bh)
+            if rng.random() < 0.5:
+                pintar(t, R((wx, wy, wx + 8, wy + 10)), (255, 214, 130), ao=0.0, contorno=0, var=0.0)
+    lua(t, 650, 300, 22, k=0.5)
+    linhas(t, lambda d: [d.rectangle((jx0, y, jx1, y + 14), fill=(40, 44, 58, 235)) for y in range(jy0, jy1, 34)])      # persiana
+    for y in range(jy0, jy1, 34):
+        luz(t, 500, y + 22, 340, (110, 140, 255), 0.05, ry=8)
+    luz(t, 760, 1000, 640, (110, 140, 255), 0.25, ry=200)
+    # cama (a do Caio adulto), abajur com o chapéu de palha pendurado, guarda-roupa alto à direita
+    x0, y0, x1, y1 = AP_CAMA
+    m = R((x0, y0, x1, y1), 14)
+    pintar(t, R((x0 - 40, y0 - 220, x0 + 30, y1)), (66, 52, 46), tex="madeira", seed=410, ao=0.35, contorno=3, var=0.2)     # cabeceira
+    sombra(t, m, 16, 20, 20, 0.5)
+    pintar(t, m, (66, 70, 100), cor2=(44, 46, 74), tex="tecido", seed=411, grad=(1.1, 0.75), ao=0.35, contorno=3, var=0.2)
+    pintar(t, R((x0 + 10, y0 - 60, x0 + 170, y0 + 20), 24), (176, 180, 196), tex="tecido", seed=412, ao=0.35, contorno=3, var=0.12)
+    pintar(t, R((1700 - 280, 740, 1700 - 160, 900)), (70, 54, 46), tex="madeira_v", seed=413, ao=0.3, contorno=3)             # criado-mudo
+    pintar(t, R((1700 - 238, 680, 1700 - 200, 745)), (150, 140, 120), tex="metal", ao=0.1, contorno=2)
+    pintar(t, P([(1700 - 290, 600), (1700 - 150, 600), (1700 - 130, 690), (1700 - 310, 690)]), (230, 210, 170), cor2=(200, 170, 130), ao=0.15, contorno=2, var=0.05)
+    luz(t, 1410, 650, 260, (255, 190, 120), 0.2, ry=200)
+    ax0, ay0, ax1, ay1 = AP_ARMARIO
+    sombra(t, R((ax0, ay0, ax1, ay1)), 24, 10, 24, 0.5)
+    pintar(t, R((ax0, ay0, ax1, ay1), 6), (150, 140, 124), cor2=(104, 96, 84), tex="madeira_v", seed=420, grad=(1.1, 0.75), ao=0.4, contorno=3, var=0.2, gasto=0.3)
+    for xa in (ax0 + 20, (ax0 + ax1) // 2 + 8):
+        pintar(t, R((xa, ay0 + 30, xa + 280, ay1 - 40)), (160, 150, 132), tex="madeira_v", seed=421, ao=0.4, contorno=3, var=0.12)
+    pintar(t, R((2000 - 14, 560, 2000 - 2, 640), 4), (60, 50, 44), ao=0.1, contorno=2)
+    pintar(t, R((2000 + 4, 560, 2000 + 16, 640), 4), (60, 50, 44), ao=0.1, contorno=2)
+    # cidade lá fora entra azul; luzes de standby (LED vermelho do roteador) e poeira de luz
+    luz(t, 330, 600, 300, (255, 30, 20), 0.0)
+    luz(t, 760, 470, 360, (120, 150, 255), 0.25, ry=420)
+    fim(t, "apto_fundo", 0.84, (0.9, 0.95, 1.1), (190, 34, 0.5), 0.36, 4, 14)
+    t3 = Tela(W, H, (0, 0, 0))
+    ms = [R((2450, 760, W + 60, H + 80), 60)]
+    pintar(t3, ms[0], (50, 40, 44), tex="madeira", seed=430, ao=0.35, contorno=3, var=0.2)
+    escurecer(t3, 0.5, (0.86, 0.9, 1.1))
+    _sprite(t3, ms, "apto_frente", blur=9)
+
+
+def alojamento():
+    """alojamento de madeira da fazenda (imagem plana do tamanho do plano; só aparece na janelinha da ligação)"""
+    t = Tela(WW, H, (30, 30, 40))
+    tabuas(t, (0, 0, WW, 820), (124, 96, 68), 501, cor2=None, dir_v=True, gasto=0.4)
+    pintar(t, R((0, 820, WW, H), 0, WW), (96, 66, 46), tex="madeira", seed=502, escala=1.3, grad=(0.6, 1.0), ao=0.0, contorno=0, var=0.2, w=None) if False else None
+    pintar(t, mask_rect(WW, H, (0, 820, WW, H)), (96, 66, 46), tex="madeira", seed=502, escala=1.3, grad=(0.6, 1.0), ao=0.0, contorno=0, var=0.2)
+    jx0, jy0, jx1, jy1 = 1300, 250, 1900, 700
+    pintar(t, mask_rect(WW, H, (jx0 - 30, jy0 - 30, jx1 + 30, jy1 + 30)), (80, 58, 42), tex="madeira", seed=503, ao=0.35, contorno=3)
+    pintar(t, mask_rect(WW, H, (jx0, jy0, jx1, jy1)), (60, 80, 120), cor2=(24, 34, 70), ao=0.0, contorno=0, var=0.06)
+    luz(t, 1600, 500, 500, (120, 150, 255), 0.35, ry=400)
+    # cama de campanha com lençol, lanterna no chão
+    pintar(t, mask_rect(WW, H, (400, 640, 1200, 900), 12), (70, 60, 54), tex="madeira", seed=504, ao=0.35, contorno=3)
+    pintar(t, mask_rect(WW, H, (420, 560, 1180, 700), 30), (180, 190, 210), cor2=(140, 150, 180), tex="tecido", seed=505, ao=0.3, contorno=3, var=0.15)
+    luz(t, 800, 560, 700, (255, 190, 120), 0.2, ry=300)
+    escurecer(t, 0.84, (0.9, 0.95, 1.1))
+    grade(t)
+    vinheta(t, 0.35)
+    grao(t, 4, 15)
+    t.salvar(os.path.join(OUT, "alojamento.png"))
+    print("ok alojamento")
+
+
+# ------------------------------------------------------------------ cenários 2.5D que o motor usa (o ep.py lê este C25)
+# fundo: PNG em bg/; chao: (y do fundo, profundidade) do teto ao pé da tela; sprites: (nome, d, desfoque com foco no boneco)
+_INT = ((0, 1.6), (900, 1.6), (CHAO, 1.0), (1296, 0.92))
+_EXT = ((0, 2.6), (300, 2.0), (780, 2.0), (CHAO, 1.0), (1296, 0.92))
+C25 = dict(
+    quarto=dict(fundo="quarto_fundo", chao=_INT, sprites=(("quarto_frente", 0.6, 0),), desfoque=7),
+    terreiro_dia=dict(fundo="terreiro_dia", chao=_EXT, sprites=(("terreiro_dia_frente", 0.55, 0),), desfoque=7),
+    terreiro_noite=dict(fundo="terreiro_noite", chao=_EXT, sprites=(("terreiro_noite_frente", 0.55, 0),), desfoque=7),
+    curral_noite=dict(fundo="curral_noite", chao=((0, 2.2), (500, 1.5), (880, 1.5), (CHAO, 1.0), (1296, 0.92)),
+                      sprites=(("curral_noite_frente", 0.55, 0),), desfoque=7),
+    curral_dia=dict(fundo="curral_dia", chao=((0, 2.2), (500, 1.5), (880, 1.5), (CHAO, 1.0), (1296, 0.92)),
+                    sprites=(("curral_dia_frente", 0.55, 0),), desfoque=7),
+    parede_janela=dict(fundo="parede_janela", chao=((0, 1.4), (940, 1.4), (CHAO, 1.0), (1296, 0.92)), sprites=(), desfoque=6),
+    sala_noite=dict(fundo="sala_noite", chao=_INT, sprites=(("sala_noite_frente", 0.6, 0),), desfoque=7),
+    sala_manha=dict(fundo="sala_manha", chao=_INT, sprites=(("sala_manha_frente", 0.6, 0),), desfoque=7),
+    cozinha=dict(fundo="cozinha_fundo", chao=_INT, sprites=(("cozinha_frente", 0.6, 0),), desfoque=7),
+    quarto_vo=dict(fundo="quarto_vo_fundo", chao=_INT, sprites=(("quarto_vo_frente", 0.6, 0),), desfoque=7),
+    apto=dict(fundo="apto_fundo", chao=_INT, sprites=(("apto_frente", 0.6, 0),), desfoque=7),
+)
+TODOS = dict(quarto=quarto, terreiro_dia=lambda: terreiro(False), terreiro_noite=lambda: terreiro(True),
+             curral_noite=lambda: curral(True), curral_dia=lambda: curral(False), parede_janela=parede_janela,
+             sala_noite=lambda: sala(True), sala_manha=lambda: sala(False), cozinha=cozinha, quarto_vo=quarto_vo,
+             apto=apto, alojamento=alojamento)
+
+if __name__ == "__main__":
+    for n in (sys.argv[1:] or TODOS):
+        TODOS[n]()

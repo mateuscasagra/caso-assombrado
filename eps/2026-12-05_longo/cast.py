@@ -1,19 +1,21 @@
 # -*- coding: utf-8 -*-
-"""Elenco do ep. 5 — O Outro: Léo (16 anos), O Outro (igual a ele, de moletom cinza), a mãe e a Dona Lurdes (702)."""
+"""Elenco do longo "Chupa-Cabra no sítio do meu avô" (1997): o Caio criança, o Vô, o Caio adulto e o filho dele."""
 from chars import P
 
-# Léo: uniforme da escola (camiseta branca com gola e brasão azuis)
-LEO = P(skin=(242, 210, 182), hair="short", hair_col=(30, 22, 18), top_col=(236, 236, 232), bottom_col=(46, 54, 78),
-        shoe=(236, 236, 240), uniform=True, collar=(40, 80, 160), emblem=(40, 80, 160), mochila=(40, 44, 60))
-# O Outro: o mesmo rosto e o mesmo cabelo, mas com o SEU moletom cinza
-OUTRO = P(skin=(242, 210, 182), hair="short", hair_col=(30, 22, 18), top_col=(150, 152, 158), bottom_col=(46, 54, 78),
-          shoe=(236, 236, 240), hoodie=True)
-# Mãe: cabelo comprido castanho, blusa vinho
-MAE = P(skin=(238, 202, 172), hair="long", hair_col=(64, 40, 28), top_col=(150, 44, 62), bottom_col=(60, 52, 70),
-        shoe=(70, 50, 44), earrings=True)
-# Dona Lurdes, a vizinha do 702: senhora de coque grisalho e óculos
-LURDES = P(skin=(222, 192, 164), hair="bun", hair_col=(206, 206, 210), top_col=(150, 120, 170), bottom_col=(90, 76, 100),
-           shoe=(60, 50, 50), glasses=True)
-# O homem do 702 (o "filho" da Dona Lurdes): moço jovem, roupa antiga — não envelheceu nada em trinta anos
-HOMEM = P(skin=(234, 204, 176), hair="short", hair_col=(70, 48, 30), top_col=(150, 120, 90), bottom_col=(70, 70, 80),
-          shoe=(50, 40, 36))
+# Caio, 12 anos: pele morena clara, cabelo curto bagunçado, camiseta listrada larga, bermuda, chinelo
+CAIO = P(skin=(214, 168, 132), hair="messy", hair_col=(34, 24, 18), top_col=(196, 84, 64), stripe=(244, 236, 214), bottom_col=(70, 84, 110),
+         shoe=(214, 70, 60))
+# Vô, 70 anos: branco queimado de sol, barba e bigode brancos, camisa xadrez de botão, calça de brim, botina, espingarda
+VO = P(skin=(226, 172, 138), hair="short", hair_col=(226, 226, 230), top_col=(150, 52, 44), bottom_col=(84, 88, 108), shoe=(70, 46, 30),
+       bigode=(232, 232, 236), barba=(220, 220, 226), collar=True, olheiras=True)
+# Vô de dia: com o chapéu de palha
+VO_DIA = P(skin=(226, 172, 138), hair="short", hair_col=(226, 226, 230), top_col=(150, 52, 44), bottom_col=(84, 88, 108), shoe=(70, 46, 30),
+           bigode=(232, 232, 236), barba=(220, 220, 226), collar=True, olheiras=True, hat="palha")
+# Vô de pijama listrado e chapéu (cena do quarto, primeira noite)
+VO_PIJAMA = P(skin=(226, 172, 138), hair="short", hair_col=(226, 226, 230), top_col=(96, 120, 170), stripe=(236, 236, 240), bottom_col=(96, 120, 170),
+              shoe=(70, 46, 30), bigode=(232, 232, 236), barba=(220, 220, 226), olheiras=True, hat="palha")
+# Caio adulto (41 anos): o mesmo rosto, barba rala, camiseta escura
+CAIO_ADULTO = P(skin=(214, 168, 132), hair="short", hair_col=(34, 24, 18), top_col=(46, 50, 64), bottom_col=(60, 62, 76), shoe=(60, 56, 56),
+                barba=(60, 44, 36), olheiras=True)
+# Filho do Caio, 12 anos: camiseta azul de acampamento
+FILHO = P(skin=(214, 168, 132), hair="short", hair_col=(34, 24, 18), top_col=(52, 104, 186), bottom_col=(60, 70, 60), shoe=(220, 220, 226))

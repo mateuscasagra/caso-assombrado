@@ -275,7 +275,7 @@ def _tela_img(tipo, t, wp=520, hp=1040):
         d.text((cx, 120), "sábado, 5 de dezembro", font=font("SemiBold", 24), fill=(235, 225, 240, 255), anchor="mm")
         d.text((cx, 215), "03:17", font=font("Black", 110), fill=(255, 255, 255, 255), anchor="mm")
         slide = 1.0 if tipo == "cancelada" else ease((t - 0.15) / 0.3)
-        y0 = 400 - (1 - slide) * 200
+        y0 = 300 - (1 - slide) * 200
         d.rounded_rectangle((26, y0, wp - 26, y0 + 190), 30, fill=(246, 244, 248, 235), outline=(255, 255, 255, 255), width=2)
         d.rounded_rectangle((46, y0 + 20, 100, y0 + 74), 14, fill=LARANJA_APP)
         d.text((73, y0 + 47), "LJ", font=font("Black", 24), fill=(255, 255, 255, 255), anchor="mm")
@@ -317,7 +317,7 @@ def _tela_img(tipo, t, wp=520, hp=1040):
         d.ellipse((px + 16, py - 22, px + 30, py - 8), fill=(20, 20, 24, 255))
         d.polygon([(px - 34, py + 12), (px, py + 4), (px + 34, py + 12), (px + 26, py + 24), (px, py + 18), (px - 26, py + 24)], fill=(222, 222, 228, 255))  # bigode
         d.arc((px - 30, py + 4, px + 30, py + 46), 20, 160, fill=(120, 50, 40, 255), width=5)                                  # sorriso
-        d.text((210, 760), "Seu Valdir  ★ 4,9", font=font("ExtraBold", 38), fill=(30, 30, 34, 255), anchor="lm")
+        d.text((210, 760), "Seu Valdir  4,9", font=font("ExtraBold", 38), fill=(30, 30, 34, 255), anchor="lm")
         d.text((210, 812), "Mobi branco", font=font("SemiBold", 30), fill=(90, 90, 98, 255), anchor="lm")
         d.rounded_rectangle((210, 840, 400, 890), 8, fill=(250, 250, 250, 255), outline=(30, 30, 80, 255), width=4)
         d.rectangle((210, 840, 400, 856), fill=(30, 60, 160, 255))
@@ -431,6 +431,9 @@ def d_celular(w, sh, a, t):
             yk = phh * (-0.12 + k * 0.06)
             p1, p2 = P(pw * 0.5 + 8, yk), P(pw * 0.5 - pw * 0.05, yk + 6)
             dd.line((*p1, *p2), fill=PELE_L + (255,), width=int(phh * 0.042))
+            rr = phh * 0.021
+            dd.ellipse((p1[0] - rr, p1[1] - rr, p1[0] + rr, p1[1] + rr), fill=PELE_L + (255,))
+            dd.ellipse((p2[0] - rr, p2[1] - rr, p2[0] + rr, p2[1] + rr), fill=PELE_L + (255,), outline=(60, 36, 28, 255))
             dd.line((*P(pw * 0.5 - pw * 0.04, yk - phh * 0.02), *P(pw * 0.5 - pw * 0.04, yk + phh * 0.02 + 6)), fill=(60, 36, 28, 255), width=3)
         dd.ellipse((*P(-pw * 0.55, phh * 0.28), *P(-pw * 0.42, phh * 0.40)), fill=PELE_L + (255,), outline=(60, 36, 28, 255))
         w.alpha_composite(layer)
@@ -545,7 +548,7 @@ def d_ins_retro(w, sh, a, t):
 def d_ins_celular(w, sh, a, t):
     """close no celular (mapa do app): fundo do banco, mão e o celular grande"""
     w.alpha_composite(_fundo_ins(a.get("fundo", "ins_banco"), 0.1))
-    d_celular(w, sh, dict(telas=a["telas"], pos=(648, 1250), esc=1.55, ang=-3.0, vibra=[]), t)
+    d_celular(w, sh, dict(telas=a["telas"], pos=(648, 1010), esc=1.55, ang=-3.0, vibra=[]), t)
 
 
 def d_ins_travas(w, sh, a, t):
@@ -558,15 +561,15 @@ def d_ins_travas(w, sh, a, t):
     # pino grande (porta de trás da direita): sobe do furo e DESCE
     topo = cy - 150 + 150 * k
     d.rounded_rectangle((cx - 34, topo, cx + 34, cy + 14), 16, fill=(196, 38, 38, 255), outline=(18, 10, 10, 255), width=5)
-    d.rounded_rectangle((cx - 24, topo + 8, cx - 10, cy), 6, fill=(255, 130, 120, 160))
+    d.rounded_rectangle((cx - 24, topo + 8, cx - 10, max(cy, topo + 16)), 6, fill=(255, 130, 120, 160))
     d.ellipse((cx - 60, cy - 24, cx + 60, cy + 40), outline=(8, 8, 10, 255), width=6) if k < 0.01 else None
     # os outros três (portas da frente e esquerda), menores e mais ao fundo, descem juntos
     for (px, py, esc) in ((220, 1120, 0.5), (1050, 1080, 0.5), (200, 1620, 0.7)):
         tp = py - 100 * esc + 100 * esc * k
-        d.rounded_rectangle((px - 22 * esc, tp, px + 22 * esc, py + 8 * esc), 10 * esc, fill=(196, 38, 38, 255), outline=(18, 10, 10, 255), width=3)
+        d.rounded_rectangle((px - 22 * esc, tp, px + 22 * esc, max(py + 8 * esc, tp + 2)), 10 * esc, fill=(196, 38, 38, 255), outline=(18, 10, 10, 255), width=3)
     if t >= t0 + 0.35:
         tt = t - t0 - 0.35
-        for j, (dx, dy) in enumerate(((-120, -330), (150, -280))):
+        for j, (dx, dy) in enumerate(((-170, -560), (190, -300))):
             if tt >= j * 0.22:
                 s = 1 + 0.25 * math.exp(-(tt - j * 0.22) * 9)
                 tx = Image.new("RGBA", (460, 160), (0, 0, 0, 0))
@@ -722,14 +725,14 @@ VISUAL = {
     # 0 — GANCHO: o banco de trás visto por cima do ombro da Larissa. O celular na mão dela com a notificação; o motorista de corpo
     # inteiro (sentado, de costas) na frente; o rosto dele só no retrovisor, os olhos fixos nela. Faixas de poste passam pelas janelas.
     0: dict(bg="carro", tensao=0.35, foco=0.0,
-            cam25=SEQ(("end", (700, 1160, 1.0, 0.0), (700, 1110, 1.1, 0.14))),
+            cam25=SEQ(("end", (700, 1160, 1.0, 0.0), (700, 1140, 1.05, 0.0))),
             actors=[dict(FAIXAS, vel=[(0, 1.0)]),
                     dict(desenho="retro", d25=1.55, terco_ang=9),
                     MOTORISTA_(),
                     dict(desenho="volante", d25=1.0),
                     CARRO_BANCOS,
-                    ACT(LARISSA, _fx(300), _fy(2480), 1150, [(0, "stand")], costas=True, vivo=True, d25=0.5),
-                    dict(desenho="celular", d25=0.5, pos=(760, 1960), esc=0.98, ang=-4.0, telas=[(0, "notif")], vibra=[0.0, "w:chegou"]),
+                    ACT(LARISSA, _fx(170), _fy(2520), 1100, [(0, "stand")], costas=True, vivo=True, d25=0.5),
+                    dict(desenho="celular", d25=0.5, pos=(780, 1700), esc=0.98, ang=-4.0, telas=[(0, "notif")], vibra=[0.0, "w:chegou"]),
                     dict(desenho="relogio", d25=0.45, pos=(200, 90))]),
     # 1 — o mapa do app (Mobi branco parado no alfinete Festa); o interior preto com o terço (a luz de um poste varre); o retrovisor
     1: dict(bg="carro", tensao=0.45, foco=0.0,
@@ -756,7 +759,7 @@ VISUAL = {
                     dict(desenho="ins_retro", d25=0.5, de="w:Larissa-0.1", some="w:não-0.1", fala=[("w:Larissa", "w:Larissa+0.55")])]),
     # 3 — a ligação: ela encolhida no canto do banco; a janelinha (pip) mostra o Seu Valdir na porta da festa
     3: dict(bg="banco", tensao=0.55, foco=0.0,
-            cam25=SEQ(("end", (520, 1230, 1.2, 0.0), (500, 1210, 1.4, 0.08))),
+            cam25=SEQ(("end", (470, 1230, 1.2, 0.0), (450, 1210, 1.4, 0.08))),
             pip=dict(bg="calcada_pip", t0="w:Moça-0.1", t1="end", crop=(700, 1400, 900), rotulo="Seu Valdir", x=0.74, y=0.2,
                      actors=[dict(desenho="pisca", carro=True),
                              dict(spec=VALDIR, x=_fx(760), y=_fy(1800), h=640, keys=[(0, "fone"), ("w:vendo-0.2", "shrug")],
@@ -786,7 +789,7 @@ VISUAL = {
                                       keys=[(0, "fone"), ("w:vê-0.2", "stand"), ("w:vê+0.1", "shrug")],
                                       prop="phone", prop_until="w:vê-0.2", look=-0.8, mood="calm", vivo=True)]),
                     dict(desenho="ins_celular_banco", d25=0.5, de="w:vê+0.35"),
-                    dict(desenho="onomat", d25=0.45, txt="TUM TUM", pos=(820, 760), de=["w:bato+0.1", "w:vidro+0.1", "w:Grito+0.3"], dur=0.5)]),
+                    dict(desenho="onomat", d25=0.45, txt="TUM TUM", pos=(1230, 900), cues=["w:bato+0.1", "w:vidro+0.1", "w:Grito+0.3"], dur=0.5)]),
     # 6 — o motorista vira o tronco por cima do encosto e mostra o rosto inteiro, de frente, na luz do painel; liga o carro
     6: dict(bg="carro", tensao=1.0, foco=0.0,
             cam25=SEQ(("w:vai+0.5", (700, 1000, 1.25, 0.0), (480, 880, 1.8, 0.12)),
@@ -799,7 +802,7 @@ VISUAL = {
                     ACT(LARISSA, _fx(260), _fy(2500), 900, [(0, "stand")], costas=True, vivo=True, d25=0.55, escuro=0.2)]),
     # 7 — FINAL: a calçada da festa; o Mobi vai embora e, no meio-fio, só a poça rosa e duas lanternas vermelhas sumindo
     7: dict(bg="calcada", tensao=0.5, foco=0.0,
-            cta_short="w:Você", cta_txt=("VOCÊ CONFERE", "A PLACA?"), cta_y=1150,
+            cta_short="w:placa", cta_txt=("VOCÊ CONFERE", "A PLACA?"), cta_y=880,
             cam25=SEQ(("end", (700, 1180, 1.0, 0.0), (660, 1120, 1.12, 0.14))),
             actors=[dict(desenho="saida", d25=1.0, de="w:Você", ate="w:Assombrado"),
                     ACT(FESTA1, _fx(900), _fy(1500), 250, [(0, "stand")], costas=True, vivo=True, d25=1.6),
@@ -821,7 +824,7 @@ def d_pisca(w, sh, a, t):
 
 def d_onomat(w, sh, a, t):
     """onomatopeia que pula na tela (TUM TUM)"""
-    for c in a["de"]:
+    for c in a["cues"]:
         tb = cue(sh, c)
         if tb <= t < tb + a.get("dur", 0.5):
             u = (t - tb) / a.get("dur", 0.5)

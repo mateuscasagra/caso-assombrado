@@ -270,7 +270,8 @@ def head_back_part(spec, H):
         d.chord((cx - r * 1.04, cy - r * 1.26, cx + r * 1.04, cy - r * 0.0), 180, 360, fill=(52, 56, 66), outline=LINE, width=lw)
         d.chord((cx - r * 0.85, cy - r * 1.16, cx + r * 0.1, cy - r * 0.4), 200, 260, fill=(80, 84, 96))
         d.line((cx, cy - r * 1.26, cx, cy - r * 0.45), fill=(30, 30, 36), width=max(1, lw // 2))
-        d.chord((cx - r * 0.26, cy - r * 0.42, cx + r * 0.26, cy + r * 0.02), 180, 360, fill=s.get("hair_col", (40, 26, 18)), outline=LINE, width=max(1, lw // 2))
+        d.pieslice((cx - r * 0.97, cy - r * 0.62, cx + r * 0.97, cy + r * 0.97), 0, 180, fill=s.get("hair_col", (40, 26, 18)))      # nuca de cabelo curto (cobre a pele atrás da cabeça)
+        ImageDraw.Draw(img).ellipse((cx - r, cy - r, cx + r, cy + r), outline=LINE, width=lw)
         d.line((cx - r * 0.28, cy - r * 0.2, cx + r * 0.28, cy - r * 0.2), fill=(70, 72, 80), width=max(2, lw // 2))   # tira de regulagem
     if s.get("hat") == "moto":                                      # capacete de moto visto de trás
         d = ImageDraw.Draw(img)

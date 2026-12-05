@@ -289,7 +289,6 @@ def carro25():
         linhas(c.t, lambda d, x0=x0, x1=x1, topo=topo: [d.line((x0 + 60, topo + 60, x0 + 60, topo + 360), fill=(70, 70, 76, 180), width=3),
                                                        d.line((x1 - 60, topo + 60, x1 - 60, topo + 360), fill=(70, 70, 76, 180), width=3),
                                                        d.line((x0 + 50, topo + 400, x1 - 50, topo + 400), fill=(70, 70, 76, 140), width=2)])
-        pintar(c.t, c.m(R((x0 + 70, topo + 360, x1 - 70, topo + 430), 10, WW)), (200, 196, 180), tex="papel", seed=sd + 3, ao=0.3, contorno=2)  # revista no bolsão
     pintar(c.t, c.m(P([(560, 1500), (840, 1500), (880, H), (520, H)], WW)), (24, 24, 28), cor2=(12, 12, 14), tex="tecido", seed=60, ao=0.3, contorno=3, var=0.12)
     pintar(c.t, c.m(R((660, 1380, 740, 1520), 20, WW)), (20, 20, 22), tex="tecido", seed=61, ao=0.3, contorno=3)          # coifa do câmbio
     pintar(c.t, c.m(E((664, 1330, 736, 1400), WW)), (50, 50, 56), tex="metal", ao=0.3, contorno=3)
