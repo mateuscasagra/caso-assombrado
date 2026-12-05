@@ -169,6 +169,28 @@ def _samambaia(d, cx, base, alt, cor, rng, folhas=9):
                            (px + tx / nl * ls * 0.25, py + ty / nl * ls * 0.25)], fill=c + (255,))
 
 
+def _pegada_nitida(d, cx, cy, L, cor, rim, fy=0.8):
+    """a pegada grande do gancho: sola + CINCO dedos redondos, cada um separado e com a borda clara (lida de longe). Dedos virados pra câmera (embaixo)."""
+    perfil = [(0.0, 0.0), (0.04, 0.12), (0.14, 0.16), (0.32, 0.12), (0.5, 0.15), (0.66, 0.2), (0.8, 0.205), (0.88, 0.16), (0.92, 0.0)]
+
+    def pt(u, v):
+        return (cx + v * L, cy + (u - 0.5) * L * fy)
+    sola = [pt(u, -w) for u, w in perfil] + [pt(u, w) for u, w in perfil][::-1]
+    g = max(3, L * 0.03)
+    d.polygon([(x + g * 0.6, y + g * 0.9) for x, y in sola], fill=rim + (255,))
+    d.polygon(sola, fill=cor + (255,))
+    d.ellipse((cx - 0.12 * L, cy + 0.12 * L * fy, cx + 0.12 * L, cy + 0.3 * L * fy), fill=tuple(min(255, int(v * 1.35)) for v in cor) + (255,))
+    # contorno claro dentro da sola (a água na borda da marca)
+    d.line(sola + [sola[0]], fill=tuple(int(v * 0.8) for v in rim) + (255,), width=int(g * 0.8), joint="curve")
+    toes = [(-0.15, 0.93, 0.07), (-0.05, 0.985, 0.054), (0.04, 1.005, 0.05), (0.12, 0.99, 0.046), (0.19, 0.95, 0.04)]
+    for v, u, r in toes:
+        x, y = pt(u, v)
+        rx, ry = r * L, r * L * fy * 1.15
+        d.ellipse((x - rx - g, y - ry - g, x + rx + g, y + ry + g), fill=rim + (255,))
+        d.ellipse((x - rx, y - ry, x + rx, y + ry), fill=cor + (255,))
+        d.ellipse((x - rx * 0.55, y - ry * 0.75, x + rx * 0.1, y - ry * 0.1), fill=tuple(min(255, int(v * 1.5)) for v in cor) + (255,))
+
+
 def _pegada(d, cx, cy, L, sentido, cor, rim, fy=0.62, esq=False):
     """pegada de pé de criança na lama: sentido=+1 dedos pra BAIXO da tela (virados pra câmera), -1 dedos pra cima.
     L = comprimento total; fy = achatamento da perspectiva; esq=True espelha (pé esquerdo)"""
@@ -346,11 +368,13 @@ def _floresta_fundo(nome, var, trilha=True, clareira=False, pegadas=None, hero=F
                     esq=lado < 0)
             k += 1
     if hero:                                                  # a pegada grande, bem na frente: lama, dedos nítidos, poça com o céu
-        _pegada(d, 930, 1690, 360, 1, (58, 38, 26), (190, 140, 92), fy=0.8)
+        _pegada_nitida(d, 930, 1690, 360, (50, 30, 20), (236, 176, 116))
     if pegadas:                                               # a trilha da Dani (clareira): dedos pra fora, pra trás (viradas pra saída)
         for (px, py, L, lado) in pegadas:
-            _pegada(d, px, py, L, 1, tuple(int(v * 0.55) for v in pal["trilha"]), tuple(int(min(255, v * 1.15)) for v in pal["trilha"]), esq=lado < 0)
+            _pegada(d, px, py, L, 1, (22, 26, 36), (150, 178, 214), fy=0.8, esq=lado < 0)       # lama escura com a borda iluminada pela lua: dedos legíveis
     _comp(t, lay)
+    if pegadas:                                               # luar mais forte sobre a trilha dela (as marcas precisam aparecer)
+        luz(t, 640, 2130, 520, (130, 168, 230), 0.22, ry=300)
     if hero:
         poca(t, (1050, 1660, 1230, 1740), (255, 170, 100), k=0.9, seed=3)
         poca(t, (640, 1760, 780, 1810), (255, 190, 120), k=0.75, seed=4)
@@ -416,6 +440,8 @@ def _floresta_sprites(nome, var, clareira=False):
         _samambaia(d, cx_, H + 40, 640 if cx_ in (-30, 1560) else 440, pal["verde"], rng, folhas=10)
     for _ in range(80):
         x = rng.uniform(-40, W + 40) if rng.random() < 0.5 else rng.choice([rng.uniform(-40, 260), rng.uniform(1280, W + 40)])
+        if nome == "clareira_p" and 300 < x < 1230:                # o meio do chão fica livre: as pegadas dela têm de aparecer
+            continue
         _capim(d, x, H + 20, rng.uniform(260, 520), pal["verde2"], rng, n=4, abre=0.3)
     tr = _tronco(t, 20, H + 60, -100, 280, 200, tuple(int(v * 0.7) for v in pal["tronco"]), 150, lado=0.7 if tarde else -0.7, rim=pal["rim"], contorno=3)
     for k in range(5):                                       # cipós pendurados no alto
@@ -468,10 +494,10 @@ def _tronco_caido():
 def _pegadas_dani():
     """trilha da Dani vindo da entrada da mata (embaixo à esquerda) até onde ela está: dedos virados pra fora (pra trás)"""
     pts = []
-    for k, y in enumerate(range(2260, 1930, -74)):
+    for k, y in enumerate(range(2250, 1825, -85)):
         e = esc(y)
-        x = 380 + (2260 - y) * 0.55
-        pts.append((x + (-30 if k % 2 else 30) * e * 1.4, y, 170 * e * 1.15, -1 if k % 2 else 1))
+        x = 560 + (2250 - y) * 0.2          # a trilha vem da entrada (embaixo) e chega aos pés dela (plano x ~ 590 = fundo ~ 710)
+        pts.append((x + (-36 if k % 2 else 36) * e * 1.4, y, 190 * e, -1 if k % 2 else 1))
     return pts
 
 

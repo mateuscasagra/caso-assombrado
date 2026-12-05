@@ -33,8 +33,32 @@ LUZ_BG = dict(mata_tarde=((1.08, 0.98, 0.86), (0.70, 0.66, 0.74), 1, (255, 176, 
               clareira=((0.82, 0.92, 1.16), (0.52, 0.62, 0.84), -1, (170, 205, 255)),
               clareira_p=((0.82, 0.92, 1.16), (0.52, 0.62, 0.84), -1, (170, 205, 255)))
 
+# rosto de pavor olhando o chão: olhos ARREGALADOS (sem pálpebra caída) com a pupila embaixo. Só vale pra mood scared/terrified + olhar baixo
+import chars as _CH
+_face_orig = _CH.face
+
+
+def _face_pavor(img, cx, cy, r, lw, mood="calm", eyes="open", look=0.0):
+    if eyes == "baixo" and mood in ("scared", "terrified"):
+        _face_orig(img, cx, cy, r, lw, mood, "open", look)
+        d = ImageDraw.Draw(img)
+        ex, ey, er = r * 0.37, -r * 0.02, r * 0.25
+        erx, ery = er * 1.08, er * 1.22
+        for sgn in (-1, 1):
+            x0 = cx + sgn * ex
+            d.ellipse((x0 - erx + lw, cy + ey - ery + lw, x0 + erx - lw, cy + ey + ery - lw), fill=_CH.WHITE)
+            pr = er * 0.4
+            px, py = x0 + er * 0.1 * look, cy + ey + ery * 0.52
+            d.ellipse((px - pr, py - pr, px + pr, py + pr), fill=_CH.LINE)
+            d.ellipse((px - pr * 0.5, py - pr * 0.7, px - pr * 0.05, py - pr * 0.2), fill=_CH.WHITE)
+        return
+    return _face_orig(img, cx, cy, r, lw, mood, eyes, look)
+
+
+_CH.face = _face_pavor
+
 # poses novas (registradas no rig sem mexer nele)
-POSES["agacha_toca"] = dict(lean=18, tilt=-8, la=(-30, 15), ra=(-6, -6), ll=(-95, 150), rl=(95, -150))
+POSES["agacha_toca"] = dict(lean=7, tilt=-4, la=(-20, 10), ra=(38, 6), ll=(-70, 110), rl=(70, -110))
 POSES["balanca_a"] = dict(lean=0, tilt=4, la=(-30, 40), ra=(30, -40), ll=(-40, 36), rl=(30, -10))
 POSES["balanca_b"] = dict(lean=0, tilt=4, la=(-30, 40), ra=(30, -40), ll=(-26, 6), rl=(46, -38))
 POSES["estende"] = dict(lean=2, tilt=4, la=(-12, -6), ra=(100, 6), ll=(-6, 0), rl=(6, 0))
@@ -127,30 +151,32 @@ def _curupira_img(h, t, grin, olhar, mao, chama, busto, seed=1):
             pts_r.append(p(xx + wd, yy))
         cor = (int(255 - 25 * (i % 3)), int(40 + 45 * math.sin(i) ** 2 + 20 * (i % 2)), int(10 + 15 * (i % 4)))
         d.polygon(pts_l + pts_r[::-1], fill=cor + (255,), outline=(120, 20, 8, 255))
-    # pernas com os pés VIRADOS PRA TRÁS: o pé fica atrás da canela, dedos pra cima e pra fora, calcanhar na frente
+    # pernas com os pés VIRADOS PRA TRÁS: dois pés lado a lado, paralelos, no chão; o calcanhar redondo fica na frente (embaixo)
+    # e os cinco dedos apontam pra trás (pra cima no quadro), saindo logo atrás da canela
     for sg in (-1, 1):
-        ax_, ay_ = 0.105 * sg, 0.05
-        tx, ty = ax_ + 0.09 * sg, ay_ + 0.115                           # ponta do pé (atrás/fora)
-        (hx_, hy_), (px_, py_) = p(ax_, ay_ - 0.002), p(tx, ty)
-        wf = 0.058 * Hs
-        d.line((hx_, hy_, px_, py_), fill=CONT + (255,), width=int(wf + lw * 2))
-        gro(hx_, hy_, wf / 2 + lw, CONT)
-        gro(px_, py_, wf / 2 + lw, CONT)
-        d.line((hx_, hy_, px_, py_), fill=PELE_ESC + (255,), width=int(wf))
-        gro(hx_, hy_, wf / 2, PELE_ESC)
-        gro(px_, py_, wf / 2, PELE_ESC)
-        ux, uy = (px_ - hx_), (py_ - hy_)
-        nl = math.hypot(ux, uy)
-        ux, uy = ux / nl, uy / nl
-        for j in range(5):                                              # cinco dedos na ponta (pra trás), um grande e quatro pequenos
-            off = (j - 2) * 0.0105 * Hs
-            qx, qy = px_ + ux * wf * 0.45 - uy * off * sg * -1, py_ + uy * wf * 0.45 + ux * off * sg * -1
-            gro(qx, qy, (0.0125 if j in (0, 4) else 0.0105) * Hs * (1.2 if j == (0 if sg > 0 else 4) else 1.0), PELE_ESC)
-            gro(qx, qy, (0.0125 if j in (0, 4) else 0.0105) * Hs * 0.7, PELE)
-        gro(hx_, hy_ + 0.004 * Hs, wf * 0.5, PELE)                      # o calcanhar redondo, na frente
+        ax_ = 0.105 * sg
+        fcx = ax_ + 0.04 * sg                                           # o pé sai um pouco pra fora da canela (paralelo, sem V)
+        sh_ = Image.new("RGBA", (Wp, Hp), (0, 0, 0, 0))                 # sombra de contato no chão
+        hx0, hy0 = p(fcx, 0.0)
+        ImageDraw.Draw(sh_).ellipse((hx0 - 0.095 * Hs, hy0 - 0.018 * Hs, hx0 + 0.095 * Hs, hy0 + 0.03 * Hs), fill=(0, 0, 0, 130))
+        img.alpha_composite(sh_.filter(ImageFilter.GaussianBlur(Hs * 0.01)))
+        d = ImageDraw.Draw(img)
+        x0_, y0_ = p(fcx - 0.072, 0.108)
+        x1_, y1_ = p(fcx + 0.072, 0.0)
+        d.ellipse((x0_, y0_, x1_, y1_), fill=PELE_ESC + (255,), outline=CONT + (255,), width=lw * 2)      # o pé (visto de trás pra frente)
+        for j in range(5):                                              # os cinco dedos no alto do pé: ele aponta pra trás
+            tx_ = fcx + (j - 2) * 0.03
+            ty_ = 0.1 + 0.012 * (2 - abs(j - 2)) * 0.5 - 0.004 * abs(j - 2)
+            r_ = 0.0185 * Hs if j == (0 if sg > 0 else 4) else 0.0155 * Hs
+            gro(*p(tx_, ty_), r_ + lw, CONT)
+            gro(*p(tx_, ty_), r_, PELE)
+        # calcanhar redondo na frente, embaixo (mais claro): é a parte que aparece pra quem olha
+        hxh, hyh = p(fcx, 0.03)
+        d.ellipse((hxh - 0.052 * Hs, hyh - 0.034 * Hs, hxh + 0.052 * Hs, hyh + 0.03 * Hs), fill=PELE + (255,), outline=CONT + (255,), width=lw)
+        d.arc((hxh - 0.032 * Hs, hyh - 0.02 * Hs, hxh + 0.032 * Hs, hyh + 0.016 * Hs), 20, 160, fill=PELE_ESC + (255,), width=lw)
     for sg in (-1, 1):
         membro((0.075 * sg, 0.33), (0.09 * sg, 0.18), 0.082)
-        membro((0.09 * sg, 0.18), (0.105 * sg, 0.052), 0.068)
+        membro((0.09 * sg, 0.18), (0.105 * sg, 0.06), 0.056)
         gro(*p(0.09 * sg, 0.18), 0.033 * Hs, PELE_ESC)                  # joelho
     # tronco largo e forte (respirando)
     sy0 = 0.66 * resp
@@ -197,6 +223,7 @@ def _curupira_img(h, t, grin, olhar, mao, chama, busto, seed=1):
             alvo = (sxu + 0.07 * sg, syu - 0.3 + 0.01 * math.sin(t * 2 + sg))
         ex, ey = _ang_ik(sxu, syu, alvo[0], alvo[1], L1, L2, sg)
         membro((sxu, syu), (ex, ey), 0.07)
+        membro((ex, ey), alvo, 0.062)                                   # antebraço: liga o cotovelo à mão (a mão nunca fica solta)
         gro(*p(sxu, syu), 0.04 * Hs, PELE)
         # mão grande
         hx, hy = p(*alvo)
@@ -323,8 +350,8 @@ def d_curupira(w, sh, a, t):
     if not a.get("busto"):
         if k > 0.4:                                   # as pegadas dele na terra, sob os pés: calcanhar pra frente, dedos pra trás (pra cima)
             dd = ImageDraw.Draw(w)
-            for sg in (-1, 1):
-                C._pegada(dd, x + sg * 0.105 * h, y + 0.035 * h, 0.17 * h, -1, (38, 36, 44), (96, 104, 124), fy=0.5, esq=sg < 0)
+            for k_, (sg, dy_) in enumerate(((-1, 0.24), (1, 0.42), (-1, 0.6))):      # a trilha dele chegando: dedos pra trás (pra cima), bem à frente dos pés
+                C._pegada(dd, x + sg * 0.105 * h, y + dy_ * h, 0.2 * h, -1, (22, 26, 36), (150, 178, 214), fy=0.62, esq=sg < 0)
         sd = Image.new("RGBA", (int(h * 1.2), int(h * 0.3)), (0, 0, 0, 0))
         dd = ImageDraw.Draw(sd)
         dd.ellipse((h * 0.2, h * 0.1, h * 1.0, h * 0.2), fill=(0, 0, 0, int(110 * k)))
@@ -428,12 +455,40 @@ def d_lembranca(w, sh, a, t):
     ts = t - t0
     # a vovó (do rig) sentada atrás da mesinha: mexe a cabeça e o dedo quando fala
     fala = any(wd[3] == "V" and wd[0] <= t < wd[1] for wd in sh["words"])
-    dedo = 18 * math.sin(ts * 9) if fala else 4 * math.sin(ts * 3)
-    pose = dict(POSES["point_r"])
-    pose["ra"] = (96 + dedo * 0.4, 0 + dedo * 0.5)
+    dedo = 14 * math.sin(ts * 9) if fala else 4 * math.sin(ts * 3)
+    sway = 1.6 * math.sin(ts * 1.7)
+    desc = 8 * math.sin(ts * 2.6)                                                       # a mão esquerda gira a laranja (descascando)
+    pose = dict(POSES["stand"])
+    pose["lean"] = sway
+    pose["la"] = (-40 + desc * 0.3, 100 + desc)
+    pose["ra"] = (60, 120 + dedo * 0.4)                                                 # antebraço subindo: o dedo aponta pra câmera
     pose["tilt"] = 3 + 3 * math.sin(ts * 2.4)
-    img, ax, ay = draw_actor(VOVO, 1000, pose, "determined", "closed" if (ts % 3.3) < 0.12 else "open", 0.0, bool(fala and int(t * 10) % 2 == 0), None, False)
-    w.alpha_composite(img, (int(648 - ax), int(1860 - ay)))
+    Hv = 1000
+    img, ax, ay = draw_actor(VOVO, Hv, pose, "determined", "closed" if (ts % 3.3) < 0.12 else "open", 0.0, bool(fala and int(t * 10) % 2 == 0), None, False)
+    ox, oy = int(648 - ax), int(1860 - ay)
+    w.alpha_composite(img, (ox, oy))
+
+    def mao(key, side):                                                                 # posição da mão no plano (mesma conta do rig)
+        lean = math.radians(pose["lean"])
+        hipx, hipy = 648, 1860 - 0.255 * Hv
+        shl = (0.6 - 0.255) * Hv
+        scx, scy = hipx + math.sin(lean) * shl, hipy - math.cos(lean) * shl
+        sx_, sy_ = scx + side * Hv * 0.075 * math.cos(lean), scy + side * Hv * 0.075 * math.sin(lean) + Hv * 0.02
+        a1, a2 = pose[key]
+        ex, ey = sx_ + math.sin(math.radians(a1 + pose["lean"])) * 0.145 * Hv, sy_ + math.cos(math.radians(a1 + pose["lean"])) * 0.145 * Hv
+        return ex + math.sin(math.radians(a1 + a2 + pose["lean"])) * 0.135 * Hv, ey + math.cos(math.radians(a1 + a2 + pose["lean"])) * 0.135 * Hv
+    dd = ImageDraw.Draw(w)
+    lx, ly = mao("la", -1)                                                              # laranja presa na mão esquerda, com a casca em espiral pendurada
+    for k in range(3):
+        dd.arc((lx - 30 - k * 4, ly - 6 + k * 22, lx + 30 + k * 4, ly + 40 + k * 22), 10, 170, fill=(236, 150, 36, 255), width=7)
+    dd.ellipse((lx - 40, ly - 52, lx + 40, ly + 28), fill=(214, 96, 22, 255), outline=(60, 30, 14, 255), width=4)
+    dd.ellipse((lx - 28, ly - 42, lx + 24, ly + 6), fill=(244, 156, 40, 255))
+    dd.ellipse((lx - 4, ly - 56, lx + 8, ly - 46), fill=(70, 110, 40, 255))
+    rx_, ry_ = mao("ra", 1)                                                             # dedo indicador levantado, balançando
+    ang = math.radians(dedo * 0.8)
+    f1 = (rx_ + math.sin(ang) * 52, ry_ - math.cos(ang) * 52)
+    dd.line((rx_, ry_, *f1), fill=(24, 18, 16, 255), width=18)
+    dd.line((rx_, ry_, *f1), fill=(212, 168, 138, 255), width=11)
     w.alpha_composite(_varanda_frente())
     # sépia, vinheta pesada e grão que muda a cada quadro
     w.alpha_composite(Image.new("RGBA", w.size, (120, 70, 20, 46)))
@@ -661,13 +716,15 @@ VISUAL = {
                     dict(desenho="anoitece", de="w:Eu", dur=1.1, d25=1.0)]),
     # 3 — a voz muda de lugar: a câmera gira em volta dela, moitas balançam, vultos de criança, o assobio levanta os pássaros
     3: dict(bg="mata_noite", tensao=0.75,
-            cam25=[(0, 560, 1640, 1.1, 0.0), ("w:Dani", 640, 1640, 1.2, 0.04), ("w:Da", 820, 1600, 1.22, 0.06), ("w:direita", 1000, 1620, 1.25, 0.08),
-                   ("w:trás", 760, 1650, 1.3, 0.1), ("end", 640, 1660, 1.38, 0.14)], foco=[(0, 0.4), ("end", 0.8)],
+            cam25=[(0, 640, 1640, 1.1, 0.0), ("w:Dani", 860, 1640, 1.18, 0.03), ("w:Aqui", 600, 1640, 1.2, 0.04), ("w:esquerda", 470, 1630, 1.22, 0.06),
+                   ("w:Depois", 640, 1640, 1.24, 0.07), ("w:direita", 920, 1620, 1.25, 0.08),
+                   ("w:trás", 720, 1650, 1.3, 0.1), ("end", 660, 1660, 1.38, 0.14)], foco=[(0, 0.4), ("end", 0.8)],
             actors=[dict(desenho="passaros", de="w:Da", de_onde=(260, 1150), n=9, d25=2.6),
+                    # um vulto por chamado, alternando os lados: direita, esquerda (perto do centro), esquerda, direita, atrás (centro, ao fundo)
                     dict(desenho="vultos", d25=1.8,
-                         eventos=[("w:Dani", 330, 1560, 1), ("w:Aqui", 1080, 1540, -1), ("w:esquerda", 260, 1610, 1), ("w:direita", 1130, 1580, -1), ("w:trás", 700, 1500, 1)]),
+                         eventos=[("w:Dani", 1130, 1560, -1), ("w:Aqui", 520, 1530, -1), ("w:esquerda", 330, 1610, 1), ("w:direita", 1180, 1590, -1), ("w:trás", 760, 1440, 1)]),
                     dict(desenho="vagalumes", n=18, d25=1.2),
-                    DANI_(1900, 700, [(0, "stand")], mood="scared", looks=[(0, 0.4), ("w:Dani", -0.9), ("w:Aqui", 0.9), ("w:esquerda", -1.0), ("w:direita", 1.0), ("w:Depois-0.0", 0.9),
+                    DANI_(1900, 700, [(0, "stand")], mood="scared", looks=[(0, 0.4), ("w:Dani", 0.9), ("w:Aqui", -0.6), ("w:esquerda", -1.0), ("w:Depois-0.0", 0.3), ("w:direita", 1.0),
                                                                           ("w:trás", -0.2)],
                             moods=[("w:trás", "terrified")])]),
     # 4 — a clareira: o Caio no tronco, sorrindo; o Curupira emerge da penumbra atrás dele com a mão na cabeça do menino
@@ -680,16 +737,17 @@ VISUAL = {
                     DANI_(2150, 230, [(0, "stand")], costas=True)]),
     # 5 — ele me olhou: close no Curupira chamando com o dedo; corte pra Dani recuando; close dos pés; a câmera sobe até o rosto dela
     5: dict(bg="clareira_p", tensao=0.9,
-            cam25=[(0, 648, 1190, 1.0, 0.0), ("w:perto+0.45", 648, 1210, 1.12, 0.05),
-                   ("w:perto+0.5", 600, 1560, 1.35, 0.0), (6.7, 610, 1600, 1.45, 0.02),
-                   (6.71, 590, 1960, 2.6, 0.0), (7.3, 590, 1930, 2.4, 0.0),
-                   (7.31, 590, 1700, 2.0, 0.0), ("end", 596, 1230, 1.8, 0.05)], foco=[(0, 1.0), ("w:perto+0.45", 1.0), ("w:perto+0.5", 0.2), ("end", 0.5)],
-            actors=[dict(desenho="curupira", x=648, y=2560, h=1800, busto=True, d25=1.0, olhar=0.0, some="w:perto+0.45",
+            cam25=[(0, 648, 1190, 1.0, 0.0), ("w:perto+0.05", 648, 1210, 1.12, 0.05),
+                   ("w:perto+0.1", 600, 1560, 1.35, 0.0), (5.75, 596, 1560, 1.5, 0.02),
+                   (6.05, 590, 1900, 2.2, 0.0), (7.3, 590, 1880, 2.15, 0.0),
+                   ("end", 596, 1250, 1.8, 0.05)],
+            foco=[(0, 1.0), ("w:perto+0.05", 1.0), ("w:perto+0.1", 0.0), (7.3, 0.0), ("end", 0.3)],
+            actors=[dict(desenho="curupira", x=648, y=2560, h=1800, busto=True, d25=1.0, olhar=0.0, some="w:perto+0.1",
                          chama=dict(lado=1, alvo=(0.21, 0.62), de="w:E", ate="w:mais"), grin_de="w:Sorriu"),
                     dict(desenho="vagalumes", n=12, d25=1.3),
-                    DANI_(1880, 590, [(0, "stand")], de="w:perto+0.5", some=6.7, mood="scared", olhar="baixo", costas=False, look=0.0),
-                    dict(desenho="pes_dani", x=590, y=1840, de=6.71, some=7.31, d25=round(prof(1880), 3)),
-                    DANI_(1880, 590, [(0, "stand")], de=7.31, mood="terrified", noblink=True, look=0.0)]),
+                    # a Dani recua um passo, olha o chão de olhos arregalados (as pegadas dela, viradas, vêm até os pés) e depois olha pra câmera
+                    DANI_(1790, 590, [(0, "stand")], de="w:perto+0.1", mood="scared", moods=[(7.3, "terrified")], olhar="baixo", olhar_ate=7.3, noblink=True, look=0.0,
+                          mov=[("w:perto+0.1", _fx(590), _fy(1760), 1000 * esc(1760)), (5.9, _fx(590), _fy(1790), 1000 * esc(1790))])]),
     # 6 — chamada final: o Caio de mãos dadas com o Curupira, os dois olhando pra Dani, que estende a mão sem saber pra onde ir
     6: dict(bg="clareira_p", tensao=0.85, cta_short="w:você", cta_txt=("VOCÊ", "SEGUE?"), cta_y=300,
             cam25=[(0, 640, 1180, 1.0, 0.0), ("end", 650, 1210, 1.08, 0.06)], foco=0.0,

@@ -24,3 +24,11 @@ Só aparecem: legenda da narração (vem do `falas.py`, sem alterar), cartão fi
 ## Pendências que não são minhas
 - Cartão de título: este Short não tem (`TITULO` ficou definido, mas sem cena "titulo").
 - A chamada "VOCÊ SEGUE?" entra em "você" (cena 6, ~3,3 s).
+
+## Rodada 2 (correções da curadoria de animação)
+- Cena 5: o close dos pés agora usa a própria Dani (perna, bermuda e tênis do rig, sem desenho separado) com a câmera descendo até os pés (~6,05 a 7,3 s = 1,3 s parado + movimento de entrada, sem faixa desfocada: foco 0 e capim do meio do chão removido em `clareira_p_frente`). Pegadas dela refeitas em `cenas.py`: menores, espaçadas, lama escura com borda de luar, dedos pra baixo, chegando até os pés.
+- Cena 5: Dani de olhos arregalados com a pupila embaixo (patch `_face_pavor` em visual.py, só para scared/terrified + olhar baixo), recua um passo; no fim olha pra câmera (terrified).
+- Curupira (cenas 4 e 6): antebraço desenhado (mão ligada ao braço); pés refeitos (lado a lado, paralelos, calcanhar redondo na frente, cinco dedos atrás, sombra de contato); pé/pegada duplicado removido, pegadas dele agora em trilha à frente dos pés, dedos pra trás.
+- Cena 0: pegada do gancho com sola + cinco dedos redondos de borda clara; Dani com tronco reto (`agacha_toca` menos inclinada).
+- Cena 2: laranja presa na mão esquerda da vovó (com casca pendurada), dedo indicador levantado pra câmera balançando, corpo com leve balanço.
+- Cena 3: vultos alternam direita, esquerda, esquerda, direita e atrás/centro ao fundo; câmera e olhar da Dani acompanham os lados.
