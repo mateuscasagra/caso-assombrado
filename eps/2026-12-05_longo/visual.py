@@ -1450,7 +1450,7 @@ PIP20 = dict(bg="alojamento", crop=(1300, 500, 1250), t0="w:pai", t1="w:abri", r
 VISUAL[20] = dict(
     bg="apto", tensao=0.8, foco=0, pip=PIP20, fx=dict(shake=("w:cachorros", "w:cachorros+0.4")),
     cam25=[(0, 1100, 700, 1.3, 0.0), ("w:tocou-0.01", 1100, 700, 1.3, 0.0), ("w:tocou", 1480, 700, 3.0, 0.1), ("w:pai-0.01", 1480, 700, 3.0, 0.1),
-           ("w:pai", 1250, 920, 1.8, 0.1), ("w:cachorros-0.01", 1250, 920, 1.8, 0.1), ("w:cachorros", 1250, 920, 2.2, 0.14), ("w:abri-0.01", 1250, 800, 2.4, 0.14),
+           ("w:pai", 1250, 830, 1.8, 0.1), ("w:cachorros-0.01", 1250, 830, 1.8, 0.1), ("w:cachorros", 1250, 840, 2.0, 0.14), ("w:abri-0.01", 1250, 800, 2.1, 0.14),
            ("w:abri", 1750, 760, 1.5, 0.06), ("w:espingarda-0.01", 1750, 760, 1.5, 0.06), ("w:espingarda", 1700, 800, 1.8, 0.1), ("end", 1700, 800, 2.1, 0.14)],
     actors=[A(CAIO_ADULTO, 1085, [(0, "stand")], h=CAIO_H, y=772, deitada=90, mood="calm", some="w:pai", eyes_at=0.01),
             dict(desenho="lencol", cama=C.AP_CAMA, ini=300, cor=1, some="w:pai"),

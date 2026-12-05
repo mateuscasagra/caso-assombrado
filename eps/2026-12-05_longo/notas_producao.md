@@ -37,3 +37,13 @@ Arquivos: `cast.py`, `cenas.py`, `visual.py` (+ `criatura.py`, copiado do vid-7)
 - `rotulos` do motor não some no corte; a etiqueta "ALTURA DA CAMA" é `d_rotulo` (entre `de` e `some`).
 - Cena 13: a cicatriz fica num pescoço desenhado por cima do boneco (`d_cicatrizes`); o relógio de parede é a caixa do cenário + pêndulo animado.
 - Cachorros do `d_cachorros` e a criatura de perfil vêm do vid-7 (estilo aprovado); a criatura de frente (cabeça/mãos) é nova (`d_cabeca`, `d_maos`).
+
+## Revisão de 05/12/2026 (refação após reprovação do dono)
+- Texto na tela revisado: rótulos de capítulo (falas.py: "CAPÍTULO 1 — A JANELA" ... "CAPÍTULO 5 — O MAIS NOVO DA CASA"), "ALTURA DA CAMA", "FILHO • acampamento",
+  "TUM", cartão final ("VOCÊ ATIRARIA?", "CURTE E COMENTA", "e segue o @CasoAssombrados") e legenda: sem erro de concordância, acento ou crase.
+- Relógios padronizados em HH:MM (01:40, 00:30, 03:00, 03:12, 03:31; celular "FILHO 03:00"), coerentes com a fala ("Às três da manhã", "Ontem, às três da manhã").
+- Cena 20: câmera reenquadrada (cy 830-840, zoom 1,8-2,0); no quadro de 639 s a testa do Caio adulto estava cortada no topo.
+- Coerência cena a cena (folhas de `automacao/folhas_animacao.py`): casa parada, sem veículo; porta fechada/trancada de 11 a 18 e aberta na 19 (manhã);
+  hora/luz batem com a fala (noite 0-1 e 4-6, manhã 2-3, 7 e 19; 8-18 noite); espingarda/lanterna na mão; chapéu do Vô no chão na 19 e na cabeça do Caio depois; escala Caio/Vô/criatura coerente.
+- `python ep.py --plan` sem ATENÇÃO (22 cenas, 658,0 s); `cenas.py`, `--frames` e folhas rodados e olhados (cenas 0, 1, 4, 5, 10, 13, 17, 18, 19, 20, 21 em detalhe).
+- Ponto fraco conhecido: na cena 17 o cano da espingarda do Vô cruza na frente do rosto dele (apoiada no ombro), não aponta para o Caio.
