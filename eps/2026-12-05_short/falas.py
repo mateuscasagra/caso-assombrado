@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""NARRAÇÃO do episódio (quem escreve: o agente narrador). EXEMPLO do modelo: o começo do Short "O Outro".
+"""NARRAÇÃO do episódio (quem escreve: o agente narrador). Short "Seu motorista chegou" (2026-12-05).
 
 MOTOR_VOZ: "elevenlabs" ou "edge" (um só por vídeo; veja automacao/cota_elevenlabs.py).
 VOZES: uma chave por personagem. Cada voz tem as duas versões, e o motor usa a do MOTOR_VOZ:
@@ -21,30 +21,44 @@ roteiro; o gancho é 0 e o cartão de título é "titulo").
 Marcações entre colchetes ([laughs], [whispers]) só funcionam no ElevenLabs: na edge-tts, escreva a risada por extenso ou tire.
 Confira com: python ep.py --plan
 """
-MOTOR_VOZ = "elevenlabs"
+# Nesta rodada (nuvem) não há chave/cota do ElevenLabs para conferir: vídeo inteiro na edge-tts (gerada no render do Actions).
+MOTOR_VOZ = "edge"
 
 VOZES = {
-    "N": dict(el=("liAlPCvGDJ0qsfPupueo", dict(stability=0.45, similarity_boost=0.8, style=0.35)),   # Paulo Becker (narrador)
-              edge=("pt-BR-AntonioNeural", "+0%", "-6Hz"), tensa=True),
-    "M": dict(el=("qiPEUVsraZ9jPQZFYhfc", dict(stability=0.4, similarity_boost=0.8, style=0.4)),     # Angel (a mãe)
-              edge=("pt-BR-FranciscaNeural", "+4%", "-4Hz")),
-    "V": dict(el=("YbP0Eq5RE5uOoCEl7F3T", dict(stability=0.3, similarity_boost=0.8, style=0.55)),    # Weverton (Léo)
-              edge=("pt-BR-AntonioNeural", "+8%", "+20Hz")),
-    "O": dict(el=("YbP0Eq5RE5uOoCEl7F3T", dict(stability=0.8, similarity_boost=0.85, style=0.1)),    # Weverton (o Outro)
-              edge=("pt-BR-AntonioNeural", "+0%", "+20Hz")),
+    # Larissa, 19 anos: narradora em 1ª pessoa e também as falas diretas dela
+    "N": dict(el=("hgTbkcw2ddnzYh66cwCI", dict(stability=0.35, similarity_boost=0.8, style=0.5)),    # Aninha
+              edge=("pt-BR-FranciscaNeural", "+8%", "+4Hz"), tensa=True),
+    # o motorista do carro preto: baixo, calmo e lento demais
+    "M": dict(el=("MuKUXM4fZKfBOoaVaYap", dict(stability=0.6, similarity_boost=0.8, style=0.2)),     # Thiago
+              edge=("pt-BR-AntonioNeural", "-14%", "-16Hz")),
+    # Seu Valdir, motorista idoso do Mobi branco, no telefone (filtro de telefone fica no sons.py/pós)
+    "V": dict(el=("X3j2R63Qu4Gdv6dsU2hB", dict(stability=0.4, similarity_boost=0.8, style=0.45)),   # Moutella
+              edge=("pt-BR-AntonioNeural", "-8%", "+6Hz")),
 }
 VEL_VOZ = 1.1
 
 FALAS = [
-    dict(cena=0, segs=[("N", "Você chega em casa duas horas mais cedo. / A professora faltou.")]),
-    dict(cena=1, segs=[("N", "Você abre a porta devagar, pra fazer surpresa... / e da cozinha vem uma risada."),
-                       ("PAUSE", 0.2), ("M", "[laughs] Hahaha!"), ("O", "[laughs] Hahaha!")]),
-    dict(cena=2, segs=[("N", "A risada da sua mãe. / E a **sua**.")], hold=0.6, punch=["w:sua"]),
-    dict(cena="titulo", title=True, dur=2.3),
-    dict(cena=3, chapter=("CAPÍTULO UM", "A COZINHA"),
-         segs=[("N", "Lá dentro, alguém conta pra sua mãe como foi o seu dia. / A prova de matemática. / A briga do Caio com a namorada.")]),
-    dict(cena=4, segs=[("N", "A cadeira arrasta. / Passos vindo pro corredor. / E você corre.")]),
-    dict(cena=5, hold=0.6, end_fade=True,
-         segs=[("PAUSE", 0.8), ("N", "Se fosse você... / o que você faria?"), ("PAUSE", 0.6),
-               ("N", "O resto da história tá no vídeo completo, lá no canal.")]),
+    dict(cena=0, hold=0.3, punch=["w:chegou"],
+         segs=[("N", "Eu já tô dentro do carro do aplicativo... / quando chega a notificação: / Seu motorista **chegou**.")]),
+    dict(cena=1, hold=0.4,
+         segs=[("N", "O meu carro é um Mobi branco, do Seu Valdir. / Esse aqui é preto."), ("PAUSE", 0.3),
+               ("N", "E o motorista não tira o olho do retrovisor.")]),
+    dict(cena=2, hold=0.5, punch=["w:Larissa"],
+         segs=[("N", "Eu falo que errei de carro."), ("PAUSE", 0.6),
+               ("M", "Põe o cinto..."), ("PAUSE", 0.5), ("M", "Larissa."), ("PAUSE", 0.4),
+               ("N", "Eu não falei o meu nome.")]),
+    dict(cena=3, hold=0.5,
+         segs=[("N", "O celular toca. / É o Seu Valdir."), ("PAUSE", 0.2),
+               ("V", "Moça, tô aqui na porta da festa. / Cadê você?"), ("PAUSE", 0.3),
+               ("N", "Eu tô no carro... / você não tá vendo?")]),
+    dict(cena=4, hold=0.4, punch=["w:saiu"],
+         segs=[("N", "Eu olho pela janela."), ("PAUSE", 2.0),
+               ("N", "A gente nunca saiu.")]),
+    dict(cena=5,
+         segs=[("N", "Eu bato no vidro. / Grito."), ("PAUSE", 0.3),
+               ("N", "Ele olha pra dentro do carro... / e não me **vê**.")], hold=0.5),
+    dict(cena=6, punch=["w:vai"],
+         segs=[("PAUSE", 0.7), ("M", "Agora..."), ("PAUSE", 0.4), ("M", "a gente vai.")], hold=0.8),
+    dict(cena=7, end_fade=True,
+         segs=[("N", "Você confere a placa antes de entrar? / Segue o Caso Assombrado.")]),
 ]
