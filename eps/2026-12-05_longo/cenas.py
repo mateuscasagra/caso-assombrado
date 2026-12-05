@@ -983,19 +983,26 @@ def apto():
 
 
 def alojamento():
-    """alojamento de madeira da fazenda (imagem plana do tamanho do plano; só aparece na janelinha da ligação)"""
+    """alojamento de madeira da fazenda (imagem plana do tamanho do plano; só aparece na janelinha da ligação): a cama do filho
+    embaixo da janela, lanterna no chão, luar azul"""
     t = Tela(WW, H, (30, 30, 40))
-    tabuas(t, (0, 0, WW, 820), (124, 96, 68), 501, cor2=None, dir_v=True, gasto=0.4)
-    pintar(t, R((0, 820, WW, H), 0, WW), (96, 66, 46), tex="madeira", seed=502, escala=1.3, grad=(0.6, 1.0), ao=0.0, contorno=0, var=0.2, w=None) if False else None
-    pintar(t, mask_rect(WW, H, (0, 820, WW, H)), (96, 66, 46), tex="madeira", seed=502, escala=1.3, grad=(0.6, 1.0), ao=0.0, contorno=0, var=0.2)
-    jx0, jy0, jx1, jy1 = 1300, 250, 1900, 700
-    pintar(t, mask_rect(WW, H, (jx0 - 30, jy0 - 30, jx1 + 30, jy1 + 30)), (80, 58, 42), tex="madeira", seed=503, ao=0.35, contorno=3)
-    pintar(t, mask_rect(WW, H, (jx0, jy0, jx1, jy1)), (60, 80, 120), cor2=(24, 34, 70), ao=0.0, contorno=0, var=0.06)
-    luz(t, 1600, 500, 500, (120, 150, 255), 0.35, ry=400)
-    # cama de campanha com lençol, lanterna no chão
-    pintar(t, mask_rect(WW, H, (400, 640, 1200, 900), 12), (70, 60, 54), tex="madeira", seed=504, ao=0.35, contorno=3)
-    pintar(t, mask_rect(WW, H, (420, 560, 1180, 700), 30), (180, 190, 210), cor2=(140, 150, 180), tex="tecido", seed=505, ao=0.3, contorno=3, var=0.15)
-    luz(t, 800, 560, 700, (255, 190, 120), 0.2, ry=300)
+    m = lambda box, r=0: mask_rect(WW, H, box, r)
+    tabuas(t, (0, 0, WW, 820), (124, 96, 68), 501, dir_v=True, gasto=0.4) if False else None
+    for k in range(52):                                              # parede de tábua, cada uma com seu tom
+        xa = k * WW / 52
+        tom = 0.8 + 0.4 * ((k * 37) % 17) / 17
+        pintar(t, m((xa + 1, 0, xa + WW / 52 - 1, 820)), tuple(int(v * tom) for v in (126, 96, 68)), tex="madeira_v", seed=500 + k, grad=(1.05, 0.8),
+               ao=0.2, contorno=2, var=0.18, gasto=0.35)
+    pintar(t, m((0, 820, WW, H)), (96, 66, 46), tex="madeira", seed=502, escala=1.3, grad=(0.6, 1.0), ao=0.0, contorno=0, var=0.2)
+    jx0, jy0, jx1, jy1 = 1200, 230, 1800, 650
+    pintar(t, m((jx0 - 30, jy0 - 30, jx1 + 30, jy1 + 30)), (80, 58, 42), tex="madeira", seed=503, ao=0.35, contorno=3)
+    pintar(t, m((jx0, jy0, jx1, jy1)), (30, 44, 100), cor2=(90, 120, 170), ao=0.0, contorno=0, var=0.06)
+    luz(t, 1500, 420, 520, (120, 150, 255), 0.4, ry=420)
+    # cama de campanha com a roupa de cama (o lençol é desenhado por cima do boneco), cabeceira de madeira
+    pintar(t, m((820, 640, 1700, 900), 12), (70, 60, 54), tex="madeira", seed=504, ao=0.35, contorno=3)
+    pintar(t, m((830, 600, 1020, 690), 30), (190, 200, 220), tex="tecido", seed=506, ao=0.3, contorno=3, var=0.15)
+    pintar(t, m((800, 520, 840, 900)), (92, 66, 46), tex="madeira_v", seed=507, ao=0.3, contorno=3)
+    luz(t, 1000, 560, 700, (255, 190, 120), 0.18, ry=300)
     escurecer(t, 0.84, (0.9, 0.95, 1.1))
     grade(t)
     vinheta(t, 0.35)

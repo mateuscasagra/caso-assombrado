@@ -1,0 +1,39 @@
+# Notas de produção — longo "Chupa-Cabra no sítio do meu avô" (animador)
+
+Arquivos: `cast.py`, `cenas.py`, `visual.py` (+ `criatura.py`, copiado do vid-7). `falas.py`, `sons.py` e `motor.py` não foram tocados.
+
+## Validação
+- `python ep.py --plan`: 22 cenas, 596,3 s (>= 480 s), sem ATENÇÃO (todas as deixas `w:palavra` do visual existem).
+- `python cenas.py` gera 12 cenários em `bg/` (quarto, terreiro dia/noite, curral dia/noite, parede_janela, sala noite/manhã, cozinha,
+  quarto_vo, apto, alojamento) + camadas (sofá, poltrona, cocho, cana) + sprites de primeiro plano.
+- `python ep.py --frames` (44 quadros) e `--shot N` com quadros nas deixas de cada cena: todos olhados e corrigidos.
+- Obs.: o edge-tts falhou na rede do ambiente (certificado). As vozes já estão em `build/vo_*`; para gerar de novo use o CA do proxy
+  (`certifi.where` apontando para `/root/.ccr/ca-bundle.crt`).
+
+## Conferência quadro a quadro (regras)
+- Objetos presos na mão: lanterna e espingarda são `prop` do rig; celular é `prop="phone"` na orelha; a espingarda no chão, o chapéu e o
+  pano são objetos do cenário. O chapéu na cena 19 (Caio) está na CABEÇA (não há prop de chapéu na mão). Não há lata de querosene nem
+  caixa de cartucho (não existem como prop): a ação é mostrada pelo gesto e pelo fogo.
+- Braço não passa da cabeça: o Caio adulto sobe numa cadeira (`d_cadeira`) para o guarda-roupa; Vô e Caio nunca alcançam acima da cabeça.
+- Personagens no chão: pés em y=1195-1235 do plano; deitados (cama) ficam em cima do colchão.
+- Cano da espingarda nunca aponta pro rosto do Caio: nas cenas com os dois, o Vô fica à direita do Caio (a arma aponta pra direita/cima).
+- Ameaça de corpo inteiro: gancho/cena 1 (silhueta de corpo inteiro atrás do vidro), 4 (silhueta), 5 (curral), 6 (salto da cerca), 10 (pendurada),
+  14 (silhueta no telhado), 16 (corredor e cama), 18 (de pé atrás do sofá). Revelação gradual cumprida: silhueta preta com olhos nítidos do
+  gancho à cena 4; pele cinza e espinhos na 5 (`espinhos="w:espinho"`); mãos só na 17 (`d_maos`); boca aberta e dentes de agulha só na 17.
+- Perigo na tela em 2 s: o gancho já abre com a silhueta e os olhos vermelhos no vidro embaçado, com os riscos no "arranhou".
+- Sem cartão de título (`TITULO` vazio, sem entrada "titulo"); rótulo de capítulo vem de `falas.chapter` (canto superior esquerdo, sobre a cena).
+- Legenda (y=930) sem rosto: nos close-ups o rosto principal fica acima de y~800; corrigidos os casos da cena 11 (zoom menor) e 15.
+  Cartão final: texto num terço (`cta_x=0.27`), Caio no terço direito, sem texto em cima do rosto.
+- Câmera sempre em movimento (cam25 com deriva, mão tremida do motor, shake nas pancadas); cortes secos por keyframes de 0,01 s nas deixas.
+- Animação viva: piscar/respirar (`vivo`), cana ondulando e invertendo contra o vento (`d_cana`), pêndulo, brasa do fogão, trinco girando,
+  porta tremendo com lascas/riscos de luar, cortina voando, baba pingando, cocho afundando e rangendo.
+- Acabamento (regra 46): texturas e manchas de tom em tudo, sujeira/rachaduras, várias luzes (lamparina laranja, luar azul, brasa, luz de cidade),
+  grade de cor, bloom, neblina baixa; natureza em camadas (céu com estrelas e lua com halo, morros azulados, mata, cana, capim, primeiro plano
+  desfocado com paralaxe).
+
+## Limitações conhecidas
+- O motor só aceita um `bg` por cena: as trocas de local dentro da cena (3, 4, 6, 7, 11, 14, 15, 16, 19) usam `d_cenario`, que cola o PNG do
+  outro cenário no plano (sem paralaxe nem desfoque de fundo nesses trechos).
+- `rotulos` do motor não some no corte; a etiqueta "ALTURA DA CAMA" é `d_rotulo` (entre `de` e `some`).
+- Cena 13: a cicatriz fica num pescoço desenhado por cima do boneco (`d_cicatrizes`); o relógio de parede é a caixa do cenário + pêndulo animado.
+- Cachorros do `d_cachorros` e a criatura de perfil vêm do vid-7 (estilo aprovado); a criatura de frente (cabeça/mãos) é nova (`d_cabeca`, `d_maos`).
