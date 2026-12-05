@@ -1,0 +1,38 @@
+[
+ {
+  "nota": 6.4,
+  "retencao_estimada_pct": 42,
+  "retencao_estimada_segundos": 239,
+  "ponto_de_queda": {
+   "onde": "Cenas 6 e 7, ~3:15-4:00",
+   "por_que": "Depois do clímax o perigo some; exposição de testemunhas sem promessa."
+  },
+  "ajuste": "Feche a Cena 5 com promessa: dezessete dias depois um homem de trinta e seis anos estaria morto por encostar na mesma coisa; encurte a Cena 6 para ~20 s e a 7 igual; acerte os marcadores de capítulo.",
+  "gancho_inicial": "forte",
+  "comentario": "Gancho bom; meio perde força; sargento só em 5:45."
+ },
+ {
+  "nota": 6.5,
+  "retencao_estimada_pct": 42,
+  "retencao_estimada_segundos": 239,
+  "ponto_de_queda": {
+   "onde": "Cenas 5 e 6, ~2:30-3:50",
+   "por_que": "Mais de 80 s de consequência sem ameaça; a promessa do título (Exército em 3 horas) não aparece."
+  },
+  "ajuste": "Fim da Cena 4: 'O que elas não sabiam: em três horas aquele terreno estaria cercado pelo Exército.' Cena 5 para ~15 s; mover o vizinho para dentro da Cena 6.",
+  "gancho_inicial": "forte",
+  "comentario": "Cena 11 é recapitulação; Cenas 13 e 14 repetem a pergunta."
+ },
+ {
+  "nota": 6.6,
+  "retencao_estimada_pct": 46,
+  "retencao_estimada_segundos": 262,
+  "ponto_de_queda": {
+   "onde": "Cenas 5 e 6, ~2:40-3:50",
+   "por_que": "~70 s de consequência sem perigo novo nem promessa maior."
+  },
+  "ajuste": "Fechar a Cena 5 com gancho: dezessete dias depois um homem que tocou nessa criatura estaria morto. Corrigir marcadores de capítulo; total passa de 10 min.",
+  "gancho_inicial": "forte",
+  "comentario": "Criatura frágil e o sargento seguram; Cena 1 'uma hora antes' atrasa."
+ }
+]

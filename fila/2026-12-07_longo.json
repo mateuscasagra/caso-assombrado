@@ -17,5 +17,71 @@
       "curadoria"
     ]
   ],
-  "atualizado": "2026-12-05T11:21:07-03:00"
+  "atualizado": "2026-12-05T11:22:31-03:00",
+  "curadoria": {
+    "rodada": 1,
+    "notas": [
+      6.4,
+      6.5,
+      6.6
+    ],
+    "nota_media": 6.5,
+    "notas_baixas": 0,
+    "decisao": "REVISAR",
+    "retencao_media_pct": 43.3,
+    "retencao_media_segundos": 247,
+    "quedas": [
+      {
+        "onde": "Cenas 6 e 7, ~3:15-4:00",
+        "por_que": "Depois do clímax o perigo some; exposição de testemunhas sem promessa."
+      },
+      {
+        "onde": "Cenas 5 e 6, ~2:30-3:50",
+        "por_que": "Mais de 80 s de consequência sem ameaça; a promessa do título (Exército em 3 horas) não aparece."
+      },
+      {
+        "onde": "Cenas 5 e 6, ~2:40-3:50",
+        "por_que": "~70 s de consequência sem perigo novo nem promessa maior."
+      }
+    ],
+    "ajustes": [
+      "Feche a Cena 5 com promessa: dezessete dias depois um homem de trinta e seis anos estaria morto por encostar na mesma coisa; encurte a Cena 6 para ~20 s e a 7 igual; acerte os marcadores de capítulo.",
+      "Fim da Cena 4: 'O que elas não sabiam: em três horas aquele terreno estaria cercado pelo Exército.' Cena 5 para ~15 s; mover o vizinho para dentro da Cena 6.",
+      "Fechar a Cena 5 com gancho: dezessete dias depois um homem que tocou nessa criatura estaria morto. Corrigir marcadores de capítulo; total passa de 10 min."
+    ]
+  },
+  "curadoria_rodadas": [
+    {
+      "rodada": 1,
+      "notas": [
+        6.4,
+        6.5,
+        6.6
+      ],
+      "nota_media": 6.5,
+      "notas_baixas": 0,
+      "decisao": "REVISAR",
+      "retencao_media_pct": 43.3,
+      "retencao_media_segundos": 247,
+      "quedas": [
+        {
+          "onde": "Cenas 6 e 7, ~3:15-4:00",
+          "por_que": "Depois do clímax o perigo some; exposição de testemunhas sem promessa."
+        },
+        {
+          "onde": "Cenas 5 e 6, ~2:30-3:50",
+          "por_que": "Mais de 80 s de consequência sem ameaça; a promessa do título (Exército em 3 horas) não aparece."
+        },
+        {
+          "onde": "Cenas 5 e 6, ~2:40-3:50",
+          "por_que": "~70 s de consequência sem perigo novo nem promessa maior."
+        }
+      ],
+      "ajustes": [
+        "Feche a Cena 5 com promessa: dezessete dias depois um homem de trinta e seis anos estaria morto por encostar na mesma coisa; encurte a Cena 6 para ~20 s e a 7 igual; acerte os marcadores de capítulo.",
+        "Fim da Cena 4: 'O que elas não sabiam: em três horas aquele terreno estaria cercado pelo Exército.' Cena 5 para ~15 s; mover o vizinho para dentro da Cena 6.",
+        "Fechar a Cena 5 com gancho: dezessete dias depois um homem que tocou nessa criatura estaria morto. Corrigir marcadores de capítulo; total passa de 10 min."
+      ]
+    }
+  ]
 }
