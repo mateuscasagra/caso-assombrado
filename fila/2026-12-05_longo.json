@@ -8,7 +8,7 @@
     1920,
     1080
   ],
-  "status": "producao",
+  "status": "pausado",
   "pasta": "eps/2026-12-05_longo",
   "tentativas_roteiro": 1,
   "historico": [
@@ -71,9 +71,13 @@
     [
       "2026-12-05T18:24:04-03:00",
       "producao"
+    ],
+    [
+      "2026-12-05T21:43:47-03:00",
+      "pausado"
     ]
   ],
-  "atualizado": "2026-12-05T18:34:24-03:00",
+  "atualizado": "2026-12-05T21:43:47-03:00",
   "curadoria": {
     "rodada": 2,
     "notas": [
@@ -296,5 +300,6 @@
       "decisao": "REFAZER",
       "travas": []
     }
-  ]
+  ],
+  "nota": "Pausado pelo dono em 05/12 21:45 para poupar o limite semanal do Claude (aviso de 7 dias, renova seg 08/12 ~14:00). Retomar depois com status=producao: o REFAZER.md continua valendo."
 }

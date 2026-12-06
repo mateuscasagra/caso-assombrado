@@ -30,7 +30,8 @@ CFG = json.load(open(os.path.join(AQUI, "config.json"), encoding="utf-8"))
 DIAS = ["seg", "ter", "qua", "qui", "sex", "sab", "dom"]
 
 # fluxo de um item: roteiro -> curadoria -> aprovado -> producao -> pronto_render -> renderizando -> renderizado -> agendado -> publicado
-# saídas laterais: descartado (vaga volta a faltar), erro (precisa de olho humano ou nova tentativa)
+# saídas laterais: descartado (vaga volta a faltar), erro (precisa de olho humano ou nova tentativa),
+#                  pausado (o dono mandou esperar; nenhuma rodada mexe até alguém voltar o status)
 PRONTOS = {"agendado", "publicado"}
 NA_MAO_DO_RENDER = {"pronto_render", "renderizando", "renderizado"}
 
@@ -135,7 +136,7 @@ def faltando(dias=None):
     for v in vagas(hoje(), hoje() + dt.timedelta(days=dias)):
         it = ler(v["id"])
         st = it["status"] if it else None
-        if st in PRONTOS or st in NA_MAO_DO_RENDER:
+        if st in PRONTOS or st in NA_MAO_DO_RENDER or st == "pausado":   # pausado: o dono mandou esperar
             continue
         if v["data"] == hoje().isoformat() and not it and agora() >= dt.datetime.fromisoformat(v["publicar_em"]):
             continue    # vaga de hoje que nem começou e cujo horário já passou: não vale correr atrás
