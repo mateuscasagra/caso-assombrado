@@ -1,0 +1,97 @@
+[
+ {
+  "nota": 7.4,
+  "ajustes": [
+   {
+    "gravidade": "medio",
+    "cena": "6",
+    "tempo": "1:01",
+    "o_que_se_ve": "Sombra parece pernas; sem fio de água/tremor visível da porta; dedo nos lábios; plano parado 15 s; cartão diferente do roteiro",
+    "correcao": "Aba na fresta, tremor da porta, plano de detalhe",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "polimento",
+    "cena": "3",
+    "tempo": "0:26",
+    "o_que_se_ve": "Moças que seguram a tia ausentes",
+    "correcao": "adicionar",
+    "responsavel": "animador"
+   }
+  ]
+ },
+ {
+  "nota": 7.2,
+  "ajustes": [
+   {
+    "gravidade": "medio",
+    "cena": "5",
+    "tempo": "0:51",
+    "o_que_se_ve": "Troca de rosto por corte seco",
+    "correcao": "interpolar 3-4 quadros",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "6",
+    "tempo": "1:01",
+    "o_que_se_ve": "Porta parada, ninguém olha pra ela",
+    "correcao": "tremor da porta, cabeças viradas",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "0",
+    "tempo": "0:02",
+    "o_que_se_ve": "Dança não mostrada",
+    "correcao": "parceira girando",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "3",
+    "tempo": "0:23",
+    "o_que_se_ve": "Rapaz ao lado de Marina; menina de verde sorrindo",
+    "correcao": "reposicionar/remover",
+    "responsavel": "animador"
+   }
+  ]
+ },
+ {
+  "nota": 7.3,
+  "ajustes": [
+   {
+    "gravidade": "medio",
+    "cena": "3",
+    "tempo": "0:25",
+    "o_que_se_ve": "Menina sorridente de verde colada nele",
+    "correcao": "remover/desfocar",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "4",
+    "tempo": "0:39",
+    "o_que_se_ve": "Sapatos à esquerda junto da Marina",
+    "correcao": "atrás do rapaz",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "5",
+    "tempo": "0:51",
+    "o_que_se_ve": "Buraco parece pote",
+    "correcao": "borda orgânica",
+    "responsavel": "animador"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "6",
+    "tempo": "0:56",
+    "o_que_se_ve": "Plano parado",
+    "correcao": "plano da porta e do chapéu",
+    "responsavel": "animador"
+   }
+  ]
+ }
+]

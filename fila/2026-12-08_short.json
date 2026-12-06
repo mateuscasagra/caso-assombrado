@@ -8,7 +8,7 @@
     1080,
     1920
   ],
-  "status": "producao",
+  "status": "pronto_render",
   "pasta": "eps/2026-12-08_short",
   "tentativas_roteiro": 1,
   "historico": [
@@ -27,9 +27,13 @@
     [
       "2026-12-05T22:02:21-03:00",
       "producao"
+    ],
+    [
+      "2026-12-05T23:14:14-03:00",
+      "pronto_render"
     ]
   ],
-  "atualizado": "2026-12-05T22:56:01-03:00",
+  "atualizado": "2026-12-05T23:14:14-03:00",
   "nota": "Adiantado a pedido do dono (05/12 21:45): Short de terça 19:00, enquanto o longo do Chupa-Cabra está pausado.",
   "relacionado": "2026-12-05_longo",
   "curadoria": {
@@ -207,14 +211,14 @@
     "shorts"
   ],
   "curadoria_animacao": {
-    "rodada": 2,
+    "rodada": 3,
     "notas": [
-      5.0,
-      4.6,
-      4.6
+      7.4,
+      7.2,
+      7.3
     ],
-    "mediana": 4.6,
-    "decisao": "REFAZER",
+    "mediana": 7.3,
+    "decisao": "APROVADO",
     "travas": []
   },
   "curadoria_animacao_rodadas": [
@@ -239,6 +243,22 @@
       "mediana": 4.6,
       "decisao": "REFAZER",
       "travas": []
+    },
+    {
+      "rodada": 3,
+      "notas": [
+        7.4,
+        7.2,
+        7.3
+      ],
+      "mediana": 7.3,
+      "decisao": "APROVADO",
+      "travas": []
     }
+  ],
+  "video": "video.mp4",
+  "render": [
+    "python cenas.py",
+    "python ep.py"
   ]
 }
