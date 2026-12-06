@@ -21,3 +21,6 @@ MOCA2 = P(skin=(170, 122, 92), hair="curly", hair_col=(22, 16, 14), top_col=(60,
           vestido=(60, 130, 190), xadrez=(250, 240, 220), saia=0.1)
 MOCA3 = P(skin=(236, 196, 164), hair="pony", hair_col=(120, 70, 36), top_col=(70, 150, 90), bottom_col=(60, 130, 80), shoe=(90, 56, 40),
           vestido=(70, 150, 90), xadrez=(250, 230, 120), saia=0.1)
+# Rapazes da festa (dançam com as moças, camisa xadrez e chapéu de palha)
+MOCO1 = P(skin=(196, 146, 112), hair="short", hair_col=(30, 22, 18), top_col=(60, 100, 170), bottom_col=(70, 70, 96), shoe=(80, 56, 40), hat="palha")
+MOCO2 = P(skin=(150, 104, 78), hair="short", hair_col=(20, 16, 14), top_col=(196, 120, 50), bottom_col=(60, 80, 70), shoe=(80, 56, 40), hat="palha")

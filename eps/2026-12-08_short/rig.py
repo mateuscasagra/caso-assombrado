@@ -72,6 +72,7 @@ POSES = {
     "dan_l":      dict(lean=0, tilt=-2, la=(-40, -10), ra=(12, 6), ll=(-8, 0), rl=(8, 0)),
     "recua":      dict(lean=-9, tilt=-8, la=(-12, -6), ra=(30, 6), ll=(-14, 4), rl=(10, 0)),
     "alcanca":    dict(lean=-4, tilt=-6, la=(-12, -6), ra=(128, 12), ll=(-8, 0), rl=(8, 0)),
+    "mostra_chapeu": dict(lean=0, tilt=4, la=(-12, -6), ra=(70, 100), ll=(-6, 0), rl=(6, 0)),
     "aba":        dict(lean=0, tilt=4, la=(-12, -6), ra=(172, 100), ll=(-6, 0), rl=(6, 0)),
     "shh":        dict(lean=0, tilt=2, la=(-12, -6), ra=(150, 118), ll=(-6, 0), rl=(6, 0)),
     "danca_a":    dict(lean=-2, tilt=-4, la=(-14, -8), ra=(62, 24), ll=(-9, 0), rl=(9, 0)),
@@ -657,7 +658,9 @@ def draw_actor(spec, H, pose, mood="calm", eyes="open", look=0.0, mouth_open=Fal
                 ld_.polygon([(x_ - lw_ * 0.8, y_), (x_ + lw_ * 0.8, y_), (x_, y_ + lw_ * (3.0 + 1.4 * k_))], fill=(170, 214, 240, 255))
             img.alpha_composite(lay_.rotate(-18 if side_ok(ang) else 18, center=(hx, hy), resample=Image.BILINEAR))
         if prop == "dedo" and key == "ra":          # dedo indicador esticado pra cima, na frente dos lábios (shhh)
-            d.rounded_rectangle((hx - lw * 1.15, hy - Hs * 0.085, hx + lw * 1.15, hy + Hs * 0.012), int(lw * 1.1), fill=skin, outline=LINE, width=max(2, lw // 2))
+            hy += Hs * 0.03                           # desce a mão: o dedo cobre os lábios (não o nariz)
+            d.ellipse((hx - lw * 2.4, hy - Hs * 0.01, hx + lw * 2.4, hy + Hs * 0.03), fill=skin, outline=LINE, width=max(2, lw // 2))      # punho
+            d.rounded_rectangle((hx - lw * 1.3, hy - Hs * 0.075, hx + lw * 1.3, hy + Hs * 0.01), int(lw * 1.2), fill=skin, outline=LINE, width=max(2, lw // 2))
         if prop == "mao_boca" and key == "ra":     # mão aberta tapando a boca (palma grande + dedos)
             for k_ in range(4):
                 fx_ = hx - lw * 3.2 + k_ * lw * 2.1

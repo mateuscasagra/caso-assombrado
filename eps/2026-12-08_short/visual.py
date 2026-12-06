@@ -11,13 +11,13 @@ import math
 import numpy as np
 
 from motor import *  # noqa: F401,F403  (ACT, cue, ease, Image, ImageDraw, ImageFilter, DESENHOS, CURTO...)
-from motor import _fx, _fy, _path_at
+from motor import _fx, _fy, _path_at, luz_ator
 import rig as _rig
 
 POSES_ = _rig.POSES
 
 import cenas as C
-from cast import MARINA, MARINA_CASA, MOCA1, MOCA2, MOCA3, RAPAZ, ROSA
+from cast import MARINA, MARINA_CASA, MOCA1, MOCA2, MOCA3, MOCO1, MOCO2, RAPAZ, ROSA
 
 TITULO = dict(linhas=("", "", ""), fundo="festa25_fundo")          # sem cartão de título (o perigo entra em 2 s)
 
@@ -296,7 +296,7 @@ def boto_head(S, m=0.0, boca=0.0, bow=0.0, hole=0.5, torso=True, seed=3):
     ring = Image.fromarray((np.asarray(ring, np.int16) - np.asarray(uni, np.int16)).clip(0, 255).astype(np.uint8))
     top1 = _lerpc((246, 234, 236), (242, 176, 194), pk)
     bot1 = _lerpc((214, 196, 202), (206, 130, 154), pk)
-    _grad(im, uni, top1, bot1, seed, 0.06 + 0.12 * pk)
+    _grad(im, uni, top1, bot1, seed, 0.015 + 0.07 * pk)
     # manchas rosa-cinza e claras (pele mosqueada), só dentro da cabeça
     if pk > 0.05:
         rng = np.random.default_rng(seed)
@@ -400,18 +400,18 @@ def boto_head(S, m=0.0, boca=0.0, bow=0.0, hole=0.5, torso=True, seed=3):
             lay = tmp
         lay.putalpha(lay.getchannel("A").point(lambda v: int(v * min(1.0, cap_k * 2.0))))
         im.alpha_composite(lay)
-    # --- o buraco no alto da cabeça (aparece quando abaixa; pele rosada em volta, o cabelo se abre)
+    # --- o buraco no alto da cabeça: a cabeça abaixa e o topo (coroa) aparece acima da testa, pele rosada, o buraco aberto no meio
     if bow > 0.03:
-        k = min(1.0, bow * 2.5)
-        hx, hy = cx - 0.02 * R, cy + R * (-0.82 + 0.4 * bow)
-        rx = R * (0.26 + 0.1 * bow + 0.07 * hole) * k
-        ry = R * (0.075 + 0.1 * bow + 0.045 * hole) * k
+        k = min(1.0, bow * 2.2)
+        hx, hy = cx - 0.02 * R, cy - R * (0.93 + 0.12 * bow)
+        rc, rh = R * (0.5 + 0.2 * bow) * k, R * (0.1 + 0.2 * bow) * k
         d = ImageDraw.Draw(im)
-        d.ellipse((hx - rx * 1.55, hy - ry * 1.8, hx + rx * 1.55, hy + ry * 1.8), fill=(240, 164, 184, 255), outline=RLINE, width=int(lw * 0.9))
-        d.ellipse((hx - rx * 1.15, hy - ry * 1.3, hx + rx * 1.15, hy + ry * 1.3), fill=(226, 130, 156, 255))
+        d.ellipse((hx - rc, hy - rh, hx + rc, hy + rh), fill=(238, 168, 188, 255), outline=RLINE, width=int(lw * 0.9))
+        d.ellipse((hx - rc * 0.8, hy - rh * 0.78, hx + rc * 0.8, hy + rh * 0.78), fill=(226, 136, 160, 255))
+        rx, ry = rc * 0.46, rh * (0.5 + 0.2 * hole)
         d.ellipse((hx - rx, hy - ry, hx + rx, hy + ry), fill=(30, 8, 16, 255), outline=(120, 50, 70, 255), width=max(2, lw // 2))
-        d.ellipse((hx - rx * 0.55, hy - ry * 0.3, hx + rx * 0.2, hy + ry * 0.5), fill=(86, 28, 46, 255))
-        d.arc((hx - rx * 1.4, hy - ry * 1.6, hx + rx * 1.4, hy + ry * 1.6), 200, 250, fill=(255, 230, 238, 255), width=max(2, lw // 3))
+        d.ellipse((hx - rx * 0.6, hy - ry * 0.2, hx + rx * 0.2, hy + ry * 0.6), fill=(86, 28, 46, 255))
+        d.arc((hx - rc * 0.9, hy - rh * 0.9, hx + rc * 0.9, hy + rh * 0.9), 200, 250, fill=(255, 230, 238, 255), width=max(2, lw // 3))
     # brilho de pele molhada
     br = Image.new("RGBA", sz, (0, 0, 0, 0))
     ImageDraw.Draw(br).ellipse((cx - 0.3 * R, cy - 0.85 * R, cx + 0.45 * R, cy - 0.45 * R), fill=(255, 255, 255, int(70 + 40 * pk)))
@@ -639,11 +639,25 @@ def d_rapaz_busto(w, sh, a, t):
     tr = 0.0 < m < 0.98
     jx = (math.sin(t * 47) * 0.02 * R + math.sin(t * 31) * 0.015 * R) * (1 if tr else 0) + (math.sin(t * 60) * 0.03 * R if boca > 0.3 else 0)
     jy = math.sin(t * 1.9) * 0.01 * R + (math.sin(t * 53) * 0.015 * R if tr else 0)
-    im = boto_head(S, m, boca, bow, resp)
+    im0 = boto_head(S, m, boca, bow, resp)
+    ext = int(S * 0.7)                                                   # o paletó continua pra baixo (o busto não termina no ar)
+    im = Image.new("RGBA", (im0.width, im0.height + ext), (0, 0, 0, 0))
+    im.alpha_composite(im0)
+    dj = ImageDraw.Draw(im)
+    jx0_, jx1_ = 0.6 * S - 0.31 * S, 0.6 * S + 0.31 * S
+    dj.rectangle((jx0_, im0.height - 6, jx1_, im0.height + ext), fill=(244, 244, 240, 255))
+    lwj = max(3, int(R * 0.07))
+    dj.line((jx0_, im0.height - 6, jx0_, im0.height + ext), fill=RLINE, width=lwj)
+    dj.line((jx1_, im0.height - 6, jx1_, im0.height + ext), fill=RLINE, width=lwj)
+    dj.line((0.6 * S, im0.height * 0.84, 0.6 * S, im0.height + ext), fill=(196, 196, 194, 255), width=max(2, lwj // 2))
+    if a.get("luz", True):                                               # a mesma luz do rio que ilumina os bonecos (a cor da pele casa)
+        lz = LUZ_BG.get("rio")
+        if lz:
+            im = luz_ator(im, *lz)
     cx, cy = a["x"] + jx, a["y"] + jy
     _cola(w, im, cx - 0.6 * S, cy - 0.4 * S)
     if bow > 0.35 and m < 0.55:                                          # o sopro úmido saindo do buraco
-        hx, hy = cx - 0.02 * R, cy + R * (-0.82 + 0.4 * bow)
+        hx, hy = cx - 0.02 * R, cy - R * (0.93 + 0.12 * bow)
         sopro = (t * 0.8) % 1.0
         for k in range(6):
             ph = (sopro + k * 0.16) % 1.0
@@ -659,96 +673,227 @@ def d_rapaz_busto(w, sh, a, t):
             dd.ellipse((gx - 5, gy - 6, gx + 5, gy + 5), fill=(190, 225, 245, int(230 * (1 - ph))))
 
 
-def d_boto_corpo(w, sh, a, t):
-    """o Boto de corpo inteiro: terno branco rasgado, pele rosa mosqueada, focinho, nadadeiras no lugar dos pés. Corre pro rio (indo pro fundo),
-    pula e mergulha de cabeça; a água engole o corpo. a: t0 (começa a correr), tpulo, x0,y0,h0 (partida), x1,y1,h1 (beira da água), mergulho=(x, y da superfície)"""
-    t0, tj = cue(sh, a["t0"]), cue(sh, a["tpulo"])
+_BOTO = {}
+
+
+def boto_img(L, boca=0.0, arco=0.0, cauda=0.0, ss=2):
+    """o Boto (golfinho-rosa do Amazonas) de corpo inteiro, de perfil, focinho pra DIREITA. L = comprimento (px). boca 0..1: abre; arco: dorso curvado (-1..1);
+    cauda: ângulo da nadadeira caudal (graus). Pele rosa mosqueada (cinza-rosada no dorso, clara na barriga), melão alto, focinho longo com dentes e cerdas,
+    olho pequeno, peitoral larga e arredondada, dorsal baixa, cauda em meia-lua. Devolve (img, (x do bico, y do eixo) na imagem)"""
+    key = (int(L), round(boca * 10), round(arco * 10), round(cauda / 4))
+    if key in _BOTO:
+        return _BOTO[key]
+    N = ss
+    Wc, Hc = int(L * 1.5 * N), int(L * 0.95 * N)
+    ox, oy = int(L * 0.2 * N), int(L * 0.5 * N)                  # origem: cauda (x=0) no eixo do corpo
+    sz = (Wc, Hc)
+    P = lambda x, y: (ox + x * L * N, oy + y * L * N)
+    lw = max(3, int(L * 0.006 * N))
+    # --- perfil do corpo: espessura (metade) ao longo de t (0 = pedúnculo da cauda, 1 = ponta do bico)
+    tt = [0.0, 0.06, 0.16, 0.28, 0.40, 0.52, 0.62, 0.70, 0.76, 0.80, 0.84, 0.90, 0.96, 1.0]
+    wt = [0.010, 0.020, 0.045, 0.074, 0.096, 0.105, 0.100, 0.092, 0.088, 0.060, 0.030, 0.024, 0.019, 0.011]
+    wb = [0.010, 0.018, 0.040, 0.066, 0.086, 0.096, 0.090, 0.074, 0.060, 0.042, 0.024, 0.018, 0.014, 0.009]
+    tg = np.linspace(0, 1, 90)
+    top_w = np.interp(tg, tt, wt) * (1 + 0.1 * np.exp(-((tg - 0.745) / 0.05) ** 2))        # o melão (testa) abaulado
+    bot_w = np.interp(tg, tt, wb)
+    cy_ = -arco * 0.13 * np.sin(np.pi * np.clip(tg, 0, 1) * 0.95) + arco * 0.05 * (tg - 0.5)   # dorso arqueado
+    abre = 0.07 * boca
+    # com a boca aberta, a mandíbula cai: abaixo do eixo do focinho (t > 0.8) o contorno de baixo vira a linha da boca
+    bot_y = cy_ + bot_w
+    top_y = cy_ - top_w
+    mask = Image.new("L", sz, 0)
+    pts_top = [P(t, y) for t, y in zip(tg, top_y)]
+    bot_line = bot_y.copy()
+    if boca > 0.02:
+        for i, t in enumerate(tg):
+            if t > 0.80:
+                bot_line[i] = cy_[i] + 0.004
+    pts_bot = [P(t, y) for t, y in zip(tg[::-1], bot_line[::-1])]
+    ImageDraw.Draw(mask).polygon(pts_top + pts_bot, fill=255)
+    # nadadeira caudal (meia-lua) no pedúnculo
+    ca = math.radians(cauda)
+    cx0, cy0 = P(0.0, cy_[0])
+    fl = [(0.0, 0.0), (-0.05, -0.02), (-0.105, -0.085), (-0.14, -0.07), (-0.095, -0.012), (-0.082, 0.0), (-0.095, 0.012), (-0.14, 0.07), (-0.105, 0.085), (-0.05, 0.02)]
+    flp = []
+    for fx_, fy_ in fl:
+        rx_ = fx_ * math.cos(ca) - fy_ * math.sin(ca) * 0.6
+        ry_ = fx_ * math.sin(ca) + fy_ * math.cos(ca)
+        flp.append((cx0 + rx_ * L * N, cy0 + ry_ * L * N))
+    fluke = Image.new("L", sz, 0)
+    ImageDraw.Draw(fluke).polygon(_chaikin(flp, 2), fill=255)
+    # nadadeira peitoral (larga, arredondada, pra trás e pra baixo) e dorsal (baixa)
+    j = int(np.searchsorted(tg, 0.66))
+    px0, py0 = P(0.66, bot_y[j] - 0.02)
+    pec = [(0.0, -0.02), (-0.03, 0.03), (-0.075, 0.1), (-0.115, 0.16), (-0.085, 0.175), (-0.04, 0.14), (0.0, 0.07), (0.03, 0.0)]
+    pec = _chaikin([(px0 + x * L * N, py0 + y * L * N) for x, y in pec], 2)
+    pecm = Image.new("L", sz, 0)
+    ImageDraw.Draw(pecm).polygon(pec, fill=255)
+    j2 = int(np.searchsorted(tg, 0.44))
+    dx0, dy0 = P(0.44, top_y[j2] + 0.012)
+    dor = [(0.0, 0.0), (-0.01, -0.035), (-0.035, -0.07), (-0.062, -0.034), (-0.1, 0.0)]
+    dor = _chaikin([(dx0 + x * L * N, dy0 + y * L * N) for x, y in dor], 2)
+    dorm = Image.new("L", sz, 0)
+    ImageDraw.Draw(dorm).polygon(dor, fill=255)
+    # silhueta final + contorno
+    uni = Image.fromarray(np.maximum.reduce([np.asarray(mask), np.asarray(fluke), np.asarray(pecm), np.asarray(dorm)]))
+    ring = uni.filter(ImageFilter.MaxFilter(2 * lw + 1))
+    ring = Image.fromarray((np.asarray(ring, np.int16) - np.asarray(uni, np.int16)).clip(0, 255).astype(np.uint8))
+    im = Image.new("RGBA", sz, (0, 0, 0, 0))
+    # mandíbula inferior (boca aberta): polígono girado em torno da articulação
+    jaw_m = None
+    if boca > 0.02:
+        hx_, hy_ = P(0.80, cy_[int(np.searchsorted(tg, 0.80))] + 0.004)
+        ang = math.radians(28 * boca)
+        jaw = [(0.0, 0.0), (0.20, 0.0), (0.2, 0.012), (0.12, 0.034), (0.02, 0.05), (-0.03, 0.045)]
+        jp = [(hx_ + (x * math.cos(ang) - y * math.sin(ang)) * L * N, hy_ + (x * math.sin(ang) + y * math.cos(ang)) * L * N) for x, y in jaw]
+        jp = [(2 * hx_ - x, y) for x, y in jp]                                  # (sempre pra direita: refletido abaixo)
+        jp = [(hx_ + (x * math.cos(ang) - y * math.sin(ang)) * L * N, hy_ + (x * math.sin(ang) + y * math.cos(ang)) * L * N) for x, y in jaw]
+        jaw_m = Image.new("L", sz, 0)
+        ImageDraw.Draw(jaw_m).polygon(_chaikin(jp, 1), fill=255)
+        # a boca por dentro (cunha escura) entre o focinho de cima e a mandíbula
+        wedge = [P(0.80, cy_[int(np.searchsorted(tg, 0.80))] + 0.004), (jp[1][0], jp[1][1]), P(1.0, cy_[-1] + 0.004)]
+        wm = Image.new("L", sz, 0)
+        ImageDraw.Draw(wm).polygon(wedge, fill=255)
+        _grad(im, wm, (92, 18, 34), (140, 40, 62), 3)
+        # (a mandíbula entra no contorno)
+        uni = Image.fromarray(np.maximum(np.asarray(uni), np.asarray(jaw_m)))
+        ring = uni.filter(ImageFilter.MaxFilter(2 * lw + 1))
+        ring = Image.fromarray((np.asarray(ring, np.int16) - np.asarray(uni, np.int16)).clip(0, 255).astype(np.uint8))
+        im.paste(Image.new("RGBA", sz, RLINE), (0, 0), ring)
+    # cores: dorso cinza-rosado -> flanco rosa -> barriga clara; mosqueado
+    _grad(im, uni, (214, 134, 158), (252, 204, 214), 5, 0.06)
+    rng = np.random.default_rng(7)
+    mk = Image.new("RGBA", sz, (0, 0, 0, 0))
+    md = ImageDraw.Draw(mk)
+    for k in range(70):
+        t_ = rng.uniform(0.08, 0.92)
+        yy = cy_[min(89, int(t_ * 89))] + rng.uniform(-0.8, 0.9) * (top_w[min(89, int(t_ * 89))] if rng.random() < 0.5 else bot_w[min(89, int(t_ * 89))])
+        r_ = rng.uniform(0.006, 0.02)
+        cor = (146, 96, 124, int(rng.uniform(40, 80))) if k % 3 else (255, 228, 234, int(rng.uniform(60, 110)))
+        x_, y_ = P(t_, yy)
+        md.ellipse((x_ - r_ * L * N * 1.3, y_ - r_ * L * N, x_ + r_ * L * N * 1.3, y_ + r_ * L * N), fill=cor)
+    for k in range(7):                                                            # cicatrizes claras (riscos finos)
+        t_ = rng.uniform(0.2, 0.7)
+        x_, y_ = P(t_, cy_[min(89, int(t_ * 89))] - top_w[min(89, int(t_ * 89))] * rng.uniform(0.2, 0.7))
+        md.line((x_, y_, x_ + 0.03 * L * N, y_ + 0.012 * L * N), fill=(255, 236, 240, 150), width=max(2, lw // 2))
+    mk.putalpha(Image.fromarray(np.minimum(np.asarray(mk.getchannel("A")), np.asarray(uni))))
+    im.alpha_composite(mk.filter(ImageFilter.GaussianBlur(L * 0.002 * N)))
+    # dorso mais escuro (sombra no topo) e brilho de pele molhada em cima do lombo
+    dk = Image.new("RGBA", sz, (0, 0, 0, 0))
+    dd_ = ImageDraw.Draw(dk)
+    dd_.polygon([P(t, y) for t, y in zip(tg, cy_ - top_w * 0.98)] + [P(t, y) for t, y in zip(tg[::-1], (cy_ - top_w * 0.35)[::-1])], fill=(126, 78, 110, 90))
+    dk.putalpha(Image.fromarray(np.minimum(np.asarray(dk.getchannel("A")), np.asarray(uni))))
+    im.alpha_composite(dk.filter(ImageFilter.GaussianBlur(L * 0.006 * N)))
+    br = Image.new("RGBA", sz, (0, 0, 0, 0))
+    bx0, by0 = P(0.28, cy_[25] - top_w[25] * 0.72)
+    bx1, by1 = P(0.62, cy_[55] - top_w[55] * 0.4)
+    ImageDraw.Draw(br).line((bx0, by0, bx1, by1), fill=(255, 245, 248, 130), width=int(L * 0.012 * N))
+    br.putalpha(Image.fromarray(np.minimum(np.asarray(br.getchannel("A")), np.asarray(uni))))
+    im.alpha_composite(br.filter(ImageFilter.GaussianBlur(L * 0.006 * N)))
+    # a peitoral e a cauda um tom mais escuro (cinza-rosado)
+    for mm in (pecm, fluke, dorm):
+        o = Image.new("RGBA", sz, (176, 112, 140, 70))
+        o.putalpha(Image.fromarray(np.minimum(np.asarray(mm), 70)))
+        im.alpha_composite(o)
+    im.paste(Image.new("RGBA", sz, RLINE), (0, 0), ring)
+    d = ImageDraw.Draw(im)
+    # linha da boca (fechada) ou borda da boca aberta, dentes e cerdas
+    jx_ = int(np.searchsorted(tg, 0.80))
+    mx0, my0 = P(0.775, cy_[int(np.searchsorted(tg, 0.775))] + 0.017)
+    mx1, my1 = P(0.995, cy_[-1] + 0.004)
+    if boca <= 0.02:
+        d.line([(mx0, my0), (_lerp(mx0, mx1, 0.4), _lerp(my0, my1, 0.4) + 0.004 * L * N), (mx1, my1)], fill=RLINE, width=lw, joint="curve")
+        for k in range(14):
+            u = (k + 0.5) / 14
+            x_, y_ = _lerp(mx0, mx1, u * 0.96), _lerp(my0, my1, u * 0.96) + 0.0035 * L * N
+            d.polygon([(x_ - 0.0035 * L * N, y_), (x_ + 0.0035 * L * N, y_), (x_ + 0.0005 * L * N, y_ + 0.011 * L * N)], fill=(252, 246, 230, 255))
+    else:
+        for k in range(15):                                                          # dentes de cima (cônicos) e de baixo
+            u = 0.04 + 0.92 * k / 14
+            tx = 0.80 + 0.195 * u
+            x_, y_ = P(tx, cy_[min(89, int(tx * 89))] + 0.004)
+            d.polygon([(x_ - 0.0035 * L * N, y_), (x_ + 0.0035 * L * N, y_), (x_, y_ + 0.013 * L * N)], fill=(252, 246, 230, 255), outline=RLINE)
+            ang2 = math.radians(28 * boca)
+            hx2, hy2 = P(0.80, cy_[int(np.searchsorted(tg, 0.80))] + 0.004)
+            lx = hx2 + (tx - 0.80) * L * N * math.cos(ang2)
+            ly = hy2 + (tx - 0.80) * L * N * math.sin(ang2)
+            d.polygon([(lx - 0.0032 * L * N, ly), (lx + 0.0032 * L * N, ly), (lx, ly - 0.012 * L * N)], fill=(252, 246, 230, 255), outline=RLINE)
+        tx0, ty0 = P(0.84, cy_[int(np.searchsorted(tg, 0.84))] + 0.012)                  # língua
+        d.ellipse((tx0, ty0, tx0 + 0.07 * L * N, ty0 + 0.016 * L * N), fill=(232, 110, 130, 255))
+    for k in range(7):                                                                 # cerdas curtas no focinho (característica do boto)
+        t_ = 0.90 + 0.012 * k
+        x_, y_ = P(t_, cy_[min(89, int(t_ * 89))] - top_w[min(89, int(t_ * 89))])
+        d.line((x_, y_, x_ + 0.002 * L * N, y_ - 0.008 * L * N), fill=(70, 40, 56, 255), width=max(2, lw // 2))
+    # olho pequeno (acima do canto da boca) com brilho; sulco do melão
+    ex_, ey_ = P(0.745, cy_[int(np.searchsorted(tg, 0.745))] - 0.008)
+    er = 0.0095 * L * N
+    d.ellipse((ex_ - er, ey_ - er, ex_ + er, ey_ + er), fill=(10, 6, 10, 255), outline=RLINE, width=max(2, lw // 2))
+    d.ellipse((ex_ - er * 0.2, ey_ - er * 0.65, ex_ + er * 0.5, ey_ - er * 0.05), fill=(255, 255, 255, 235))
+    d.arc((ex_ - er * 1.9, ey_ - er * 1.9, ex_ + er * 1.9, ey_ + er * 1.1), 190, 330, fill=(120, 70, 96, 255), width=max(2, lw // 2))
+    sx0, sy0 = P(0.80, cy_[int(np.searchsorted(tg, 0.80))] - top_w[int(np.searchsorted(tg, 0.80))] * 0.9)
+    d.arc((sx0 - 0.06 * L * N, sy0 - 0.02 * L * N, sx0 + 0.015 * L * N, sy0 + 0.05 * L * N), 270, 40, fill=(150, 90, 120, 255), width=max(2, lw // 2))
+    out = im.resize((Wc // N, Hc // N), Image.LANCZOS)
+    r = (out, ((ox + L * N) / N, oy / N))
+    if len(_BOTO) > 40:
+        _BOTO.clear()
+    _BOTO[key] = r
+    return r
+
+
+def d_boto_pulo(w, sh, a, t):
+    """o Boto de corpo inteiro salta da margem pro rio: sai do lugar onde ele estava (a['p0'] = centro do corpo), faz um arco no ar (a['apex'] px acima da corda),
+    grita (boca aberta no alto) e mergulha de focinho em a['p1'] (a água engole o corpo: o resto some atrás da linha d'água). a: de, dive, p0, p1, apex, L, grito=(t0, t1)"""
+    t0, t1 = cue(sh, a["de"]), cue(sh, a["dive"])
     if t < t0:
         return
-    u = min(1.0, (t - t0) / (tj - t0))
-    ux = ease(u) * 0.25 + u * 0.75
-    x = a["x0"] + (a["x1"] - a["x0"]) * ux
-    y = a["y0"] + (a["y1"] - a["y0"]) * ux
-    h = a["h0"] + (a["h1"] - a["h0"]) * ux
-    mx, my = a["mergulho"]
-    pulo, rot, agua_y = 0.0, 0.0, None
-    dur = a.get("dur_pulo", 0.45)
-    if t >= tj:
-        v = (t - tj) / dur
-        if v < 1.0:
-            ve = ease(v)
-            x = x + (mx - x) * ve
-            y = y + (my - y) * ve
-            pulo = math.sin(math.pi * v) * h * 0.55
-            rot = 70 * ve
-            h = h * (1 - 0.15 * v)
-        else:
-            vs = (t - tj - dur) / 0.4
-            if vs > 1.0:
-                return
-            x, y, h = mx, my, h * 0.85
-            pulo = -ease(vs) * h * 0.95
-            rot = 80
-            agua_y = my
-    f = 2
-    Wl, Hl = int(h * 1.7 * f), int(h * 1.6 * f)
-    lay = Image.new("RGBA", (Wl, Hl), (0, 0, 0, 0))
-    d = ImageDraw.Draw(lay)
-    Hs = h * f
-    fx, fy = Wl * 0.55, Hs * 1.2
-    ph = math.sin(t * 15) if t < tj + dur else 0.0
-    L = max(3, int(Hs * 0.015))
-    branco, rosa, rosa2 = (246, 246, 242, 255), (236, 152, 176, 255), (204, 120, 148, 255)
-    hip = (fx, fy - Hs * 0.3)
-    inc = math.radians(-14)                                                    # tronco inclinado pra frente (pra esquerda)
-    sh_ = (hip[0] + math.sin(inc) * Hs * 0.3, hip[1] - math.cos(inc) * Hs * 0.3)
-    d.ellipse((fx - Hs * 0.22, fy - Hs * 0.02, fx + Hs * 0.22, fy + Hs * 0.03), fill=(0, 0, 0, 90))
-    # cauda (nadadeira de trás) saindo do quadril
-    tw = math.sin(t * 15) * 0.08
-    cauda = [(hip[0] + Hs * 0.02, hip[1] - Hs * 0.02), (hip[0] + Hs * 0.2, hip[1] + Hs * (0.02 + tw)), (hip[0] + Hs * 0.3, hip[1] - Hs * (0.06 - tw)),
-             (hip[0] + Hs * 0.27, hip[1] + Hs * (0.1 + tw)), (hip[0] + Hs * 0.1, hip[1] + Hs * 0.08)]
-    d.polygon(cauda, fill=rosa, outline=RLINE)
-    for sg in (-1, 1):                                                         # pernas: calça branca rasgada e pés de nadadeira
-        a1 = sg * 32 * ph
-        kx, ky = hip[0] + math.sin(math.radians(a1)) * Hs * 0.15, hip[1] + math.cos(math.radians(a1)) * Hs * 0.15
-        a2 = a1 - 45 * max(0, sg * ph)
-        ax, ay = kx + math.sin(math.radians(a2)) * Hs * 0.15, ky + math.cos(math.radians(a2)) * Hs * 0.14
-        d.line((hip[0] + sg * Hs * 0.03, hip[1], kx, ky), fill=RLINE, width=int(L * 3.0))
-        d.line((hip[0] + sg * Hs * 0.03, hip[1], kx, ky), fill=branco, width=int(L * 2.0))
-        d.line((kx, ky, ax, ay), fill=RLINE, width=int(L * 2.6))
-        d.line((kx, ky, ax, ay), fill=rosa2, width=int(L * 1.6))
-        d.polygon([(ax - Hs * 0.03, ay - Hs * 0.01), (ax + Hs * 0.02, ay - Hs * 0.01), (ax - Hs * 0.1, ay + Hs * 0.035), (ax - Hs * 0.02, ay + Hs * 0.04), (ax + Hs * 0.05, ay + Hs * 0.03)],
-                  fill=rosa, outline=RLINE)
-    torso = [(sh_[0] - Hs * 0.1, sh_[1]), (sh_[0] + Hs * 0.1, sh_[1]), (hip[0] + Hs * 0.12, hip[1]), (hip[0] - Hs * 0.12, hip[1])]
-    d.polygon(torso, fill=branco, outline=RLINE)
-    d.polygon([(sh_[0] - Hs * 0.04, sh_[1] + Hs * 0.05), (sh_[0] + Hs * 0.06, sh_[1] + Hs * 0.03), (hip[0] + Hs * 0.09, hip[1] - Hs * 0.04), (hip[0] - Hs * 0.03, hip[1] - Hs * 0.08)], fill=rosa)
-    for yy_ in (0.13, 0.17):                                                   # terno rasgado: tiras
-        d.polygon([(sh_[0] - Hs * 0.04, sh_[1] + Hs * yy_), (sh_[0] + Hs * 0.1, sh_[1] + Hs * (yy_ - 0.02)), (sh_[0] + Hs * 0.04, sh_[1] + Hs * (yy_ + 0.02))], fill=branco, outline=RLINE)
-    for sg in (-1, 1):                                                         # braços: manga branca e antebraço rosa com nadadeira
-        a1 = -sg * 30 * ph - 10
-        sx_, sy_ = sh_[0] + sg * Hs * 0.09, sh_[1] + Hs * 0.02
-        ex, ey = sx_ + math.sin(math.radians(a1)) * Hs * 0.14, sy_ + math.cos(math.radians(a1)) * Hs * 0.14
-        hx, hy = ex + math.sin(math.radians(a1 + 42)) * Hs * 0.13, ey + math.cos(math.radians(a1 + 42)) * Hs * 0.13
-        d.line((sx_, sy_, ex, ey), fill=RLINE, width=int(L * 3.0))
-        d.line((sx_, sy_, ex, ey), fill=branco, width=int(L * 2.0))
-        d.line((ex, ey, hx, hy), fill=RLINE, width=int(L * 2.6))
-        d.line((ex, ey, hx, hy), fill=rosa, width=int(L * 1.6))
-        d.polygon([(hx - L * 1.4, hy - L * 1.4), (hx + L * 1.4, hy - L * 1.4), (hx + L * 2.4, hy + L * 3.6), (hx - L * 2.4, hy + L * 3.6)], fill=rosa, outline=RLINE)
-    S_h = Hs * 0.8
-    cab = boto_head(S_h, 1.0, 0.45 + 0.3 * math.sin(t * 12) if t < tj else 0.7, 0.0, 0.5, torso=False)
-    hcx, hcy = sh_[0] - Hs * 0.05, sh_[1] - Hs * 0.15
-    lay.alpha_composite(cab.resize((int(S_h), int(S_h))), (int(hcx - 0.6 * S_h), int(hcy - 0.4 * S_h)))
-    lay = lay.resize((Wl // f, Hl // f), Image.LANCZOS)
-    cxl, cyl = fx / f, (fy - Hs * 0.3) / f                                        # gira em torno do quadril
-    if rot:
-        lay = lay.rotate(rot, center=(cxl, cyl), resample=Image.BICUBIC)
-    px, py = x - cxl, y - (fy / f) - pulo + 0.0
-    if agua_y is not None:
-        cut = int(agua_y - py)
-        if cut < lay.height:
-            lay = lay.copy()
-            ImageDraw.Draw(lay).rectangle((0, max(0, cut), lay.width, lay.height), fill=(0, 0, 0, 0))
-    _cola(w, lay, px, py)
+    u = (t - t0) / (t1 - t0)
+    if u > 1.55:
+        return
+    (x0, y0), (x1, y1) = a["p0"], a["p1"]
+    L = a["L"]
+    ap = a["apex"]
+    if u <= 1.0:
+        x = x0 + (x1 - x0) * u
+        y = y0 + (y1 - y0) * u - ap * 4 * u * (1 - u)
+        dx, dy = x1 - x0, (y1 - y0) - ap * 4 * (1 - 2 * u)
+    else:                                                        # já debaixo d'água: segue a mesma direção, devagar
+        dx, dy = (x1 - x0), (y1 - y0) + ap * 4
+        k = u - 1.0
+        x = x1 + dx * 0.5 * k
+        y = y1 + (dy * 0.5 + 0.15 * L) * k
+    ang = -math.degrees(math.atan2(dy, dx))
+    g0, g1 = a.get("grito", (1e9, 1e9))
+    g0, g1 = cue(sh, g0), cue(sh, g1)
+    boca = ease((t - g0) / 0.12) * (1 - ease((t - g1) / 0.15)) if t >= g0 else 0.0
+    arco = 0.9 * math.sin(math.pi * min(1.0, u)) - 0.15
+    cauda = 18 * math.sin(t * 20) * (1 - min(1.0, u) * 0.5)
+    im, (bx, by) = boto_img(L, boca, arco, cauda)
+    pvx, pvy = bx - 0.5 * L, by                                   # o centro do corpo (eixo)
+    D = int(max(im.width, im.height) * 1.7) // 2 * 2
+    sq = Image.new("RGBA", (D, D), (0, 0, 0, 0))
+    sq.alpha_composite(im, (int(D / 2 - pvx), int(D / 2 - pvy)))
+    sq = sq.rotate(ang, resample=Image.BICUBIC)
+    tl = (int(x - D / 2), int(y - D / 2))
+    if u > 0.7:                                                    # a água por cima: nada abaixo da superfície aparece
+        cut = int(y1 - tl[1])
+        if 0 <= cut < D:
+            sq = sq.copy()
+            ImageDraw.Draw(sq).rectangle((0, cut, D, D), fill=(0, 0, 0, 0))
+        elif cut < 0:
+            return
+    if u < 0.12:                                                   # entra em cena num lampejo de água (o rapaz some no mesmo instante)
+        al = u / 0.12
+        sq.putalpha(sq.getchannel("A").point(lambda v: int(v * al)))
+    _cola(w, sq, *tl)
+    if u < 0.35:                                                   # respingo de saída: gotas da margem
+        rng = np.random.default_rng(5)
+        dd = ImageDraw.Draw(w)
+        for q in range(16):
+            vx, vy = rng.uniform(-170, 170), rng.uniform(60, 260)
+            kk = u * (t1 - t0)
+            gx, gy = x0 + vx * kk, y0 + 0.45 * L - (vy * kk - 520 * kk * kk)
+            rr = rng.uniform(3, 7)
+            dd.ellipse((gx - rr, gy - rr, gx + rr, gy + rr * 1.3), fill=(220, 236, 255, int(220 * (1 - u / 0.35))))
 
 
 def d_nadadeira(w, sh, a, t):
@@ -995,7 +1140,7 @@ def d_gotas_mao(w, sh, a, t):
 
 
 DESENHOS.update(fogueira=d_fogueira, lampadas=d_lampadas, casais=d_casais, mao_close=d_mao_close, braco_cam=d_braco_cam, chapeu_voa=d_chapeu_voa,
-                rapaz_busto=d_rapaz_busto, boto_corpo=d_boto_corpo, nadadeira=d_nadadeira, sapato_boia=d_sapato_boia, sapatos=d_sapatos,
+                rapaz_busto=d_rapaz_busto, boto_corpo=d_boto_pulo, nadadeira=d_nadadeira, sapato_boia=d_sapato_boia, sapatos=d_sapatos,
                 agua=d_agua, pegadas_umidas=d_pegadas_umidas, porta=d_porta, gotas=d_gotas, gotas_mao=d_gotas_mao)
 
 
@@ -1055,18 +1200,23 @@ def RAP_(x, keys, **kw):
 
 
 # fila dos seis pares de sapatos na areia (atrás dos dois): x, y dos pés, comprimento (menor = mais longe)
-FILA = [(360 + k * 175, 1928 - k * 8, 128 - k * 3) for k in range(6)]
+FILA = [(250 + k * 170, 1840 - k * 6, 124 - k * 3) for k in range(6)]
 BOIA = (470, 1705)
 
 VISUAL = {
     # 0 — GANCHO: o rapaz de branco, de corpo inteiro, vem andando devagar com a mão aberta estendida pra câmera (braço ligado ao corpo)
     0: dict(bg="festa", tensao=0.4, foco=[(0, 0.6), ("end", 0.25)],
-            cam25=[(0, 700, 1500, 1.12, 0.0), (2.6, 690, 1480, 1.22, 0.08), ("end", 680, 1450, 1.32, 0.12)],
+            cam25=[(0, 700, 1500, 1.08, 0.0), (2.6, 700, 1490, 1.18, 0.08), ("end", 700, 1470, 1.3, 0.12)],
             actors=PISTA() + [BARRACA,
-                              GENTE(RAPAZ, 640, 2120, 820, [(0, "estende")], mood="smirk", look=0.3, noblink=True, passos=(0.0, "end"),
-                                    mov=[(0, _fx(600), _fy(2110), 810), (1.3, _fx(650), _fy(2130), 840), (2.7, _fx(610), _fy(2150), 870), ("end", _fx(650), _fy(2170), 900)]),
-                              dict(desenho="braco_cam", pose="estende", d25=1.0, esc=1.1, dx=70, dy=150,
-                                   mov=[(0, _fx(600), _fy(2110), 810), (1.3, _fx(650), _fy(2130), 840), (2.7, _fx(610), _fy(2150), 870), ("end", _fx(650), _fy(2170), 900)])]),
+                              # a quadrilha: dois casais de verdade dançando dos dois lados dele
+                              GENTE(MOCO1, 230, 1930, 560, danca(6, "dan_r", "dan_l"), mood="happy", mov=balanca(230, 1930, 560, 6, 16), d25=prof(1930)),
+                              GENTE(MOCA1, 440, 1930, 540, danca(6, "dan_l", "dan_r"), mood="happy", mov=balanca(440, 1930, 540, 6, 16), d25=prof(1930)),
+                              GENTE(MOCO2, 1050, 1920, 540, danca(6, "dan_l", "dan_r", 0.6), mood="happy", mov=balanca(1050, 1920, 540, 6, 16, 1.2), d25=prof(1920)),
+                              GENTE(MOCA3, 1250, 1920, 520, danca(6, "dan_r", "dan_l", 0.6), mood="happy", mov=balanca(1250, 1920, 520, 6, 16, 1.2), d25=prof(1920)),
+                              GENTE(RAPAZ, 690, 2120, 820, [(0, "estende")], mood="smirk", look=0.3, noblink=True, passos=(0.0, "end"),
+                                    mov=[(0, _fx(660), _fy(2110), 810), (1.3, _fx(690), _fy(2130), 835), (2.7, _fx(670), _fy(2150), 860), ("end", _fx(700), _fy(2170), 885)]),
+                              dict(desenho="braco_cam", pose="estende", d25=1.0, esc=0.5, dx=40, dy=90,
+                                   mov=[(0, _fx(660), _fy(2110), 810), (1.3, _fx(690), _fy(2130), 835), (2.7, _fx(670), _fy(2150), 860), ("end", _fx(700), _fy(2170), 885)])]),
     # 1 — a festa: Marina encostada na barraca; ele roda uma menina; os seis vestidos; um casal some no escuro; ele volta só, ajeitando a aba
     1: dict(bg="festa", tensao=0.5, foco=[(0, 0.4), (1.7, 0.0), (3.4, 0.3)],
             cam25=[(0, 700, 1500, 1.1, 0.0), (1.7, 740, 1500, 1.18, 0.04), (1.71, 700, 1750, 1.4, 0.0), (3.4, 700, 1750, 1.55, 0.06),
@@ -1099,22 +1249,23 @@ VISUAL = {
                               GENTE(ROSA, 800, 2150, ROS_H, [(0, "puxa_tia")], mood="scared", look=0.9, noblink=True, pinta="rapido", de=8.85)]),
     # 3 — o convite: a pista abre, ele vem até a câmera; mão estendida (plano próprio, com braço e manga); "Marina"; ela, assustada; ela aceita a mão
     3: dict(bg="festa", tensao=0.7, foco=[(0, 0.2), (1.7, 0.9), (3.2, 0.9), (4.0, 0.9), (5.5, 0.9), (6.0, 0.2)],
-            cam25=[(0, 650, 1400, 1.05, 0.0), (1.6, 650, 1400, 1.15, 0.1),
-                   (1.7, 650, 1500, 2.0, 0.0), (3.15, 650, 1480, 2.25, 0.05),
+            cam25=[(0, 680, 1520, 1.1, 0.0), (1.6, 680, 1520, 1.2, 0.08),
+                   (1.7, 830, 1500, 2.0, 0.0), (3.15, 830, 1480, 2.25, 0.05),
                    (3.2, 560, 1500, 1.5, 0.0), (3.95, 560, 1500, 1.62, 0.05),
                    (4.0, 640, 1494, 2.3, 0.0), (5.45, 640, 1494, 2.6, 0.05),
                    (5.5, 560, 1500, 1.5, 0.0), (6.0, 560, 1500, 1.62, 0.04),
                    (6.01, 650, 1400, 1.0, 0.0), ("end", 650, 1380, 1.12, 0.1)],
             actors=PISTA() + [BARRACA,
                               # a multidão abre: quem dançava no meio vai pros lados, sem olhar
-                              GENTE(MOCA3, 560, 2000, 600, danca(1.6, "dan_l", "dan_r"), mood="happy", some=3.2, d25=prof(2000), passos=(0.6, 1.6),
-                                    mov=[(0.5, _fx(560), _fy(2000), 600), (1.5, _fx(250), _fy(2020), 620)]),
-                              GENTE(MOCA2, 760, 2000, 600, danca(1.6, "dan_r", "dan_l"), mood="happy", some=3.2, d25=prof(2000), passos=(0.6, 1.6),
-                                    mov=[(0.5, _fx(760), _fy(2000), 600), (1.5, _fx(1080), _fy(2020), 620)]),
-                              GENTE(MOCA1, 1300, 2000, 600, danca(7, "dan_l", "dan_r"), mood="happy", some=3.2, d25=prof(2000)),
-                              # ele atravessa a pista vindo do fundo, até parar na frente dela
-                              GENTE(RAPAZ, 640, 1800, 600, [(0, "stand"), (1.5, "estende")], mood="smirk", talk_voice="R", some=3.2, passos=(0.1, 1.4),
-                                    mov=[(0, _fx(660), _fy(1750), 480), (1.4, _fx(640), _fy(2150), RAP_H)]),
+                              GENTE(MOCA3, 760, 1900, 480, danca(1.6, "dan_l", "dan_r"), mood="happy", some=3.2, d25=prof(1900), passos=(0.6, 1.6),
+                                    mov=[(0.5, _fx(760), _fy(1900), 480), (1.5, _fx(980), _fy(1900), 480)]),
+                              GENTE(MOCA2, 1060, 1900, 480, danca(1.6, "dan_r", "dan_l"), mood="happy", some=3.2, d25=prof(1900), passos=(0.6, 1.6),
+                                    mov=[(0.5, _fx(1060), _fy(1900), 480), (1.5, _fx(1220), _fy(1900), 480)]),
+                              GENTE(MOCA1, 200, 1900, 460, danca(7, "dan_l", "dan_r"), mood="happy", some=3.2, d25=prof(1900)),
+                              # Marina de xadrez e chapéu de palha, de frente pra ele; ele vem do fundo e PARA NA FRENTE DELA, mão estendida até a dela
+                              GENTE(MARINA, 540, 2150, MAR_H, [(0, "stand"), (1.2, "dan_r")], mood="worried", look=0.9, noblink=True, some=3.2, moods=[(1.3, "scared")]),
+                              GENTE(RAPAZ, 780, 1800, 600, [(0, "stand"), (1.3, "estende")], mood="smirk", talk_voice="R", some=3.2, passos=(0.1, 1.4),
+                                    mov=[(0, _fx(900), _fy(1750), 480), (1.4, _fx(800), _fy(2150), RAP_H)]),
                               # 3.2–3.95: plano próprio da mão (braço de terno, palma aberta, gota)
                               dict(desenho="mao_close", x=840, y=1500, esc=1.15, ang=-4, d25=1.0, de=3.2, some=3.95),
                               # 4.0–5.5: Marina de frente, assustada, olhos nele
@@ -1132,7 +1283,7 @@ VISUAL = {
             cam25=[(0, 760, 1450, 1.05, 0.0), (2.3, 800, 1450, 1.15, 0.08),
                    (2.31, 800, 2000, 1.7, 0.0), (6.3, 800, 2000, 1.9, 0.08),
                    (6.31, 1010, 1455, 2.3, 0.0), (8.5, 1010, 1455, 2.5, 0.04),
-                   (8.55, 840, 1560, 1.7, 0.0), (9.65, 840, 1560, 1.85, 0.04),
+                   (8.55, 800, 1640, 1.7, 0.0), (9.65, 800, 1640, 1.85, 0.04),
                    (9.7, 780, 1420, 1.15, 0.0), (11.55, 780, 1420, 1.25, 0.06),
                    (11.56, 700, 1620, 1.6, 0.0), (13.3, 840, 1620, 1.75, 0.06),
                    (13.31, 420, 1800, 2.0, 0.0), ("end", 1000, 1800, 2.0, 0.0)],
@@ -1144,37 +1295,40 @@ VISUAL = {
                           moods=[(6.9, "scared")], mov=balanca(560, 2150, MAR_H, 9.8, 22) + [(10.4, _fx(540), _fy(2150), MAR_H), (16.1, _fx(520), _fy(2150), MAR_H)]),
                     RAP_(1030, [(0, "dan_l")], mood="smirk", talk_voice="R", some=13.3,
                          mov=balanca(1030, 2150, RAP_H, 9.8, 22) + [(10.4, _fx(1010), _fy(2150), RAP_H), (16.1, _fx(1010), _fy(2150), RAP_H)]),
-                    dict(desenho="mao_close", x=1000, y=1480, esc=1.2, ang=-4, d25=1.0, de=8.55, some=9.7, segura=True, aperta="w:sétima+0.1", gota=False)]),
+                    dict(desenho="mao_close", x=860, y=1790, esc=0.8, ang=-4, d25=1.0, de=8.55, some=9.7, segura=True, aperta="w:sétima+0.1", gota=False)]),
     # 5 — o chapéu: ela puxa e fica com ele na mão; ele a encara (olhos pretos); abaixa e mostra o buraco que respira; a mesma cabeça vira Boto
     #     em etapas; corpo inteiro, ele corre pro rio, grita, pula e mergulha; a água se abre e uma nadadeira rosa sobe e some
     5: dict(bg="rio", tensao=1.0, foco=[(0, 0.4), (1.3, 0.6), (4.2, 1.0), (7.6, 0.2)],
-            cam25=[(0, 760, 1450, 1.1, 0.0), (1.4, 780, 1450, 1.2, 0.06),
-                   (1.45, 760, 1600, 1.55, 0.0), (4.2, 800, 1560, 1.75, 0.06),
-                   (4.25, 960, 1480, 2.9, 0.0), (6.45, 960, 1500, 3.2, 0.06),
-                   (6.5, 940, 1500, 3.3, 0.0), (7.65, 920, 1500, 3.5, 0.06),
-                   (7.7, 780, 1520, 1.0, 0.0), ("end", 780, 1500, 1.12, 0.06)],
+            cam25=[(0, 790, 1560, 1.7, 0.0), (1.4, 800, 1560, 1.78, 0.05),
+                   (1.45, 800, 1560, 1.8, 0.0), (4.2, 820, 1530, 1.92, 0.05),
+                   (4.25, 970, 1380, 2.2, 0.0), (6.45, 970, 1400, 2.4, 0.05),
+                   (6.5, 960, 1410, 2.5, 0.0), (7.2, 930, 1420, 2.6, 0.05),
+                   (7.25, 700, 1560, 1.05, 0.0), ("end", 760, 1540, 1.2, 0.08)],
             fx=dict(shake=(8.7, 9.1)),
             actors=[dict(desenho="agua", d25=2.25),
-                    # 0–1.45: ela arranca o chapéu dele; ele voa pra mão dela
-                    GENTE(MARINA, 560, 2150, MAR_H, [(0, "dan_r"), (0.15, "alcanca"), (1.2, "hold_hand")], mood="determined", look=0.9, prop="chapeu", prop_from=1.2,
+                    # 0–0.55: ela puxa a aba (mesmo plano, mesma câmera); 0.55: o chapéu voa pra mão dela (o busto dele fica sem chapéu, a mesma cabeça até a revelação)
+                    GENTE(MARINA, 540, 2150, MAR_H, [(0, "dan_r"), (0.15, "alcanca"), (1.2, "mostra_chapeu")], mood="determined", look=0.9, prop="chapeu", prop_from=1.2,
                           moods=[(1.45, "scared"), (4.2, "terrified")], noblink=True),
-                    GENTE(RAPAZ, 1000, 2150, RAP_H, [(0, "dan_l")], mood="smirk", some=0.55),
-                    GENTE(RAPAZ_SEM, 1000, 2150, RAP_H, [(0, "dan_l")], mood="calm", de=0.55, some=1.45),
-                    dict(desenho="chapeu_voa", de=0.55, ate=1.25, p0=(1000, 1390), p1=(840, 1700), arco=190, r=128, d25=1.0),
-                    # 1.45–7.7: o busto dele (mesma cabeça): olhos pequenos e escuros, abaixa e o buraco respira, vira Boto em etapas
-                    dict(desenho="rapaz_busto", x=1000, y=1455, R=176, de=1.45, some=7.7, d25=1.0,
-                         bow=[(0, 0.0), (4.25, 0.0), (5.9, 1.0), (6.5, 1.0), (7.2, 0.2)],
-                         m=[(0, 0.0), (6.5, 0.0), (7.0, 0.34), (7.35, 0.7), (7.65, 1.0)]),
-                    dict(desenho="gotas_mao", x=560, y=2150, h=MAR_H, pose="hold_hand", chao=2150, d25=1.0, de=1.45, dx=140, dy=70),
-                    # 7.7–: o Boto de corpo inteiro corre pro rio, grita, pula e mergulha; sobe a nadadeira
-                    dict(desenho="boto_corpo", t0=7.7, tpulo=8.42, dur_pulo=0.3, x0=1000, y0=2150, h0=880, x1=930, y1=1900, h1=620, mergulho=(850, 1700), d25=1.0),
-                    dict(desenho="nadadeira", x=850, y=1700, de=8.72, d25=1.0)]),
+                    GENTE(RAPAZ, 980, 2150, RAP_H, [(0, "dan_l")], mood="smirk", some=0.55),
+                    dict(desenho="chapeu_voa", de=0.55, ate=1.25, p0=(980, 1390), p1=(760, 1500), arco=170, r=128, d25=1.0),
+                    # 0.55–7.25: o busto dele: olhos pequenos e escuros, abaixa a cabeça (o buraco no ALTO da cabeça respira), vira Boto em etapas
+                    dict(desenho="rapaz_busto", x=980, y=1455, R=170, de=0.55, some=7.25, d25=1.0,
+                         bow=[(0, 0.0), (4.25, 0.0), (5.5, 1.0), (6.4, 1.0), (6.9, 0.0)],
+                         boca=[(0, 0.0), (6.7, 0.0), (7.0, 0.9)],
+                         m=[(0, 0.0), (6.3, 0.0), (6.7, 0.34), (7.0, 0.7), (7.22, 1.0)]),
+                    dict(desenho="gotas_mao", x=540, y=2150, h=MAR_H, pose="mostra_chapeu", chao=2150, d25=1.0, de=1.45, dx=130, dy=90),
+                    # 7.25–: o rapaz (de costas, mesmo terno) corre pra beira da água...
+                    GENTE(RAPAZ_SEM, 980, 2150, RAP_H, [(0, "run")], costas=True, mood="calm", de=7.25, some=8.2, passos=(7.25, 8.2),
+                          mov=[(7.25, _fx(980), _fy(2150), RAP_H), (8.2, _fx(1040), _fy(1900), 700)]),
+                    # ... e salta: o Boto de corpo inteiro (rosa mosqueado, focinho longo, dentes) grita no alto do arco e mergulha de focinho; sobe a nadadeira
+                    dict(desenho="boto_corpo", de=8.2, dive=8.72, p0=(1040, 1570), p1=(1215, 1700), apex=380, L=740, grito=(8.4, 8.62), d25=1.0),
+                    dict(desenho="nadadeira", x=1215, y=1700, de=8.72, d25=1.0)]),
     # 6 — o quarto, 3h da manhã: a rede, o chapéu pingando, a tia pede silêncio, o fio d'água e a sombra de aba sob a porta, três batidas molhadas
-    6: dict(bg="quarto", tensao=0.9, cta_short="w:devolvo", cta_txt=("DEVOLVE", "O CHAPÉU?"), cta_y=960,
+    6: dict(bg="quarto", tensao=0.9, cta_short="w:devolvo", cta_txt=("DEVOLVE", "O CHAPÉU?"), cta_y=170,
             foco=[(0, 0.6), (2.0, 0.2), (3.5, 0.2), (7.4, 0.5), (9.5, 0.3)],
             cam25=[(0, 680, 1500, 1.1, 0.0), (2.0, 680, 1480, 1.25, 0.08), (2.01, 171, 384, 1.6, 0.0), (3.4, 171, 384, 1.9, 0.06),
                    (3.41, 1050, 1900, 1.0, 0.0), (5.2, 1050, 1960, 1.1, 0.05), (5.21, 1100, 1500, 1.5, 0.0), (7.3, 1100, 1560, 1.6, 0.05),
-                   (7.31, 660, 1560, 1.3, 0.0), (8.2, 660, 1580, 1.4, 0.04), (8.25, 640, 1698, 1.9, 0.0), ("end", 640, 1698, 1.95, 0.0)],
+                   (7.31, 660, 1560, 1.3, 0.0), (8.2, 660, 1580, 1.4, 0.04), (8.25, 650, 1420, 1.25, 0.0), ("end", 650, 1430, 1.4, 0.0)],
             fx=dict(shake=("w:Três+0.3", "w:Três+0.9")),
             actors=[dict(layer="qu25_rede_t"),
                     dict(desenho="porta", d25=1.5, batidas=["w:Três+0.35", "w:Três+0.63", "w:Três+0.91"], sombra=3.9, agua=4.4),
