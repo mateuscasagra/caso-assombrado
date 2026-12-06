@@ -15,3 +15,12 @@
 - Texto na tela revisado: "CANJICA" (letreiro da barraca), "DEVOLVE / O CHAPÉU?", "CURTE E COMENTA", "e segue o @CasoAssombrados" (cartão do motor). Sem cartão de título (perigo em 2 s).
 - Deixas "w:palavra" ajustadas às palavras de falas.py (python ep.py --plan sem ATENÇÃO do visual; só restam avisos do sons.py, do sonoplasta).
 - Elementos novos no rig/chars deste episódio: chapéu branco de aba larga, lenço da tia, vestido xadrez, prop "chapeu" na mão, poses dan_r/dan_l/estende/recua/alcanca/aba/shh/puxa/puxa_tia.
+
+## Animação, refação da rodada 1 (animador, 06/12/2026) — conferido nas folhas novas (build/curadoria_anim)
+- Cena 0: o braço do rapaz (ombro-cotovelo-mão do rig) continua numa manga branca que engrossa até a mão aberta pra câmera (perspectiva forçada), sem caixa solta; ele anda devagar e balança, gota cai da mão.
+- Cena 1: quatro planos: Marina e ele dançando; cerca com os SEIS vestidos (cerca movida no cenário para caber no quadro); casal saindo da luz da fogueira (ela de olhar parado); ele volta sozinho ajeitando a aba.
+- Cena 3: a pista abre (as moças saem pros lados), plano próprio da mão (braço de terno + palma + gota), Marina em close, a mão dela entra na dele e ele fecha os dedos, tia segurada por duas moças ao fundo.
+- Cena 4: seis planos (caminhada, chão mole, rosto, mão que aperta, dois com os sapatos atrás dele, plano limpo dos sapatos em "Enfileirados"); seis pares de sapatos de menina (Maria-Jane com tira e botão, molhados, com poça) em fila na areia ATRÁS dele, mais um sapato boiando.
+- Cena 5: chapéu branco com copa, faixa e aba preso à mão, pingando, na mesma escala do dele; o busto do rapaz usa a mesma cabeça (círculo, boné de cabelo) até virar Boto em três etapas (pele rosada mosqueada, olhos migrando, focinho com dentes); buraco no alto sobre pele rosada respirando; corpo inteiro correndo (grito casado com o gritorosto do sons.py), pulo, mergulho (corpo cortado pela linha d'água), respingo e nadadeira rosa (splash do sons.py em 8,73 s).
+- Cena 6: tia em cena desde o primeiro quadro, com o dedo nos lábios; luz fria sob a porta com a sombra no chão de um homem de aba larga; porta treme nas três batidas do knock3; cartão final em cta_y=960 (acima da legenda y=1480, abaixo dos rostos, que sobem no quadro).
+- Textos revisados: "DEVOLVE / O CHAPÉU?", "CURTE E COMENTA", "e segue o @CasoAssombrados", "CANJICA".
