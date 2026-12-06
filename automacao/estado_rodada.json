@@ -3,6 +3,6 @@
   "fim": "2026-12-05T21:44:40-03:00",
   "passo": "fim",
   "ultimo_sinal": "2026-12-05T21:44:40-03:00",
-  "disparo_em": "2026-12-05T21:40:21-03:00",
-  "disparo_resposta": "HTTP 200: {\"claude_code_session_id\":\"cse_012ovVXaRTnhuTpKn3RbGdsG\",\"claude_code_session_url\":\"https://claude.ai/code/cse_012ovVXaRTnhuTpKn3RbGdsG\",\"type\":\"routine_fire\"}"
+  "disparo_em": "2026-12-05T21:52:41-03:00",
+  "disparo_resposta": "HTTP 200: {\"claude_code_session_id\":\"cse_012ovVXZ3gpm1rMnEzSg679f\",\"claude_code_session_url\":\"https://claude.ai/code/cse_012ovVXZ3gpm1rMnEzSg679f\",\"type\":\"routine_fire\"}"
 }
