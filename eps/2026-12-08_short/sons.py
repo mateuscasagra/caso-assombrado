@@ -28,9 +28,10 @@ SONS = {
     4: dict(sfx=["agua@0.2~w:sétima", "steps@w:passo~w:mole", "gota@w:Sete+0.4", "respira@w:sétima+0.3",
                  "agua@w:areia~end", "gota@w:molhados"]),
     # chapeu: silencio total, sopro do buraco, sting, mergulho
-    5: dict(sfx=["sopro@w:buraco+0.1", "buraco@w:aberto~end", "sting@w:buraco+0.05"], music_off=True),
+    5: dict(sfx=["sopro@w:buraco+0.1", "buraco@w:aberto~end", "sting@w:buraco+0.05",
+                 "gritorosto@w:Respirando+0.25", "splash@end-1.1"], music_off=True),
     # porta: passos de volta, gotas acelerando, 3 batidas molhadas, corte seco
-    6: dict(sfx=["steps@0.3~w:chapéu", "gotas@w:Às~w:Três", "knock3@w:Três+0.35", "gota@w:Três+1.7",
+    6: dict(sfx=["steps@0.3~w:chapéu", "gotas@w:Às~w:Três", "knock3@w:Três+0.35", "tremor@w:Três+0.35", "gota@w:Três+1.7",
                  "gotas@w:devolvo~end-0.4"], music_off=True),
 }
 
@@ -76,5 +77,35 @@ def s_buraco(dur=3.0):
     return _norm(x)
 
 
-SFX_EXTRA = dict(estalo=s_estalo, gota=s_gota, agua=s_agua, buraco=s_buraco)
-GAIN_EXTRA = dict(estalo=0.12, gota=0.3, agua=0.2, buraco=0.2)
+def s_gritorosto(dur=1.4):
+    """grito agudo e rouco do rapaz: tom que sobe e treme, com harmonicos"""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    f = 700 + 900 * np.minimum(t / 0.5, 1) + 60 * np.sin(2 * np.pi * 38 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.25 * np.sin(3 * ph)
+    x = x + 0.5 * _bp(noise(n, 5), 1500, 5000)
+    return _norm((x * _env(n, 0.03, 0.5)).astype(np.float32))
+
+
+def s_splash(dur=1.2):
+    """mergulho: pancada de agua + borbulhos graves"""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    a = _bp(noise(n, 12), 300, 4500) * np.exp(-t / 0.12)
+    b = _bp(noise(n, 13), 80, 400) * np.exp(-t / 0.35)
+    bolha = np.sin(2 * np.pi * np.cumsum(250 + 700 * t) / SR) * np.exp(-t / 0.15) * (t > 0.15)
+    return _norm((a + 0.8 * b + 0.15 * bolha).astype(np.float32))
+
+
+def s_tremor(dur=1.2):
+    """porta tremendo no batente: estalos de madeira graves e rapidos"""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    x = _bp(noise(n, 21), 90, 600) * (0.5 + 0.5 * np.sin(2 * np.pi * 24 * t)) ** 2 * np.exp(-t / 0.5)
+    return _norm(x.astype(np.float32))
+
+
+SFX_EXTRA = dict(estalo=s_estalo, gota=s_gota, agua=s_agua, buraco=s_buraco,
+                 gritorosto=s_gritorosto, splash=s_splash, tremor=s_tremor)
+GAIN_EXTRA = dict(estalo=0.12, gota=0.3, agua=0.2, buraco=0.2, gritorosto=0.15, splash=0.22, tremor=0.2)
