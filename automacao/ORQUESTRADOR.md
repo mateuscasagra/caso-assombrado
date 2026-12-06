@@ -1,10 +1,11 @@
 # Orquestrador: produzir o dia
 
-Instruções que a rotina diária do Claude (na nuvem, todo dia às 04:00) segue. Também servem para rodar à mão: "leia automacao/ORQUESTRADOR.md e siga".
+Instruções que a rotina do Claude (na nuvem, a cada 2 h; ela sai na hora se não houver trabalho) segue. Também servem para rodar à mão: "leia automacao/ORQUESTRADOR.md e siga".
 
 Você coordena os agentes. Não escreva roteiro, voz, som, cenário ou capa você mesmo: chame o agente certo (ferramenta Agent, `subagent_type` = nome do agente) e confira o que ele entregou.
 
 ## 0. Preparar
+0. **Antes de qualquer leitura:** `git pull -q && python automacao/canal.py trabalho`. Se responder `não` (outra rodada viva, ou nenhuma vaga por fazer fora as em `erro`), **termine na hora**, sem ler mais nada: a rotina roda a cada 2 h para retomar sozinha depois do limite, e uma rodada sem trabalho tem de custar quase nada.
 1. `git pull`. Leia o `CLAUDE.md`, a seção 0 do `GUIA_CANAL_CASO_ASSOMBRADO.md` e **`dados/META.md`** (posição na meta de monetização: o gargalo e as prioridades do dia valem para todos os agentes; passe isso a cada um no pedido).
    Na nuvem, confira as ferramentas: `ffmpeg -version` (faltando: `sudo apt-get install -y ffmpeg`) e `pip install -q -r requirements.txt -r automacao/requirements.txt`.
 2. **Uma rodada por vez:** `python automacao/canal.py rodada ativa`. Se responder `viva` (outra rodada deu sinal há menos de 2 h e não terminou), termine na hora sem mexer em nada. Se não, `python automacao/canal.py rodada inicio`, commit e push.
@@ -18,6 +19,7 @@ Se ainda não existir `dados/briefing/<hoje>/`, chame **em paralelo** `minerador
 ## 2. Para cada vaga que falta, da mais urgente para a menos urgente
 **Meta (seção 0 do guia):** vaga de **longo vem antes** de vaga de Short no mesmo dia, mas nenhum dia fica sem Short (é ele que traz os inscritos). **Shorts = inscritos:** todo Short é uma história própria, escolhida para viralizar e trazer inscritos (é dele que vêm os inscritos, e quem se inscreve passa a ver os longos). Não faça Short que só divulga longo. Ao criar uma vaga de Short, ponha o último longo já no ar (ou agendado antes do Short) como `relacionado`: `python automacao/canal.py set <id_short> relacionado=<id_do_longo>`; o dono liga o "vídeo relacionado" no Studio.
 
+**Nada de trabalho só no contêiner:** quando o limite acaba, o que não foi enviado ao GitHub se perde (em 05/12 perdeu-se meia hora do animador). Peça a todo agente demorado (animador, sonoplasta, narrador) que faça commit e push do que já fez a cada bloco de cenas (`git add eps/<id> && git commit -m "fila: <id> <agente> parcial [skip ci]" && git pull --rebase -q && git push -q`, com `python automacao/canal.py rodada passo "<id> <agente> parcial"` antes).
 Grave e dê push depois de cada etapa (`python automacao/canal.py rodada passo "<id> <etapa>" && git add -A && git commit -m "fila: <id> <etapa>" && git push`). Dê também o sinal de vida (`rodada passo`, commit com `[skip ci]` e push) **antes de chamar cada agente**: o observador do limite (GitHub Actions, a cada 30 min) entende que a rodada morreu se ficar 2 h sem sinal, e religa a rotina. Se o limite de uso acabar no meio, o trabalho feito não se perde: o observador religa a rotina assim que o limite virar, e ela continua daqui.
 
 ### 2.1 Roteiro

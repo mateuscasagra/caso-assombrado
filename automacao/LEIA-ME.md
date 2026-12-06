@@ -59,7 +59,8 @@ A sessão do Claude não consegue ler quanto resta do próprio limite, e quando 
 Para ligar (uma vez só):
 1. Em https://claude.ai/code/routines abra a rotina **"Caso Assombrado: produção do dia (04:00)"** → editar → **Add another trigger → API** → **Generate token**. Copie o token (só aparece uma vez).
 2. No GitHub: **Settings → Secrets and variables → Actions → New repository secret**: `CLAUDE_ROTINA_TOKEN` = o token.
-3. Para testar: **Actions → observador do limite do Claude → Run workflow**. Para desligar: `"observador": {"ligado": false}` no `config.json`.
+3. **Rotina a cada 2 h (o relógio confiável):** o agendamento do GitHub atrasa horas ou pula execuções (em 05/12 o observador ficou 3 h sem rodar e a retomada não aconteceu). Por isso a rotina do Claude roda a cada 2 h: em https://claude.ai/code/routines, editar a rotina → horário → **Custom** → `0 */2 * * *`. Ela começa com `canal.py trabalho` e termina na hora se não houver o que fazer ou se outra rodada estiver viva (custa quase nada); se o limite estiver esgotado, a execução é recusada sem custo e a próxima pega. O observador do GitHub continua como reforço (roda na hora a cada mudança na fila).
+4. Para testar: **Actions → observador do limite do Claude → Run workflow**. Para desligar: `"observador": {"ligado": false}` no `config.json`.
 
 ### 3b. O modelo dos episódios (`modelo/`)
 Cada vídeo nasce de uma cópia do `modelo/` (`python automacao/canal.py preparar <id>`), dividida por agente: `falas.py` (narrador), `sons.py` (sonoplasta), `visual.py` + `cast.py` + `cenas.py` (animador), `make_thumb.py` (capista). O `ep.py` junta tudo e o `motor.py` é o motor 2.5D aprovado do vid-12, agora nos dois formatos (Short 1080x1920 e longo 1920x1080, escolhido no `config_ep.py`). O modelo vem com um exemplo ("O Outro") que roda nos dois formatos; para testar: `cd modelo && python cenas.py && python ep.py --frames`.

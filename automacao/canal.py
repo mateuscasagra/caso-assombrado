@@ -9,6 +9,7 @@ Uso:
                                                     (as de hoje entram para uma rodada interrompida terminar o que parou)
   python automacao/canal.py rodada inicio|passo|fim [texto]   sinal de vida da rodada do Claude (automacao/estado_rodada.json)
   python automacao/canal.py rodada ativa             diz se outra rodada está viva (sai com 0 se está, 1 se não)
+  python automacao/canal.py trabalho                 há trabalho para uma rodada nova? (sai com 0 se há; 1 se não há ou outra rodada está viva)
   python automacao/canal.py status                   situação da fila
   python automacao/canal.py novo <id>                cria o item da fila para a vaga <id>
   python automacao/canal.py preparar <id>            copia o modelo/ para eps/<id>/ (sem caches) e ajusta o formato
@@ -205,6 +206,13 @@ def main(a):
         print(json.dumps(novo(a[1]), ensure_ascii=False, indent=2))
     elif cmd == "preparar":
         print(preparar(a[1]))
+    elif cmd == "trabalho":
+        if rodada_viva():
+            print("não: outra rodada está viva")
+            sys.exit(1)
+        pend = [v for v in faltando(dias) if v["status"] != "erro"]
+        print("sim: " + ", ".join(f"{v['id']} ({v['status'] or 'não começou'})" for v in pend) if pend else "não: nenhuma vaga por fazer (fora as em erro)")
+        sys.exit(0 if pend else 1)
     elif cmd == "rodada":
         rodada(a[1], " ".join(a[2:]))
     elif cmd == "set":
