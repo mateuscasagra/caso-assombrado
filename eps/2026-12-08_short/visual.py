@@ -1096,12 +1096,12 @@ def d_porta(w, sh, a, t):
             ld.polygon([(cxl - 150, 6), (cxl + 150, 6), (cxl + 330, 500), (cxl - 330, 500)], fill=(110, 140, 220, int(120 * k)))     # cunha de luz no chão
             sw = math.sin(t * 0.9) * 6
             col = (8, 6, 14, int(240 * k))
-            for sg in (-1, 1):                                                          # pernas: sombras compridas
-                ld.polygon([(cxl + sg * 22 - 24, 6), (cxl + sg * 22 + 24, 6), (cxl + sg * 40 + sw + 30, 200), (cxl + sg * 40 + sw - 30, 200)], fill=col)
-            ld.polygon([(cxl - 76 + sw, 190), (cxl + 76 + sw, 190), (cxl + 60 + sw, 330), (cxl - 60 + sw, 330)], fill=col)       # tronco
-            ld.ellipse((cxl - 46 + sw, 316, cxl + 46 + sw, 392), fill=col)                                                       # cabeça
-            ld.ellipse((cxl - 178 + sw, 346, cxl + 178 + sw, 392), fill=col)                                                    # aba larga
-            ld.chord((cxl - 74 + sw, 296, cxl + 74 + sw, 372), 180, 360, fill=col)                                               # copa
+            for sg in (-1, 1):                                                          # pernas: sombras curtas
+                ld.polygon([(cxl + sg * 22 - 22, 6), (cxl + sg * 22 + 22, 6), (cxl + sg * 34 + sw + 26, 120), (cxl + sg * 34 + sw - 26, 120)], fill=col)
+            ld.polygon([(cxl - 80 + sw, 112), (cxl + 80 + sw, 112), (cxl + 62 + sw, 210), (cxl - 62 + sw, 210)], fill=col)       # tronco
+            ld.ellipse((cxl - 44 + sw, 200, cxl + 44 + sw, 262), fill=col)                                                       # cabeça
+            ld.ellipse((cxl - 210 + sw, 228, cxl + 210 + sw, 276), fill=col)                                                     # aba larga bem aberta
+            ld.chord((cxl - 74 + sw, 180, cxl + 74 + sw, 250), 180, 360, fill=col)                                               # copa
             w.alpha_composite(lay.filter(ImageFilter.GaussianBlur(2.5)), (int(xs - cxl), int(py1 - 8)))
     if a.get("agua") is not None:                                                         # fio de água entrando e se espalhando pelo chão
         k = ease((t - cue(sh, a["agua"])) / 3.0)
@@ -1303,7 +1303,7 @@ VISUAL = {
                    (1.45, 800, 1560, 1.8, 0.0), (4.2, 820, 1530, 1.92, 0.05),
                    (4.25, 970, 1380, 2.2, 0.0), (6.45, 970, 1400, 2.4, 0.05),
                    (6.5, 960, 1410, 2.5, 0.0), (7.2, 930, 1420, 2.6, 0.05),
-                   (7.25, 700, 1560, 1.05, 0.0), ("end", 760, 1540, 1.2, 0.08)],
+                   (7.25, 720, 1560, 1.05, 0.0), ("end", 740, 1540, 1.12, 0.06)],
             fx=dict(shake=(8.7, 9.1)),
             actors=[dict(desenho="agua", d25=2.25),
                     # 0–0.55: ela puxa a aba (mesmo plano, mesma câmera); 0.55: o chapéu voa pra mão dela (o busto dele fica sem chapéu, a mesma cabeça até a revelação)

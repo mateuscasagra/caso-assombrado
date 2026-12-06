@@ -24,3 +24,12 @@
 - Cena 5: chapéu branco com copa, faixa e aba preso à mão, pingando, na mesma escala do dele; o busto do rapaz usa a mesma cabeça (círculo, boné de cabelo) até virar Boto em três etapas (pele rosada mosqueada, olhos migrando, focinho com dentes); buraco no alto sobre pele rosada respirando; corpo inteiro correndo (grito casado com o gritorosto do sons.py), pulo, mergulho (corpo cortado pela linha d'água), respingo e nadadeira rosa (splash do sons.py em 8,73 s).
 - Cena 6: tia em cena desde o primeiro quadro, com o dedo nos lábios; luz fria sob a porta com a sombra no chão de um homem de aba larga; porta treme nas três batidas do knock3; cartão final em cta_y=960 (acima da legenda y=1480, abaixo dos rostos, que sobem no quadro).
 - Textos revisados: "DEVOLVE / O CHAPÉU?", "CURTE E COMENTA", "e segue o @CasoAssombrados", "CANJICA".
+
+## Animação, refação da rodada 2 (animador, 06/12/2026) — folhas e cache apagados e regerados; cada cena conferida nas folhas novas
+- Cena 5: o rapaz do plano aberto ao busto é o mesmo (busto com a mesma luz do rio, cor da pele casa, sem granulado); o chapéu voa pra MÃO da Marina (pose nova mostra_chapeu, chapéu na altura do ombro); o buraco fica no ALTO da cabeça (coroa de pele rosada acima da testa, sopro saindo); a revelação vira Boto no busto; depois o rapaz (de costas) corre pra margem e o Boto de corpo inteiro (novo desenho: rosa mosqueado, focinho longo com dentes e cerdas, melão, peitoral, dorsal, cauda) salta num arco à direita da Marina (nunca sobre o rosto dela), grita no alto, mergulha de focinho e some atrás da linha d'água; nadadeira rosa e anéis.
+- Cena 3: Marina de xadrez e chapéu de palha em cena desde o primeiro quadro; ele para na frente dela de mão estendida; a mão dela entra na dele no plano de mão; o close dele sem cobrir o rosto dela.
+- Cena 4: fileira de sapatos recuada (atrás dos dois, parcialmente coberta pelo corpo deles); close das mãos no quadril, com os dois rostos visíveis.
+- Cena 6: cartão no alto (cta_y=170), todos os rostos abaixo dele e a legenda (y~1480) sobre a rede; câmera em movimento; dedo da tia nos lábios (prop refeito); sombra na fresta com aba larga; chapéu claro na mão da Marina. A tia está em casa porque saiu da festa com ela (mantida).
+- Cena 0: dois casais dançando de verdade (rapazes novos em cast.py) dos lados dele; mão em proporção (esc 0.5).
+- Cena 2: planos mantidos (aba/olhos, rapaz virando ao fundo, tia com a mão no braço).
+- Texto na tela revisado de novo: "DEVOLVE / O CHAPÉU?", "CURTE E COMENTA", "e segue o @CasoAssombrados", "CANJICA".
