@@ -1,8 +1,8 @@
 {
   "inicio": "2026-12-05T18:24:51-03:00",
-  "fim": null,
-  "passo": "2026-12-05_longo animador r1",
-  "ultimo_sinal": "2026-12-05T18:34:33-03:00",
+  "fim": "2026-12-05T21:44:40-03:00",
+  "passo": "fim",
+  "ultimo_sinal": "2026-12-05T21:44:40-03:00",
   "disparo_em": "2026-12-05T21:40:21-03:00",
   "disparo_resposta": "HTTP 200: {\"claude_code_session_id\":\"cse_012ovVXaRTnhuTpKn3RbGdsG\",\"claude_code_session_url\":\"https://claude.ai/code/cse_012ovVXaRTnhuTpKn3RbGdsG\",\"type\":\"routine_fire\"}"
 }
