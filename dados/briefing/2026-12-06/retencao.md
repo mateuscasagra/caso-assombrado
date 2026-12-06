@@ -1,8 +1,7 @@
 # Retenção, 2026-12-06
 
 Base: 8 curvas (6 Shorts, 2 longos) em `dados/canal/retencao/`. Meta: longos em 36% de % vista (hoje 24,8%).
-Aviso de amostra: os longos têm 19 e 10 views válidas; cada pessoa vale 5 a 10 pontos na curva. É indício, não prova.
-O longo de 03/12 ("minha voz", 45 views) e os Shorts novos ainda não têm curva. Sem `--plan`/fila: as cenas abaixo são inferidas dos roteiros (`vid-6/roteiro_monitor.md`, `vid-4/roteiro_vigia.md`) e do guia (seção 3: gancho, cartão de ~1,9 s, apresentação).
+Aviso de amostra: os longos têm 19 e 10 views válidas; cada pessoa vale 5 a 10 pontos na curva. É indício, não prova. O longo de 03/12 ("minha voz", 45 views) e os Shorts novos ainda não têm curva. Sem `--plan`/fila: as cenas abaixo são inferidas dos roteiros (`vid-6/roteiro_monitor.md`, `vid-4/roteiro_vigia.md`) e do guia (seção 3: gancho, cartão de ~1,9 s, apresentação).
 
 ## 0. Longos: % vista x meta de 36%
 | Longo | Dur. | % vista | Falta p/ 36% | Em 5% | Onde sai |
@@ -12,7 +11,6 @@ O longo de 03/12 ("minha voz", 45 views) e os Shorts novos ainda não têm curva
 - Média simples 25%, igual ao painel (24,8%). O Monitor só chega a 38% porque, depois dos 30 s, os 37% que ficam não saem mais (curva chata de 36 s ao fim, com subida em 47 s). Quem passa dos 30 s fica; o problema é só a entrada.
 - Primeiros 30 s do Monitor: 89% (4 s), 53% (7 s), 58% (14 s), 53% (22 s), 42% (25 s), 37% (29 s), 32% (33 s). Perde 47 pts em 7 s, depois mais 21 pts entre 22 e 33 s (cap. 1, loja e anúncio).
 - Primeiros 30 s do "Não responda": 100% (4 s), 70% (9 s), 50% (13 s), 30% (17 s), 20% (22 s), 10% (26 s). Em 26 s o público acabou. Pior caso do canal.
-- Se o longo do Monitor segurar os 30 s iniciais do jeito que o Short segura (121% em 5%, 61% em 50%), a meta de 36% sai sozinha.
 
 ## 1. Gancho (retido em 5% do vídeo)
 | Vídeo | Tipo | Em 5% | Em 50% | % vista |
@@ -27,7 +25,6 @@ O longo de 03/12 ("minha voz", 45 views) e os Shorts novos ainda não têm curva
 | "Não responda" longo | Longo | 20% | 10% | 12% |
 - Primeiros 3 s: todos os Shorts ficam em 104% a 128% (rewatch, ninguém sai). Os dois longos: Monitor 89% em 4 s; "Não responda" 100% em 4 s. A perda real começa em 4 a 8 s, no fim do gancho.
 - Segurou mais: abertura com fato estranho e concreto + imagem (Monitor Short "R$ 200 por hora pra olhar uma mulher", e Animais do avô, com bicho atacando). Pior: regra/ordem abstrata ("NADA entra, NADA sai"; "Se alguém te chamar...") com folha ou texto na tela, sem perigo visível. As Regras abrem em 105% e caem para 59% em 11%: o gancho segura 3 s e o contexto derruba.
-- O mesmo gancho forte rendeu 125% no Short e 58% no longo: a diferença é o que vem depois do gancho (cartão de título + contexto), não a frase inicial.
 
 ## 2. Quedas grandes
 | Vídeo | Segundo | Queda | Cena provável | Motivo provável |
@@ -41,15 +38,13 @@ O longo de 03/12 ("minha voz", 45 views) e os Shorts novos ainda não têm curva
 | Animais do avô | 5,8 / 7,2 | -9 / -7 pts | fim do gancho | corte para contexto |
 | Varginha | 7,5 / 8,9 / 16,4 | -8 / -7 / -6 pts | gancho -> contexto | apresentação cedo |
 | Assobiador | 8,3 / 10 / 11,7 | -11 / -6 / -6 pts | depois do relógio "3:03" | bairro e regras |
-| Assobiador, Escolas, Monitor Short | final | -6 a -12 pts | CTA | esperado; Assobiador (165 s) é longo demais para Short |
 
 ## 3. Padrões
 - 7 dos 8 vídeos têm a maior queda entre 5 e 9 s, logo depois do gancho, quando entra o cartão de título e o contexto falado.
 - Nos longos o cartão custa 30 a 37 pts; nos Shorts, 5 a 13 pts. O guia manda cartão de ~1,9 s depois do gancho: isso contradiz o `META.md` ("sem cartão de título") e deve sair do modelo.
 - Depois do cartão vem narração de apresentação (vaga, loja, anúncio) com quedas de 10 a 20 pts a cada 4 s. Falta mistério novo antes de 30 s.
-- Quem passa de 30 s fica: o Monitor longo é plano (37%) de 36 s até 90%, e os Shorts com gancho forte ficam em 50 a 60% até a metade.
+- Quem passa de 30 s fica: o Monitor longo fica plano em 37% de 36 s até 90% do vídeo, e os Shorts com gancho forte ficam em 50 a 60% até a metade.
 - Shorts curtos (65 a 88 s) retêm 58 a 67%; Shorts de 134 a 167 s retêm 39 a 54%; as Regras (79 s) são exceção: 29%, regra abstrata.
-- Os 2 longos mais antigos tiveram vídeos de 6 min 2 s e 7 min 11 s, abaixo dos 8 min da meta.
 
 ## 4. Calibração
 - `dados/calibracao.csv` tem 2 linhas (teste de 04/12, Short de 05/12), ambas sem retenção real, pois ainda não saiu a curva. Nota média 7,3 e 7,0; estimativa 79,3% e 76,7%.
