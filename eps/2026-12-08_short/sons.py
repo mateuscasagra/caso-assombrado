@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""SOM do episódio (quem escreve: o agente sonoplasta). EXEMPLO do modelo: o começo do Short "O Outro".
+"""SOM do episódio (quem escreve: o agente sonoplasta). Short "O rapaz da festa junina" (Boto).
 
 SONS = {cena: dict(sfx=[...], music_off=True, triste=True)}   (cena = a mesma chave de falas.FALAS)
   "nome@0.3"            0,3 s depois do começo da cena
@@ -17,21 +17,64 @@ Mixagem (teto rígido, o motor aplica): efeitos 6,5 dB abaixo da voz e abaixados
 from motor import np, SR, noise, _bp, _env, _norm  # noqa: F401  (para sintetizar efeitos novos)
 
 SONS = {
-    0: dict(sfx=["click@0.1", "creak@0.25"]),
-    1: dict(sfx=["steps@0.3~w:surpresa"]),
-    2: dict(sfx=["sting@w:sua", "boom@w:sua"], music_off=True),
-    "titulo": dict(sfx=["boom"]),
-    4: dict(sfx=["creak@w:arrasta", "steps@w:Passos~w:corre", "steps@w:corre~end", "hit@w:corre"]),
-    5: dict(sfx=["heartbeat@0", "sting@0.4"]),
+    # festa: estalos de fogueira so no comeco; sting grave em "nenhuma"
+    0: dict(sfx=["estalo@0.2~w:festa", "estalo@w:chapéu+0.3~end"]),
+    1: dict(sfx=["estalo@0.1~w:saído", "sting@w:nenhuma"]),
+    # tia: respiracao curta dela; silencio antes de "tremia"
+    2: dict(sfx=["respira@w:braço+0.1", "respira@w:chamar+0.2", "whoosh@w:tarde+0.2"]),
+    # gota na mao; vertigem do forro volta no convite; silencio no "nome"
+    3: dict(sfx=["gota@w:frente+0.3", "gota@w:Marina+0.6", "sting@w:nome+0.3"]),
+    # rio: agua batendo, passos na areia mole, pingar que vira respiracao umida
+    4: dict(sfx=["agua@0.2~w:sétima", "steps@w:passo~w:mole", "gota@w:Sete+0.4", "respira@w:sétima+0.3",
+                 "agua@w:areia~end", "gota@w:molhados"]),
+    # chapeu: silencio total, sopro do buraco, sting, mergulho
+    5: dict(sfx=["sopro@w:buraco+0.1", "buraco@w:aberto~end", "sting@w:buraco+0.05"], music_off=True),
+    # porta: passos de volta, gotas acelerando, 3 batidas molhadas, corte seco
+    6: dict(sfx=["steps@0.3~w:chapéu", "gotas@w:Às~w:Três", "knock3@w:Três+0.35", "gota@w:Três+1.7",
+                 "gotas@w:devolvo~end-0.4"], music_off=True),
 }
 
 
-def s_geladeira(dur=3.0):
-    """exemplo de efeito novo: zumbido grave de geladeira (não usado no exemplo)"""
-    t = np.arange(int(dur * SR)) / SR
-    x = np.sin(2 * np.pi * 60 * t) * 0.6 + np.sin(2 * np.pi * 120 * t) * 0.3 + _bp(noise(len(t), 7), 80, 400) * 0.2
-    return _norm((x * np.minimum(t / 0.3, 1)).astype(np.float32))
+def s_estalo(dur=2.0):
+    """estalos secos e esparsos de fogueira (sem chiado continuo)"""
+    n = int(dur * SR)
+    out = np.zeros(n, np.float32)
+    rng = np.random.default_rng(31)
+    s = 0.1
+    while s < dur - 0.1:
+        k = int(rng.uniform(0.01, 0.03) * SR)
+        c = _bp(noise(k, int(s * 1000)), 1500, 5000) * _env(k, 0.001, 0.01)
+        i = int(s * SR)
+        out[i:i + k] += c[: n - i] * rng.uniform(0.3, 1.0)
+        s += rng.uniform(0.15, 0.6)
+    return _norm(out)
 
 
-SFX_EXTRA = dict(geladeira=s_geladeira)
-GAIN_EXTRA = dict(geladeira=0.15)
+def s_gota(dur=0.5):
+    """uma gota pingando (tom curto descendente)"""
+    n = int(0.35 * SR)
+    t = np.arange(n) / SR
+    f = 900 + 500 * np.exp(-t / 0.03)
+    return _norm((np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(n, 0.002, 0.07)).astype(np.float32))
+
+
+def s_agua(dur=3.0):
+    """agua batendo no barranco: marolas graves e lentas (ondas, nao chiado)"""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    x = _bp(noise(n, 77), 120, 700)
+    ond = np.clip(np.sin(2 * np.pi * t / 1.7) , 0, 1) ** 3
+    return _norm(x * ond.astype(np.float32) * np.minimum(t / 0.4, 1))
+
+
+def s_buraco(dur=3.0):
+    """respiracao umida do buraco, com gotas"""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    env = np.clip(np.sin(2 * np.pi * t / 1.6), 0, 1) ** 2
+    x = _bp(noise(n, 91), 400, 2800) * env.astype(np.float32)
+    return _norm(x)
+
+
+SFX_EXTRA = dict(estalo=s_estalo, gota=s_gota, agua=s_agua, buraco=s_buraco)
+GAIN_EXTRA = dict(estalo=0.12, gota=0.3, agua=0.2, buraco=0.2)
