@@ -1,0 +1,24 @@
+[
+{"nota":5.0,"ajustes":[
+{"gravidade":"grave","cena":"5","tempo":"0:53","o_que_se_ve":"Boto rosa minúsculo e desconjuntado sobre a cabeça da Marina, sem mergulho/nadadeira","correcao":"Redesenhar transformação (mesma cabeça), corpo inteiro correndo, mergulho com splash e nadadeira; posicionar na margem atrás da Marina","responsavel":"animador"},
+{"gravidade":"grave","cena":"5","tempo":"0:46","o_que_se_ve":"Rapaz vira outro personagem (rosto lilás/granulado); chapéu no ar e no chão, não na mão","correcao":"Manter design do rapaz; chapéu na mão da Marina; buraco no topo","responsavel":"animador"},
+{"gravidade":"grave","cena":"4","tempo":"0:35","o_que_se_ve":"Fileira de sapatos no primeiro plano, na frente dos dois","correcao":"Sapatos atrás do rapaz, camadas fundo>sapatos>rapaz>Marina; sapato boiando","responsavel":"animador"},
+{"gravidade":"medio","cena":"4","tempo":"0:38","o_que_se_ve":"Mãos gigantes cobrem o rosto da Marina","correcao":"Close proporcional no pulso, rosto visível","responsavel":"animador"},
+{"gravidade":"medio","cena":"3","tempo":"0:23","o_que_se_ve":"'Parou na minha frente': rapaz diante de duas outras meninas, Marina ausente","correcao":"Marina de frente ao rapaz, multidão abre, tia retida, mão dela na dele","responsavel":"animador"},
+{"gravidade":"medio","cena":"6","tempo":"1:03","o_que_se_ve":"Cartão cobre corpos; plano parado 6s; sombra parece pernas; porta não treme","correcao":"Abrir plano, cartão em y~1480, sombra de aba, porta tremendo, dedo nos lábios","responsavel":"animador"},
+{"gravidade":"medio","cena":"2","tempo":"0:18","o_que_se_ve":"Close da tia parado ~4s","correcao":"3 planos: olhos na aba, mão tremendo, rapaz virando","responsavel":"animador"}]},
+{"nota":4.6,"ajustes":[
+{"gravidade":"grave","cena":"5","tempo":"0:53","o_que_se_ve":"Boto de polígonos rosa chapados pulando sobre o rosto da Marina","correcao":"Boto de corpo inteiro bem acabado, atrás/ao lado da Marina, corre ao rio, mergulha, nadadeira","responsavel":"animador"},
+{"gravidade":"grave","cena":"5","tempo":"0:46","o_que_se_ve":"Rapaz muda de desenho e cor sem transição; chapéu no chão e cinza","correcao":"Mesmo rapaz pálido; chapéu branco vai à mão da Marina; transformação gradual","responsavel":"animador"},
+{"gravidade":"medio","cena":"6","tempo":"1:03","o_que_se_ve":"Cartão em y~950-1150 sobre a Marina e o chapéu","correcao":"Cartão em y~1480, cabeças inteiras","responsavel":"animador"},
+{"gravidade":"medio","cena":"6","tempo":"0:58","o_que_se_ve":"Sem dedo nos lábios, fio de água e tremor da porta","correcao":"Adicionar","responsavel":"animador"},
+{"gravidade":"medio","cena":"3","tempo":"0:23","o_que_se_ve":"Marina ausente em 'parou na minha frente'","correcao":"Mostrar Marina e mão dela na dele","responsavel":"animador"},
+{"gravidade":"medio","cena":"4","tempo":"0:38","o_que_se_ve":"Mão cobre o rosto; sapatos na frente","correcao":"Reordenar camadas, reenquadrar","responsavel":"animador"}]},
+{"nota":4.6,"ajustes":[
+{"gravidade":"grave","cena":"5","tempo":"0:53","o_que_se_ve":"Boto pequeno e desmontado aparece do nada flutuando sobre a Marina","correcao":"Rapaz no quadro o tempo todo, boto sai dele; corpo coerente, maior que a cabeça da Marina, mergulho com splash","responsavel":"animador"},
+{"gravidade":"grave","cena":"3","tempo":"0:23","o_que_se_ve":"Marina ausente no plano de abertura","correcao":"Marina de xadrez e chapéu de palha de frente ao rapaz","responsavel":"animador"},
+{"gravidade":"grave","cena":"0","tempo":"0:00","o_que_se_ve":"Só o rapaz com mão gigante; sem dança nem meninas","correcao":"Casal dançando em plano médio, mão em proporção","responsavel":"animador"},
+{"gravidade":"medio","cena":"5","tempo":"0:46","o_que_se_ve":"Rapaz muda de rosto; buraco parece olho na testa","correcao":"Mesmo rosto; buraco no alto da cabeça","responsavel":"animador"},
+{"gravidade":"medio","cena":"6","tempo":"1:03","o_que_se_ve":"Plano parado ~6s; chapéu mancha; tia sem explicação","correcao":"Zoom/porta tremendo, chapéu claro na mão; tirar a tia ou explicar","responsavel":"animador"},
+{"gravidade":"medio","cena":"4","tempo":"0:43","o_que_se_ve":"Sapatos na frente; plano final sem personagens","correcao":"Sapatos atrás do rapaz, ponto de vista da Marina","responsavel":"animador"}]}
+]
