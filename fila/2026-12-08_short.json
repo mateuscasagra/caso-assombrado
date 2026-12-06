@@ -8,48 +8,52 @@
     1080,
     1920
   ],
-  "status": "curadoria",
+  "status": "roteiro",
   "pasta": "eps/2026-12-08_short",
-  "tentativas_roteiro": 0,
+  "tentativas_roteiro": 1,
   "historico": [
     [
       "2026-12-05T21:55:18-03:00",
       "curadoria"
+    ],
+    [
+      "2026-12-05T21:59:16-03:00",
+      "roteiro"
     ]
   ],
-  "atualizado": "2026-12-05T21:55:56-03:00",
+  "atualizado": "2026-12-05T21:59:16-03:00",
   "nota": "Adiantado a pedido do dono (05/12 21:45): Short de terça 19:00, enquanto o longo do Chupa-Cabra está pausado.",
   "relacionado": "2026-12-05_longo",
   "curadoria": {
-    "rodada": 1,
+    "rodada": 2,
     "notas": [
-      7.2,
-      6.8,
-      6.8
+      6.4,
+      6.4,
+      6.4
     ],
-    "nota_media": 6.93,
+    "nota_media": 6.4,
     "notas_baixas": 0,
-    "decisao": "REVISAR",
-    "retencao_media_pct": 78.0,
-    "retencao_media_segundos": 55,
+    "decisao": "DESCARTADO",
+    "retencao_media_pct": 74.0,
+    "retencao_media_segundos": 52,
     "quedas": [
       {
-        "onde": "Cena 3, ~35-45 s",
-        "por_que": "Cena 3 repete a cena 2 sem escalada nova"
+        "onde": "Cena 3, ~35-40 s",
+        "por_que": "Revelação completa entrega o monstro cedo demais"
       },
       {
-        "onde": "Cena 3, ~30-40 s",
-        "por_que": "Mula mostrada inteira cedo demais; cena 3 estaciona"
+        "onde": "Cena 3, ~35-40 s",
+        "por_que": "Tudo aparece de uma vez; resto vira consequência"
       },
       {
-        "onde": "Cena 3 (~28-40 s)",
-        "por_que": "Sem perigo novo nem informação nova"
+        "onde": "Cena 3, ~30-35 s",
+        "por_que": "Revelação gasta o maior mistério cedo"
       }
     ],
     "ajustes": [
-      "Cortar o galinheiro da cena 3 e trocar por consequência imediata: a mula para, o fogo vira pra janela, a avó sussurra 'ela já te viu' e a luz laranja entra pela fresta e acende o olho da Lari.",
-      "Cortar a cena 3 pela metade; na cena 2 mostrar só o reflexo no olho e o som; na cena 3 a mula para e o pescoço de fogo se vira até a fresta: 'Ela não tem olhos. Mas eu senti ela me ver.'",
-      "Cortar o galinheiro e dar uma regra física que força a escolha: 'ela só vê quem está olhando de volta. Eu ainda estava com o olho na fresta.'"
+      "Cortar a revelação de corpo inteiro na cena 3; guardar a mula/pescoço de fogo para o espelho da cena 6.",
+      "Mula só como sombra e luz na cena 3; pescoço de fogo inteiro só no espelho da cena 6.",
+      "Cortar revelação de corpo inteiro; pescoço de fogo só no espelho final."
     ]
   },
   "curadoria_rodadas": [
@@ -83,6 +87,38 @@
         "Cortar o galinheiro da cena 3 e trocar por consequência imediata: a mula para, o fogo vira pra janela, a avó sussurra 'ela já te viu' e a luz laranja entra pela fresta e acende o olho da Lari.",
         "Cortar a cena 3 pela metade; na cena 2 mostrar só o reflexo no olho e o som; na cena 3 a mula para e o pescoço de fogo se vira até a fresta: 'Ela não tem olhos. Mas eu senti ela me ver.'",
         "Cortar o galinheiro e dar uma regra física que força a escolha: 'ela só vê quem está olhando de volta. Eu ainda estava com o olho na fresta.'"
+      ]
+    },
+    {
+      "rodada": 2,
+      "notas": [
+        6.4,
+        6.4,
+        6.4
+      ],
+      "nota_media": 6.4,
+      "notas_baixas": 0,
+      "decisao": "DESCARTADO",
+      "retencao_media_pct": 74.0,
+      "retencao_media_segundos": 52,
+      "quedas": [
+        {
+          "onde": "Cena 3, ~35-40 s",
+          "por_que": "Revelação completa entrega o monstro cedo demais"
+        },
+        {
+          "onde": "Cena 3, ~35-40 s",
+          "por_que": "Tudo aparece de uma vez; resto vira consequência"
+        },
+        {
+          "onde": "Cena 3, ~30-35 s",
+          "por_que": "Revelação gasta o maior mistério cedo"
+        }
+      ],
+      "ajustes": [
+        "Cortar a revelação de corpo inteiro na cena 3; guardar a mula/pescoço de fogo para o espelho da cena 6.",
+        "Mula só como sombra e luz na cena 3; pescoço de fogo inteiro só no espelho da cena 6.",
+        "Cortar revelação de corpo inteiro; pescoço de fogo só no espelho final."
       ]
     }
   ]
