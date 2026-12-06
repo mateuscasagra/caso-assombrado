@@ -8,7 +8,7 @@
     1080,
     1920
   ],
-  "status": "pronto_render",
+  "status": "renderizando",
   "pasta": "eps/2026-12-08_short",
   "tentativas_roteiro": 1,
   "historico": [
@@ -31,9 +31,13 @@
     [
       "2026-12-05T23:14:14-03:00",
       "pronto_render"
+    ],
+    [
+      "2026-12-05T23:15:30-03:00",
+      "renderizando"
     ]
   ],
-  "atualizado": "2026-12-05T23:14:14-03:00",
+  "atualizado": "2026-12-05T23:15:30-03:00",
   "nota": "Adiantado a pedido do dono (05/12 21:45): Short de terça 19:00, enquanto o longo do Chupa-Cabra está pausado.",
   "relacionado": "2026-12-05_longo",
   "curadoria": {
