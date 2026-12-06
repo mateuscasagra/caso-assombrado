@@ -67,6 +67,17 @@ POSES = {
     "pilota":     dict(lean=0, tilt=4, la=(-48, 8), ra=(48, -8), ll=(-30, 34), rl=(30, -34)),
     "pilota_cel": dict(lean=0, tilt=8, la=(-48, 8), ra=(40, 115), ll=(-30, 34), rl=(30, -34)),
     "pedal":      dict(lean=-2, tilt=2, la=(-48, 8), ra=(48, -8), ll=(-30, 34), rl=(10, 60)),
+    "estende":    dict(lean=3, tilt=5, la=(-12, -6), ra=(62, 22), ll=(-6, 0), rl=(6, 0)),
+    "dan_r":      dict(lean=0, tilt=2, la=(-12, -6), ra=(40, 10), ll=(-8, 0), rl=(8, 0)),
+    "dan_l":      dict(lean=0, tilt=-2, la=(-40, -10), ra=(12, 6), ll=(-8, 0), rl=(8, 0)),
+    "recua":      dict(lean=-9, tilt=-8, la=(-12, -6), ra=(30, 6), ll=(-14, 4), rl=(10, 0)),
+    "alcanca":    dict(lean=-4, tilt=-6, la=(-12, -6), ra=(128, 12), ll=(-8, 0), rl=(8, 0)),
+    "aba":        dict(lean=0, tilt=4, la=(-12, -6), ra=(172, 100), ll=(-6, 0), rl=(6, 0)),
+    "shh":        dict(lean=0, tilt=4, la=(-12, -6), ra=(168, 150), ll=(-6, 0), rl=(6, 0)),
+    "danca_a":    dict(lean=-2, tilt=-4, la=(-14, -8), ra=(62, 24), ll=(-9, 0), rl=(9, 0)),
+    "danca_b":    dict(lean=-2, tilt=-4, la=(-62, -24), ra=(14, 8), ll=(-9, 0), rl=(9, 0)),
+    "puxa":       dict(lean=-8, tilt=-6, la=(-14, -8), ra=(140, 40), ll=(-14, 4), rl=(10, 0)),
+    "puxa_tia":   dict(lean=4, tilt=6, la=(-70, -20), ra=(14, 8), ll=(-8, 0), rl=(8, 0)),
     "senta_boca": dict(lean=-6, tilt=-4, la=(-40, 95), ra=(160, 140), ll=(-12, 0), rl=(12, 0)),
 }
 
@@ -331,6 +342,33 @@ def torso_part(spec, H):
         d.polygon([(hx - Hs * 0.04, sh), (hx, sh + Hs * 0.06), (hx + Hs * 0.04, sh)], fill=C._darker(tcol, 0.75), outline=LINE)
         d.rectangle((hx - Hs * 0.08, sh + Hs * 0.08, hx - Hs * 0.035, sh + Hs * 0.12), outline=C._darker(tcol, 0.6), width=max(1, lw // 2))
         d.line((hx - Hs * 0.07, sh + Hs * 0.08, hx - Hs * 0.07, sh + Hs * 0.06), fill=(40, 60, 160), width=max(2, lw // 2))
+    if s.get("vestido"):      # vestido: corpete + saia rodada até o joelho (xadrez se houver 'xadrez')
+        vc = s["vestido"]
+        comp = s.get("saia", 0.1)
+        saia = [(hx - Hs * 0.13, hy - Hs * 0.06), (hx + Hs * 0.13, hy - Hs * 0.06), (hx + Hs * (0.13 + comp * 1.1), hy + Hs * comp),
+                (hx - Hs * (0.13 + comp * 1.1), hy + Hs * comp)]
+        C._poly(img, saia, vc, C._darker(vc, 0.72), lw)
+        cor_x = s.get("xadrez")
+        if cor_x:
+            msk = Image.new("L", img.size, 0)
+            ImageDraw.Draw(msk).polygon(saia + [(hx + Hs * 0.085, sh), (hx - Hs * 0.085, sh)], fill=255)
+            msk2 = Image.new("L", img.size, 0)
+            ImageDraw.Draw(msk2).polygon([(hx - Hs * 0.085, sh), (hx + Hs * 0.085, sh), (hx + Hs * 0.14, hy - Hs * 0.025), (hx - Hs * 0.14, hy - Hs * 0.025)], fill=255)
+            msk = ImageChops.lighter(msk, msk2)
+            xl = Image.new("RGBA", img.size, (0, 0, 0, 0))
+            xd = ImageDraw.Draw(xl)
+            passo = Hs * 0.035
+            k_ = 0
+            while k_ * passo < img.width:
+                xd.rectangle((k_ * passo, 0, k_ * passo + passo * 0.4, img.height), fill=cor_x + (150,))
+                xd.rectangle((0, k_ * passo, img.width, k_ * passo + passo * 0.4), fill=cor_x + (150,))
+                k_ += 1
+            xl.putalpha(ImageChops.multiply(xl.getchannel("A"), msk))
+            img.alpha_composite(xl)
+            ImageDraw.Draw(img).polygon(saia, outline=LINE, width=lw)
+        d = ImageDraw.Draw(img)
+        d.line((hx - Hs * 0.14, hy - Hs * 0.03, hx + Hs * 0.14, hy - Hs * 0.03), fill=C._darker(vc, 0.55), width=max(2, lw))    # cintura
+        d.arc((hx - Hs * 0.06, sh - Hs * 0.03, hx + Hs * 0.06, sh + Hs * 0.04), 0, 180, fill=LINE, width=max(2, lw // 2))
     if s.get("hoodie"):
         d.line((hx, sh + Hs * 0.02, hx, hy - Hs * 0.04), fill=C._darker(tcol, 0.6), width=max(1, lw // 2))
         d.rounded_rectangle((hx - Hs * 0.07, hy - Hs * 0.12, hx + Hs * 0.07, hy - Hs * 0.05), int(Hs * 0.01), outline=C._darker(tcol, 0.6), width=max(1, lw // 2))
@@ -596,6 +634,13 @@ def draw_actor(spec, H, pose, mood="calm", eyes="open", look=0.0, mouth_open=Fal
                 d.line((hx - bw_ * 0.38, hy - bh_ * 0.82 + k_ * bh_ * 0.15, hx + bw_ * (0.3 - (k_ % 2) * 0.15), hy - bh_ * 0.82 + k_ * bh_ * 0.15),
                        fill=(60, 70, 120), width=max(1, lw // 3))
             d.rectangle((hx - bw_ * 0.62, hy - bh_ * 1.12, hx + bw_ * 0.62, hy + Hs * 0.01), outline=(200, 220, 236), width=max(2, lw // 2))
+        if prop == "chapeu" and key == "ra":        # chapéu branco de aba larga na mão (pinga)
+            cw_ = Hs * 0.095
+            d.ellipse((hx - cw_ * 1.5, hy - cw_ * 0.34, hx + cw_ * 1.5, hy + cw_ * 0.34), fill=(238, 236, 228), outline=LINE, width=max(2, lw // 2))
+            d.chord((hx - cw_ * 0.85, hy - cw_ * 1.05, hx + cw_ * 0.85, hy + cw_ * 0.3), 180, 360, fill=(246, 244, 238), outline=LINE, width=max(2, lw // 2))
+            d.rectangle((hx - cw_ * 0.84, hy - cw_ * 0.45, hx + cw_ * 0.84, hy - cw_ * 0.22), fill=(60, 60, 70))
+            for k_, dx_ in enumerate((-0.9, 0.2, 1.1)):
+                d.ellipse((hx + dx_ * cw_ - lw * 0.7, hy + cw_ * (0.3 + 0.18 * k_) , hx + dx_ * cw_ + lw * 0.7, hy + cw_ * (0.3 + 0.18 * k_) + lw * 2.2), fill=(170, 210, 236))
         if prop == "mao_boca" and key == "ra":     # mão aberta tapando a boca (palma grande + dedos)
             for k_ in range(4):
                 fx_ = hx - lw * 3.2 + k_ * lw * 2.1

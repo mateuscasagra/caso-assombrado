@@ -268,6 +268,28 @@ def hat(img, cx, cy, r, lw, kind):
         d.arc((cx - r * 1.08, cy - r * 1.22, cx + r * 1.08, cy + r * 0.9), 205, 335, fill=(250, 250, 250), width=max(3, lw))   # faixa branca
         d.chord((cx - r * 0.98, cy - r * 1.08, cx + r * 0.98, cy - r * 0.34), 180, 360, fill=(40, 44, 58), outline=LINE, width=max(1, lw // 2))
         d.line((cx - r * 0.8, cy - r * 0.86, cx - r * 0.2, cy - r * 0.98), fill=(120, 130, 160), width=max(2, lw // 2))
+    elif kind == "branco":  # chapéu branco de aba larga (panamá): a aba cobre os olhos, com sombra por baixo
+        lay = _layer(img.size)
+        ld = ImageDraw.Draw(lay)
+        ld.chord((cx - r * 1.0, cy - r * 1.55, cx + r * 1.0, cy - r * 0.25), 180, 360, fill=(246, 244, 238, 255), outline=LINE, width=lw)
+        ld.chord((cx - r * 0.7, cy - r * 1.5, cx + r * 0.1, cy - r * 0.8), 190, 290, fill=(255, 255, 252, 255))
+        ld.ellipse((cx - r * 1.72, cy - r * 0.66, cx + r * 1.72, cy + r * 0.12), fill=(238, 236, 228, 255), outline=LINE, width=lw)
+        ld.chord((cx - r * 1.72, cy - r * 0.66, cx + r * 1.72, cy + r * 0.12), 20, 160, fill=(214, 212, 204, 255))
+        ld.rectangle((cx - r * 0.99, cy - r * 0.62, cx + r * 0.99, cy - r * 0.42), fill=(60, 60, 70, 255), outline=LINE, width=max(1, lw // 2))
+        sh = _layer(img.size)
+        ImageDraw.Draw(sh).ellipse((cx - r * 1.02, cy - r * 0.3, cx + r * 1.02, cy + r * 0.4), fill=(10, 8, 14, 225))
+        sh = sh.filter(ImageFilter.GaussianBlur(r * 0.07))
+        mk = Image.new("L", img.size, 0)
+        ImageDraw.Draw(mk).ellipse((cx - r, cy - r, cx + r, cy + r), fill=255)
+        sh.putalpha(ImageChops.multiply(sh.getchannel("A"), mk))
+        img.alpha_composite(sh)
+        img.alpha_composite(lay)
+    elif kind == "lenco":  # lenço de estampa amarrado na cabeça (tia Rosa)
+        d.chord((cx - r * 1.06, cy - r * 1.18, cx + r * 1.06, cy + r * 0.1), 180, 360, fill=(176, 52, 62), outline=LINE, width=lw)
+        for k in range(7):
+            px_ = cx - r * 0.8 + k * r * 0.27
+            d.ellipse((px_ - r * 0.05, cy - r * 0.62 - (k % 2) * r * 0.2, px_ + r * 0.05, cy - r * 0.52 - (k % 2) * r * 0.2), fill=(250, 226, 150))
+        d.polygon([(cx + r * 0.9, cy - r * 0.35), (cx + r * 1.35, cy - r * 0.6), (cx + r * 1.2, cy - r * 0.1)], fill=(176, 52, 62), outline=LINE)
     elif kind == "quepe":  # quepe de oficial
         d.polygon([(cx - r * 1.05, cy - r * 0.62), (cx + r * 1.05, cy - r * 0.62), (cx + r * 1.25, cy - r * 1.15), (cx - r * 1.25, cy - r * 1.15)],
                   fill=(70, 84, 50), outline=LINE)

@@ -1,19 +1,23 @@
 # -*- coding: utf-8 -*-
-"""Elenco do ep. 5 — O Outro: Léo (16 anos), O Outro (igual a ele, de moletom cinza), a mãe e a Dona Lurdes (702)."""
+"""Elenco do Short "O rapaz da festa junina" (Boto): Marina (17), tia Rosa, o Rapaz do chapéu branco e as moças da festa."""
 from chars import P
 
-# Léo: uniforme da escola (camiseta branca com gola e brasão azuis)
-LEO = P(skin=(242, 210, 182), hair="short", hair_col=(30, 22, 18), top_col=(236, 236, 232), bottom_col=(46, 54, 78),
-        shoe=(236, 236, 240), uniform=True, collar=(40, 80, 160), emblem=(40, 80, 160), mochila=(40, 44, 60))
-# O Outro: o mesmo rosto e o mesmo cabelo, mas com o SEU moletom cinza
-OUTRO = P(skin=(242, 210, 182), hair="short", hair_col=(30, 22, 18), top_col=(150, 152, 158), bottom_col=(46, 54, 78),
-          shoe=(236, 236, 240), hoodie=True)
-# Mãe: cabelo comprido castanho, blusa vinho
-MAE = P(skin=(238, 202, 172), hair="long", hair_col=(64, 40, 28), top_col=(150, 44, 62), bottom_col=(60, 52, 70),
-        shoe=(70, 50, 44), earrings=True)
-# Dona Lurdes, a vizinha do 702: senhora de coque grisalho e óculos
-LURDES = P(skin=(222, 192, 164), hair="bun", hair_col=(206, 206, 210), top_col=(150, 120, 170), bottom_col=(90, 76, 100),
-           shoe=(60, 50, 50), glasses=True)
-# O homem do 702 (o "filho" da Dona Lurdes): moço jovem, roupa antiga — não envelheceu nada em trinta anos
-HOMEM = P(skin=(234, 204, 176), hair="short", hair_col=(70, 48, 30), top_col=(150, 120, 90), bottom_col=(70, 70, 80),
-          shoe=(50, 40, 36))
+# Marina: cabelo preso, vestido xadrez vermelho e chapéu de palha (até a cena 5)
+MARINA = P(skin=(226, 176, 142), hair="pony", hair_col=(44, 28, 22), top_col=(196, 52, 56), bottom_col=(150, 38, 42), shoe=(120, 70, 48),
+           vestido=(196, 52, 56), xadrez=(250, 236, 214), saia=0.1, hat="palha", earrings=True)
+# Marina em casa, de madrugada: o mesmo vestido, sem o chapéu de palha
+MARINA_CASA = P(skin=(226, 176, 142), hair="pony", hair_col=(44, 28, 22), top_col=(196, 52, 56), bottom_col=(150, 38, 42), shoe=(120, 70, 48),
+                vestido=(196, 52, 56), xadrez=(250, 236, 214), saia=0.1, earrings=True)
+# Tia Rosa: cabelo grisalho, lenço na cabeça, blusa verde-musgo e saia longa
+ROSA = P(skin=(196, 150, 118), hair="bun", hair_col=(176, 174, 180), top_col=(86, 112, 82), bottom_col=(80, 62, 70), shoe=(70, 52, 46),
+         vestido=(98, 74, 86), saia=0.15, hat="lenco")
+# O Rapaz: terno branco, pele muito pálida, chapéu branco de aba larga escondendo os olhos
+RAPAZ = P(skin=(236, 224, 226), hair="short", hair_col=(26, 24, 32), top_col=(244, 244, 240), bottom_col=(238, 238, 234), shoe=(250, 250, 248),
+          terno=(176, 186, 210), hat="branco")
+# Moças da festa (dançam com ele, cores de festa junina)
+MOCA1 = P(skin=(214, 164, 130), hair="long", hair_col=(30, 22, 18), top_col=(236, 190, 52), bottom_col=(226, 168, 40), shoe=(90, 56, 40),
+          vestido=(236, 190, 52), xadrez=(176, 40, 40), saia=0.1)
+MOCA2 = P(skin=(170, 122, 92), hair="curly", hair_col=(22, 16, 14), top_col=(60, 130, 190), bottom_col=(50, 110, 170), shoe=(90, 56, 40),
+          vestido=(60, 130, 190), xadrez=(250, 240, 220), saia=0.1)
+MOCA3 = P(skin=(236, 196, 164), hair="pony", hair_col=(120, 70, 36), top_col=(70, 150, 90), bottom_col=(60, 130, 80), shoe=(90, 56, 40),
+          vestido=(70, 150, 90), xadrez=(250, 230, 120), saia=0.1)
