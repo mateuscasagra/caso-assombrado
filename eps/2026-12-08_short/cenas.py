@@ -82,7 +82,7 @@ class Camada:
 FOGO = (330, 1760)                  # festa: centro da fogueira (a chama é animada no visual.py)
 FE_CHAO = 2150                      # festa: pés de quem está perto da câmera
 FE_BARRACA = (30, 440)              # festa: x da barraca de canjica (camada do plano dos bonecos)
-FE_CERCA = (900, 1500, 1500, 1790)  # festa: cerca com os seis vestidos
+FE_CERCA = (620, 1500, 1220, 1790)  # festa: cerca com os seis vestidos
 FE_LAMPS = [(120, 980), (420, 930), (760, 960), (1080, 940), (1400, 990)]   # lâmpadas do varal (piscam no visual.py)
 RI_CHAO = 2150                      # rio: pés de quem está na margem
 RI_SAPATOS = (330, 1130, 1880)      # rio: x0, x1, y da fileira dos seis pares de sapatos
@@ -349,17 +349,7 @@ def rio25():
     poca_ = (330, 2010, 1130, 2170)
     luz(t, 700, 2060, 520, (150, 170, 230), 0.12, ry=160)
     luz(t, lx, 1860, 300, (190, 205, 255), 0.18, ry=100)
-    # os seis pares de sapatos de menina, em fila, molhados
-    sx0, sx1, sy = RI_SAPATOS
-    cores = ((220, 80, 110), (240, 200, 70), (70, 150, 220), (100, 190, 120), (236, 130, 60), (170, 100, 200))
-    for k, cor in enumerate(cores):
-        x = sx0 + k * (sx1 - sx0) / 5
-        for j, dx in enumerate((-22, 22)):
-            m = P([(x + dx - 24, sy - 8), (x + dx + 20, sy - 14), (x + dx + 30, sy + 8), (x + dx + 10, sy + 20), (x + dx - 26, sy + 18)])
-            pintar(t, m, cor, tex="tecido", seed=130 + k * 2 + j, ao=0.35, contorno=2, var=0.15, grad=(1.1, 0.7))
-            _borda_luz(t, m, (190, 210, 255), 0.5, -2, 2)
-        luz(t, x, sy + 22, 44, (170, 190, 240), 0.25, ry=10)
-        linhas(t, lambda d, x=x: d.ellipse((x - 54, sy + 14, x + 54, sy + 34), outline=(180, 200, 240, 80), width=2))   # reflexo molhado
+    # (os seis pares de sapatos de menina são desenhados no visual.py: d_sapatos, em fila atrás dele)
     # árvore grande da margem à direita (copa, raízes) e capim alto
     for k, (cx_, base, alt, larg, seed) in enumerate(((1300, 1760, 900, 520, 8), (60, 1780, 760, 420, 9))):
         m = _copa(cx_, base, alt, larg, seed, n=46)

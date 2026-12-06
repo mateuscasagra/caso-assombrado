@@ -73,7 +73,7 @@ POSES = {
     "recua":      dict(lean=-9, tilt=-8, la=(-12, -6), ra=(30, 6), ll=(-14, 4), rl=(10, 0)),
     "alcanca":    dict(lean=-4, tilt=-6, la=(-12, -6), ra=(128, 12), ll=(-8, 0), rl=(8, 0)),
     "aba":        dict(lean=0, tilt=4, la=(-12, -6), ra=(172, 100), ll=(-6, 0), rl=(6, 0)),
-    "shh":        dict(lean=0, tilt=4, la=(-12, -6), ra=(168, 150), ll=(-6, 0), rl=(6, 0)),
+    "shh":        dict(lean=0, tilt=2, la=(-12, -6), ra=(150, 118), ll=(-6, 0), rl=(6, 0)),
     "danca_a":    dict(lean=-2, tilt=-4, la=(-14, -8), ra=(62, 24), ll=(-9, 0), rl=(9, 0)),
     "danca_b":    dict(lean=-2, tilt=-4, la=(-62, -24), ra=(14, 8), ll=(-9, 0), rl=(9, 0)),
     "puxa":       dict(lean=-8, tilt=-6, la=(-14, -8), ra=(140, 40), ll=(-14, 4), rl=(10, 0)),
@@ -462,6 +462,10 @@ def radio_part(H):
 
 
 # ------------------------------------------------------------------ desenho de um personagem num quadro
+def side_ok(ang):
+    return True
+
+
 def draw_actor(spec, H, pose, mood="calm", eyes="open", look=0.0, mouth_open=False, prop=None, flip=False, back=False):
     """retorna (img RGBA em escala 1, ax, ay) com âncora nos pés. back=True: visto de costas (sem rosto nem detalhes da frente)."""
     capuz = back and dict(spec).get("hoodie")
@@ -634,13 +638,26 @@ def draw_actor(spec, H, pose, mood="calm", eyes="open", look=0.0, mouth_open=Fal
                 d.line((hx - bw_ * 0.38, hy - bh_ * 0.82 + k_ * bh_ * 0.15, hx + bw_ * (0.3 - (k_ % 2) * 0.15), hy - bh_ * 0.82 + k_ * bh_ * 0.15),
                        fill=(60, 70, 120), width=max(1, lw // 3))
             d.rectangle((hx - bw_ * 0.62, hy - bh_ * 1.12, hx + bw_ * 0.62, hy + Hs * 0.01), outline=(200, 220, 236), width=max(2, lw // 2))
-        if prop == "chapeu" and key == "ra":        # chapéu branco de aba larga na mão (pinga)
-            cw_ = Hs * 0.095
-            d.ellipse((hx - cw_ * 1.5, hy - cw_ * 0.34, hx + cw_ * 1.5, hy + cw_ * 0.34), fill=(238, 236, 228), outline=LINE, width=max(2, lw // 2))
-            d.chord((hx - cw_ * 0.85, hy - cw_ * 1.05, hx + cw_ * 0.85, hy + cw_ * 0.3), 180, 360, fill=(246, 244, 238), outline=LINE, width=max(2, lw // 2))
-            d.rectangle((hx - cw_ * 0.84, hy - cw_ * 0.45, hx + cw_ * 0.84, hy - cw_ * 0.22), fill=(60, 60, 70))
-            for k_, dx_ in enumerate((-0.9, 0.2, 1.1)):
-                d.ellipse((hx + dx_ * cw_ - lw * 0.7, hy + cw_ * (0.3 + 0.18 * k_) , hx + dx_ * cw_ + lw * 0.7, hy + cw_ * (0.3 + 0.18 * k_) + lw * 2.2), fill=(170, 210, 236))
+        if prop == "chapeu" and key == "ra":        # chapéu branco de aba larga (copa + aba), preso pela mão na borda da aba, pingando
+            lay_ = Image.new("RGBA", img.size, (0, 0, 0, 0))
+            ld_ = ImageDraw.Draw(lay_)
+            gx, gy = hx + Hs * 0.17, hy - Hs * 0.05          # centro da aba (a mão segura a borda de baixo-esquerda)
+            bw_, bh_ = Hs * 0.25, Hs * 0.072
+            lw_ = max(3, lw)
+            ld_.ellipse((gx - bw_, gy - bh_, gx + bw_, gy + bh_), fill=(238, 236, 228, 255), outline=LINE, width=lw_)
+            ld_.chord((gx - bw_, gy - bh_, gx + bw_, gy + bh_), 15, 165, fill=(206, 204, 196, 255))          # baixo da aba, na sombra
+            ld_.ellipse((gx - bw_ * 0.93, gy - bh_ * 0.93, gx + bw_ * 0.93, gy + bh_ * 0.93), outline=(214, 212, 204, 255), width=max(2, lw_ // 2))
+            cw_, ch_ = Hs * 0.145, Hs * 0.15
+            ld_.chord((gx - cw_, gy - bh_ * 0.6 - ch_ * 1.3, gx + cw_, gy - bh_ * 0.6 + ch_ * 0.7), 180, 360, fill=(248, 246, 240, 255), outline=LINE, width=lw_)
+            ld_.rectangle((gx - cw_ * 0.97, gy - bh_ * 0.6 - ch_ * 0.1, gx + cw_ * 0.97, gy - bh_ * 0.6 + ch_ * 0.17), fill=(60, 60, 72, 255), outline=LINE, width=max(2, lw_ // 2))
+            ld_.chord((gx - cw_ * 0.6, gy - bh_ * 0.6 - ch_ * 1.2, gx - cw_ * 0.05, gy - bh_ * 0.6 - ch_ * 0.5), 190, 290, fill=(255, 255, 252, 255))
+            for k_, dx_ in enumerate((-0.8, -0.2, 0.55)):                     # água escorrendo da aba
+                x_ = gx + dx_ * bw_
+                y_ = gy + bh_ * (0.85 - abs(dx_) * 0.35)
+                ld_.polygon([(x_ - lw_ * 0.8, y_), (x_ + lw_ * 0.8, y_), (x_, y_ + lw_ * (3.0 + 1.4 * k_))], fill=(170, 214, 240, 255))
+            img.alpha_composite(lay_.rotate(-18 if side_ok(ang) else 18, center=(hx, hy), resample=Image.BILINEAR))
+        if prop == "dedo" and key == "ra":          # dedo indicador esticado pra cima, na frente dos lábios (shhh)
+            d.rounded_rectangle((hx - lw * 1.15, hy - Hs * 0.085, hx + lw * 1.15, hy + Hs * 0.012), int(lw * 1.1), fill=skin, outline=LINE, width=max(2, lw // 2))
         if prop == "mao_boca" and key == "ra":     # mão aberta tapando a boca (palma grande + dedos)
             for k_ in range(4):
                 fx_ = hx - lw * 3.2 + k_ * lw * 2.1
