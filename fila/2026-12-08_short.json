@@ -21,39 +21,39 @@
       "roteiro"
     ]
   ],
-  "atualizado": "2026-12-05T21:59:16-03:00",
+  "atualizado": "2026-12-05T22:01:03-03:00",
   "nota": "Adiantado a pedido do dono (05/12 21:45): Short de terça 19:00, enquanto o longo do Chupa-Cabra está pausado.",
   "relacionado": "2026-12-05_longo",
   "curadoria": {
-    "rodada": 2,
+    "rodada": 1,
     "notas": [
-      6.4,
-      6.4,
-      6.4
+      6.8,
+      6.6,
+      6.6
     ],
-    "nota_media": 6.4,
+    "nota_media": 6.67,
     "notas_baixas": 0,
-    "decisao": "DESCARTADO",
-    "retencao_media_pct": 74.0,
-    "retencao_media_segundos": 52,
+    "decisao": "REVISAR",
+    "retencao_media_pct": 76.0,
+    "retencao_media_segundos": 57,
     "quedas": [
       {
-        "onde": "Cena 3, ~35-40 s",
-        "por_que": "Revelação completa entrega o monstro cedo demais"
+        "onde": "Cena 2 a início da 3, ~15-25 s",
+        "por_que": "Pegadas, aguapé e cheiro de rio já entregam o boto; tia confirma o que o público sacou"
       },
       {
-        "onde": "Cena 3, ~35-40 s",
-        "por_que": "Tudo aparece de uma vez; resto vira consequência"
+        "onde": "Cena 1, ~8-14 s",
+        "por_que": "Apresentação calma sem perigo novo; gancho diz que dançou com ele mas a cena mostra só observando"
       },
       {
-        "onde": "Cena 3, ~30-35 s",
-        "por_que": "Revelação gasta o maior mistério cedo"
+        "onde": "Cena 2, ~18-26 s",
+        "por_que": "Aviso clássico; pegadas já no gancho; perigo real ainda não apareceu"
       }
     ],
     "ajustes": [
-      "Cortar a revelação de corpo inteiro na cena 3; guardar a mula/pescoço de fogo para o espelho da cena 6.",
-      "Mula só como sombra e luz na cena 3; pescoço de fogo inteiro só no espelho da cena 6.",
-      "Cortar revelação de corpo inteiro; pescoço de fogo só no espelho final."
+      "Cortar a fala da tia e as pistas já no gancho; tia só segura o braço e olha o chapéu: 'Minha tia nunca olhava pra ele. Só pro chapéu. E tremia.' O mistério passa a ser o que há sob o chapéu.",
+      "Cena 1 numa fala só, plantando o perigo: 'Ninguém conhecia ele, mas seis meninas já tinham saído da festa com ele e nenhuma voltou.' Cena 4 vira confirmação.",
+      "Cortar a fala da tia explicando o chão; mover a contagem das seis meninas para a Cena 1 ('Nenhuma voltou. Eu era a próxima da fila.'); tia só puxa Marina pelo braço."
     ]
   },
   "curadoria_rodadas": [
@@ -119,6 +119,38 @@
         "Cortar a revelação de corpo inteiro na cena 3; guardar a mula/pescoço de fogo para o espelho da cena 6.",
         "Mula só como sombra e luz na cena 3; pescoço de fogo inteiro só no espelho da cena 6.",
         "Cortar revelação de corpo inteiro; pescoço de fogo só no espelho final."
+      ]
+    },
+    {
+      "rodada": 1,
+      "notas": [
+        6.8,
+        6.6,
+        6.6
+      ],
+      "nota_media": 6.67,
+      "notas_baixas": 0,
+      "decisao": "REVISAR",
+      "retencao_media_pct": 76.0,
+      "retencao_media_segundos": 57,
+      "quedas": [
+        {
+          "onde": "Cena 2 a início da 3, ~15-25 s",
+          "por_que": "Pegadas, aguapé e cheiro de rio já entregam o boto; tia confirma o que o público sacou"
+        },
+        {
+          "onde": "Cena 1, ~8-14 s",
+          "por_que": "Apresentação calma sem perigo novo; gancho diz que dançou com ele mas a cena mostra só observando"
+        },
+        {
+          "onde": "Cena 2, ~18-26 s",
+          "por_que": "Aviso clássico; pegadas já no gancho; perigo real ainda não apareceu"
+        }
+      ],
+      "ajustes": [
+        "Cortar a fala da tia e as pistas já no gancho; tia só segura o braço e olha o chapéu: 'Minha tia nunca olhava pra ele. Só pro chapéu. E tremia.' O mistério passa a ser o que há sob o chapéu.",
+        "Cena 1 numa fala só, plantando o perigo: 'Ninguém conhecia ele, mas seis meninas já tinham saído da festa com ele e nenhuma voltou.' Cena 4 vira confirmação.",
+        "Cortar a fala da tia explicando o chão; mover a contagem das seis meninas para a Cena 1 ('Nenhuma voltou. Eu era a próxima da fila.'); tia só puxa Marina pelo braço."
       ]
     }
   ]
