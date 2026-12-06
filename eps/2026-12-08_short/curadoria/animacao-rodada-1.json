@@ -1,0 +1,24 @@
+[
+{"nota":5.5,"ajustes":[
+{"gravidade":"grave","cena":"5","tempo":"0:51","o_que_se_ve":"Corte seco para focinho tosco; Boto minúsculo parado; sem transformação, corrida, mergulho","correcao":"Refazer cena 5: morfose em 3-4 etapas, corpo inteiro correndo e mergulhando com nadadeira rosa; redesenhar cabeça/focinho com mosqueado","responsavel":"animador"},
+{"gravidade":"medio","cena":"4","tempo":"0:40","o_que_se_ve":"Sapatos são retângulos ilegíveis; sem sapato boiando","correcao":"Desenhar sapatos reais em fila atrás do rapaz e um boiando; plano limpo em 'Enfileirados'","responsavel":"animador"},
+{"gravidade":"medio","cena":"5","tempo":"0:53","o_que_se_ve":"Chapéu é disco chato sem mão","correcao":"Chapéu com copa e aba preso à mão (cenas 5 e 6), pingando","responsavel":"animador"},
+{"gravidade":"medio","cena":"3","tempo":"0:26","o_que_se_ve":"Mão gigante translúcida com punho de caixa sobre o rapaz","correcao":"Mão ligada ao braço, plano próprio, Marina aceitando a mão, multidão abrindo, tia segurada","responsavel":"animador"},
+{"gravidade":"medio","cena":"1","tempo":"0:08","o_que_se_ve":"Quadro quase vazio; faltam casais saindo e o rapaz voltando","correcao":"Inserts de casais saindo da luz e rapaz ajeitando a aba; seis vestidos","responsavel":"animador"},
+{"gravidade":"medio","cena":"6","tempo":"1:03","o_que_se_ve":"Tia aparece do nada; sem sombra de aba; cartão no alto","correcao":"Tia em cena desde o início, dedo nos lábios, sombra de aba sob a porta, cartão em y≈1480","responsavel":"animador"}]},
+{"nota":5.3,"ajustes":[
+{"gravidade":"grave","cena":"5","tempo":"0:53","o_que_se_ve":"Chapéu é disco achatado; Boto aparece de uma vez, parado, sem mergulho","correcao":"Reaproveitar o chapéu da cena 0 preso na mão; final com corpo inteiro correndo, mergulho e nadadeira; sfx grito/mergulho em sons.py","responsavel":"animador"},
+{"gravidade":"grave","cena":"3","tempo":"0:25","o_que_se_ve":"Mão gigante translúcida solta, manga em caixa","correcao":"Ligar mão ao braço do rig, sem fade fantasma; close próprio com gota; Marina aceita; tia presa pelas moças","responsavel":"animador"},
+{"gravidade":"medio","cena":"4","tempo":"0:43","o_que_se_ve":"Sapatos manchinhas ilegíveis, sem sapato boiando","correcao":"Sapatos reconhecíveis enfileirados e molhados, sapato boiando","responsavel":"animador"},
+{"gravidade":"medio","cena":"6","tempo":"1:01","o_que_se_ve":"Tia do nada; sem sombra de aba nem porta tremendo; cartão no topo","correcao":"Tia desde o começo, sombra de aba, tremor sincronizado com knock3, cartão y≈1480","responsavel":"animador"},
+{"gravidade":"medio","cena":"1","tempo":"0:06","o_que_se_ve":"Faltam casal saindo e rapaz ajeitando a aba","correcao":"Dois ou três planos curtos","responsavel":"animador"}]},
+{"nota":5.0,"ajustes":[
+{"gravidade":"grave","cena":"5","tempo":"0:51","o_que_se_ve":"Corte seco da cabeça humana para close de focinho; Boto minúsculo; sem mergulho","correcao":"Rosto esticando em 2-3 passos com a mesma cabeça; Boto de corpo inteiro em plano médio; corre e mergulha; scream e splash em sons.py","responsavel":"animador"},
+{"gravidade":"grave","cena":"3","tempo":"0:26","o_que_se_ve":"Mão translúcida ligada a caixa branca no lugar do braço","correcao":"Mão como plano próprio com braço e manga; mão de Marina entra na dele; multidão abre","responsavel":"animador"},
+{"gravidade":"grave","cena":"4","tempo":"0:43","o_que_se_ve":"Sapatos retângulos na frente do rapaz, não atrás; sem sapato boiando","correcao":"Sapatos reais em fila atrás do rapaz, escalonados; sapato boiando","responsavel":"animador"},
+{"gravidade":"grave","cena":"5","tempo":"0:53","o_que_se_ve":"Chapéu na mão de Marina é pires pequeno","correcao":"Escalar o chapéu como o do rapaz, com copa e aba, preso à mão (cenas 5 e 6)","responsavel":"animador"},
+{"gravidade":"medio","cena":"5","tempo":"0:48","o_que_se_ve":"Rosto do rapaz no close difere do da cena 4","correcao":"Mesma cabeça; buraco sobre pele rosada","responsavel":"animador"},
+{"gravidade":"medio","cena":"1","tempo":"0:08","o_que_se_ve":"Só 4 vestidos na cerca em vez de 6","correcao":"Desenhar seis vestidos","responsavel":"animador"},
+{"gravidade":"medio","cena":"5","tempo":"0:53","o_que_se_ve":"Sem grito e mergulho em sons.py","correcao":"Adicionar scream agudo e splash de mergulho","responsavel":"sonoplasta"},
+{"gravidade":"medio","cena":"6","tempo":"1:01","o_que_se_ve":"Tia do nada, sem dedo nos lábios","correcao":"Tia presente desde o início","responsavel":"animador"}]}
+]
