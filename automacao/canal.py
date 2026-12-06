@@ -141,7 +141,13 @@ def faltando(dias=None):
         if v["data"] == hoje().isoformat() and not it and agora() >= dt.datetime.fromisoformat(v["publicar_em"]):
             continue    # vaga de hoje que nem começou e cujo horário já passou: não vale correr atrás
         out.append(dict(v, status=st))
-    return out
+    # vaga criada de propósito além da folga (ex.: o dono pediu para adiantar um Short): também é trabalho
+    ids = {v["id"] for v in out}
+    fim_folga = (hoje() + dt.timedelta(days=dias)).isoformat()
+    for it in todos():
+        if it["data"] > fim_folga and it["id"] not in ids and it["status"] not in PRONTOS | NA_MAO_DO_RENDER | {"pausado"}:
+            out.append({k: it[k] for k in ("id", "data", "tipo", "hora", "publicar_em", "formato", "status")})
+    return sorted(out, key=lambda v: v["publicar_em"])
 
 
 ESTADO = os.path.join(AQUI, "estado_rodada.json")

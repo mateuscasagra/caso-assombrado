@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-08_short",
+  "data": "2026-12-08",
+  "tipo": "short",
+  "hora": "19:00",
+  "publicar_em": "2026-12-08T19:00:00-03:00",
+  "formato": [
+    1080,
+    1920
+  ],
+  "status": "roteiro",
+  "pasta": "eps/2026-12-08_short",
+  "tentativas_roteiro": 0,
+  "historico": [],
+  "atualizado": "2026-12-05T21:52:14-03:00",
+  "nota": "Adiantado a pedido do dono (05/12 21:45): Short de terça 19:00, enquanto o longo do Chupa-Cabra está pausado.",
+  "relacionado": null
+}

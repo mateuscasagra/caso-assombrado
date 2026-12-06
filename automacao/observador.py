@@ -57,7 +57,9 @@ def decidir():
             return False, f"a rodada de hoje terminou normalmente às {e['fim']} (o que sobrou fica para a rotina das 04:00)"
         pend = novas    # trabalho novo depois do fim (ex.: o dono pediu para refazer um vídeo): religa
     ult = e.get("disparo_em")
-    if ult and agora - dt.datetime.fromisoformat(ult) < dt.timedelta(minutes=ESPERA_MIN):
+    # a rodada disparada chegou a rodar (deu sinal depois do disparo)? então não há limite esgotado para esperar
+    comecou_depois = ult and e.get("ultimo_sinal") and dt.datetime.fromisoformat(e["ultimo_sinal"]) >= dt.datetime.fromisoformat(ult)
+    if ult and not comecou_depois and agora - dt.datetime.fromisoformat(ult) < dt.timedelta(minutes=ESPERA_MIN):
         return False, f"já religuei às {ult}; espero {ESPERA_MIN} min antes de tentar de novo"
     vagas = ", ".join(f"{v['id']} ({v['status'] or 'não começou'})" for v in pend)
     return True, f"rodada parada desde {e.get('ultimo_sinal') or 'nunca'} e há vagas por fazer: {vagas}"
