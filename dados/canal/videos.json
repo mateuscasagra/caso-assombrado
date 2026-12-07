@@ -1,13 +1,25 @@
 [
  {
+  "id": "cDc9s0uw7a4",
+  "titulo": "Acabou a luz e TINHA ALGUÉM em cima da estante 😨",
+  "publicado": "2026-12-07T01:56:05Z",
+  "duracao_s": 790,
+  "tipo": "longo",
+  "privacidade": "public",
+  "views": 12,
+  "likes": 0,
+  "comentarios": 0,
+  "engagedViews": 0
+ },
+ {
   "id": "cpZvELQ3y88",
   "titulo": "As pegadas do meu irmão apontavam PRA MIM 😨 #shorts",
   "publicado": "2026-12-06T14:00:08Z",
   "duracao_s": 53,
   "tipo": "short",
   "privacidade": "public",
-  "views": 16,
-  "likes": 0,
+  "views": 384,
+  "likes": 14,
   "comentarios": 0,
   "engagedViews": 0
  },
@@ -30,8 +42,8 @@
   "duracao_s": 61,
   "tipo": "short",
   "privacidade": "public",
-  "views": 351,
-  "likes": 6,
+  "views": 575,
+  "likes": 12,
   "comentarios": 0,
   "engagedViews": 0
  },
@@ -42,8 +54,8 @@
   "duracao_s": 49,
   "tipo": "short",
   "privacidade": "public",
-  "views": 851,
-  "likes": 11,
+  "views": 913,
+  "likes": 14,
   "comentarios": 0,
   "engagedViews": 0
  },
@@ -54,11 +66,40 @@
   "duracao_s": 77,
   "tipo": "short",
   "privacidade": "public",
-  "views": 2785,
-  "likes": 52,
+  "views": 1372,
+  "likes": 44,
   "comentarios": 1,
-  "engagedViews": 0,
-  "erro_retencao": "<HttpError 500 when requesting https://youtubeanalytics.googleapis.com/v2/reports?ids=channel%3D%3DMINE&startDate=2026-11-01&endDate=2026-12-06&dimensions=elapsedVideoTimeRatio&metrics=audienceWatchRa"
+  "estimatedMinutesWatched": 888,
+  "averageViewDuration": 53,
+  "averageViewPercentage": 70.01,
+  "subscribersGained": 2,
+  "shares": 1,
+  "comments": 1,
+  "engagedViews": 815,
+  "retido_5pct": 1.1362,
+  "retido_50pct": 0.6883,
+  "maiores_quedas": [
+   {
+    "segundo": 77,
+    "queda": 0.108
+   },
+   {
+    "segundo": 73.9,
+    "queda": 0.062
+   },
+   {
+    "segundo": 74.7,
+    "queda": 0.061
+   },
+   {
+    "segundo": 8.5,
+    "queda": 0.051
+   },
+   {
+    "segundo": 76.2,
+    "queda": 0.05
+   }
+  ]
  },
  {
   "id": "lJuGWvp5NJs",
@@ -67,16 +108,40 @@
   "duracao_s": 389,
   "tipo": "longo",
   "privacidade": "public",
-  "views": 10,
-  "likes": 0,
+  "views": 45,
+  "likes": 3,
   "comentarios": 0,
-  "estimatedMinutesWatched": 15,
-  "averageViewDuration": 108,
-  "averageViewPercentage": 27.940000000000005,
+  "estimatedMinutesWatched": 112,
+  "averageViewDuration": 152,
+  "averageViewPercentage": 39.09,
   "subscribersGained": 0,
   "shares": 0,
   "comments": 0,
-  "engagedViews": 8
+  "engagedViews": 35,
+  "retido_5pct": 0.8286,
+  "retido_50pct": 0.3429,
+  "maiores_quedas": [
+   {
+    "segundo": 38.9,
+    "queda": 0.114
+   },
+   {
+    "segundo": 27.2,
+    "queda": 0.114
+   },
+   {
+    "segundo": 35.0,
+    "queda": 0.086
+   },
+   {
+    "segundo": 11.7,
+    "queda": 0.057
+   },
+   {
+    "segundo": 377.3,
+    "queda": 0.057
+   }
+  ]
  },
  {
   "id": "bAM8812z6-s",
@@ -85,38 +150,38 @@
   "duracao_s": 88,
   "tipo": "short",
   "privacidade": "public",
-  "views": 203,
-  "likes": 7,
+  "views": 448,
+  "likes": 21,
   "comentarios": 0,
-  "estimatedMinutesWatched": 108,
-  "averageViewDuration": 52,
-  "averageViewPercentage": 60.15999999999999,
-  "subscribersGained": 4,
+  "estimatedMinutesWatched": 280,
+  "averageViewDuration": 53,
+  "averageViewPercentage": 60.94,
+  "subscribersGained": 7,
   "shares": 0,
-  "comments": 0,
-  "engagedViews": 111,
-  "retido_5pct": 1.0631,
-  "retido_50pct": 0.5405,
+  "comments": 1,
+  "engagedViews": 262,
+  "retido_5pct": 1.0573000000000001,
+  "retido_50pct": 0.5534,
   "maiores_quedas": [
    {
-    "segundo": 6.2,
-    "queda": 0.081
-   },
-   {
-    "segundo": 82.7,
-    "queda": 0.072
-   },
-   {
-    "segundo": 84.5,
-    "queda": 0.063
+    "segundo": 83.6,
+    "queda": 0.088
    },
    {
     "segundo": 85.4,
+    "queda": 0.073
+   },
+   {
+    "segundo": 6.2,
     "queda": 0.054
    },
    {
-    "segundo": 86.2,
-    "queda": 0.054
+    "segundo": 84.5,
+    "queda": 0.05
+   },
+   {
+    "segundo": 19.4,
+    "queda": 0.046
    }
   ]
  },
@@ -127,34 +192,34 @@
   "duracao_s": 51,
   "tipo": "short",
   "privacidade": "public",
-  "views": 1025,
-  "likes": 11,
+  "views": 1066,
+  "likes": 12,
   "comentarios": 2,
-  "estimatedMinutesWatched": 368,
+  "estimatedMinutesWatched": 380,
   "averageViewDuration": 31,
-  "averageViewPercentage": 62.529999999999994,
+  "averageViewPercentage": 62.25000000000001,
   "subscribersGained": 1,
   "shares": 0,
   "comments": 1,
-  "engagedViews": 565,
-  "retido_5pct": 1.0885,
-  "retido_50pct": 0.5752,
+  "engagedViews": 586,
+  "retido_5pct": 1.0873,
+  "retido_50pct": 0.5753,
   "maiores_quedas": [
    {
     "segundo": 50.5,
-    "queda": 0.069
+    "queda": 0.07
    },
    {
     "segundo": 50.0,
-    "queda": 0.064
+    "queda": 0.063
    },
    {
     "segundo": 7.6,
-    "queda": 0.062
+    "queda": 0.06
    },
    {
     "segundo": 49.5,
-    "queda": 0.051
+    "queda": 0.053
    },
    {
     "segundo": 5.1,
@@ -169,38 +234,38 @@
   "duracao_s": 79,
   "tipo": "short",
   "privacidade": "public",
-  "views": 247,
+  "views": 249,
   "likes": 6,
   "comentarios": 0,
   "estimatedMinutesWatched": 46,
-  "averageViewDuration": 24,
-  "averageViewPercentage": 30.519999999999996,
+  "averageViewDuration": 23,
+  "averageViewPercentage": 30.210000000000004,
   "subscribersGained": 0,
   "shares": 0,
   "comments": 0,
-  "engagedViews": 90,
-  "retido_5pct": 1.0444,
-  "retido_50pct": 0.22219999999999998,
+  "engagedViews": 92,
+  "retido_5pct": 1.0434999999999999,
+  "retido_50pct": 0.21739999999999998,
   "maiores_quedas": [
    {
     "segundo": 7.9,
-    "queda": 0.122
+    "queda": 0.12
    },
    {
     "segundo": 5.5,
-    "queda": 0.111
+    "queda": 0.109
    },
    {
     "segundo": 6.3,
-    "queda": 0.089
+    "queda": 0.087
    },
    {
     "segundo": 7.1,
-    "queda": 0.067
+    "queda": 0.065
    },
    {
-    "segundo": 11.1,
-    "queda": 0.056
+    "segundo": 12.6,
+    "queda": 0.065
    }
   ]
  },
@@ -211,26 +276,26 @@
   "duracao_s": 65,
   "tipo": "short",
   "privacidade": "public",
-  "views": 1437,
-  "likes": 25,
+  "views": 1484,
+  "likes": 26,
   "comentarios": 2,
-  "estimatedMinutesWatched": 647,
-  "averageViewDuration": 37,
-  "averageViewPercentage": 58.3,
+  "estimatedMinutesWatched": 673,
+  "averageViewDuration": 38,
+  "averageViewPercentage": 58.60999999999999,
   "subscribersGained": 3,
   "shares": 0,
   "comments": 2,
-  "engagedViews": 802,
-  "retido_5pct": 1.1175,
-  "retido_50pct": 0.56,
+  "engagedViews": 831,
+  "retido_5pct": 1.1143,
+  "retido_50pct": 0.5656,
   "maiores_quedas": [
    {
     "segundo": 5.8,
-    "queda": 0.084
+    "queda": 0.082
    },
    {
     "segundo": 59.8,
-    "queda": 0.074
+    "queda": 0.076
    },
    {
     "segundo": 7.2,
@@ -242,7 +307,7 @@
    },
    {
     "segundo": 7.8,
-    "queda": 0.055
+    "queda": 0.054
    }
   ]
  },
@@ -253,18 +318,18 @@
   "duracao_s": 88,
   "tipo": "short",
   "privacidade": "public",
-  "views": 1162,
+  "views": 1155,
   "likes": 30,
   "comentarios": 2,
-  "estimatedMinutesWatched": 670,
+  "estimatedMinutesWatched": 671,
   "averageViewDuration": 58,
-  "averageViewPercentage": 66.62,
+  "averageViewPercentage": 66.58,
   "subscribersGained": 4,
   "shares": 0,
   "comments": 1,
   "engagedViews": 612,
-  "retido_5pct": 1.2422,
-  "retido_50pct": 0.599,
+  "retido_5pct": 1.2418,
+  "retido_50pct": 0.598,
   "maiores_quedas": [
    {
     "segundo": 87.1,
@@ -280,7 +345,7 @@
    },
    {
     "segundo": 20.2,
-    "queda": 0.056
+    "queda": 0.055
    },
    {
     "segundo": 5.3,
@@ -379,22 +444,22 @@
   "duracao_s": 167,
   "tipo": "short",
   "privacidade": "public",
-  "views": 1489,
+  "views": 1491,
   "likes": 44,
   "comentarios": 0,
-  "estimatedMinutesWatched": 1603,
+  "estimatedMinutesWatched": 1607,
   "averageViewDuration": 90,
-  "averageViewPercentage": 54.40999999999999,
+  "averageViewPercentage": 54.43,
   "subscribersGained": 10,
   "shares": 0,
   "comments": 1,
-  "engagedViews": 878,
-  "retido_5pct": 0.9168999999999999,
+  "engagedViews": 880,
+  "retido_5pct": 0.917,
   "retido_50pct": 0.4841,
   "maiores_quedas": [
    {
     "segundo": 165.3,
-    "queda": 0.117
+    "queda": 0.118
    },
    {
     "segundo": 8.3,
@@ -410,7 +475,7 @@
    },
    {
     "segundo": 11.7,
-    "queda": 0.055
+    "queda": 0.054
    }
   ]
  },
@@ -421,38 +486,38 @@
   "duracao_s": 134,
   "tipo": "short",
   "privacidade": "public",
-  "views": 74,
+  "views": 77,
   "likes": 6,
   "comentarios": 0,
-  "estimatedMinutesWatched": 44,
+  "estimatedMinutesWatched": 47,
   "averageViewDuration": 63,
-  "averageViewPercentage": 47.53,
+  "averageViewPercentage": 47.35,
   "subscribersGained": 1,
   "shares": 1,
   "comments": 0,
-  "engagedViews": 41,
-  "retido_5pct": 0.9268000000000001,
-  "retido_50pct": 0.439,
+  "engagedViews": 44,
+  "retido_5pct": 0.9318000000000001,
+  "retido_50pct": 0.4318,
   "maiores_quedas": [
    {
+    "segundo": 132.7,
+    "queda": 0.091
+   },
+   {
     "segundo": 10.7,
-    "queda": 0.098
+    "queda": 0.091
    },
    {
     "segundo": 16.1,
-    "queda": 0.073
+    "queda": 0.068
+   },
+   {
+    "segundo": 2.7,
+    "queda": 0.068
    },
    {
     "segundo": 131.3,
-    "queda": 0.073
-   },
-   {
-    "segundo": 132.7,
-    "queda": 0.073
-   },
-   {
-    "segundo": 6.7,
-    "queda": 0.073
+    "queda": 0.068
    }
   ]
  },
@@ -463,17 +528,17 @@
   "duracao_s": 149,
   "tipo": "short",
   "privacidade": "public",
-  "views": 1401,
+  "views": 1406,
   "likes": 46,
   "comentarios": 0,
-  "estimatedMinutesWatched": 1046,
+  "estimatedMinutesWatched": 1050,
   "averageViewDuration": 58,
-  "averageViewPercentage": 39.4,
-  "subscribersGained": 11,
+  "averageViewPercentage": 39.44,
+  "subscribersGained": 12,
   "shares": 1,
   "comments": 0,
-  "engagedViews": 908,
-  "retido_5pct": 0.9383,
+  "engagedViews": 911,
+  "retido_5pct": 0.9384999999999999,
   "retido_50pct": 0.34950000000000003,
   "maiores_quedas": [
    {
@@ -482,7 +547,7 @@
    },
    {
     "segundo": 8.9,
-    "queda": 0.071
+    "queda": 0.07
    },
    {
     "segundo": 16.4,
@@ -490,7 +555,7 @@
    },
    {
     "segundo": 19.4,
-    "queda": 0.05
+    "queda": 0.049
    },
    {
     "segundo": 17.9,
