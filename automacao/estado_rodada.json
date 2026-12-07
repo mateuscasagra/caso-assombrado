@@ -1,8 +1,8 @@
 {
   "inicio": "2026-12-07T04:14:24-03:00",
   "fim": null,
-  "passo": "inicio",
-  "ultimo_sinal": "2026-12-07T04:14:24-03:00",
+  "passo": "mineracao",
+  "ultimo_sinal": "2026-12-07T04:14:34-03:00",
   "disparo_em": "2026-12-05T21:52:41-03:00",
   "disparo_resposta": "HTTP 200: {\"claude_code_session_id\":\"cse_012ovVXZ3gpm1rMnEzSg679f\",\"claude_code_session_url\":\"https://claude.ai/code/cse_012ovVXZ3gpm1rMnEzSg679f\",\"type\":\"routine_fire\"}"
 }
