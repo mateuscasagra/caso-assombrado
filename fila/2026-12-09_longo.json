@@ -17,5 +17,71 @@
       "curadoria"
     ]
   ],
-  "atualizado": "2026-12-07T08:31:17-03:00"
+  "atualizado": "2026-12-07T08:32:23-03:00",
+  "curadoria": {
+    "rodada": 1,
+    "notas": [
+      7.0,
+      7.0,
+      6.8
+    ],
+    "nota_media": 6.93,
+    "notas_baixas": 0,
+    "decisao": "REVISAR",
+    "retencao_media_pct": 44.7,
+    "retencao_media_segundos": 254,
+    "quedas": [
+      {
+        "onde": "Cenas 3 e 4, 1:40 a 3:00",
+        "por_que": "Cerca de 100 s de explicação de lore sem ameaça em cena."
+      },
+      {
+        "onde": "Cenas 3 e 4, 100 a 200 s",
+        "por_que": "Quase 100 s de explicação sem perigo em cena."
+      },
+      {
+        "onde": "Cenas 3 e 4, 1:40 a 3:00",
+        "por_que": "Exposição de lore sem perigo; o pagamento do gancho só vem na Cena 8."
+      }
+    ],
+    "ajustes": [
+      "Corte a Cena 4 pela metade e mova a fala do Aurélio e o vulto raspando na lona para dentro da Cena 3, de modo que a pasta seja lida durante a noite, com o assobio se aproximando da janela e a Nola olhando para o cadeado.",
+      "Funda as cenas 3 e 4 numa só de uns 40 s, corte a lista de recortes para dois itens, comece com a Nola na máquina e acrescente ameaça direta antes de sair da cena (o assobio parou na casa dos Carson; de manhã a casa estava vazia).",
+      "Corte as Cenas 3 e 4 para uns 60 s e abra a Cena 3 com um incidente: na primeira noite a Nola, que mal respirava sozinha, levantou, foi até a persiana e ficou com a mão no cadeado. Só então entre na pasta, com 3 recortes e a frase da mulher do Comitê."
+    ]
+  },
+  "curadoria_rodadas": [
+    {
+      "rodada": 1,
+      "notas": [
+        7.0,
+        7.0,
+        6.8
+      ],
+      "nota_media": 6.93,
+      "notas_baixas": 0,
+      "decisao": "REVISAR",
+      "retencao_media_pct": 44.7,
+      "retencao_media_segundos": 254,
+      "quedas": [
+        {
+          "onde": "Cenas 3 e 4, 1:40 a 3:00",
+          "por_que": "Cerca de 100 s de explicação de lore sem ameaça em cena."
+        },
+        {
+          "onde": "Cenas 3 e 4, 100 a 200 s",
+          "por_que": "Quase 100 s de explicação sem perigo em cena."
+        },
+        {
+          "onde": "Cenas 3 e 4, 1:40 a 3:00",
+          "por_que": "Exposição de lore sem perigo; o pagamento do gancho só vem na Cena 8."
+        }
+      ],
+      "ajustes": [
+        "Corte a Cena 4 pela metade e mova a fala do Aurélio e o vulto raspando na lona para dentro da Cena 3, de modo que a pasta seja lida durante a noite, com o assobio se aproximando da janela e a Nola olhando para o cadeado.",
+        "Funda as cenas 3 e 4 numa só de uns 40 s, corte a lista de recortes para dois itens, comece com a Nola na máquina e acrescente ameaça direta antes de sair da cena (o assobio parou na casa dos Carson; de manhã a casa estava vazia).",
+        "Corte as Cenas 3 e 4 para uns 60 s e abra a Cena 3 com um incidente: na primeira noite a Nola, que mal respirava sozinha, levantou, foi até a persiana e ficou com a mão no cadeado. Só então entre na pasta, com 3 recortes e a frase da mulher do Comitê."
+      ]
+    }
+  ]
 }

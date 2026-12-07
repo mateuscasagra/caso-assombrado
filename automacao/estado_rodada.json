@@ -1,8 +1,8 @@
 {
   "inicio": "2026-12-07T08:28:25-03:00",
   "fim": null,
-  "passo": "2026-12-09_longo roteiro",
-  "ultimo_sinal": "2026-12-07T08:31:17-03:00",
+  "passo": "2026-12-09_longo curadoria r1 revisar [skip ci]",
+  "ultimo_sinal": "2026-12-07T08:32:30-03:00",
   "disparo_em": "2026-12-07T08:28:09-03:00",
   "disparo_resposta": "HTTP 200: {\"claude_code_session_id\":\"cse_012ovVXZMD27bo3vyNHSH7YX\",\"claude_code_session_url\":\"https://claude.ai/code/cse_012ovVXZMD27bo3vyNHSH7YX\",\"type\":\"routine_fire\"}"
 }
