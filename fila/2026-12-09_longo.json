@@ -8,7 +8,7 @@
     1920,
     1080
   ],
-  "status": "curadoria",
+  "status": "aprovado",
   "pasta": "eps/2026-12-09_longo",
   "tentativas_roteiro": 1,
   "historico": [
@@ -19,39 +19,43 @@
     [
       "2026-12-08T20:36:15-03:00",
       "curadoria"
+    ],
+    [
+      "2026-12-08T20:37:22-03:00",
+      "aprovado"
     ]
   ],
-  "atualizado": "2026-12-08T20:36:15-03:00",
+  "atualizado": "2026-12-08T20:37:22-03:00",
   "curadoria": {
-    "rodada": 2,
+    "rodada": 1,
     "notas": [
-      6.8,
-      6.5,
-      6.8
+      7.3,
+      7.2,
+      7.0
     ],
-    "nota_media": 6.7,
+    "nota_media": 7.17,
     "notas_baixas": 0,
-    "decisao": "DESCARTADO",
-    "retencao_media_pct": 44.7,
-    "retencao_media_segundos": 241,
+    "decisao": "APROVADO",
+    "retencao_media_pct": 48.0,
+    "retencao_media_segundos": 293,
     "quedas": [
       {
-        "onde": "Cena 5 (seu Aurélio), 2:50 a 3:50",
-        "por_que": "Sequência de lore e flashbacks sem perigo no presente; a promessa do gancho some há 3 min."
+        "onde": "Cena 8, 6:00 a 6:50",
+        "por_que": "Davi explica a solução antes do clímax; conversa sem perigo."
       },
       {
-        "onde": "Cenas 3 a 5, 1:30 a 3:30",
-        "por_que": "Exposição e flashback sem perigo imediato; 'duas horas antes' do gancho vira anos de história."
+        "onde": "Cena 5, 255-330 s",
+        "por_que": "Marta explica as regras em bloco; Cena 8 entrega a solução cedo."
       },
       {
-        "onde": "Cena 5, 2:50 a 3:30",
-        "por_que": "Vira explicação de regras sem perigo imediato."
+        "onde": "Cena 5, 4:10 a 5:20",
+        "por_que": "Monólogo de regras sem perigo físico por mais de um minuto."
       }
     ],
     "ajustes": [
-      "Corte a Cena 5 para ~25 s (pergunta, 'Ele só quer que alguém abra', janelas sem cadeado) e abra com retorno ao presente (relógio, quinze pras três); repita lembrete do relógio no fim das Cenas 3 e 6. Cena 10 esvazia a tensão das 8 e 9; texto soma ~11 min.",
-      "Corte a Cena 5 quase pela metade; troque 'Duas horas antes' por 'Anos antes' e feche a Cena 3 com contagem regressiva ligando ao gancho. Cenas 11 e 12 repetem a ameaça; 'É só o Holden' confuso.",
-      "Corte a Cena 5 pela metade e ponha perigo dentro: abra com 'Às três e dois, eu estava na varanda do seu Aurélio. Faltava um minuto.' e termine com o assobio começando e a boca dele já mexendo. Cenas 8–10 murcham; 11 e 12 repetem vozes/estalos; texto ~11 min."
+      "Cortar a teoria do Davi na Cena 8; Léo descobre a solução só na Cena 9 (R. S.).",
+      "Cena 5: Marta em duas frases, resto pela ação com a contagem do alto-falante; Cena 8 sem teoria do Davi, só sala vazia e placa raspada.",
+      "Cortar explicação da Marta para duas frases e mostrar a regra pelo susto (Nove. Davi. durante a fala dela)."
     ]
   },
   "curadoria_rodadas": [
@@ -117,6 +121,38 @@
         "Corte a Cena 5 para ~25 s (pergunta, 'Ele só quer que alguém abra', janelas sem cadeado) e abra com retorno ao presente (relógio, quinze pras três); repita lembrete do relógio no fim das Cenas 3 e 6. Cena 10 esvazia a tensão das 8 e 9; texto soma ~11 min.",
         "Corte a Cena 5 quase pela metade; troque 'Duas horas antes' por 'Anos antes' e feche a Cena 3 com contagem regressiva ligando ao gancho. Cenas 11 e 12 repetem a ameaça; 'É só o Holden' confuso.",
         "Corte a Cena 5 pela metade e ponha perigo dentro: abra com 'Às três e dois, eu estava na varanda do seu Aurélio. Faltava um minuto.' e termine com o assobio começando e a boca dele já mexendo. Cenas 8–10 murcham; 11 e 12 repetem vozes/estalos; texto ~11 min."
+      ]
+    },
+    {
+      "rodada": 1,
+      "notas": [
+        7.3,
+        7.2,
+        7.0
+      ],
+      "nota_media": 7.17,
+      "notas_baixas": 0,
+      "decisao": "APROVADO",
+      "retencao_media_pct": 48.0,
+      "retencao_media_segundos": 293,
+      "quedas": [
+        {
+          "onde": "Cena 8, 6:00 a 6:50",
+          "por_que": "Davi explica a solução antes do clímax; conversa sem perigo."
+        },
+        {
+          "onde": "Cena 5, 255-330 s",
+          "por_que": "Marta explica as regras em bloco; Cena 8 entrega a solução cedo."
+        },
+        {
+          "onde": "Cena 5, 4:10 a 5:20",
+          "por_que": "Monólogo de regras sem perigo físico por mais de um minuto."
+        }
+      ],
+      "ajustes": [
+        "Cortar a teoria do Davi na Cena 8; Léo descobre a solução só na Cena 9 (R. S.).",
+        "Cena 5: Marta em duas frases, resto pela ação com a contagem do alto-falante; Cena 8 sem teoria do Davi, só sala vazia e placa raspada.",
+        "Cortar explicação da Marta para duas frases e mostrar a regra pelo susto (Nove. Davi. durante a fala dela)."
       ]
     }
   ]
