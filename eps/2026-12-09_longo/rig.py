@@ -8,7 +8,7 @@ Unidades: tudo proporcional a H (altura do personagem).
 import math
 from functools import lru_cache
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 import chars as C
 
@@ -22,6 +22,11 @@ SHOULDER_Y = 0.6
 HIP_Y = 0.255
 UPPER_ARM, FORE_ARM = 0.145, 0.135
 THIGH, SHIN = 0.13, 0.125
+
+import os as _os
+_FONTE_NUM = next(_c for _c in (_os.path.join(_b, "brand", "fonts", "Poppins-Black.ttf") for _b in (
+    _os.path.dirname(_os.path.abspath(__file__)), _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))),
+    _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))))) if _os.path.exists(_c))
 
 POSES = {
     "stand":      dict(lean=0, tilt=0, la=(-12, -6), ra=(12, 6), ll=(-6, 0), rl=(6, 0)),
@@ -297,6 +302,11 @@ def torso_part(spec, H):
         d.rounded_rectangle((hx + Hs * 0.03, sh + Hs * 0.07, hx + Hs * 0.075, sh + Hs * 0.115), int(Hs * 0.008),
                             fill=s.get("emblem", (40, 80, 160)), outline=LINE, width=max(1, lw // 3))
         d.line((pts[3][0] + Hs * 0.005, hy - Hs * 0.07, pts[2][0] - Hs * 0.005, hy - Hs * 0.07), fill=s.get("collar", (40, 80, 160)), width=max(2, lw))
+    if s.get("numero"):      # número da camiseta (21 do Léo e do Extra); numero_a = opacidade (a tinta apagando)
+        fn = ImageFont.truetype(_FONTE_NUM, int(Hs * 0.1))
+        nl = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        ImageDraw.Draw(nl).text((hx - Hs * 0.02, sh + Hs * 0.16), s["numero"], font=fn, fill=tuple(s.get("numero_col", (40, 80, 160))) + (int(255 * s.get("numero_a", 1.0)),), anchor="mm")
+        img.alpha_composite(nl)
     if s.get("mochila"):     # alças da mochila nos ombros
         mc = s["mochila"]
         for sg in (-1, 1):
@@ -596,6 +606,21 @@ def draw_actor(spec, H, pose, mood="calm", eyes="open", look=0.0, mouth_open=Fal
                 d.line((hx - bw_ * 0.38, hy - bh_ * 0.82 + k_ * bh_ * 0.15, hx + bw_ * (0.3 - (k_ % 2) * 0.15), hy - bh_ * 0.82 + k_ * bh_ * 0.15),
                        fill=(60, 70, 120), width=max(1, lw // 3))
             d.rectangle((hx - bw_ * 0.62, hy - bh_ * 1.12, hx + bw_ * 0.62, hy + Hs * 0.01), outline=(200, 220, 236), width=max(2, lw // 2))
+        if prop == "prancheta" and key == "ra":     # prancheta/diário: madeira, folha branca com linhas e o prendedor
+            bw_, bh_ = Hs * 0.14, Hs * 0.19
+            d.rounded_rectangle((hx - bw_ * 0.5, hy - bh_ * 0.85, hx + bw_ * 0.5, hy + bh_ * 0.15), int(Hs * 0.004), fill=(150, 104, 62), outline=LINE, width=max(2, lw // 2))
+            d.rectangle((hx - bw_ * 0.4, hy - bh_ * 0.75, hx + bw_ * 0.4, hy + bh_ * 0.08), fill=(248, 246, 236), outline=LINE, width=max(1, lw // 3))
+            for k_ in range(7):
+                yy_ = hy - bh_ * 0.62 + k_ * bh_ * 0.12
+                d.line((hx - bw_ * 0.32, yy_, hx + bw_ * (0.3 - (k_ % 3) * 0.1), yy_), fill=(90, 100, 140), width=max(1, lw // 3))
+            d.rectangle((hx - bw_ * 0.18, hy - bh_ * 0.93, hx + bw_ * 0.18, hy - bh_ * 0.78), fill=(190, 190, 196), outline=LINE, width=max(1, lw // 3))
+        if prop == "microfone" and key == "ra":    # microfone de mesa antigo na mão, com o fio caindo
+            d.line((hx, hy + Hs * 0.01, hx, hy - Hs * 0.07), fill=LINE, width=int(lw * 3.2))
+            d.line((hx, hy + Hs * 0.01, hx, hy - Hs * 0.07), fill=(36, 36, 40), width=int(lw * 1.8))
+            d.ellipse((hx - Hs * 0.026, hy - Hs * 0.125, hx + Hs * 0.026, hy - Hs * 0.068), fill=(176, 178, 186), outline=LINE, width=max(2, lw // 2))
+            for k_ in range(3):
+                d.line((hx - Hs * 0.022, hy - Hs * 0.115 + k_ * Hs * 0.014, hx + Hs * 0.022, hy - Hs * 0.115 + k_ * Hs * 0.014), fill=(110, 112, 120), width=max(1, lw // 3))
+            d.line((hx, hy + Hs * 0.01, hx - Hs * 0.03, hy + Hs * 0.1, hx - Hs * 0.1, hy + Hs * 0.2, hx - Hs * 0.08, hy + Hs * 0.3), fill=(24, 24, 26), width=max(2, lw // 2), joint="curve")
         if prop == "mao_boca" and key == "ra":     # mão aberta tapando a boca (palma grande + dedos)
             for k_ in range(4):
                 fx_ = hx - lw * 3.2 + k_ * lw * 2.1
