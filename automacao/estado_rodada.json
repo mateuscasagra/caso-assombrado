@@ -3,6 +3,6 @@
   "fim": null,
   "passo": "2026-12-09_longo curadoria r1 revisar [skip ci]",
   "ultimo_sinal": "2026-12-07T08:32:30-03:00",
-  "disparo_em": "2026-12-07T21:46:25-03:00",
-  "disparo_resposta": "HTTP 200: {\"claude_code_session_id\":\"cse_012ovVXZn6jjmS4vrEGkinds\",\"claude_code_session_url\":\"https://claude.ai/code/cse_012ovVXZn6jjmS4vrEGkinds\",\"type\":\"routine_fire\"}"
+  "disparo_em": "2026-12-08T08:49:37-03:00",
+  "disparo_resposta": "HTTP 200: {\"claude_code_session_id\":\"cse_012ovVXazmGBXg3bCkknaPYd\",\"claude_code_session_url\":\"https://claude.ai/code/cse_012ovVXazmGBXg3bCkknaPYd\",\"type\":\"routine_fire\"}"
 }
