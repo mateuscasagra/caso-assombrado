@@ -3,7 +3,7 @@ Formato: longo · Duração estimada: 9:30 · Narrador: narradora jovem em 1ª p
 
 CRÉDITO OBRIGATÓRIO (regra 17): o Short e este longo adaptam a creepypasta "The Whistler" do r/nosleep, de **u/Grand_Theft_Motto**. Descrição: "Baseado na história de u/Grand_Theft_Motto (r/nosleep), adaptada com permissão do autor". **Publicar só com a permissão registrada**; sem ela, o longo sai trocando nomes e a premissa (vale a lista de acréscimos acima) e o crédito vira "inspirado em". Tudo o que vem depois do Cap. 1 (pasta com fotos, seu Aurélio, a noite que parou, a Nola sonâmbula, o final) é acréscimo autoral do canal.
 
-Capítulos (só o rótulo pequeno "CAPÍTULO N — NOME" no canto superior esquerdo, sobre a ação, nunca cartão): 1 A REGRA (0:14) · 2 A SORTE (1:15) · 3 O VIZINHO DO 14 (2:25) · 4 A NOITE QUE PAROU (3:30) · 5 A FESTA DO PIJAMA (4:20) · 6 A BATIDA (7:00) · 7 O PREÇO (8:10).
+Capítulos (só o rótulo pequeno "CAPÍTULO N — NOME" no canto superior esquerdo, sobre a ação, nunca cartão): 1 A REGRA (0:14) · 2 A SORTE TEM PREÇO (1:15) · 3 O VIZINHO DO 14 (2:10) · 4 A NOITE QUE PAROU (3:10) · 5 A FESTA DO PIJAMA (4:20) · 6 A BATIDA (7:00) · 7 O PREÇO (8:10).
 Nota de estilo: sem a palavra "matar" ou derivadas (regra 37); sem onomatopeia na narração (regra 49e: "toc", "tum" e o assobio vão em SOM/TELA); concordância de gênero da narradora no feminino em todas as falas.
 Personagens: EU (narradora, 12 a 15 anos, cabelo preso, moletom), NOLA (irmã caçula, cabelo solto, pijama), PAI (alto, camiseta, taco), MÃE (cabelo curto, camisola, olhar calmo demais), HOLDEN (garoto mais velho, sorriso torto), SEU AURÉLIO (idoso, barba por fazer, olheiras, cabelo bagunçado, roupa surrada, pele descorada e sem brilho nos olhos: perdeu a luz), MULHER DO COMITÊ (blusa clara, sorriso largo, pasta). O ASSOBIO não tem corpo: aparece como notas musicais pálidas flutuando pela rua (motor `notes` do `vid-3/ep3.py`) e a sombra de um vulto alto, magro, de contorno de palito fino, que só aparece de relance na rua e na persiana, de corpo inteiro e sempre do lado de fora do vidro.
 
@@ -13,7 +13,8 @@ TELA: quadro 1, a sala escura de casa, 16:9 em 2.5D. Em primeiro plano a EU de c
 SOM: assobio alegre, fraco, ao longe (melodia de 6 notas que se repete). A cada nota a luz pulsa. Rangido da lona subindo. Música de suspense baixa. Corte seco de tudo no "subir".
 
 ## Cena 1 — A rua às três e três (~42 s)
-NARRAÇÃO: "Duas horas antes, eu ainda achava que o pior da minha rua era o assobio. Toda noite, às três e três da manhã, ele começa fraco, lá perto da casa dos Carson. Passa pela nossa casa. E some no beco sem saída. É uma melodia alegre. Alegre demais."
+NARRAÇÃO: "Duas horas antes, eu ainda achava que o pior da minha rua era o assobio. Toda noite, às três e três da manhã, ele começa fraco, lá perto da casa dos Carson. Passa pela nossa casa. E some no beco sem saída. É uma melodia alegre. Alegre demais. Os Carson tinham um cachorro. Uma noite o assobio parou na janela deles. De manhã, o cachorro estava na calçada. Sentado. De frente pro beco. Sem latir nunca mais."
+TELA (acréscimo): corte de 5 s, a casa dos Carson de manhã, o cachorro sentado de frente pro beco, imóvel, a coleira frouxa, o dono na porta olhando sem expressão.
 TELA: corte para a rua de noite, plano aberto: casas iguais, poste de sódio, neblina baixa, o beco sem saída ao fundo. Relógio digital sobreposto "3:03" no canto, piscando. Notas musicais pálidas nascem na casa dos Carson (etiqueta "CASA DOS CARSON") e deslizam pela rua (`path`) até a nossa casa. A câmera acompanha as notas passando pelas janelas, todas com persiana fechada. Cortes a cada 5–6 s: relógio, casa dos Carson, nossa casa, o beco, o vulto alto de contorno fino, de relance, parado no fim do beco. Corte rápido (1 s) pro vulto sumir.
 SOM: grilos, assobio de longe → perto → longe. Sting curto no vulto.
 
@@ -22,16 +23,11 @@ NARRAÇÃO: "Lá em casa só existe uma regra." PAI: "Nunca. Tente. Olhar." NARR
 TELA: a família em fila na sala (EU, NOLA, PAI, MÃE) com etiquetas amarelas de nome. Zoom no PAI, `pose="rule"`, quando fala; palavras NUNCA, TENTE, OLHAR em letreiro grande, a última em vermelho, tremor de câmera. Corte: close do cadeado fechando na persiana, depois a chave entrando no bolso. Corte: o PAI atravessando o corredor com o chaveiro tilintando. Corte: fresta da porta do quarto, a MÃE sentada no sofá vermelho no escuro, a TV apagada, os olhos abertos. Zoom lento na boca dela, os lábios formando a melodia. Os olhos dela mudam pra fresta, por um quadro, direto na câmera.
 SOM: tilintar de chaves, cliques de cadeado, relógio de parede. Silêncio dramático no "Olhar". O assobio de fora entra e a boca da mãe acompanha a mesma nota.
 
-## Cena 3 — A sorte (~60 s)
-NARRAÇÃO: "Só que a nossa rua tem outra coisa estranha. Todo mundo aqui tem sorte. Muita sorte. A minha irmã, a Nola, nasceu tão doente que uma máquina respirava por ela. A gente se mudou pra cá... e ela melhorou. Nenhum médico soube explicar. No primeiro dia, o Comitê de Boas-Vindas trouxe uma torta, e uma pasta cheia de recortes de jornal."
-TELA: rótulo "CAPÍTULO 2 — A SORTE" sobre a ação. Rua de dia, sol, cada casa com um brilho dourado leve: carro novo, bilhete premiado colado na porta, criança andando de bicicleta. Corte: UTI infantil, a NOLA bebê com tubos, monitor apitando, a MÃE em lágrimas. Corte: na sala nova, a NOLA já de pé, pulando, o PAI de boca aberta (`pose="hands_up"`, faíscas de brilho). Corte: a porta, a MULHER DO COMITÊ e outros dois vizinhos sorrindo largo, com torta e pasta preta; a MÃE pega a torta, o PAI a pasta, o olhar da MULHER desce pra janela com cadeado e sobe pra eles.
-SOM: sino leve de sorte (`chime`) a cada casa. Bipe do monitor → silêncio → riso da Nola. Batida suave na porta (três vezes).
-
-## Cena 4 — Antes e depois (~38 s)
-NARRAÇÃO: "Dentro da pasta, trinta anos de sorte. Um casal que ganhou na loteria. Um menino que saiu vivo de um acidente de ônibus. Uma casa que nunca molhou num temporal. E no fim... outro tipo de recorte. Famílias que se mudaram de uma hora pra outra. Fotos de antes e depois. Antes: sorrindo. Depois: olhos apagados. A mulher do Comitê disse só uma frase:"
+## Cena 3 — A sorte tem preço (~55 s) [Cenas 3 e 4 antigas fundidas, rodada 1]
+NARRAÇÃO: "Na nossa primeira noite aqui, às três e três, a Nola levantou da cama. Ela tinha sete anos e, até meses antes, uma máquina respirava por ela. Foi descalça até a janela. De olhos abertos. Pôs a mão no cadeado. O assobio estava a um palmo do vidro. Meu pai a pegou no colo antes que ela abrisse. De manhã, ela não lembrava de nada. E ela estava curada. Nenhum médico explicou. No café, o Comitê de Boas-Vindas bateu na porta, com uma torta e uma pasta de recortes. Um casal que ganhou na loteria. Um menino que saiu vivo de um ônibus. E no fim, fotos de antes e depois. Antes: família sorrindo. Depois: olhos apagados. A mulher do Comitê disse só uma frase:"
 MULHER DO COMITÊ: "Quem procura o assobiador perde a sorte. E às vezes, perde a luz."
-TELA: mesa da cozinha. As mãos do PAI virando as páginas da pasta, close de cada recorte (manchetes em português correto, foto 3x4 envelhecida): lotérica, ônibus, telhado. Última página: três pares de fotos lado a lado (família sorrindo / a mesma família na rua com olhos foscos, sem brilho, mãos caídas). A câmera encosta numa das fotos "depois": ao fundo, o vulto fino na janela. A MULHER do Comitê na porta, sorrindo pra torta. O PAI fecha a pasta devagar.
-SOM: papel virando, silêncio no "antes e depois", sting grave na foto com o vulto. Fim da cena: o assobio de fora, bem baixo, às três e três.
+TELA: rótulo "CAPÍTULO 2 — A SORTE" sobre a ação, já nos primeiros segundos. Abre direto no incidente: sala nova às 3:03 (relógio), caixas de mudança, a NOLA de pijama, cabelo solto, de costas, descalça, andando até a persiana de lona; `eyes_slow`; a mão dela fecha no cadeado, que tilinta. Sombra do vulto fino passando atrás da lona, de corpo inteiro, notas pálidas vazando pela fresta. O PAI entra correndo e a ergue no colo, a mão dela ainda esticada. Corte (3 s): a NOLA bebê na UTI, tubos, monitor, a MÃE em lágrimas, e a NOLA de manhã pulando na sala, o PAI de boca aberta (faíscas de brilho). Corte: porta, a MULHER DO COMITÊ com torta e pasta preta, o olhar descendo pro cadeado e subindo pra família. Corte rápido: mesa da cozinha, as mãos do PAI virando só duas páginas (manchetes em português correto: lotérica, ônibus); última página, três pares de fotos (sorrindo / olhos foscos); na foto "depois", o vulto fino numa janela ao fundo. A MULHER na porta, sorrindo pra torta; o PAI fecha a pasta devagar.
+SOM: assobio chegando, cadeado tilintando, silêncio no "aberto". Sino leve de sorte (`chime`) só na manhã. Bipe do monitor → riso da Nola. Batida suave (três vezes) na porta. Papel virando, silêncio no "antes e depois", sting grave na foto com o vulto, assobio baixo no fim.
 
 ## Cena 5 — O vizinho do 14 (~62 s)
 NARRAÇÃO: "Quando eu fiz doze anos, resolvi conferir a pasta por conta própria. No fim da rua mora o seu Aurélio. O Comitê diz que ele olhou em mil novecentos e noventa e oito. Ele passa o dia na varanda, de frente pro beco. Não pisca. Não responde. Mas toda noite, às três e três, a boca dele mexe. Eu cheguei perto numa tarde. Perguntei se doía. Ele virou o rosto devagar... e falou com uma voz sem nada dentro:"
@@ -41,7 +37,7 @@ TELA: rótulo "CAPÍTULO 3 — O VIZINHO DO 14". Tarde de sol fraco, a EU (12 an
 SOM: calor, cigarra. Silêncio total quando a cabeça vira. A voz do seu Aurélio, grave e vazia. Passos da EU correndo, respiração.
 
 ## Cena 6 — A noite que parou (~56 s)
-NARRAÇÃO: "Na noite do meu aniversário de treze anos, o assobio não passou. Ele parou. Na frente da nossa janela. Meu pai ficou em pé no escuro, com o taco. Minha mãe... não se mexeu. Sorria. Do lado de fora, alguma coisa raspou na lona. Devagar. De cima pra baixo. Quarenta segundos. Aí o assobio seguiu pro beco. De manhã, a Nola me perguntou por que eu tinha impedido ela. Eu perguntei de quê. Ela disse: abrir a janela."
+NARRAÇÃO: "Na noite do meu aniversário de treze anos, o assobio não passou. Ele parou. Na frente da nossa janela. Meu pai ficou em pé no escuro, com o taco. Minha mãe... não se mexeu. Sorria. Do lado de fora, alguma coisa raspou na lona. Devagar. De cima pra baixo. Quarenta segundos. Aí o assobio seguiu pro beco. De manhã, a Nola me perguntou por que eu tinha impedido ela. Eu perguntei de quê. Ela disse: abrir a janela. De novo. E quando eu olhei pro cadeado dela, havia riscos novos de unha no metal. Do lado de dentro."
 TELA: rótulo "CAPÍTULO 4 — A NOITE QUE PAROU". Sala escura, bolo de aniversário com velas apagadas na mesa. A EU e a NOLA agachadas atrás do sofá, o PAI de pé de frente pra janela, taco nas duas mãos. A MÃE no sofá, a luz azul do poste riscando o rosto: sorriso parado. Plano fixo na persiana de lona, a luz de poste vazando; dessa luz, um risco escuro sobe pela lona: unhas compridas que arranham de cima pra baixo (a lona abaula pra dentro em cinco pontos). A câmera encosta no cadeado, que balança a cada arranhão. Corte: o PAI recuando um passo. Corte: manhã, cozinha, a NOLA de pijama com a mão no cadeado da persiana da cozinha (`eyes_slow`), a EU parada na porta, perplexa.
 SOM: a melodia do assobio parando no meio da nota, silêncio de 2 s, raspar longo de unha na lona, o cadeado tilintando fino. Batimento cardíaco. Música cortada. Passarinho da manhã quebrando a tensão.
 
@@ -85,7 +81,7 @@ SOM: batidas fortes e secas na porta, três batidas rápidas (`knock3`), silênc
 ## Cena 12 — Toc na janela (~38 s)
 NARRAÇÃO: "O Holden encostou na parede e começou a implorar:"
 HOLDEN: "Para! Eu não vou contar pra ninguém!"
-NARRAÇÃO: "Silêncio. E então... um estalo seco no vidro. Na janela em que ele olhou. Ele não chorava mais. Ele só encarava. E o estalo veio a noite inteira. De dois em dois minutos. Até o sol nascer."
+NARRAÇÃO: "Silêncio. E então... um estalo seco no vidro. Na janela em que ele olhou. Ele não chorava mais. Ele só encarava. E o estalo veio a noite inteira. De dois em dois minutos. Até o sol nascer. Perto das cinco, o estalo mudou. Ficou mais baixo. Como se alguém tivesse encostado a boca no vidro. E o assobio voltou, só pra ele, bem baixinho. O Holden começou a assobiar junto."
 TELA: HOLDEN encostado na parede, as mãos subindo (`pose="hands_up"`) e depois `flinch`. A janela dele ao fundo, a persiana descida; a lona estufa pra dentro no tamanho de uma mão, volta. Relógio de parede avançando em cortes: "3:40", "4:20", "5:10". Close nos olhos do HOLDEN, a luz dos olhos se apagando devagar (reflexo do vidro encolhendo até sumir). A EU olha pra janela da cozinha: o PAI sentado no chão com o taco no colo, imóvel, a MÃE encostada nele, as duas mãos no colo, olhos no teto.
 SOM: choro baixo do HOLDEN, silêncio, o estalo seco no vidro (`taps`), os estalos continuam em intervalos. Amanhecer: pássaros entrando.
 
@@ -105,10 +101,11 @@ SOM: relógio, silêncio total no "parou", o clique mínimo do cadeado quando a 
 - 0:00 perigo na tela (persiana subindo, assobio, Holden com a chave): primeiro mistério já no gancho ("quem destrancou? o que tem lá fora?"), sem cartão de título nem contexto falado.
 - 0:14 corte pra rua com o assobio, o vulto de contorno fino no beco e o relógio 3:03: segundo mistério antes de 30 s.
 - 0:56 virada 1: a mãe assobia junto, sem errar uma nota.
-- 1:15 virada 2: todos têm sorte (a Nola saiu do respirador) e a pasta do Comitê.
-- 1:50 virada 3: fotos "antes e depois" com olhos apagados; "perde a sorte e às vezes a luz".
-- 2:25 virada 4: seu Aurélio, "ele só quer que alguém abra", e as janelas sem cadeado.
-- 3:30 virada 5: o assobio para na nossa janela por quarenta segundos; a mãe sorri; a Nola sonâmbula no cadeado.
+- 1:15 virada 2 (cena fundida, abre em ameaça): a Nola sonâmbula com a mão no cadeado, o assobio a um palmo do vidro; só depois a cura, a torta e a pasta (2 recortes).
+- 1:50 virada 3: fotos "antes e depois" com olhos apagados e o vulto na foto; "perde a sorte e às vezes a luz".
+- 2:10 virada 4: seu Aurélio, "ele só quer que alguém abra", e as janelas sem cadeado.
+- 3:10 virada 5: o assobio para na nossa janela por quarenta segundos; a mãe sorri; a Nola quer abrir de novo, riscos de unha no cadeado.
+- Rodada 1: cenas 3 e 4 antigas (100 s de lore) fundidas em uma de ~55 s que abre com incidente; lista de recortes cortada para 2; tensão acrescentada nas cenas 1 (cachorro dos Carson), 6 (riscos no cadeado) e 12 (Holden assobiando). Duração total estimada mantida em ~9 min.
 - 4:20 virada 6: Holden e "eu peguei a chave"; a cena dos pais de olhos abertos ouvindo o assobio todas as noites.
 - 5:15 revelação maior: Holden destranca a janela, a persiana sobe, o assobio para (mais de 5 min).
 - 6:15 grito do Holden; "É só o Holden" e a mãe sorrindo, como quem já sabia.
@@ -118,4 +115,4 @@ SOM: relógio, silêncio total no "parou", o clique mínimo do cadeado quando a 
 - 8:50 final aberto: a Nola de pé na frente do cadeado, a mãe assobiando mais alto que o de fora, "a gente foge ou fica com a sorte?".
 - 9:26 CTA ≤ 4 s ("Comenta aqui... e segue o Caso Assombrado"), junto da mão na lona.
 - Regra "nenhuma fala sem imagem nova por mais de 8 s": cortes de 5–7 s planejados em todas as cenas; onde a narração passa de 8 s há troca de plano marcada em TELA.
-- Calibração: a curadoria tende a superestimar ~15 pts (`retencao.md` §5); a queda esperada está nas cenas 3 e 4 (contexto da sorte e da pasta), por isso ambas abrem com imagem de perigo (a Nola bebê com tubos, o vulto na foto) e terminam em gancho (a pasta com fotos de olhos apagados; o assobio por baixo da cena).
+- Calibração: a curadoria tende a superestimar ~15 pts (`retencao.md` §5); a queda esperada estava nas antigas cenas 3 e 4; agora fundidas na Cena 3, que abre com a Nola no cadeado e termina no gancho (fotos de olhos apagados, o assobio por baixo).
