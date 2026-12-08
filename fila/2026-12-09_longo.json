@@ -10,44 +10,44 @@
   ],
   "status": "curadoria",
   "pasta": "eps/2026-12-09_longo",
-  "tentativas_roteiro": 0,
+  "tentativas_roteiro": 1,
   "historico": [
     [
       "2026-12-07T08:31:17-03:00",
       "curadoria"
     ]
   ],
-  "atualizado": "2026-12-07T08:32:23-03:00",
+  "atualizado": "2026-12-08T20:32:44-03:00",
   "curadoria": {
-    "rodada": 1,
+    "rodada": 2,
     "notas": [
-      7.0,
-      7.0,
+      6.8,
+      6.5,
       6.8
     ],
-    "nota_media": 6.93,
+    "nota_media": 6.7,
     "notas_baixas": 0,
-    "decisao": "REVISAR",
+    "decisao": "DESCARTADO",
     "retencao_media_pct": 44.7,
-    "retencao_media_segundos": 254,
+    "retencao_media_segundos": 241,
     "quedas": [
       {
-        "onde": "Cenas 3 e 4, 1:40 a 3:00",
-        "por_que": "Cerca de 100 s de explicação de lore sem ameaça em cena."
+        "onde": "Cena 5 (seu Aurélio), 2:50 a 3:50",
+        "por_que": "Sequência de lore e flashbacks sem perigo no presente; a promessa do gancho some há 3 min."
       },
       {
-        "onde": "Cenas 3 e 4, 100 a 200 s",
-        "por_que": "Quase 100 s de explicação sem perigo em cena."
+        "onde": "Cenas 3 a 5, 1:30 a 3:30",
+        "por_que": "Exposição e flashback sem perigo imediato; 'duas horas antes' do gancho vira anos de história."
       },
       {
-        "onde": "Cenas 3 e 4, 1:40 a 3:00",
-        "por_que": "Exposição de lore sem perigo; o pagamento do gancho só vem na Cena 8."
+        "onde": "Cena 5, 2:50 a 3:30",
+        "por_que": "Vira explicação de regras sem perigo imediato."
       }
     ],
     "ajustes": [
-      "Corte a Cena 4 pela metade e mova a fala do Aurélio e o vulto raspando na lona para dentro da Cena 3, de modo que a pasta seja lida durante a noite, com o assobio se aproximando da janela e a Nola olhando para o cadeado.",
-      "Funda as cenas 3 e 4 numa só de uns 40 s, corte a lista de recortes para dois itens, comece com a Nola na máquina e acrescente ameaça direta antes de sair da cena (o assobio parou na casa dos Carson; de manhã a casa estava vazia).",
-      "Corte as Cenas 3 e 4 para uns 60 s e abra a Cena 3 com um incidente: na primeira noite a Nola, que mal respirava sozinha, levantou, foi até a persiana e ficou com a mão no cadeado. Só então entre na pasta, com 3 recortes e a frase da mulher do Comitê."
+      "Corte a Cena 5 para ~25 s (pergunta, 'Ele só quer que alguém abra', janelas sem cadeado) e abra com retorno ao presente (relógio, quinze pras três); repita lembrete do relógio no fim das Cenas 3 e 6. Cena 10 esvazia a tensão das 8 e 9; texto soma ~11 min.",
+      "Corte a Cena 5 quase pela metade; troque 'Duas horas antes' por 'Anos antes' e feche a Cena 3 com contagem regressiva ligando ao gancho. Cenas 11 e 12 repetem a ameaça; 'É só o Holden' confuso.",
+      "Corte a Cena 5 pela metade e ponha perigo dentro: abra com 'Às três e dois, eu estava na varanda do seu Aurélio. Faltava um minuto.' e termine com o assobio começando e a boca dele já mexendo. Cenas 8–10 murcham; 11 e 12 repetem vozes/estalos; texto ~11 min."
     ]
   },
   "curadoria_rodadas": [
@@ -81,6 +81,38 @@
         "Corte a Cena 4 pela metade e mova a fala do Aurélio e o vulto raspando na lona para dentro da Cena 3, de modo que a pasta seja lida durante a noite, com o assobio se aproximando da janela e a Nola olhando para o cadeado.",
         "Funda as cenas 3 e 4 numa só de uns 40 s, corte a lista de recortes para dois itens, comece com a Nola na máquina e acrescente ameaça direta antes de sair da cena (o assobio parou na casa dos Carson; de manhã a casa estava vazia).",
         "Corte as Cenas 3 e 4 para uns 60 s e abra a Cena 3 com um incidente: na primeira noite a Nola, que mal respirava sozinha, levantou, foi até a persiana e ficou com a mão no cadeado. Só então entre na pasta, com 3 recortes e a frase da mulher do Comitê."
+      ]
+    },
+    {
+      "rodada": 2,
+      "notas": [
+        6.8,
+        6.5,
+        6.8
+      ],
+      "nota_media": 6.7,
+      "notas_baixas": 0,
+      "decisao": "DESCARTADO",
+      "retencao_media_pct": 44.7,
+      "retencao_media_segundos": 241,
+      "quedas": [
+        {
+          "onde": "Cena 5 (seu Aurélio), 2:50 a 3:50",
+          "por_que": "Sequência de lore e flashbacks sem perigo no presente; a promessa do gancho some há 3 min."
+        },
+        {
+          "onde": "Cenas 3 a 5, 1:30 a 3:30",
+          "por_que": "Exposição e flashback sem perigo imediato; 'duas horas antes' do gancho vira anos de história."
+        },
+        {
+          "onde": "Cena 5, 2:50 a 3:30",
+          "por_que": "Vira explicação de regras sem perigo imediato."
+        }
+      ],
+      "ajustes": [
+        "Corte a Cena 5 para ~25 s (pergunta, 'Ele só quer que alguém abra', janelas sem cadeado) e abra com retorno ao presente (relógio, quinze pras três); repita lembrete do relógio no fim das Cenas 3 e 6. Cena 10 esvazia a tensão das 8 e 9; texto soma ~11 min.",
+        "Corte a Cena 5 quase pela metade; troque 'Duas horas antes' por 'Anos antes' e feche a Cena 3 com contagem regressiva ligando ao gancho. Cenas 11 e 12 repetem a ameaça; 'É só o Holden' confuso.",
+        "Corte a Cena 5 pela metade e ponha perigo dentro: abra com 'Às três e dois, eu estava na varanda do seu Aurélio. Faltava um minuto.' e termine com o assobio começando e a boca dele já mexendo. Cenas 8–10 murcham; 11 e 12 repetem vozes/estalos; texto ~11 min."
       ]
     }
   ]
