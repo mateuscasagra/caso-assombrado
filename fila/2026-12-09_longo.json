@@ -8,7 +8,7 @@
     1920,
     1080
   ],
-  "status": "aprovado",
+  "status": "producao",
   "pasta": "eps/2026-12-09_longo",
   "tentativas_roteiro": 1,
   "historico": [
@@ -23,9 +23,13 @@
     [
       "2026-12-08T20:37:22-03:00",
       "aprovado"
+    ],
+    [
+      "2026-12-08T20:37:58-03:00",
+      "producao"
     ]
   ],
-  "atualizado": "2026-12-08T20:37:22-03:00",
+  "atualizado": "2026-12-08T20:37:58-03:00",
   "curadoria": {
     "rodada": 1,
     "notas": [

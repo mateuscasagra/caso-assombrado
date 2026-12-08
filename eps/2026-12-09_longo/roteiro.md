@@ -39,17 +39,15 @@ TELA: câmera atrás da cantina, alternando entre o rosto do Léo e a fila no p�
 SOM: o alto-falante chama; "presente" duplo (fila nítida, cópia com reverb); música baixa subindo; rangido de porta.
 
 ## Cena 5 — Depósito de bolas, a regra (~75 s)
-NARRAÇÃO: "Ela puxa a gente pro depósito de bolas e trava a porta com um cabo de vassoura. Fala no meu ouvido, rápido."
+NARRAÇÃO: "Ela puxa a gente pro depósito de bolas e trava a porta com um cabo de vassoura. Pela fresta, silhuetas já se arrastam pelo pátio. Marta fala no meu ouvido, rápido."
 MARTA (sussurro): "Não fala. Nem o nome de vocês. Nem presente."
-MARTA (sussurro, rápido): "Faz onze anos que todo simulacro conta um a mais. Eu apago a linha do relatório. Ele pega o nome que a gente fala com medo. Na voz de quem falou. E a pessoa some da lista."
-LÉO (baixo): "Eu falei vinte e um. Pro Davi."
-NARRAÇÃO: "Marta fecha os olhos."
-MARTA (sussurro): "Então ele já tem o seu."
-NARRAÇÃO: "Do outro lado da parede, o alto-falante."
+MARTA (sussurro, rápido): "Ele pega o nome que a gente fala com medo. Na voz de quem falou."
+NARRAÇÃO: "Do outro lado da parede, o alto-falante já chama. E ela ainda não terminou."
+MARTA (sussurro): "Quem responde some."
 ALTO-FALANTE: "Nove. Davi."
-NARRAÇÃO: "Na fila, alguém responde com a voz do Davi. O Davi do meu lado fica branco. Ele abre a boca pra gritar. Eu seguro. Pela fresta eu vejo: um Davi igualzinho, de camiseta suja de tinta, olhando direto pra porta do depósito. Sorrindo."
-TELA: depósito apertado (bolas em rede, colchonete, cones, corda), lanterna de Marta de baixo pra cima; os três agachados, rostos próximos. Marta de frente, assustada de verdade (olheiras, cabelo solto). Close nas mãos do Léo tapando a boca de Davi. Pela fresta: o Davi cópia no pátio, de frente, sem piscar, olhando para a porta, `grin`. Cabo de vassoura tremendo na porta quando alguém encosta do outro lado.
-SOM: sussurros próximos, música cortada na regra; "presente" do Davi falso com reverb; um "toc" seco na porta; pulso grave.
+NARRAÇÃO: "Alguma coisa bate na porta do depósito. O cabo de vassoura treme. Na fila, alguém responde com a voz do Davi. O Davi do meu lado fica branco. Ele abre a boca pra gritar. Eu tapo com a mão. Eu só tinha falado vinte e um. Pro Davi. Baixinho. Pela fresta eu vejo: um Davi igualzinho, de camiseta suja de tinta, olhando direto pra porta do depósito. Sorrindo. Outra batida. Mais forte. As sombras de pés se alinham debaixo da porta. Uma. Duas. Cinco. E ninguém respira."
+TELA: depósito apertado (bolas em rede, colchonete, cones, corda), lanterna de Marta de baixo pra cima; os três agachados, rostos próximos. Marta de frente, assustada de verdade (olheiras, cabelo solto). Close nas mãos do Léo tapando a boca de Davi. Pela fresta: silhuetas se aproximando pelo pátio, e o Davi cópia de frente, sem piscar, olhando para a porta, `grin`. Sombras de pés alinhadas no vão embaixo da porta; cabo de vassoura tremendo a cada batida de quem encosta do outro lado; a lanterna de Marta balança.
+SOM: sussurros próximos, música cortada na regra; o alto-falante chama "Nove. Davi." por cima da fala dela; "presente" do Davi falso com reverb; dois "toc" secos na porta, o segundo mais forte; pulso grave.
 
 ## Cena 6 — Depósito, a falsa Marta (~60 s)
 NARRAÇÃO: "Marta diz que tem uma saída pelos fundos. Que a gente vai agora. Davi acende a lanterna do celular pra achar a chave na parede. A luz bate de frente nela. E a sombra da Marta não cai pra trás. Cai pra cima de mim. Igual à do Extra. Eu olho pra ela. Ela não piscou desde que entrou. Ela sorri. E abre a boca. E sai a voz da Marta, certinha."
@@ -64,12 +62,12 @@ TELA: a corrida pela quadra em plano lateral, silhuetas das cópias virando a ca
 SOM: passos acelerando; "Treze." "Quatorze." do alto-falante com eco; silêncio ao ver a foto; sting seco na palavra "ele".
 
 ## Cena 8 — Corredor, a ideia (~50 s)
-NARRAÇÃO: "Davi respira com dificuldade. Ele pergunta: e se ele for um aluno que esqueceram de chamar? Eu penso nisso. Faz onze anos que ele repete o nome dos outros. Ele só repete o que ouve. E o único nome que ele nunca ouviu foi o dele. A diretoria é a última porta do corredor. Quinze metros. O microfone fica lá. O alto-falante diz: dezesseis. Atrás da gente, as portas das salas começam a abrir sozinhas. Uma por uma. E de dentro de cada sala sai alguém que eu conheço."
-TELA: Davi e Léo ofegantes sob a lâmpada falhando. Corte para a porta no fundo do corredor, placa "DIRETORIA". Atrás deles, as portas das salas abrindo uma a uma, e saindo cópias de alunos, de corpo inteiro, olhos secos, sombras invertidas no chão do corredor, andando em fila na direção deles. A falsa Marta na frente do grupo.
-SOM: "dezesseis" do alto-falante; dobradiças em sequência; passos arrastados; música de suspense subindo.
+NARRAÇÃO: "A gente corre. O alto-falante diz: quinze. A lâmpada do corredor estoura. Dezesseis. A diretoria é a última porta. Quinze metros. Atrás da gente, as portas das salas começam a abrir sozinhas. Uma por uma. Dezessete. Dezoito. Cada número, uma dobradiça. E de dentro de cada sala sai alguém que eu conheço."
+TELA: Davi e Léo correndo pelo corredor sob lâmpadas que estouram, a contagem do alto-falante subindo no canto ("15", "16", "17", "18"). Corte para a porta no fundo do corredor, placa "DIRETORIA". Atrás deles, as portas das salas abrindo uma a uma, e saindo cópias de alunos, de corpo inteiro, olhos secos, sombras invertidas no chão do corredor, andando em fila na direção deles. A falsa Marta na frente do grupo.
+SOM: "quinze" a "dezoito" do alto-falante; dobradiças em sequência; passos arrastados; música de suspense subindo.
 
 ## Cena 9 — Diretoria, o microfone (~80 s)
-NARRAÇÃO: "A gente chega. Davi tranca a porta e pula na frente dela. Eles batem do outro lado. Toc. Toc. Toc. A madeira vai rachando. Eu pego o microfone, velho, com fio. Dezenove. Vinte. A voz do alto-falante sai da minha mão. Eu passo o dedo no botão. Vinte e um."
+NARRAÇÃO: "A gente chega. Davi tranca a porta e empurra a mesa na frente dela. Eles batem do outro lado. A madeira vai rachando. Eu pego o microfone, velho, com fio. Dezenove. Vinte. Vinte e um. Eu passo o dedo no botão. E vejo, na mesa, um papel de chamada da diretoria. Ele diz: Turma 2011, aluno 21, R. S. E embaixo, na assinatura da diretora, o nome inteiro: Rafael Sampaio. Faz onze anos que ele repete o nome dos outros. Porque ninguém nunca chamou o dele."
 NARRAÇÃO: "E atrás de mim, no vidro da janela, eu vejo o reflexo. O Extra. Na minha nuca. O rosto a um palmo do meu."
 EXTRA (sussurro, com a voz do Léo): "Vinte e um. Presente."
 NARRAÇÃO: "Eu aperto o botão. E, pela primeira vez na vida, eu chamo um nome que não é o meu."
@@ -77,7 +75,7 @@ LÉO (no microfone, tremendo, firme no fim): "Rafael Sampaio. Número trinta e o
 NARRAÇÃO: "Silêncio. Três segundos. A porta para de bater. Aí, de algum lugar do pátio, uma voz fininha de menino. A primeira que não é de ninguém que eu conheço."
 RAFAEL (voz fina, de longe): "Presente."
 NARRAÇÃO: "As luzes voltam de uma vez."
-TELA: sala da diretoria (mesa com papéis, bandeira, armário de pastas, janela para o pátio); Davi empurrando a mesa contra a porta que racha e treme, mãos arranhando pelo vão da porta. Close no microfone de mesa com fio, na mão do Léo. No reflexo da janela escura, o Extra colado nas costas dele, `grin`. Close no Léo, olhos fechados, chamando o nome. Corte para o pátio visto da janela: as cópias paradas, depois se desfazendo em poeira de luz, uma por uma, do fundo da quadra pra frente. O Extra, colado nele, olha pra janela com o rosto sem `grin`, o sorriso de menino da foto, e some sem aviso entre um piscar de luz e outro.
+TELA: sala da diretoria (mesa com papéis, bandeira, armário de pastas, janela para o pátio); Davi empurrando a mesa contra a porta que racha e treme, mãos arranhando pelo vão da porta. Close no papel de chamada sobre a mesa, o dedo do Léo descendo pela linha "R. S." até a assinatura "Rafael Sampaio" (descoberta, câmera empurra no nome). Close no microfone de mesa com fio, na mão do Léo. No reflexo da janela escura, o Extra colado nas costas dele, `grin`. Close no Léo, olhos fechados, chamando o nome. Corte para o pátio visto da janela: as cópias paradas, depois se desfazendo em poeira de luz, uma por uma, do fundo da quadra pra frente. O Extra, colado nele, olha pra janela com o rosto sem `grin`, o sorriso de menino da foto, e some sem aviso entre um piscar de luz e outro.
 SOM: batidas na porta (toc, toc, toc, madeira rachando); silêncio de 3 s no nome (música cortada); a voz de Rafael com reverb de pátio; "tunk" grave e luzes voltando; alívio em respiração longa.
 
 ## Cena 10 — Pátio, a sombra (~75 s)
