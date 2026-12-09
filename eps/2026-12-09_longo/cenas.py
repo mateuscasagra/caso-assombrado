@@ -776,7 +776,6 @@ def mesa_diretoria():
         pintar(t, c.m(mask_poly(WW, H, [(px_, py_), (px_ + 110, py_ - 10 + a_), (px_ + 126, py_ + 4), (px_ + 12, py_ + 14)])), (246, 244, 232), tex="papel", seed=320 + k, ao=0.1, contorno=2)
     pintar(t, c.m(mask_rect(WW, H, (1860, top - 60, 1910, top), 6)), (170, 60, 60), tex="metal", ao=0.2, contorno=3)
     linhas(t, lambda d: [d.line((1870 + q * 14, top - 60, 1874 + q * 14, top - 110), fill=(250, 210, 60, 255), width=4) for q in range(3)])
-    luz(t, 1430, top + 20, 380, (80, 220, 150), 0.18, ry=60)
     c.salvar("mesa_diretoria", lambda tt: (escurecer(tt, 0.85, (0.92, 0.98, 1.08)), grade(tt)))
 
 
