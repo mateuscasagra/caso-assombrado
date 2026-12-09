@@ -29,7 +29,7 @@
       "producao"
     ]
   ],
-  "atualizado": "2026-12-08T20:37:58-03:00",
+  "atualizado": "2026-12-08T21:22:00-03:00",
   "curadoria": {
     "rodada": 1,
     "notas": [
@@ -159,5 +159,29 @@
         "Cortar explicação da Marta para duas frases e mostrar a regra pelo susto (Nove. Davi. durante a fala dela)."
       ]
     }
+  ],
+  "titulo": "A chamada tem 37 nomes, mas 38 alunos saíram. Quem é o extra?",
+  "titulos_ab": [
+    "A chamada tem 37 nomes, mas 38 alunos saíram. Quem é o extra?",
+    "A luz apagou, a professora sumiu e ele falou com a MINHA voz",
+    "Dois alunos com o número 21 no simulacro. Qual é o verdadeiro?"
+  ],
+  "capa": "capa_a.jpg",
+  "capas_ab": [
+    "capa_a.jpg",
+    "capa_b.jpg",
+    "capa_c.jpg"
+  ],
+  "descricao_arquivo": "descricao.txt",
+  "tags": [
+    "terror",
+    "historias de terror",
+    "terror escolar",
+    "simulacro",
+    "escola assombrada",
+    "animacao",
+    "caso assombrado",
+    "lenda urbana",
+    "mistério"
   ]
 }
