@@ -29,7 +29,7 @@
       "producao"
     ]
   ],
-  "atualizado": "2026-12-08T21:23:03-03:00",
+  "atualizado": "2026-12-08T22:02:26-03:00",
   "curadoria": {
     "rodada": 1,
     "notas": [
@@ -185,13 +185,13 @@
     "mistério"
   ],
   "curadoria_animacao": {
-    "rodada": 1,
+    "rodada": 2,
     "notas": [
-      5.4,
-      4.8,
-      5.4
+      6.8,
+      5.8,
+      6.0
     ],
-    "mediana": 5.4,
+    "mediana": 6.0,
     "decisao": "REFAZER",
     "travas": []
   },
@@ -204,6 +204,17 @@
         5.4
       ],
       "mediana": 5.4,
+      "decisao": "REFAZER",
+      "travas": []
+    },
+    {
+      "rodada": 2,
+      "notas": [
+        6.8,
+        5.8,
+        6.0
+      ],
+      "mediana": 6.0,
       "decisao": "REFAZER",
       "travas": []
     }
