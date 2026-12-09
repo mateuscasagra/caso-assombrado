@@ -293,6 +293,9 @@ def d_elenco(w, sh, a, t):
             sw = round(math.sin(2 * math.pi * 0.21 * t + seed * 1.7) * 2) / 2
             pose["lean"] += sw * 1.2
             pose["tilt"] += sw * -0.6
+        if m.get("baixa"):                                 # agachado de verdade: o corpo desce (fração da altura) em vez de ficar sentado no ar
+            bk = [(cue(sh, c), v) for c, v in m["baixa"]]
+            dy += float(np.interp(t, [b_[0] for b_ in bk], [b_[1] for b_ in bk])) * h
         pose = _quant(pose)
         mood = m.get("mood", "calm")
         for tm, md in m.get("moods", []):
@@ -672,14 +675,15 @@ VISUAL = {
     0: dict(bg="patio", tensao=0.4, foco=0.0, cam25=[(0, 1150, 700, 1.2, 0.0), (3.0, 1330, 740, 1.5, 0.06), ("end", 1500, 700, 1.9, 0.1)],
             actors=[elenco([marta(costas=True)] + alunos() + [davi(), leo(tag=[(1.3, 3.4, "LÉO · 21")]), extra()],
                            sombra_t=[(3.0, (1.3, 2.2), 0.8)]),
-                    hud([(0.4, 1.7, "SIMULACRO · 17:40", (960, 120), 34, AMARELO)])]),
+                    hud([(0.4, 1.7, "SIMULACRO · 17:40", (960, 120), 34, AMARELO)]),
+                    dict(desenho="tinta", niveis=[(0, 0.4), (7.0, 0.4)], d25=3.0)]),
     # 1 — a chamada
     1: dict(bg="patio", tensao=0.5, foco=0.0,
             cam25=[(0, 1150, 700, 1.2, 0.0), (1.8, 1000, 800, 1.7, 0.1), (5.2, 1400, 800, 1.7, 0.1), (5.9, 1600, 820, 2.3, 0.1),
                    (7.9, 1250, 700, 1.2, 0.0), (10.1, 1880, 800, 1.8, 0.1), (12.7, 2040, 780, 2.6, 0.12), (13.9, 1950, 790, 2.0, 0.1),
                    (16.1, 1760, 780, 2.2, 0.08), (19.8, 1790, 790, 2.4, 0.08), (20.2, 1720, 800, 2.5, 0.1), (23.2, 1700, 800, 2.4, 0.08),
                    (23.9, 1890, 880, 2.8, 0.08), (29.6, 1890, 880, 2.9, 0.1), (29.9, 1720, 820, 2.5, 0.08), (33.0, 1730, 810, 2.4, 0.08),
-                   (33.6, 2030, 790, 3.4, 0.1), (36.2, 2030, 790, 3.5, 0.1), (36.9, 1500, 1000, 1.18, 0.04), (40.9, 1560, 1000, 1.22, 0.06)],
+                   (33.6, 2030, 790, 3.4, 0.1), (34.3, 2030, 790, 3.5, 0.1), (34.5, 1700, 800, 1.0, 0.0), (40.9, 1700, 810, 1.04, 0.02)],
             actors=[elenco([marta(anda=[(0, 460, 1075), (12.0, 460, 1075), (14.0, 1925, 1085), (21.0, 1925, 1085), (23.2, 1330, 1084)], keys=[(0, "stand")]), ] +
                            alunos(keys={2: [(0, "stand"), (2.1, "rule"), (3.0, "stand"), (8.0, "rule"), (10.0, "stand")],
                                         7: [(0, "stand"), (3.2, "rule"), (4.1, "stand"), (8.0, "rule"), (10.0, "stand")],
@@ -689,23 +693,28 @@ VISUAL = {
                                   looks=[[(10.1, 1.0)]] * NA, looks_f=[(10.1, 1.0)]) +
                            [davi(keys=[(0, "stand"), (20.6, "cobre_boca"), (23.2, "stand")], looks=[(10.1, 1.0), (20.6, 1.0)]),
                             leo(looks=[(10.1, 1.0)], moods=[(17.8, "worried")], talk="N", tag=[(16.3, 19.8, "LÉO · 21")]),
-                            extra()],
-                           sombra_t=[(33.0, (1.5, 2.4), 0.85)]),
+                            extra(sombra=None)],
+                           sombra_t=[(33.0, (1.5, 2.4), 0.85)], sombra_alfa=0.65),
+                    dict(desenho="sombra_chao", d25=D_PAT, alt=dict(h0=500), itens=[
+                        dict(spec=K.EXTRA, pose="cab_lado", x=PX["extra"], y=YE, sx=1.1, sy=0.3, alfa=0.7, some=34.4),
+                        dict(faixa=(1985, 1034, 2285, 1042, 90, 34), alfa=0.9, de=34.4, cresce=(34.4, 36.4))]),
+                    dict(desenho="tinta", niveis=[(0, 0.4), (40.9, 0.4)], d25=3.0),
                     hud([(1.2, 2.6, "37 / 37", (310, 150), 40, AMARELO)]),
                     cartao([(5.6, 7.9, "diario", (960, 520), 0.9)])]),
     # 2 — a luz apaga
     2: dict(bg="patio", tensao=0.8, foco=0.0, fx=dict(shake=("w:postes", "w:acendem")),
-            cam25=[(0, 1880, 810, 2.0, 0.08), (2.8, 1900, 820, 2.3, 0.08), (3.8, 1900, 800, 2.5, 0.1), (7.6, 1910, 800, 2.6, 0.1), (10.6, 1860, 780, 2.6, 0.1), (11.2, 1885, 760, 3.2, 0.1),
+            cam25=[(0, 1800, 880, 1.45, 0.04), (3.6, 1830, 870, 1.55, 0.05), (3.8, 1900, 800, 2.5, 0.1), (7.6, 1910, 800, 2.6, 0.1), (10.6, 1860, 780, 2.6, 0.1), (11.2, 1885, 760, 3.2, 0.1),
                    (12.5, 1250, 700, 1.2, 0.0), (15.0, 1925, 1000, 2.0, 0.1), (21.8, 1500, 760, 1.3, 0.05), (24.3, 1900, 780, 2.3, 0.08),
                    (30.4, 1860, 880, 3.2, 0.1), (33.0, 1830, 900, 3.5, 0.1)],
             actors=[elenco([marta(x=1885, y=1050, keys=[(0, "stand"), (0.8, "agacha")], moods=[(0, "worried"), (11.3, "scared")],
-                                  prop=None, some=14.5, noblink=False, esc=1.0, anda=[(0, 1885, 1050), (1.0, 1885, 1050)], look=0.6),
+                                  prop=None, some=14.5, noblink=False, esc=1.0, anda=[(0, 1885, 1050), (1.0, 1885, 1050)], look=0.6, baixa=[(0, 0.0), (0.8, 0.0), (1.4, 0.2)]),
                             ] + alunos() + [
-                               davi(), leo(spec_de=[(34.2, K.LEO_A[0]), (34.5, K.LEO_A[1]), (34.8, K.LEO_A[2]), (35.2, K.LEO_SEM)], looks=[(24.5, 1.0)], tag=[(0.6, 2.8, "LÉO · 21")]),
+                               davi(anda=[(0, 1650, YD), (28.0, 1650, YD), (29.8, 1390, YD)]), leo(spec_de=[(34.2, K.LEO_A[0]), (34.5, K.LEO_A[1]), (34.8, K.LEO_A[2]), (35.2, K.LEO_SEM)], looks=[(24.5, 1.0)], tag=[(0.6, 2.8, "LÉO · 21")]),
                                extra(anda=[(0, 2040, YE), (13.9, 2040, YE), (14.2, 1910, YE + 6)], keys=[(0, "stand"), (3.8, "cab_lado"), (14.2, "cab_lado2")],
                                      look=-0.5, talk="E", talk_forca=True, mood="grin", noblink=True, mood_fala="talk",
                                      moods=[(0, "grin"), (6.4, "grin")]),
                            ], sombra_t=[(0, (1.3, 2.0), 0.7)]),
+                    dict(desenho="tinta", niveis=[(0, 0.4), (12.4, 0.4), (13.4, 0.0)], d25=3.0),
                     dict(desenho="prancheta", x=1925, y=1088, e=1.3, de=14.9, vermelha=19.4, d25=D_PAT),
                     cartao([(19.0, 22.0, "diario_vermelho", (960, 540), 0.95)]),
                     dict(desenho="pisca", pisca=[(12.6, 13.6, 0.6)], niveis=[(13.6, 0.93), (14.9, 0.0), (15.0, 0.0)], d25=0.7)]),
@@ -1585,6 +1594,29 @@ def d_sombra_parede(w, sh, a, t):
 DESENHOS["sombra_parede"] = d_sombra_parede
 
 
+# ---------------------------------------------------------------- luz de fim de tarde (tinta laranja por cima da cena, some quando os postes apagam)
+def d_tinta(w, sh, a, t):
+    """a["niveis"] = [(deixa, alpha)] interpolados; tinta laranja do fim de tarde (forte no alto, leve embaixo); camada ENORME (d25 alto) para cobrir
+    a tela inteira em qualquer zoom; some quando os postes apagam"""
+    pts = [(cue(sh, c), v) for c, v in a["niveis"]]
+    al = float(np.interp(t, [p_[0] for p_ in pts], [p_[1] for p_ in pts]))
+    if al < 0.01:
+        return
+    key = ("tinta", w.size, a.get("cor", (255, 140, 60)))
+    if key not in _cache_el:
+        g = np.linspace(1.0, 0.45, w.size[1], dtype=np.float32)[:, None]
+        arr = np.zeros((w.size[1], w.size[0], 4), np.uint8)
+        arr[..., :3] = np.array(a.get("cor", (255, 140, 60)), np.uint8)
+        arr[..., 3] = (np.repeat(g, w.size[0], axis=1) * 255).astype(np.uint8)
+        _cache_el[key] = Image.fromarray(arr, "RGBA")
+    lay = _cache_el[key].copy()
+    lay.putalpha(lay.getchannel("A").point(lambda v: int(v * al)))
+    w.alpha_composite(lay)
+
+
+DESENHOS["tinta"] = d_tinta
+
+
 # ---------------------------------------------------------------- sombras longas no chão, por cima da escuridão (a pista central da cena 6 e da 1)
 def d_sombra_chao(w, sh, a, t):
     """a["piso"] = (x, y, rx, ry, cor, alfa, de): poça de luz no chão pra sombra aparecer; a["itens"] = [dict(spec, pose, x, y (pés), esc, sx, sy, alfa,
@@ -1601,6 +1633,29 @@ def d_sombra_chao(w, sh, a, t):
         if it.get("de") is not None and t < cue(sh, it["de"]):
             continue
         if it.get("some") is not None and t >= cue(sh, it["some"]):
+            continue
+        if it.get("faixa"):                                          # sombra estilizada: faixa afilada com a cabeça no fim (x0, y0) -> (x1, y1), larguras w0 -> w1
+            x0_, y0_, x1_, y1_, w0_, w1_ = it["faixa"]
+            u_ = 1.0
+            if it.get("cresce"):
+                c0, c1 = (cue(sh, v) for v in it["cresce"])
+                u_ = round(min(1.0, max(0.0, (t - c0) / (c1 - c0))) * 12) / 12
+            if u_ <= 0:
+                continue
+            xe, ye = x0_ + (x1_ - x0_) * u_, y0_ + (y1_ - y0_) * u_
+            pad = 80
+            bx0, by0 = int(min(x0_, xe)) - pad, int(min(y0_, ye)) - pad
+            lay = Image.new("L", (int(abs(xe - x0_)) + 2 * pad, int(abs(ye - y0_)) + 2 * pad), 0)
+            dd = ImageDraw.Draw(lay)
+            ln = math.hypot(xe - x0_, ye - y0_) or 1
+            nx, ny = -(ye - y0_) / ln, (xe - x0_) / ln
+            P = lambda x, y: (x - bx0, y - by0)
+            dd.polygon([P(x0_ + nx * w0_ / 2, y0_ + ny * w0_ / 2), P(xe + nx * w1_ / 2, ye + ny * w1_ / 2), P(xe - nx * w1_ / 2, ye - ny * w1_ / 2), P(x0_ - nx * w0_ / 2, y0_ - ny * w0_ / 2)], fill=255)
+            dd.ellipse((P(xe, ye)[0] - w1_ * 1.1, P(xe, ye)[1] - w1_ * 0.7, P(xe, ye)[0] + w1_ * 1.1, P(xe, ye)[1] + w1_ * 0.7), fill=255)
+            m_ = lay.filter(ImageFilter.GaussianBlur(it.get("borrao", 5)))
+            sl = Image.new("RGBA", lay.size, (3, 5, 12, 0))
+            sl.putalpha(m_.point(lambda v: int(v * it.get("alfa", 0.9))))
+            w.alpha_composite(sl, (bx0, by0))
             continue
         h = int(round(it["h"] if it.get("h") else C.altura(it["y"], **a.get("alt", {})) * it.get("esc", 1.0), 0))
         key = ("sc", it["spec"], h, it.get("pose", "stand"))
