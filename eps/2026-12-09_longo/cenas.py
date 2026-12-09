@@ -159,8 +159,14 @@ def patio(modo="noite"):
         luz(t, 1604, 114, 120, (190, 200, 255), 0.5)
         luz(t, 1604, 114, 330, (110, 130, 230), 0.22)
     else:
-        pintar(t, R((0, 0, W, PISO)), (84, 126, 196), cor2=(255, 190, 120), grad=(1, 1), ao=0, contorno=0, var=0.05)
-        luz(t, 1900, 540, 1000, (255, 170, 90), 0.5, ry=170)
+        # pôr do sol (o sol está baixo, atrás da câmera, de frente para a fila): céu rosa-lilás em cima, laranja e ouro no horizonte
+        pintar(t, R((0, 0, W, PISO)), (176, 104, 150), cor2=(255, 178, 96), grad=(1, 1), ao=0, contorno=0, var=0.05)
+        luz(t, 1344, 560, 1500, (255, 160, 80), 0.55, ry=220)
+        luz(t, 400, 120, 900, (220, 120, 170), 0.3, ry=200)
+        luz(t, 2300, 100, 800, (240, 140, 120), 0.3, ry=180)
+        for (cx_, cy_, rx_, ry_, c_) in ((500, 150, 460, 22, (255, 214, 170)), (1500, 250, 560, 24, (255, 200, 150)), (2350, 130, 420, 18, (255, 226, 180)),
+                                         (1000, 60, 380, 14, (255, 190, 200))):
+            luz(t, cx_, cy_, rx_, c_, 0.45, ry=ry_)                   # nuvens douradas e rosadas
     for k, (cx, cy, rx, ry) in enumerate(((700, 230, 380, 22), (1500, 300, 520, 26), (2200, 190, 360, 20), (300, 380, 300, 18))):
         luz(t, cx, cy, rx, (150, 110, 150) if noite else (255, 200, 150), 0.22 if noite else 0.3, ry=ry)
     # ---- árvores em camadas atrás do muro: longe (clara e azulada), meio (luar nas bordas), eucaliptos altos
@@ -185,7 +191,10 @@ def patio(modo="noite"):
             continue
         pintar(t, R((x0 - 8, 296, x0 + 118, 404)), (222, 216, 200), ao=0.2, contorno=3, var=0.08)
         acesa = k == 4
-        pintar(t, R((x0, 304, x0 + 110, 396)), (255, 214, 130) if acesa else (30, 44, 80), cor2=(255, 238, 180) if acesa else (70, 80, 120), ao=0.0, contorno=2, var=0.05)
+        if noite:
+            pintar(t, R((x0, 304, x0 + 110, 396)), (255, 214, 130) if acesa else (30, 44, 80), cor2=(255, 238, 180) if acesa else (70, 80, 120), ao=0.0, contorno=2, var=0.05)
+        else:                                                                    # vidro refletindo o sol baixo
+            pintar(t, R((x0, 304, x0 + 110, 396)), (255, 196, 120), cor2=(150, 96, 110), ao=0.0, contorno=2, var=0.08)
         linhas(t, lambda d, x0=x0: [d.line((x0 + 55, 304, x0 + 55, 396), fill=(226, 220, 204, 255), width=5), d.line((x0, 350, x0 + 110, 350), fill=(226, 220, 204, 255), width=5)]
                + [d.line((x0 + q, 304, x0 + q, 396), fill=(30, 28, 30, 255), width=3) for q in range(14, 110, 24)])
         if acesa and noite:
@@ -258,11 +267,17 @@ def patio(modo="noite"):
         pintar(t, R((1390, 712, 1426, 744), 6), (236, 196, 90), cor2=(170, 120, 40), tex="metal", seed=18, ao=0.2, contorno=3)
         linhas(t, lambda d: d.arc((1394, 690, 1418, 724), 200, 340, fill=(200, 204, 214, 255), width=5))
     # ---- quadra coberta: telhado de zinco com tesouras de ferro, colunas, fundo escuro, tabelas de basquete
-    pintar(t, P([(QUADRA_X, 330), (QUADRA_X + 40, 200), (W, 150), (W, 330)]), (60, 70, 96) if noite else (120, 130, 150), cor2=(30, 34, 52), tex="metal", seed=13, grad=(1.0, 0.7), ao=0.0, contorno=3, var=0.14)
+    pintar(t, P([(QUADRA_X, 330), (QUADRA_X + 40, 200), (W, 150), (W, 330)]), (60, 70, 96) if noite else (176, 128, 104), cor2=(30, 34, 52), tex="metal", seed=13, grad=(1.0, 0.7), ao=0.0, contorno=3, var=0.14)
     linhas(t, lambda d: [d.line((x, 330, x + 90, 160 + (x * 0.002)), fill=(20, 22, 34, 200), width=3) for x in range(QUADRA_X, W, 90)]
            + [d.line((QUADRA_X, 330 - q * 30, W, 330 - q * 30), fill=(20, 22, 34, 110), width=2) for q in range(1, 5)])
-    pintar(t, R((QUADRA_X, 330, W, PISO)), (14, 20, 40), cor2=(8, 10, 22), ao=0.0, contorno=0, var=0.2, tex="reboco", seed=14)
-    luz(t, 2050, 520, 600, (50, 70, 130), 0.28, ry=160)
+    if noite:
+        pintar(t, R((QUADRA_X, 330, W, PISO)), (14, 20, 40), cor2=(8, 10, 22), ao=0.0, contorno=0, var=0.2, tex="reboco", seed=14)
+        luz(t, 2050, 520, 600, (50, 70, 130), 0.28, ry=160)
+    else:                                                                        # fundo da quadra coberta lavado pelo sol baixo (parede de tijolo, nada de azul-marinho)
+        pintar(t, R((QUADRA_X, 330, W, PISO)), (178, 112, 78), cor2=(112, 66, 52), ao=0.0, contorno=0, var=0.2, tex="reboco", seed=14)
+        luz(t, 2050, 600, 800, (255, 180, 100), 0.45, ry=180)
+        for xs in range(QUADRA_X + 120, W, 260):                                 # faixas de sol entrando entre as colunas
+            luz(t, xs, 560, 90, (255, 214, 150), 0.35, ry=200)
     for x in (QUADRA_X + 20, 1850, 2330):
         pintar(t, R((x - 28, 330, x + 28, PISO)), (120, 118, 120) if noite else (190, 168, 140), cor2=(60, 58, 64), tex="reboco", seed=15 + x, lado=0.8, grad=(1.0, 0.8), ao=0.25, contorno=3, var=0.14, gasto=0.5)
     for x in (1720, 2480):                                                       # tabelas de basquete

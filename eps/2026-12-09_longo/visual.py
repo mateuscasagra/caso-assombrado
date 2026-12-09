@@ -210,9 +210,10 @@ def _sprite_el(spec, h, pose, mood, eyes, look, prop, flip, costas, escuro, lz):
     return _cache_el[key]
 
 
-def _sombra_el(key_im, im, ax, ay, h, sx, sy, alfa):
-    """sombra projetada no chão: a silhueta do boneco achatada (sy) e inclinada (sx) a partir dos pés (ax, ay)"""
-    key = ("sombra", id(im), round(sx, 2), round(sy, 2), alfa)
+def _sombra_el(key_im, im, ax, ay, h, sx, sy, alfa, dil=0):
+    """sombra projetada no chão: a silhueta do boneco achatada (sy) e inclinada (sx) a partir dos pés (ax, ay).
+    dil > 0 engrossa a silhueta (pernas de palito viram pernas de sombra, a sombra fica COLADA nos pés e legível)"""
+    key = ("sombra", id(im), round(sx, 2), round(sy, 2), alfa, dil)
     if key not in _cache_el:
         padx = int(abs(sx) * h * 1.05) + 12
         ext = int(max(0.0, sy) * h) + 14
@@ -220,6 +221,11 @@ def _sombra_el(key_im, im, ax, ay, h, sx, sy, alfa):
         fy = ay - h * 0.0
         al = im.getchannel("A").point(lambda v: 255 if v > 120 else 0)
         ImageDraw.Draw(al).rectangle((0, int(ay) - 4, im.width, im.height), fill=0)      # só o que está acima dos pés (sem a mancha dos pés)
+        if dil:
+            k_ = int(dil) | 1
+            al = al.filter(ImageFilter.MaxFilter(k_))
+            ImageDraw.Draw(al).rectangle((0, int(ay) - 2, im.width, im.height), fill=0)
+            ImageDraw.Draw(al).ellipse((ax - k_ * 1.6, ay - k_ * 1.8, ax + k_ * 1.6, ay - 1), fill=255)   # os pés: a sombra nasce deles
         # só o boneco acima dos pés (sem a mancha de sombra do próprio sprite)
         sy_ = sy if abs(sy) > 0.02 else 0.02
         coef = (1, -sx / sy_, -padx + (sx / sy_) * fy, 0, -1 / sy_, fy + fy / sy_)
@@ -339,9 +345,16 @@ def d_elenco(w, sh, a, t):
         if sv and m.get("sombra_de") is not None and t < cue(sh, m["sombra_de"]):
             sv = None
         if sv and bb:
-            sx, sy = sv
+            if sv[0] == "vp":                                # sombra em perspectiva: k < 0 cai pra trás (rumo ao ponto de fuga), k > 0 cai pra frente (rumo à câmera)
+                kk_ = sv[1]
+                vx_, vy_ = a.get("vp", (1152, 520))
+                sy = kk_
+                sx = abs(kk_) * ((vx_ - x) if kk_ < 0 else (x - vx_)) / max(80.0, y - vy_)
+            else:
+                sx, sy = sv
             sx, sy = sx * ks_[0], sy * ks_[1]
-            sdw, padx = _sombra_el(None, im, ax, ay, h, sx, sy, ka_ if ka_ is not None else m.get("sombra_alfa", a.get("sombra_alfa", 0.5)))
+            sdw, padx = _sombra_el(None, im, ax, ay, h, sx, sy, ka_ if ka_ is not None else m.get("sombra_alfa", a.get("sombra_alfa", 0.5)),
+                                   int(h * a["sombra_dil"]) if a.get("sombra_dil") else 0)
             w.alpha_composite(sdw, (int(x - ax - padx), int(y - ay)))
     for (_, i, m, im, ax, ay, x, y, h, flip, bb, fy) in itens:
         if m.get("alfa"):                                  # alfa = [(deixa, valor)]: o vulto fica mais nítido aos poucos
@@ -1015,35 +1028,52 @@ VISUAL[9] = dict(
 
 
 # ---------------------------------------------------------------- 10 — o pátio ao sol, a sombra
-SOMBRA_S = (-1.5, -0.30)        # com o sol de frente (baixo, à direita), a sombra cai pra trás: pra cima e pra esquerda na tela
+# O sol de fim de tarde está baixo, ATRÁS DA CÂMERA, batendo de frente na fila (rostos dourados, céu rosa e laranja).
+# Toda sombra nasce dos pés e cai PRA TRÁS (para o fundo do pátio, rumo ao ponto de fuga); a do Léo nasce dos pés dele
+# e cai PRA FRENTE, contra o sol, em direção à câmera. Sombras engrossadas (sombra_dil) para ficarem coladas aos pés e legíveis.
+SOMBRA_S = (-0.95, -0.42)       # pra trás: o sol está atrás da câmera, um pouco à direita -> sombras para o fundo e para a esquerda
+SOMBRA_L = (0.95, 0.58)         # a do Léo: o contrário exato, pra frente (para a câmera) e para a direita
 _f10 = []
 for _i, _sp in enumerate(K.ALUNOS[:NA]):
     _esf = _i in (1, 5, 8)
-    _f10.append(dict(spec=_sp, x=330 + _i * 88, y=1004 - _i * 2, keys=[(0, "stand")] + ([(3.5 + _i * 0.3, "hands_face"), (6.2 + _i * 0.3, "stand")] if _esf else [(0, "stand")]),
+    _f10.append(dict(spec=_sp, x=230 + _i * 88, y=1004 - _i * 2, keys=[(0, "stand")] + ([(3.5 + _i * 0.3, "hands_face"), (6.2 + _i * 0.3, "stand")] if _esf else [(0, "stand")]),
                      mood="worried", sombra=SOMBRA_S, looks=[(0, 0.0), (5.0, 0.4)]))
 for _i, _sp in enumerate(K.ALUNOS[::-1][:NA - 1]):
-    _f10.append(dict(spec=_sp, x=374 + _i * 88, y=956 - _i * 2, keys=[(0, "stand")], mood="worried", sombra=SOMBRA_S, escuro=0.08))
+    _f10.append(dict(spec=_sp, x=274 + _i * 88, y=872 - _i * 2, keys=[(0, "stand")], mood="worried", sombra=SOMBRA_S, escuro=0.08))
 for _m in _f10:                                      # no fim a turma é dispensada e sai pela esquerda (o cartão final fica sem rosto embaixo)
     _i = _f10.index(_m)
     _m["anda"] = [(0, _m["x"], _m["y"]), (57.4 + 0.11 * (_i % 12), _m["x"], _m["y"]), (62.2 + 0.08 * (_i % 12), -260, _m["y"] + 6)]
     _m["rigido"] = False
 VISUAL[10] = dict(
     bg="patio_sol", tensao=0.55, foco=0.0, cta_short="w:Comenta", cta_txt=("QUAL O", "NÚMERO?"), cta_y=230, cta_x=0.3,
-    cam25=[(0, 1100, 760, 1.2, 0.0), (3.5, 1200, 760, 1.3, 0.04), (8.5, 1250, 700, 1.3, 0.04), (8.9, 1404, 580, 2.0, 0.08), (12.5, 1404, 580, 2.1, 0.06), (12.8, 1380, 880, 1.8, 0.08),
-           (14.3, 1380, 880, 1.8, 0.08), (14.5, 1380, 860, 2.3, 0.1), (16.3, 1380, 860, 2.3, 0.08), (16.8, 1450, 900, 1.9, 0.08), (25.6, 1500, 900, 1.9, 0.06),
-           (26.0, 1650, 860, 2.2, 0.08), (28.9, 1650, 860, 2.2, 0.06), (29.1, 1250, 900, 1.3, 0.05), (33.0, 1400, 920, 1.3, 0.05), (33.9, 1400, 1060, 1.35, 0.0), (37.3, 1400, 1060, 1.35, 0.0),
-           (37.4, 1400, 1040, 1.4, 0.03), (43.0, 1400, 1040, 1.45, 0.03), (43.1, 1700, 1050, 1.9, 0.03), (45.2, 1700, 1020, 1.95, 0.03),
-           (45.4, 1700, 840, 3.3, 0.1), (47.2, 1700, 840, 3.3, 0.08), (47.5, 1560, 880, 1.8, 0.06), (48.5, 1450, 840, 2.4, 0.08), (51.0, 1400, 800, 2.6, 0.08),
-           (53.9, 1740, 790, 3.2, 0.1), (57.4, 1740, 790, 3.2, 0.08), (57.7, 1250, 880, 1.6, 0.06), (70.4, 1250, 880, 1.6, 0.1)],
-    actors=[elenco(_f10 + [
-        dict(spec=K.MARTA, x=1400, y=1078, keys=[(0, "stand")], mood="worried", moods=[(14.0, "worried"), (49.6, "scared")], prop="prancheta", esc=1.1, talk="L", sombra=SOMBRA_S,
+    cam25=[(0, 1100, 760, 1.2, 0.0), (3.5, 1200, 760, 1.3, 0.04), (8.5, 1250, 700, 1.3, 0.04), (8.9, 1404, 580, 2.0, 0.08), (12.5, 1404, 580, 2.1, 0.06), (12.8, 1330, 880, 1.8, 0.08),
+           (14.3, 1330, 880, 1.8, 0.08), (14.5, 1330, 860, 2.3, 0.1), (16.3, 1330, 860, 2.3, 0.08), (16.8, 1480, 880, 1.9, 0.08), (25.6, 1520, 880, 1.9, 0.06),
+           (26.0, 1650, 860, 2.0, 0.08), (28.9, 1670, 860, 2.0, 0.06),
+           # o sol de frente: plano aberto, rostos dourados, sombras longas para o fundo
+           (29.1, 1150, 840, 1.2, 0.04), (32.8, 1200, 850, 1.25, 0.04),
+           # "eu olho pro chão": a câmera desce para os pés
+           (33.0, 1420, 960, 1.5, 0.05), (34.6, 1460, 960, 1.55, 0.03),
+           # a sombra do Davi (pra trás)
+           (34.7, 1530, 972, 2.0, 0.05), (37.3, 1520, 972, 2.05, 0.03),
+           # a da Marta
+           (37.4, 1280, 972, 2.0, 0.05), (39.6, 1270, 972, 2.05, 0.03),
+           # a dos 37 alunos: travelling baixo pela fila
+           (39.7, 460, 915, 1.7, 0.04), (43.0, 980, 915, 1.7, 0.04),
+           # A MINHA CAI PRA FRENTE: os pés do Léo e a sombra vindo para a câmera
+           (43.1, 1560, 890, 1.6, 0.04), (45.2, 1590, 900, 1.66, 0.03),
+           (45.4, 1770, 860, 3.3, 0.1), (47.2, 1770, 860, 3.3, 0.08), (47.5, 1580, 880, 1.8, 0.06), (48.5, 1360, 840, 2.4, 0.08), (51.0, 1330, 800, 2.6, 0.08),
+           (53.9, 1780, 770, 3.2, 0.1), (57.4, 1780, 770, 3.2, 0.08), (57.7, 1400, 980, 1.6, 0.06), (70.4, 1420, 980, 1.6, 0.1)],
+    actors=[dict(desenho="tinta", niveis=[(0, 0.18), (70.4, 0.18)], d25=3.0),
+            elenco(_f10 + [
+        dict(spec=K.MARTA, x=1330, y=1078, keys=[(0, "stand")], mood="worried", moods=[(14.0, "worried"), (49.6, "scared")], prop="prancheta", esc=1.1, talk="L", sombra=SOMBRA_S,
              look=0.5, looks=[(49.6, 0.9)]),
         dict(spec=K.DAVI, x=1560, y=1030, keys=[(0, "stand"), (25.3, "laugh"), (28.0, "stand"), (47.2, "stand")], mood="worried", moods=[(25.3, "happy"), (28.2, "worried"), (46.5, "scared")],
-             sombra=SOMBRA_S, anda=[(0, 1560, 1030), (47.4, 1560, 1030), (48.4, 1480, 1034)], look=0.4, flip=False),
-        dict(spec=LEO_S, x=1700, y=1040, keys=[(0, "stand"), (27.5, "laugh"), (29.8, "stand")], mood="calm", moods=[(27.5, "happy"), (30.0, "worried"), (43.2, "scared"), (54.4, "terrified")],
-             sombra=(1.5, 0.30), sombra_alfa=0.9, talk="N", look=-0.4)], d25=prof(1020, C.CHAO_PATIO), alt=dict(h0=500), sombra_alfa=0.85,
-        anda=None, sombra_t=[(29.0, (1.0, 1.0), 0.85), (33.0, (1.2, 1.2), 0.92)]),
-        cartao([(17.1, 25.6, "diario_preto", (960, 500), 0.95)])])
+             sombra=SOMBRA_S, anda=[(0, 1560, 1040), (47.4, 1560, 1040), (48.4, 1490, 1044)], look=0.4, flip=False),
+        dict(spec=LEO_S, x=1770, y=1050, keys=[(0, "stand"), (27.5, "laugh"), (29.8, "stand")], mood="calm", moods=[(27.5, "happy"), (30.0, "worried"), (43.2, "scared"), (54.4, "terrified")],
+             sombra=SOMBRA_L, sombra_alfa=0.92, talk="N", look=-0.4)], d25=prof(1020, C.CHAO_PATIO), alt=dict(h0=500), sombra_alfa=0.8, sombra_dil=0.05,
+        anda=None, sombra_t=[(0, (1.0, 1.0), 0.72), (29.0, (1.0, 1.0), 0.8), (33.0, (1.0, 1.0), 0.88)]),
+            dict(desenho="halo", x=1720, y=1240, r=260, cor=(255, 120, 60), niveis=[(43.0, 0.0), (43.3, 0.35), (45.3, 0.35), (45.5, 0.0)], d25=prof(1020, C.CHAO_PATIO)),
+            cartao([(17.1, 25.6, "diario_preto", (560, 430), 0.8)])])
 
 
 # ================================================================== desenhos de cena (lanterna, porta, dano, reflexo, poeira, cabo, fresta)
