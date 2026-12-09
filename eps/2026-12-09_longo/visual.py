@@ -30,6 +30,7 @@ from motor import _fx, _fy
 
 import cast as K
 import cenas as C
+import inserts
 
 TITULO = dict(linhas=("TRINTA E OITO SAÍRAM DO SIMULACRO...", "O EXTRA", "...E A CHAMADA TEM TRINTA E SETE NOMES"), fundo="patio_fundo")
 
@@ -119,13 +120,52 @@ def _quant(p):
                 ll=(_q(p["ll"][0]), _q(p["ll"][1])), rl=(_q(p["rl"][0]), _q(p["rl"][1])))
 
 
+def _silhueta(im):
+    """vulto escuro de corpo inteiro: tudo preto-azulado, só os olhos secos (brancos) acesos e um contorno de luar fino"""
+    arr = np.asarray(im, np.float32).copy()
+    a = arr[..., 3]
+    ys = np.nonzero(a.max(axis=1) > 20)[0]
+    y0, y1 = (ys[0], ys[-1]) if len(ys) else (0, 1)
+    cab = np.zeros(a.shape, bool)
+    cab[y0:y0 + int((y1 - y0) * 0.27)] = True
+    olhos = cab & (arr[..., :3].min(axis=2) > 222) & (a > 200)
+    out = np.zeros_like(arr)
+    out[..., :3] = (9, 11, 24)
+    out[..., 3] = a
+    borda = a - np.asarray(Image.fromarray(a.astype(np.uint8)).filter(ImageFilter.MinFilter(5)), np.float32)
+    borda = np.clip(borda, 0, 255) / 255.0
+    for c, v in enumerate((70, 96, 170)):
+        out[..., c] = out[..., c] * (1 - borda * 0.8) + v * borda * 0.8
+    for c, v in enumerate((222, 236, 255)):
+        out[..., c] = np.where(olhos, v, out[..., c])
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA")
+
+
+def _etiqueta(txt, tam):
+    key = ("etq", txt, tam)
+    if key not in _cache_el:
+        f = font("Black", tam)
+        tw = int(ImageDraw.Draw(Image.new("RGBA", (4, 4))).textlength(txt, font=f))
+        wd, ht = tw + 26, int(tam * 1.45)
+        im = Image.new("RGBA", (wd + 8, ht + 30), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle((4, 4, wd + 2, ht + 2), 12, fill=(255, 204, 32, 255), outline=(20, 16, 16, 255), width=4)
+        d.polygon([(wd * 0.5 - 14, ht), (wd * 0.5 + 14, ht), (wd * 0.5, ht + 24)], fill=(255, 204, 32, 255), outline=(20, 16, 16, 255))
+        d.line((wd * 0.5 - 11, ht + 1, wd * 0.5 + 11, ht + 1), fill=(255, 204, 32, 255), width=5)
+        d.text(((wd + 8) / 2, ht / 2 + 4), txt, font=f, fill=(20, 16, 16), anchor="mm")
+        _cache_el[key] = im
+    return _cache_el[key]
+
+
 def _sprite_el(spec, h, pose, mood, eyes, look, prop, flip, costas, escuro, lz):
     key = (spec, h, tuple(sorted((k, v) for k, v in pose.items())), mood, eyes, look, prop, flip, costas, escuro, lz)
     if key not in _cache_el:
         im, ax, ay = draw_actor(spec, h, pose, mood, eyes, look, False, prop, flip, back=costas)
         if lz:
             im = motor.luz_ator(im, *lz)
-        if escuro:
+        if escuro and escuro >= 0.9:
+            im = _silhueta(im)
+        elif escuro:
             arr = np.asarray(im, np.float32).copy()
             arr[..., :3] *= 1 - escuro
             im = Image.fromarray(arr.astype(np.uint8), "RGBA")
@@ -176,6 +216,10 @@ def d_elenco(w, sh, a, t):
     sombra=(sx, sy), costas, prop, prop_from/prop_until, de/some, escuro, anda=[(deixa, x, y)], frente, talk (voz), eyes_at, balao=[(deixa, txt)],
     inclina, bob, spec_de=[(deixa, spec)] (troca o desenho, ex.: número apagando)). a["sombra_alfa"], a["luz"]."""
     lz = a.get("luz", LUZ_BG.get(sh["bg"]))
+    ks_, ka_ = (1.0, 1.0), None                                  # sombra_t = [(deixa, fator do comprimento, alfa)]: sombras longas/escuras em momentos certos
+    for tst, kk, aa in a.get("sombra_t", []):
+        if t >= cue(sh, tst):
+            ks_, ka_ = kk, aa
     itens = []
     for i, m in enumerate(a["membros"]):
         if m.get("de") is not None and t < cue(sh, m["de"]):
@@ -244,7 +288,7 @@ def d_elenco(w, sh, a, t):
         if m.get("talk"):
             talk = any(wd[3] == m["talk"] and wd[0] <= t < wd[1] for wd in sh["words"]) and int(t * 10) % 2 == 0
         if talk:
-            mood = m.get("mood_fala", "talk") if mood in ("calm", "talk") else mood
+            mood = m.get("mood_fala", "talk") if (mood in ("calm", "talk") or m.get("talk_forca")) else mood
         im, ax, ay, bb = _sprite_el(spec, h, pose, mood, eyes, round(look * 4) / 4 * (-1 if flip else 1), prop, flip, costas, m.get("escuro", 0), lz if not m.get("sem_luz") else None)
         itens.append((y + dy * 0, i, m, im, ax, ay, x, y + dy, h, flip, bb, ay))
     itens.sort(key=lambda it: it[0])
@@ -255,10 +299,21 @@ def d_elenco(w, sh, a, t):
             sv = None
         if sv and bb:
             sx, sy = sv
-            sdw, padx = _sombra_el(None, im, ax, ay, h, sx, sy, m.get("sombra_alfa", a.get("sombra_alfa", 0.5)))
+            sx, sy = sx * ks_[0], sy * ks_[1]
+            sdw, padx = _sombra_el(None, im, ax, ay, h, sx, sy, ka_ if ka_ is not None else m.get("sombra_alfa", a.get("sombra_alfa", 0.5)))
             w.alpha_composite(sdw, (int(x - ax - padx), int(y - ay)))
     for (_, i, m, im, ax, ay, x, y, h, flip, bb, fy) in itens:
+        if m.get("alfa"):                                  # alfa = [(deixa, valor)]: o vulto fica mais nítido aos poucos
+            pts_ = [(cue(sh, c), v) for c, v in m["alfa"]]
+            av = float(np.interp(t, [p_[0] for p_ in pts_], [p_[1] for p_ in pts_]))
+            if av < 0.99:
+                im = im.copy()
+                im.putalpha(im.getchannel("A").point(lambda v, av=av: int(v * av)))
         w.alpha_composite(im, (int(x - ax), int(y - ay)))
+        for tg0, tg1, txt_ in m.get("tag", []):
+            if cue(sh, tg0) <= t < cue(sh, tg1):
+                et = _etiqueta(txt_, max(28, int(h * 0.1)))
+                w.alpha_composite(et, (int(x - et.width / 2), int(y - h * 1.2 - et.height + 4 * math.sin(t * 4))))
         for tb, txt in m.get("balao", []):
             tb = cue(sh, tb)
             if tb <= t < tb + 1.0:
@@ -340,6 +395,8 @@ def _img_cartao(tipo):
         return _foto2011(tipo.endswith("b"))
     if tipo == "placa":
         return _placa()
+    if tipo in inserts.TIPOS:
+        return inserts.gerar(tipo)
     raise ValueError(tipo)
 
 
@@ -413,17 +470,24 @@ _cache_cart = {}
 
 
 def d_cartao(w, sh, a, t):
-    """a["itens"] = [(t0, t1, tipo, (X, Y), escala)]  tipos: diario, diario_vermelho, diario_preto, celulares, chamada"""
-    for t0, t1, tipo, (X, Y), esc in a["itens"]:
-        k = _fade(sh, t, t0, t1, 0.3, 0.3)
+    """a["itens"] = [(t0, t1, tipo, (X, Y), escala[, opts])]  tipos: diario, ..., celulares, chamada, e os planos de detalhe de inserts.py.
+    opts: fade (s, entrada/saída; 0.08 = corte seco), tremer (px), pop (entra com um pulo)"""
+    for it in a["itens"]:
+        t0, t1, tipo, (X, Y), esc = it[:5]
+        op = it[5] if len(it) > 5 else {}
+        fd = op.get("fade", 0.3)
+        k = _fade(sh, t, t0, t1, fd, fd)
         if k > 0:
             if tipo not in _cache_cart:
                 _cache_cart[tipo] = _img_cartao(tipo)
             im = _cache_cart[tipo]
-            u = ease((t - cue(sh, t0)) / 0.35)
+            u = ease((t - cue(sh, t0)) / max(0.08, fd + 0.05))
             rot = (1 - u) * -3
             im2 = im.rotate(rot, expand=True, resample=Image.BICUBIC) if abs(rot) > 0.2 else im
-            _cola_tela(w, sh, t, im2, X, Y + (1 - u) * 60, a.get("d25", 0.5), k, esc * (0.94 + 0.06 * u))
+            tr = op.get("tremer", 0)
+            dx = math.sin(t * 47) * tr if tr else 0
+            dy = math.sin(t * 61 + 1) * tr * 0.7 if tr else 0
+            _cola_tela(w, sh, t, im2, X + dx, Y + dy + (1 - u) * 60 * (0 if fd < 0.15 else 1), a.get("d25", 0.5), k, esc * (0.94 + 0.06 * u))
 
 
 DESENHOS["cartao"] = d_cartao
@@ -549,17 +613,18 @@ BRANCO = (250, 250, 250)
 
 VISUAL = {
     # 0 — gancho: a fila de frente, Marta de costas à esquerda, o Extra no fim da fila (sombra pro lado errado)
-    0: dict(bg="patio", tensao=0.4, foco=0.0, cam25=[(0, 1150, 700, 1.2, 0.0), ("end", 1330, 690, 1.3, 0.1)],
-            actors=[elenco([marta(costas=True)] + alunos() + [davi(), leo(), extra()]),
+    0: dict(bg="patio", tensao=0.4, foco=0.0, cam25=[(0, 1150, 700, 1.2, 0.0), (3.0, 1330, 740, 1.5, 0.06), ("end", 1500, 700, 1.9, 0.1)],
+            actors=[elenco([marta(costas=True)] + alunos() + [davi(), leo(tag=[(1.3, 3.4, "LÉO · 21")]), extra()],
+                           sombra_t=[(3.0, (1.3, 2.2), 0.8)]),
                     hud([(0.4, 1.7, "SIMULACRO · 17:40", (960, 120), 34, AMARELO)])]),
     # 1 — a chamada
     1: dict(bg="patio", tensao=0.5, foco=0.0,
             cam25=[(0, 1150, 700, 1.2, 0.0), (1.8, 1000, 800, 1.7, 0.1), (5.2, 1400, 800, 1.7, 0.1), (5.9, 1600, 820, 2.3, 0.1),
                    (7.9, 1250, 700, 1.2, 0.0), (10.1, 1880, 800, 1.8, 0.1), (12.7, 2040, 780, 2.6, 0.12), (13.9, 1950, 790, 2.0, 0.1),
-                   (17.5, 1820, 790, 2.3, 0.08), (20.0, 1770, 780, 2.4, 0.08), (24.1, 2040, 790, 3.2, 0.1), (26.9, 1930, 790, 2.2, 0.08),
-                   (27.3, 1820, 790, 3.3, 0.1), (28.7, 1820, 790, 3.3, 0.1), (28.8, 2040, 790, 3.3, 0.1), (29.6, 1900, 790, 2.0, 0.08),
-                   (32.5, 2040, 730, 3.0, 0.1), (34.2, 1400, 900, 1.35, 0.05), (38.0, 1900, 900, 1.6, 0.12)],
-            actors=[elenco([marta(anda=[(0, 460, 1075), (12.0, 460, 1075), (14.0, 1925, 1085)], keys=[(0, "stand")]), ] +
+                   (16.1, 1760, 780, 2.2, 0.08), (19.8, 1790, 790, 2.4, 0.08), (20.2, 1720, 800, 2.5, 0.1), (23.2, 1700, 800, 2.4, 0.08),
+                   (23.9, 1890, 880, 2.8, 0.08), (29.6, 1890, 880, 2.9, 0.1), (29.9, 1720, 820, 2.5, 0.08), (33.0, 1730, 810, 2.4, 0.08),
+                   (33.6, 2030, 790, 3.4, 0.1), (36.2, 2030, 790, 3.5, 0.1), (36.9, 1500, 1000, 1.18, 0.04), (40.9, 1560, 1000, 1.22, 0.06)],
+            actors=[elenco([marta(anda=[(0, 460, 1075), (12.0, 460, 1075), (14.0, 1925, 1085), (21.0, 1925, 1085), (23.2, 1330, 1084)], keys=[(0, "stand")]), ] +
                            alunos(keys={2: [(0, "stand"), (2.1, "rule"), (3.0, "stand"), (8.0, "rule"), (10.0, "stand")],
                                         7: [(0, "stand"), (3.2, "rule"), (4.1, "stand"), (8.0, "rule"), (10.0, "stand")],
                                         4: [(0, "stand"), (4.3, "rule"), (5.2, "stand"), (8.0, "rule"), (10.0, "stand")],
@@ -567,22 +632,24 @@ VISUAL = {
                                   balao={2: [(2.1, "PRESENTE!")], 7: [(3.2, "PRESENTE!")], 4: [(4.3, "PRESENTE!")], 11: [(5.9, "PRESENTE!")]},
                                   looks=[[(10.1, 1.0)]] * NA, looks_f=[(10.1, 1.0)]) +
                            [davi(keys=[(0, "stand"), (20.6, "cobre_boca"), (23.2, "stand")], looks=[(10.1, 1.0), (20.6, 1.0)]),
-                            leo(looks=[(10.1, 1.0)], moods=[(17.8, "worried")], talk="N"),
-                            extra()]),
+                            leo(looks=[(10.1, 1.0)], moods=[(17.8, "worried")], talk="N", tag=[(16.3, 19.8, "LÉO · 21")]),
+                            extra()],
+                           sombra_t=[(33.0, (1.5, 2.4), 0.85)]),
                     hud([(1.2, 2.6, "37 / 37", (310, 150), 40, AMARELO)]),
                     cartao([(5.6, 7.9, "diario", (960, 520), 0.9)])]),
     # 2 — a luz apaga
     2: dict(bg="patio", tensao=0.8, foco=0.0, fx=dict(shake=("w:postes", "w:acendem")),
-            cam25=[(0, 1980, 800, 2.0, 0.08), (3.8, 2040, 740, 3.0, 0.1), (7.6, 1925, 880, 3.0, 0.1), (10.8, 2040, 720, 3.2, 0.1),
+            cam25=[(0, 1960, 810, 2.1, 0.08), (2.8, 1990, 800, 2.4, 0.08), (3.8, 2040, 760, 2.9, 0.1), (7.6, 2040, 800, 3.0, 0.1), (10.8, 2040, 740, 3.2, 0.1),
                    (12.5, 1250, 700, 1.2, 0.0), (15.0, 1925, 1000, 2.0, 0.1), (21.8, 1500, 760, 1.3, 0.05), (24.3, 1900, 780, 2.3, 0.08),
-                   (33.0, 1820, 790, 3.4, 0.1)],
+                   (30.4, 1860, 880, 3.2, 0.1), (33.0, 1830, 900, 3.5, 0.1)],
             actors=[elenco([marta(x=1925, y=1085, keys=[(0, "stand"), (0.8, "agacha")], moods=[(0, "worried"), (8.0, "terrified")],
                                   prop=None, some=14.5, noblink=False, anda=[(0, 1925, 1085), (1.0, 1925, 1085)]),
                             ] + alunos() + [
-                               davi(), leo(spec_de=[(34.2, K.LEO_A[0]), (34.5, K.LEO_A[1]), (34.8, K.LEO_A[2]), (35.2, K.LEO_SEM)], looks=[(24.5, 1.0)]),
+                               davi(), leo(spec_de=[(34.2, K.LEO_A[0]), (34.5, K.LEO_A[1]), (34.8, K.LEO_A[2]), (35.2, K.LEO_SEM)], looks=[(24.5, 1.0)], tag=[(0.6, 2.8, "LÉO · 21")]),
                                extra(anda=[(0, 2040, YE), (13.9, 2040, YE), (14.2, 1910, YE + 6)], keys=[(0, "stand"), (3.8, "cab_lado"), (14.2, "cab_lado2")],
-                                     look=-0.5, talk="E", moods=[(0, "calm"), (6.4, "grin")], mood="calm"),
-                           ]),
+                                     look=-0.5, talk="E", talk_forca=True, mood="grin", noblink=True, mood_fala="talk",
+                                     moods=[(0, "grin"), (6.4, "grin")]),
+                           ], sombra_t=[(0, (1.3, 2.0), 0.7)]),
                     dict(desenho="prancheta", x=1925, y=1088, e=1.3, de=14.9, vermelha=19.4, d25=D_PAT),
                     cartao([(19.0, 22.0, "diario_vermelho", (960, 540), 0.95)]),
                     dict(desenho="pisca", pisca=[(12.6, 13.6, 0.6)], niveis=[(13.6, 0.93), (14.9, 0.0), (15.0, 0.0)], d25=0.7)]),
@@ -619,24 +686,33 @@ _gate_mem = []
 for _k, _x in enumerate(_gate_x):
     _y = 1088 - (_k % 2) * 16
     _sp = K.ALUNOS[(_k * 2 + 1) % (NA - 1)]
-    _gate_mem.append(dict(spec=_sp, x=_x, y=_y, keys=[(0, "run"), (1.5, "hands_up"), (31.8, "parado")], mood="worried", sombra=(-0.7, 0.1),
+    _gate_mem.append(dict(spec=_sp, x=_x, y=_y, keys=[(0, "run"), (1.5, "hands_up"), (16.7, "hands_face"), (21.0, "flinch"), (24.8, "parado"), (31.8, "parado")],
+                          mood="worried", sombra=(-0.7, 0.1), some=46.4,
                           anda=[(0, _x - 60, 1270), (1.5, _x, _y), (32.0 + _k * 0.3, _x, _y), (36.5 + _k * 0.3, _x + (_k - 4) * 70, 1340)],
-                          frente=True, rigido=True, quieto=True, noblink_de=17.1, looks=[(17.1, 0.0)]))
+                          frente=True, rigido=True, quieto=True, noblink_de=17.1, looks=[(17.1, 0.0), (21.3, 0.6)]))
 VISUAL[3] = dict(
-    bg="portao", tensao=0.6, foco=0.0, fx=dict(shake=("w:sirene", "w:estala")),
-    cam25=[(0, 1230, 800, 1.15, 0.0), (2.2, 1230, 800, 1.5, 0.08), (3.4, 1230, 790, 2.9, 0.1), (5.8, 1230, 800, 2.9, 0.1), (6.2, 480, 640, 1.8, 0.06),
-           (8.4, 480, 640, 1.8, 0.06), (8.8, 1230, 820, 1.2, 0.0), (13.1, 1330, 880, 1.8, 0.08), (16.6, 1330, 880, 1.8, 0.08),
-           (16.9, 380, 330, 2.9, 0.1), (24.0, 380, 330, 2.7, 0.08), (27.8, 1230, 850, 1.2, 0.0), (37.9, 1230, 850, 1.2, 0.0),
-           (38.4, 1230, 900, 2.4, 0.1), (41.6, 1230, 900, 2.4, 0.1), (41.9, 1190, 770, 3.5, 0.1), (45.0, 1190, 770, 3.5, 0.1), (45.5, 1230, 880, 1.4, 0.04)],
+    bg="portao", bg_troca=[(46.4, "patio")], tensao=0.6, foco=0.0, fx=dict(shake=("w:sirene", "w:estala")),
+    cam25=[(0, 1230, 800, 1.15, 0.0), (2.2, 1230, 800, 1.45, 0.08), (3.0, 1230, 790, 1.9, 0.1), (6.0, 1230, 800, 1.6, 0.06), (6.4, 700, 640, 1.8, 0.06),
+           (8.6, 700, 640, 1.8, 0.06), (8.9, 1230, 820, 1.2, 0.0), (13.1, 1330, 880, 1.6, 0.08), (16.4, 1330, 880, 1.7, 0.08),
+           (16.7, 930, 640, 1.9, 0.05), (21.0, 950, 650, 2.2, 0.1), (25.6, 950, 650, 2.3, 0.1), (25.9, 980, 660, 2.6, 0.1), (30.0, 960, 660, 2.9, 0.1),
+           (30.3, 1230, 850, 1.2, 0.0), (34.2, 1300, 880, 1.45, 0.05), (38.3, 1230, 880, 1.5, 0.04), (38.6, 1190, 860, 2.0, 0.06), (42.1, 1190, 860, 2.0, 0.06),
+           (42.4, 1190, 770, 3.5, 0.1), (46.3, 1190, 770, 3.5, 0.1), (46.5, 900, 900, 1.5, 0.06), (50.0, 760, 920, 1.9, 0.08)],
     actors=[elenco(_gate_mem + [
-        zumbi(SPEC_YASMIN, 1170, 1096, keys=[(0, "run"), (1.5, "hands_up"), (31.8, "parado"), (45.0, "parado")], noblink=False, noblink_de=17.1, rigido=True,
-              anda=[(0, 1110, 1270), (1.5, 1170, 1096), (45.4, 1170, 1096), (49.5, 1500, 1330)], frente=True, sombra=(-0.7, 0.1), mood="worried"),
-        dict(spec=LEO_S, x=1260, y=1104, keys=[(0, "run"), (1.5, "hands_up"), (37.8, "reach"), (45.2, "run")], mood="terrified", sombra=(-0.7, 0.1),
-             anda=[(0, 1200, 1270), (1.5, 1260, 1104), (45.4, 1260, 1104), (48.5, 2350, 1104)], talk="N"),
-        dict(spec=K.DAVI, x=1450, y=1100, keys=tira([(0, "run"), (1.5, "hands_up")], 13.3, 16.2, "bate_porta", "hands_up") + [(45.2, "run")], mood="terrified", sombra=(-0.7, 0.1),
-             anda=[(0, 1400, 1270), (1.5, 1450, 1100), (45.6, 1450, 1100), (48.8, 2450, 1100)]),
+        zumbi(SPEC_YASMIN, 1170, 1096, keys=[(0, "run"), (1.5, "hands_up"), (16.7, "hands_face"), (21.0, "flinch"), (24.8, "parado"), (45.0, "parado")], noblink=False, noblink_de=17.1, rigido=True,
+              anda=[(0, 1110, 1270), (1.5, 1170, 1096), (45.4, 1170, 1096)], frente=True, sombra=(-0.7, 0.1), mood="worried", some=46.4),
+        dict(spec=LEO_S, x=1260, y=1104, keys=[(0, "run"), (1.5, "hands_up"), (16.7, "hands_face"), (21.0, "flinch"), (24.8, "parado"), (37.8, "reach"), (42.0, "parado")], mood="terrified", sombra=(-0.7, 0.1),
+             anda=[(0, 1200, 1270), (1.5, 1260, 1104), (45.4, 1260, 1104)], talk="N", some=46.4),
+        dict(spec=K.DAVI, x=1450, y=1100, keys=tira([(0, "run"), (1.5, "hands_up")], 13.3, 16.2, "bate_porta", "hands_up") + [(16.7, "hands_face"), (21.0, "flinch"), (24.8, "parado")], mood="terrified", sombra=(-0.7, 0.1),
+             anda=[(0, 1400, 1270), (1.5, 1450, 1100), (45.6, 1450, 1100)], some=46.4),
     ], d25=prof(1090, C.CHAO_PORTAO), alt=ALT_PORTAO),
-        cartao([(9.0, 13.2, "celulares", (960, 500), 0.95)])])
+        dict(desenho="corneta", fx=714, fy=520, ativo=[("w:sirene", "w:estala+1.5"), ("w:Como", "w:Eu+1.2")], d25=1.0, esc=0.5, some=46.4),
+        dict(desenho="camada", png="cantina_frente", de=46.4, d25=0.85),
+        elenco([dict(spec=LEO_S, x=1000, y=1198, keys=[(0, "run")], mood="terrified", esc=1.18, de=46.4, flip=True, sombra=SOMBRA_N,
+                     anda=[(46.4, 1010, 1198), (48.3, 605, 1198)], talk="N"),
+                dict(spec=K.DAVI, x=1100, y=1202, keys=[(0, "run")], mood="terrified", esc=1.18, de=46.4, flip=True, sombra=SOMBRA_N,
+                     anda=[(46.4, 1130, 1202), (48.2, 705, 1202)])], d25=0.95),
+        cartao([(3.0, 6.0, "cadeado", (960, 520), 0.95, dict(fade=0.1)), (9.0, 13.2, "celulares", (960, 500), 0.95),
+                (13.3, 16.3, "maos_grade", (960, 520), 0.95, dict(fade=0.1, tremer=7)), (38.6, 42.1, "mao_braco", (960, 520), 0.95, dict(fade=0.1))])])
 
 # ---------------------------------------------------------------- 4 — atrás da cantina, a chamada
 _fx4 = lambda i: 900 + i * 85
@@ -1158,6 +1234,163 @@ def d_fresta(w, sh, a, t):  # noqa: F811
 
 
 DESENHOS["fresta"] = d_fresta
+
+
+# ---------------------------------------------------------------- alto-falante de corneta (preso no pilar do portão), com ondas sonoras
+def d_corneta(w, sh, a, t):
+    """a: fx, fy = ponto do pilar (no fundo, px do cenário); df = profundidade do fundo (1.7); ativo=[(t0, t1)]; esc"""
+    px, py = _ancora(sh, t, a["fx"], a["fy"], a.get("df", 1.7), 1.0)
+    E = a.get("esc", 1.0) * a.get("df", 1.7)
+    on = 0.0
+    for t0, t1 in a.get("ativo", []):
+        if cue(sh, t0) <= t < cue(sh, t1):
+            on = 1.0
+    vib = math.sin(t * 58) * 2.2 * E * on
+    big = Image.new("RGBA", (int(520 * E), int(380 * E)), (0, 0, 0, 0))
+    k = 2
+    sup = Image.new("RGBA", (big.width * k, big.height * k), (0, 0, 0, 0))
+    d = ImageDraw.Draw(sup)
+    ox, oy = 40 * E, big.height / 2
+    P_ = lambda x, y: ((ox + x * E) * k, (oy + y * E) * k)
+    d.rectangle([P_(-26, -56), P_(10, 56)], fill=(74, 72, 70, 255), outline=LINE_ + (255,), width=4 * k)           # chapa presa no pilar
+    for yy in (-40, 40):
+        d.ellipse([P_(-16, yy - 5), P_(-6, yy + 5)], fill=(170, 160, 140, 255))
+    d.line([P_(8, 0), P_(60, 0)], fill=(40, 40, 44, 255), width=int(18 * E * k))                                  # braço de ferro
+    d.polygon([P_(58 + vib / E, -16), P_(230 + vib / E, -78), P_(230 + vib / E, 78), P_(58 + vib / E, 16)], fill=(150, 154, 162, 255))
+    for q in range(5):                                                                                          # bandas de metal
+        x0 = 70 + q * 34
+        hh = 17 + (x0 - 58) * 0.355
+        d.polygon([P_(x0 + vib / E, -hh), P_(x0 + 16 + vib / E, -hh - 5.5), P_(x0 + 16 + vib / E, hh + 5.5), P_(x0 + vib / E, hh)],
+                  fill=(206, 210, 218, 255) if q % 2 == 0 else (110, 114, 124, 255))
+    d.line([P_(58 + vib / E, -16), P_(230 + vib / E, -78), P_(230 + vib / E, 78), P_(58 + vib / E, 16), P_(58 + vib / E, -16)], fill=LINE_ + (255,), width=5 * k, joint="curve")
+    d.ellipse([P_(204 + vib / E, -82), P_(262 + vib / E, 82)], fill=(30, 30, 34, 255), outline=(200, 204, 212, 255), width=7 * k)    # a boca da corneta
+    d.ellipse([P_(220 + vib / E, -58), P_(252 + vib / E, 58)], fill=(12, 12, 16, 255), outline=(70, 72, 80, 255), width=3 * k)
+    d.arc([P_(206 + vib / E, -76), P_(256 + vib / E, 76)], 250, 300, fill=(255, 255, 255, 220), width=4 * k)
+    im = sup.resize(big.size, Image.LANCZOS)
+    w.alpha_composite(im, (int(px - ox), int(py - oy)))
+    if on:
+        mx, my = px + (240 * E) + vib, py
+        for q in range(4):                                                                                      # ondas saindo da boca
+            u = ((t * 1.6 + q * 0.25) % 1.0)
+            r = (40 + u * 320) * E
+            al = int(210 * (1 - u) ** 1.3)
+            lay = Image.new("RGBA", (int(r * 2 + 20), int(r * 2 + 20)), (0, 0, 0, 0))
+            ImageDraw.Draw(lay).arc((10, 10, r * 2 + 10, r * 2 + 10), -48, 48, fill=(255, 246, 210, al), width=max(3, int(7 * E)))
+            w.alpha_composite(lay, (int(mx - r - 10), int(my - r - 10)))
+        g = glow_sprite(int(150 * E), (255, 230, 170))
+        w.alpha_composite(g, (int(mx - g.width / 2 + 30 * E), int(my - g.height / 2)))
+
+
+LINE_ = (22, 16, 14)
+DESENHOS["corneta"] = d_corneta
+
+
+# ---------------------------------------------------------------- feixe de luz (lanterna/celular): cone aditivo com poeira
+def d_cone(w, sh, a, t):
+    """a: origem (x, y) ou path=[(deixa, x, y)] no plano; ang (graus, 0 = pra direita, 90 = pra baixo), comp, abre (graus), cor, k"""
+    ox, oy = (a["x"], a["y"])
+    if a.get("path"):
+        ox, oy = motor._path_at(sh, a["path"], t)
+    ang = a.get("ang", 0)
+    if a.get("ang_t"):
+        ang = motor._path_at(sh, [(c, v, 0) for c, v in a["ang_t"]], t)[0]
+    comp, abre = a.get("comp", 700), math.radians(a.get("abre", 24))
+    tr = a.get("tremor", 0.0)
+    ang += math.sin(t * 17) * tr * 2
+    r0 = math.radians(ang)
+    pad = 120
+    pts = [(ox, oy), (ox + math.cos(r0 - abre) * comp, oy + math.sin(r0 - abre) * comp), (ox + math.cos(r0 + abre) * comp, oy + math.sin(r0 + abre) * comp)]
+    x0, y0 = min(p_[0] for p_ in pts) - pad, min(p_[1] for p_ in pts) - pad
+    x1, y1 = max(p_[0] for p_ in pts) + pad, max(p_[1] for p_ in pts) + pad
+    wd, ht = int(x1 - x0), int(y1 - y0)
+    sc = 0.5
+    m = Image.new("L", (max(2, int(wd * sc)), max(2, int(ht * sc))), 0)
+    ImageDraw.Draw(m).polygon([((px - x0) * sc, (py - y0) * sc) for px, py in pts], fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(14 * sc * 1.2))
+    # o brilho cai ao longo do feixe: gradiente radial a partir da origem
+    gy_, gx_ = np.mgrid[0:m.height, 0:m.width].astype(np.float32)
+    dist = np.hypot(gx_ / sc + x0 - ox, gy_ / sc + y0 - oy) / comp
+    fall = np.clip(1 - dist, 0, 1) ** 0.8
+    al = np.asarray(m, np.float32) / 255.0 * fall * a.get("k", 0.55) * (1 + 0.06 * math.sin(t * 9))
+    cor = np.array(a.get("cor", (255, 244, 204)), np.uint8)
+    arr = np.zeros(al.shape + (4,), np.uint8)
+    arr[..., :3] = cor
+    arr[..., 3] = (np.clip(al, 0, 1) * 255).astype(np.uint8)
+    lay = Image.fromarray(arr, "RGBA").resize((wd, ht), Image.BILINEAR)
+    w.alpha_composite(lay, (int(x0), int(y0)))
+    g = glow_sprite(int(a.get("halo", 90)), a.get("cor", (255, 244, 204)))
+    w.alpha_composite(g, (int(ox - g.width / 2), int(oy - g.height / 2)))
+
+
+DESENHOS["cone"] = d_cone
+
+
+# ---------------------------------------------------------------- lâmpada estourando: faíscas, cacos e clarão
+def d_faisca(w, sh, a, t):
+    """a: fx, fy (ponto no fundo, profundidade df), t0 (deixa)"""
+    t0 = cue(sh, a["t0"])
+    u = t - t0
+    if not 0 <= u <= 1.6:
+        return
+    px, py = _ancora(sh, t, a["fx"], a["fy"], a.get("df", 1.7), 1.0)
+    E = a.get("df", 1.7)
+    rng = np.random.default_rng(11)
+    d = ImageDraw.Draw(w)
+    if u < 0.22:
+        g = glow_sprite(int(380 * (0.5 + u * 3)), (255, 255, 240))
+        w.alpha_composite(g, (int(px - g.width / 2), int(py - g.height / 2)))
+    for j in range(46):
+        ang = rng.uniform(0, math.tau)
+        v = rng.uniform(120, 520) * E
+        life = rng.uniform(0.5, 1.5)
+        if u > life:
+            continue
+        x = px + math.cos(ang) * v * u
+        y = py + math.sin(ang) * v * u + 520 * E * u * u
+        x2 = px + math.cos(ang) * v * (u - 0.03)
+        y2 = py + math.sin(ang) * v * (u - 0.03) + 520 * E * (u - 0.03) ** 2
+        al = int(255 * (1 - u / life))
+        if j % 3 == 0:                                                      # caco de vidro do tubo
+            d.polygon([(x, y), (x + 9 * E, y + 3 * E), (x + 3 * E, y + 10 * E)], fill=(226, 240, 236, al))
+        else:
+            d.line((x2, y2, x, y), fill=(255, 220, 120, al), width=max(2, int(3.4 * E)))
+            d.ellipse((x - 2.4 * E, y - 2.4 * E, x + 2.4 * E, y + 2.4 * E), fill=(255, 250, 220, al))
+
+
+DESENHOS["faisca"] = d_faisca
+
+
+# ---------------------------------------------------------------- clarão / bloom (luzes voltando)
+def d_flash(w, sh, a, t):
+    """a["picos"] = [(deixa, duração, intensidade 0..1)]; a["centro"] = (x, y) do plano onde o bloom nasce; cor"""
+    k = 0.0
+    for tc, dur, it in a["picos"]:
+        u = (t - cue(sh, tc)) / dur
+        if 0 <= u <= 1:
+            k = max(k, it * (1 - u) ** 1.6 * min(1.0, u * 14 + 0.2))
+    if k < 0.01:
+        return
+    cor = a.get("cor", (255, 246, 214))
+    w.alpha_composite(Image.new("RGBA", w.size, cor + (int(255 * 0.55 * k),)))
+    cx, cy = a.get("centro", (w.width / 2, w.height / 2))
+    g = glow_sprite(int(a.get("raio", 900)), cor)
+    gg = g.copy()
+    gg.putalpha(g.getchannel("A").point(lambda v: int(v * min(1.0, k * 1.3))))
+    w.alpha_composite(gg, (int(cx - g.width / 2), int(cy - g.height / 2)))
+
+
+DESENHOS["flash"] = d_flash
+
+
+# ---------------------------------------------------------------- camada PNG do plano com entrada/saída (cantina, mesa...)
+def d_camada(w, sh, a, t):
+    key = ("camada", a["png"])
+    if key not in _cache_el:
+        _cache_el[key] = Image.open(os.path.join(motor.BG, a["png"] + ".png")).convert("RGBA")
+    w.alpha_composite(_cache_el[key])
+
+
+DESENHOS["camada"] = d_camada
 
 
 # ---------------------------------------------------------------- acabamento do VISUAL: câmera dentro do plano e camadas de tela por último

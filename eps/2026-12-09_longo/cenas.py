@@ -145,13 +145,16 @@ def patio(modo="noite"):
     noite = modo == "noite"
     t = Tela(W, H, (30, 34, 50))
     # ---- céu
-    if noite:
-        pintar(t, R((0, 0, W, PISO)), (12, 20, 66), cor2=(132, 92, 128), grad=(1, 1), ao=0, contorno=0, var=0.05)
-        luz(t, 420, 560, 900, (230, 120, 90), 0.4, ry=150)
+    if noite:                                                   # entardecer das 17:40: horizonte laranja, céu azul-escuro em cima, lua pálida, poucas estrelas
+        pintar(t, R((0, 0, W, PISO)), (20, 30, 88), cor2=(238, 140, 98), grad=(1, 1), ao=0, contorno=0, var=0.05)
+        luz(t, 420, 600, 1100, (255, 150, 80), 0.55, ry=210)
+        luz(t, 2000, 620, 900, (255, 120, 90), 0.4, ry=170)
         luz(t, 1500, 120, 700, (60, 80, 170), 0.25, ry=260)
         rng = np.random.default_rng(5)
-        linhas(t, lambda d: [d.ellipse((x, y, x + r, y + r), fill=(255, 255, 255, int(rng.integers(90, 230))))
-                             for x, y, r in zip(rng.uniform(0, W, 90), rng.uniform(0, 300, 90), rng.uniform(1.5, 3.5, 90))])
+        linhas(t, lambda d: [d.ellipse((x, y, x + r, y + r), fill=(255, 255, 255, int(rng.integers(70, 190))))
+                             for x, y, r in zip(rng.uniform(0, W, 22), rng.uniform(0, 170, 22), rng.uniform(1.5, 3.0, 22))])
+        for (cx_, cy_, rx_, ry_, c_) in ((600, 250, 420, 20, (255, 170, 130)), (1700, 330, 520, 22, (255, 150, 120)), (2300, 210, 380, 16, (255, 190, 140))):
+            luz(t, cx_, cy_, rx_, c_, 0.3, ry=ry_)                  # faixas de nuvem tingidas pelo sol que se pôs
         pintar(t, E((1560, 70, 1648, 158)), (250, 244, 222), ao=0.05, contorno=0, var=0.06)
         luz(t, 1604, 114, 120, (190, 200, 255), 0.5)
         luz(t, 1604, 114, 330, (110, 130, 230), 0.22)
@@ -297,7 +300,9 @@ def patio(modo="noite"):
     pintar(t, R((1170, 866, W, 880)), (190, 186, 178), ao=0.2, contorno=3)
     # ---- luzes (várias cores) e grade de cor
     if noite:
-        luz(t, 2050, 1060, 520, (255, 150, 64), 0.55, ry=120)                  # poça do poste de sódio
+        luz(t, 2050, 1060, 520, (255, 150, 64), 0.7, ry=130)                  # poça do poste de sódio
+        luz(t, 1500, 1070, 1150, (255, 176, 100), 0.62, ry=170)                # o chão da fila, lavado de laranja (as sombras aparecem)
+        luz(t, 800, 1090, 600, (255, 190, 120), 0.3, ry=110)
         luz(t, 2150, 560, 360, (255, 160, 80), 0.22, ry=300)
         luz(t, 1270, 790, 260, (190, 220, 255), 0.35, ry=60)                    # poste branco ao longe
         luz(t, 1500, 1010, 700, (90, 110, 190), 0.16, ry=200)                  # luar no chão
@@ -407,10 +412,7 @@ def portao():
     pintar(t, R((140, 380, 390, 430), 4), (240, 236, 220), ao=0.1, contorno=2)
     txt(t, (265, 405), "PORTARIA", font("Black", 34), (40, 40, 60))
     pintar(t, R((450, 600, 540, PG_PISO)), (70, 60, 54), tex="madeira_v", seed=74, ao=0.3, contorno=3)
-    ax, ay = ALTO_FALANTE_P
-    pintar(t, R((ax - 6, ay, ax + 6, 310)), (60, 60, 66), tex="metal", ao=0.1, contorno=2)
-    pintar(t, P([(ax - 24, ay - 14), (ax + 54, ay - 58), (ax + 54, ay + 58), (ax - 24, ay + 14)]), (150, 152, 158), cor2=(90, 92, 98), tex="metal", seed=75, ao=0.2, contorno=3)
-    pintar(t, E((ax + 42, ay - 64, ax + 70, ay + 64)), (28, 28, 32), cor2=(60, 60, 66), ao=0.1, contorno=3)
+    # (a corneta do alto-falante é desenhada no visual.py, presa no pilar, para poder vibrar e soltar ondas)
     # pilares com luminárias e as folhas do portão
     for xp in (560, 1760):
         pintar(t, R((xp, 330, xp + 150, PG_PISO)), (186, 178, 160), cor2=(120, 112, 100), tex="reboco", seed=76 + xp, lado=0.5 if xp < 1000 else -0.5, ao=0.25, contorno=3, var=0.15, gasto=0.6)
@@ -418,6 +420,8 @@ def portao():
         pintar(t, E((xp + 55, 250, xp + 95, 316)), (255, 226, 150), ao=0.0, contorno=2)
         luz(t, xp + 75, 285, 110, (255, 200, 110), 0.7)
         luz(t, xp + 75, 700, 300, (255, 190, 100), 0.18, ry=360)
+    pintar(t, R((572, 540, 698, 580), 4), (240, 236, 220), ao=0.1, contorno=2)                   # plaquinha "PORTARIA" no pilar (visível de perto)
+    txt(t, (635, 560), "PORTARIA", font("Black", 19), (40, 40, 60))
     # correntes (atrás das barras) e o cadeado novo
     cx_, cy_ = CADEADO
     lk = lambda d: [d.ellipse((cx_ - 130 + q * 28, cy_ - 62 + (q % 2) * 5, cx_ - 106 + q * 28, cy_ - 46 + (q % 2) * 5), outline=(120, 124, 132, 255), width=5) for q in range(10)]

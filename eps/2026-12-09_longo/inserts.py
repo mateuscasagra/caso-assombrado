@@ -1,0 +1,448 @@
+# -*- coding: utf-8 -*-
+"""Planos de detalhe (insertos em quadro de HQ) do longo "Trinta e oito entraram no simulacro", desenhados em código:
+cadeado novo na corrente velha, mãos do Davi na grade, mão do Léo no braço da Yasmin, mãos tapando a boca do Davi, visor do depósito
+com o Davi cópia, pés sob a porta, porta rachando em estágios, dedo no botão do microfone, dedo no papel de chamada, o garoto da foto de 2011.
+Cada função devolve uma imagem RGBA; o visual.py cola na tela (cartao)."""
+import math
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+import cast as K
+from rig import POSES, draw_actor
+
+LINE = (22, 16, 14)
+PELE_LEO = (242, 210, 182)
+PELE_DAVI = (176, 124, 92)
+
+
+class DS:
+    """ImageDraw que desenha em ss× e recebe coordenadas em 1× (antialias barato)"""
+    def __init__(self, im, k=2):
+        self.d, self.k = ImageDraw.Draw(im), k
+
+    def _p(self, pts):
+        return [(x * self.k, y * self.k) for x, y in pts]
+
+    def poly(self, pts, fill, outline=LINE, w=3):
+        self.d.polygon(self._p(pts), fill=fill)
+        if outline:
+            self.d.line(self._p(list(pts) + [pts[0]]), fill=outline, width=int(w * self.k), joint="curve")
+
+    def rect(self, box, fill, r=0, outline=LINE, w=3):
+        b = [v * self.k for v in box]
+        self.d.rounded_rectangle(b, r * self.k, fill=fill, outline=outline, width=int(w * self.k) if outline else 0)
+
+    def ell(self, box, fill, outline=LINE, w=3):
+        b = [v * self.k for v in box]
+        self.d.ellipse(b, fill=fill, outline=outline, width=int(w * self.k) if outline else 0)
+
+    def line(self, pts, fill, w=3):
+        self.d.line(self._p(pts), fill=fill, width=int(w * self.k), joint="curve")
+
+    def arc(self, box, a0, a1, fill, w=3):
+        self.d.arc([v * self.k for v in box], a0, a1, fill=fill, width=int(w * self.k))
+
+
+def _quadro(wd, ht, fundo_fn, conteudo_fn, borda=(240, 236, 226)):
+    """cria o quadro: fundo + conteúdo desenhados em 2×, reduz, recorta em cantos arredondados, contorno claro e sombra"""
+    k = 2
+    big = Image.new("RGBA", (wd * k, ht * k), (0, 0, 0, 255))
+    fundo_fn(big, k)
+    d = DS(big, k)
+    conteudo_fn(big, d)
+    im = big.resize((wd, ht), Image.LANCZOS)
+    m = Image.new("L", (wd, ht), 0)
+    ImageDraw.Draw(m).rounded_rectangle((8, 8, wd - 9, ht - 9), 22, fill=255)
+    out = Image.new("RGBA", (wd, ht), (0, 0, 0, 0))
+    out.paste(im, (0, 0), m)
+    sd = Image.new("RGBA", (wd, ht), (0, 0, 0, 0))
+    sd.putalpha(m.filter(ImageFilter.GaussianBlur(9)).point(lambda v: int(v * 0.7)))
+    fin = Image.new("RGBA", (wd, ht), (0, 0, 0, 0))
+    fin.alpha_composite(sd, (10, 14))
+    fin.alpha_composite(out)
+    ImageDraw.Draw(fin).rounded_rectangle((8, 8, wd - 9, ht - 9), 22, outline=borda + (255,), width=6)
+    return fin
+
+
+def _grad(im, c0, c1, k=2):
+    a = np.linspace(0, 1, im.height)[:, None, None]
+    arr = np.array(c0, np.float32) * (1 - a) + np.array(c1, np.float32) * a
+    arr = np.repeat(arr, im.width, axis=1)
+    im.paste(Image.fromarray(arr.astype(np.uint8), "RGB").convert("RGBA"), (0, 0))
+
+
+def _glow(im, cx, cy, r, cor, alfa, k=2):
+    g = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(g).ellipse(((cx - r) * k, (cy - r) * k, (cx + r) * k, (cy + r) * k), fill=cor + (int(255 * alfa),))
+    im.alpha_composite(g.filter(ImageFilter.GaussianBlur(r * k * 0.45)))
+
+
+def _ruido(im, forca=10, seed=3):
+    rng = np.random.default_rng(seed)
+    arr = np.asarray(im.convert("RGB"), np.float32)
+    arr += rng.normal(0, forca, arr.shape[:2])[..., None]
+    out = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+    out.putalpha(im.getchannel("A"))
+    im.paste(out, (0, 0))
+
+
+# ------------------------------------------------------------------ mãos
+def _dedos(d, x, y, esc, cor, ang=0.0, n=4, abertura=1.0, comp=1.0):
+    """mão aberta vista de frente (palma + dedos + polegar) com pulso em (x, y), apontando para cima (ang gira em graus)"""
+    a = math.radians(ang)
+
+    def R(px, py):
+        return (x + (px * math.cos(a) - py * math.sin(a)) * esc, y + (px * math.sin(a) + py * math.cos(a)) * esc)
+    d.poly([R(-34, 0), R(34, 0), R(40, -70), R(-40, -70)], cor, LINE, 3)
+    for j in range(n):
+        fx = -30 + j * (60 / max(1, n - 1)) * abertura
+        ln = (50 + (12 if j in (1, 2) else 0) - (6 if j == 3 else 0)) * comp
+        d.poly([R(fx - 9, -62), R(fx + 9, -62), R(fx + 8, -62 - ln), R(fx - 8, -62 - ln)], cor, LINE, 3)
+        d.ell((R(fx, -62 - ln)[0] - 8 * esc, R(fx, -62 - ln)[1] - 8 * esc, R(fx, -62 - ln)[0] + 8 * esc, R(fx, -62 - ln)[1] + 8 * esc), cor, LINE, 3)
+    d.poly([R(-34, -10), R(-62, -44), R(-50, -62), R(-24, -34)], cor, LINE, 3)
+
+
+def _punho_na_barra(d, bx, y, esc, cor, manga=(238, 238, 232), lado=1):
+    """mão fechada agarrando uma barra vertical em bx: dedos dobrados à frente da barra, polegar atrás, braço descendo"""
+    d.poly([(bx - 34 * esc * lado, y + 520), (bx + 34 * esc * lado, y + 520), (bx + 46 * esc * lado, y + 60 * esc), (bx - 46 * esc * lado, y + 60 * esc)], manga, LINE, 3)
+    d.poly([(bx - 40 * esc, y + 70 * esc), (bx + 40 * esc, y + 70 * esc), (bx + 36 * esc, y + 20 * esc), (bx - 36 * esc, y + 20 * esc)], cor, LINE, 3)
+    for j in range(4):
+        yy = y - 62 * esc + j * 24 * esc
+        d.rect((bx - 50 * esc, yy, bx + 46 * esc, yy + 22 * esc), cor, int(10 * esc), LINE, 3)
+        d.line([(bx - 34 * esc, yy + 12 * esc), (bx - 34 * esc, yy + 4 * esc)], (120, 80, 60), 2)
+    d.rect((bx - 46 * esc, y - 74 * esc, bx - 16 * esc, y + 36 * esc), cor, int(12 * esc), LINE, 3)
+
+
+# ------------------------------------------------------------------ 1. cadeado novo
+def cadeado():
+    wd, ht = 1000, 640
+
+    def fundo(im, k):
+        _grad(im, (20, 24, 52), (60, 44, 60))
+        _glow(im, 780, 120, 330, (255, 190, 110), 0.55)
+        _glow(im, 150, 520, 260, (110, 130, 230), 0.25)
+
+    def cont(im, d):
+        # barras de ferro
+        for i, bx in enumerate((150, 360, 640, 850)):
+            d.rect((bx - 28, -20, bx + 28, 660), (44, 46, 54), 8, LINE, 4)
+            d.rect((bx - 20, -20, bx - 8, 660), (86, 90, 104), 4, None, 0)
+            d.rect((bx + 14, -20, bx + 24, 660), (22, 24, 30), 4, None, 0)
+        # corrente velha e enferrujada (opaca) passando entre as barras
+        elos = [(150 + q * 62, 250 + 20 * math.sin(q * 1.3)) for q in range(12)]
+        for q, (ex, ey) in enumerate(elos):
+            cor = (96, 80, 66) if q % 2 == 0 else (74, 62, 52)
+            d.ell((ex - 38, ey - 22 + (q % 2) * 4, ex + 38, ey + 22 + (q % 2) * 4), None, cor, 9)
+            d.line([(ex - 20, ey - 14), (ex + 18, ey - 14)], (140, 112, 80), 2)
+        # cadeado dourado e brilhante, novo
+        cx, cy = 500, 360
+        d.arc((cx - 80, cy - 215, cx + 80, cy - 20), 180, 360, (30, 30, 36), 34)
+        d.arc((cx - 80, cy - 215, cx + 80, cy - 20), 180, 360, (206, 210, 222), 24)
+        d.arc((cx - 66, cy - 198, cx + 66, cy - 30), 200, 250, (255, 255, 255), 7)
+        d.rect((cx - 150, cy - 70, cx + 150, cy + 150), (214, 164, 52), 30, LINE, 6)
+        d.rect((cx - 134, cy - 56, cx + 134, cy + 30), (240, 200, 92), 24, None, 0)
+        d.rect((cx - 134, cy + 80, cx + 134, cy + 136), (170, 118, 32), 22, None, 0)
+        d.rect((cx - 118, cy - 44, cx - 60, cy + 120), (255, 232, 150), 20, None, 0)
+        d.ell((cx - 22, cy + 8, cx + 22, cy + 52), (26, 20, 12), LINE, 3)
+        d.poly([(cx - 8, cy + 44), (cx + 8, cy + 44), (cx + 14, cy + 98), (cx - 14, cy + 98)], (26, 20, 12), None, 0)
+        # etiqueta de preço colada (cadeado novo em folha) e brilho de estrela
+        d.poly([(cx + 70, cy + 90), (cx + 150, cy + 80), (cx + 160, cy + 140), (cx + 82, cy + 150)], (248, 246, 236), LINE, 3)
+        d.line([(cx + 92, cy + 104), (cx + 140, cy + 100)], (180, 40, 40), 5)
+        d.line([(cx + 94, cy + 122), (cx + 144, cy + 118)], (90, 90, 100), 4)
+        for (sx, sy, sr) in ((cx - 100, cy - 36, 52), (cx + 60, cy - 24, 28)):
+            d.poly([(sx, sy - sr), (sx + sr * 0.16, sy - sr * 0.16), (sx + sr, sy), (sx + sr * 0.16, sy + sr * 0.16), (sx, sy + sr),
+                    (sx - sr * 0.16, sy + sr * 0.16), (sx - sr, sy), (sx - sr * 0.16, sy - sr * 0.16)], (255, 255, 250), None, 0)
+        _glow(im, (cx - 100) * 1.0, cy - 36, 90, (255, 240, 190), 0.6)
+
+    return _quadro(wd, ht, fundo, cont)
+
+
+# ------------------------------------------------------------------ 2. mãos do Davi na grade
+def maos_grade():
+    wd, ht = 1000, 640
+
+    def fundo(im, k):
+        _grad(im, (14, 18, 44), (70, 50, 70))
+        _glow(im, 500, 90, 380, (255, 170, 100), 0.5)
+
+    def cont(im, d):
+        for bx in (150, 330, 520, 700, 880):
+            d.rect((bx - 26, -20, bx + 26, 660), (44, 46, 54), 8, LINE, 4)
+            d.rect((bx - 18, -20, bx - 6, 660), (92, 96, 110), 4, None, 0)
+        _punho_na_barra(d, 330, 250, 1.35, PELE_DAVI)
+        _punho_na_barra(d, 700, 280, 1.35, PELE_DAVI)
+        # tinta azul na manga do Davi (a pista da cópia) e riscos de impacto
+        for bx in (330, 700):
+            d.ell((bx - 14, 520, bx + 26, 560), (60, 150, 210), None, 0)
+        for (x0, y0, x1, y1) in ((250, 140, 205, 90), (410, 150, 455, 98), (620, 168, 575, 118), (790, 170, 836, 120), (230, 220, 180, 208), (850, 250, 900, 240)):
+            d.line([(x0, y0), (x1, y1)], (255, 244, 214), 6)
+
+    return _quadro(wd, ht, fundo, cont)
+
+
+# ------------------------------------------------------------------ 3. mão do Léo no braço da Yasmin
+def _cabeca(spec, H, pose, mood, eyes="open", prop=None, look=0.0):
+    im, ax, ay = draw_actor(spec, H, POSES[pose], mood, eyes, look, False, prop, False)
+    bb = im.getchannel("A").getbbox()
+    return im, ax, ay, bb
+
+
+def _poe(im, spec, H2, cx, cy, pose="stand", mood="calm", eyes="open", prop=None, look=0.0, escuro=1.0):
+    """cola um boneco (altura H2 em px do canvas 2×) com o CENTRO DA CABEÇA em (cx, cy) (px 1×); devolve (raio 1×)"""
+    a, ax, ay = draw_actor(spec, H2, POSES[pose], mood, eyes, look, False, prop, False)
+    bb = a.getchannel("A").getbbox()
+    if escuro < 1.0:
+        arr = np.asarray(a, np.float32).copy()
+        arr[..., :3] *= escuro
+        a = Image.fromarray(arr.astype(np.uint8), "RGBA")
+    hcy = bb[1] + 0.2 * H2 + H2 * 0.012
+    im.alpha_composite(a, (int(cx * 2 - ax), int(cy * 2 - hcy))) if (cx * 2 - ax) >= 0 and (cy * 2 - hcy) >= 0 else im.alpha_composite(
+        a.crop((max(0, int(ax - cx * 2)), max(0, int(hcy - cy * 2)), a.width, a.height)), (max(0, int(cx * 2 - ax)), max(0, int(cy * 2 - hcy))))
+    return 0.2 * H2 / 2
+
+
+def mao_braco():
+    wd, ht = 1000, 640
+    yas = K.ALUNOS[-1]
+
+    def fundo(im, k):
+        _grad(im, (26, 30, 62), (74, 62, 84))
+        _glow(im, 250, 80, 340, (255, 190, 120), 0.35)
+
+    def cont(im, d):
+        # Yasmin grande: rosto e ombros, olhos abertos e secos
+        _poe(im, yas, 2500, 290, 250, "stand", "calm", "open")
+        # braço dela (a que o Léo segura): sai do ombro à direita e desce
+        d.poly([(640, 330), (760, 340), (770, 640), (640, 640)], (240, 240, 236), LINE, 4)
+        d.poly([(650, 440), (760, 440), (748, 700), (662, 700)], (240, 206, 178), LINE, 4)
+        # mão do Léo agarrando o antebraço (dedos envolvendo, polegar do outro lado)
+        d.poly([(512, 590), (586, 520), (632, 548), (560, 630)], (238, 238, 232), LINE, 4)           # manga do Léo (camiseta)
+        for j in range(4):
+            yy = 470 + j * 34
+            d.rect((636, yy, 800, yy + 30), PELE_LEO, 14, LINE, 3)
+        d.poly([(600, 470), (676, 440), (690, 500), (610, 540)], PELE_LEO, LINE, 3)
+        d.rect((590, 450, 650, 580), PELE_LEO, 20, LINE, 3)
+        # marcas do aperto
+        for yy in (496, 530):
+            d.line([(790, yy), (820, yy + 8)], (200, 120, 110), 4)
+
+    return _quadro(wd, ht, fundo, cont)
+
+
+# ------------------------------------------------------------------ 4. mãos do Léo tapando a boca do Davi
+def maos_boca(duas=True):
+    wd, ht = 1000, 640
+
+    def fundo(im, k):
+        _grad(im, (18, 26, 40), (36, 40, 56))
+        _glow(im, 500, 40, 420, (200, 220, 255), 0.35)
+
+    def cont(im, d):
+        cx, cy = wd / 2, 270
+        r = _poe(im, K.DAVI, 2700, cx, cy, "stand", "terrified", "open")
+        my = cy + r * 0.5
+        # mãos do Léo (pele clara) por cima da boca, uma vinda de cada lado
+        _dedos(d, cx - 150, my + 190, 2.1, PELE_LEO, ang=58, abertura=1.0)
+        if duas:
+            _dedos(d, cx + 150, my + 190, 2.1, PELE_LEO, ang=-58, abertura=1.0)
+        # suor
+        for (sx, sy) in ((cx - 250, 130), (cx + 265, 190)):
+            d.poly([(sx, sy - 26), (sx + 14, sy + 6), (sx, sy + 18), (sx - 14, sy + 6)], (120, 190, 250), (60, 120, 190), 2)
+
+    return _quadro(wd, ht, fundo, cont)
+
+
+# ------------------------------------------------------------------ 5. visor do depósito com o Davi cópia
+def visor_davi():
+    wd, ht = 900, 640
+
+    def fundo(im, k):
+        _grad(im, (14, 20, 56), (70, 70, 96))
+        _glow(im, 250, 420, 300, (255, 170, 100), 0.55)
+        _glow(im, 700, 100, 260, (120, 150, 255), 0.35)
+        d = ImageDraw.Draw(im)
+        d.rectangle((0, 440 * k, wd * k, ht * k), fill=(70, 70, 86, 255))
+
+    def cont(im, d):
+        _poe(im, K.DAVI, 2000, wd / 2, 230, "parado", "grin", "open", escuro=0.8)
+        # as grades do visor (quatro barras) e a moldura de ferro
+        for bx in (120, 300, 480, 660, 800):
+            d.rect((bx - 15, 0, bx + 15, ht), (14, 16, 20), 4, None, 0)
+            d.rect((bx - 15, 0, bx - 8, ht), (60, 64, 76), 2, None, 0)
+        d.rect((0, 0, wd, 34), (30, 34, 42), 0, None, 0)
+        d.rect((0, ht - 36, wd, ht), (30, 34, 42), 0, None, 0)
+
+    return _quadro(wd, ht, fundo, cont)
+
+
+# ------------------------------------------------------------------ 6. pés sob a porta (n pares)
+def pes_porta(n=5):
+    wd, ht = 1000, 560
+
+    def fundo(im, k):
+        _grad(im, (84, 92, 104), (60, 66, 78))
+        d = ImageDraw.Draw(im)
+        d.rectangle((0, 330 * k, wd * k, ht * k), fill=(40, 44, 52, 255))
+        # a luz do pátio passando pela fresta embaixo da porta
+        d.rectangle((0, 400 * k, wd * k, 470 * k), fill=(226, 196, 150, 255))
+        _glow(im, 500, 440, 340, (255, 200, 130), 0.4)
+
+    def cont(im, d):
+        for q in range(0, 1000, 110):
+            d.line([(q, 0), (q, 330)], (50, 58, 70), 3)
+        d.rect((-10, 330, wd + 10, 396), (110, 120, 136), 0, LINE, 4)                 # a porta (parte de baixo)
+        d.rect((-10, 470, wd + 10, ht + 10), (44, 48, 58), 0, LINE, 4)                # soleira
+        for k in range(n):
+            xx = 110 + k * (780 / max(1, 4)) + (14 if k % 2 else -8)
+            for sg in (-1, 1):                                                      # cada par: meia clara, tênis escuro, sola na luz da fresta
+                d.rect((xx + sg * 44 - 15, 400, xx + sg * 44 + 15, 438), (196, 200, 214), 6, None, 0)
+                d.rect((xx + sg * 44 - 36, 424, xx + sg * 44 + 36, 468), (14, 12, 18), 18, None, 0)
+            d.poly([(xx - 76, 478), (xx + 76, 478), (xx + 130, 552), (xx - 130, 552)], (26, 28, 36), None, 0)   # a sombra deles no chão
+    return _quadro(wd, ht, fundo, cont)
+
+
+# ------------------------------------------------------------------ 7. porta de madeira rachando (estágios 1..3)
+def porta_racha(estagio=1):
+    wd, ht = 900, 640
+
+    def fundo(im, k):
+        _grad(im, (110, 70, 44), (84, 52, 34))
+        _ruido(im, 8)
+
+    def cont(im, d):
+        for q in range(0, wd, 90):                                                    # tábuas verticais
+            d.line([(q, 0), (q, ht)], (60, 36, 22), 4)
+            d.line([(q + 22, 0), (q + 22, ht)], (130, 88, 58), 2)
+        d.rect((250, 250, 650, 320), (170, 130, 60), 8, LINE, 4)                      # chave/placa
+        rng = np.random.default_rng(estagio * 5)
+        for c in range(1 + estagio * 3):
+            x, y = 220 + rng.uniform(0, 460), 40 + rng.uniform(0, 160)
+            pts = [(x, y)]
+            for j in range(6 + estagio * 2):
+                x += rng.uniform(-28, 28)
+                y += rng.uniform(30, 60)
+                pts.append((x, y))
+            d.line(pts, (16, 8, 6), 5 + estagio * 3)
+            d.line([(px + 3, py) for px, py in pts], (232, 190, 130), 2)
+        if estagio >= 2:                                                              # lascas saltando
+            for (x, y, s_) in ((420, 300, 34), (520, 380, 28), (350, 420, 22)):
+                d.poly([(x, y), (x + s_, y - s_ * 0.3), (x + s_ * 0.6, y + s_)], (200, 150, 96), LINE, 2)
+        if estagio >= 3:                                                              # um buraco: dedos pálidos passam por ele
+            d.poly([(380, 230), (470, 210), (520, 300), (460, 380), (390, 340)], (12, 10, 18), LINE, 5)
+            for j in range(4):
+                d.rect((408 + j * 22, 270 - j % 2 * 14, 424 + j * 22, 346), (196, 174, 156), 7, LINE, 3)
+
+    return _quadro(wd, ht, fundo, cont)
+
+
+# ------------------------------------------------------------------ 8. dedo no botão do microfone
+def mic_botao():
+    wd, ht = 1000, 640
+
+    def fundo(im, k):
+        _grad(im, (44, 34, 30), (24, 20, 22))
+        _glow(im, 780, 130, 300, (120, 255, 170), 0.35)
+        _glow(im, 200, 100, 260, (110, 130, 240), 0.25)
+
+    def cont(im, d):
+        # mesa e fio
+        d.rect((-10, 520, wd + 10, ht + 10), (96, 60, 40), 0, LINE, 4)
+        d.line([(580, 520), (700, 560), (900, 540), (1020, 580)], (16, 14, 14), 9)
+        # microfone de mesa antigo: base, haste, cabeça com grade
+        d.rect((250, 470, 590, 540), (58, 60, 68), 22, LINE, 5)
+        d.rect((250, 470, 590, 490), (120, 124, 138), 10, None, 0)
+        d.rect((405, 250, 435, 480), (110, 112, 122), 6, LINE, 4)
+        d.ell((320, 70, 520, 290), (72, 74, 84), LINE, 6)
+        d.ell((340, 90, 500, 270), (30, 32, 38), None, 0)
+        for q in range(-3, 4):
+            d.line([(420 + q * 22, 96), (420 + q * 22, 266)], (120, 124, 136), 3)
+            d.line([(346, 180 + q * 24), (494, 180 + q * 24)], (120, 124, 136), 3)
+        # o botão grande vermelho na base e o dedo do Léo vindo de cima
+        d.ell((440, 484, 520, 526), (150, 24, 28), LINE, 4)
+        d.ell((452, 488, 490, 504), (240, 110, 100), None, 0)
+        d.rect((464, 150, 560, 470), PELE_LEO, 40, LINE, 4)                           # o indicador
+        d.rect((476, 160, 496, 440), (255, 232, 210), 10, None, 0)
+        d.ell((476, 440, 548, 480), (226, 190, 160), LINE, 3)
+        d.rect((430, 20, 640, 170), PELE_LEO, 40, LINE, 4)                            # o resto da mão
+        d.rect((560, 100, 760, 160), (238, 238, 232), 20, LINE, 4)                    # a manga
+        for q in range(3):
+            d.rect((610 + q * 54, 70 - q * 6, 660 + q * 54, 150), PELE_LEO, 22, LINE, 3)
+
+    return _quadro(wd, ht, fundo, cont)
+
+
+# ------------------------------------------------------------------ 9. dedo descendo no papel de chamada
+def papel_dedo(estagio=1):
+    wd, ht = 1000, 640
+
+    def fundo(im, k):
+        _grad(im, (96, 62, 42), (64, 40, 28))
+        _glow(im, 200, 560, 330, (120, 255, 170), 0.3)
+        _ruido(im, 6)
+
+    def cont(im, d):
+        d.poly([(120, 40), (860, 60), (880, 600), (100, 580)], (246, 242, 228), (40, 36, 34), 4)
+        d.line([(190, 50), (180, 590)], (220, 120, 120), 3)
+        for q in range(0, 9):
+            d.line([(110, 110 + q * 56), (870, 118 + q * 56)], (170, 190, 220), 2)
+        from motor import font
+        f1, f2, f3 = font("Black", 40), font("SemiBold", 34), font("ExtraBold", 54)
+        dd = d.d
+        k = d.k
+        dd.text((220 * k, 80 * k), "CHAMADA DA DIRETORIA", font=font("Black", 34 * k), fill=(40, 60, 140, 255))
+        dd.text((220 * k, 150 * k), "Turma 2011 · aluno 21:", font=font("SemiBold", 34 * k), fill=(30, 30, 46, 255))
+        dd.text((220 * k, 232 * k), "R. S.", font=font("Black", 64 * k), fill=(30, 30, 46, 255))
+        dd.text((220 * k, 360 * k), "Assinatura da diretora:", font=font("SemiBold", 30 * k), fill=(30, 30, 46, 255))
+        dd.text((220 * k, 430 * k), "Rafael Sampaio", font=font("ExtraBold", 58 * k), fill=(30, 30, 100, 255))
+        alvo_y = 318 if estagio == 1 else 524
+        if estagio == 2:
+            d.line([(220, 500), (700, 500)], (200, 30, 36), 6)
+        else:
+            d.line([(220, 292), (330, 292)], (200, 30, 36), 6)
+        # a mão do Léo: indicador apontando para a linha
+        d.rect((520, alvo_y - 6, 600, alvo_y + 300), PELE_LEO, 36, LINE, 4)
+        d.ell((520, alvo_y - 26, 600, alvo_y + 30), (226, 190, 160), LINE, 3)
+        d.rect((470, alvo_y + 230, 760, alvo_y + 400), PELE_LEO, 40, LINE, 4)
+        for q in range(3):
+            d.rect((610 + q * 50, alvo_y + 190 + q * 12, 658 + q * 50, alvo_y + 290), PELE_LEO, 22, LINE, 3)
+
+    return _quadro(wd, ht, fundo, cont)
+
+
+# ------------------------------------------------------------------ 10. o garoto do canto na foto de 2011
+def garoto_2011():
+    wd, ht = 760, 760
+
+    def fundo(im, k):
+        _grad(im, (150, 176, 206), (96, 132, 108))
+        d = ImageDraw.Draw(im)
+        d.rectangle((0, 520 * k, wd * k, ht * k), fill=(52, 100, 108, 255))
+        _ruido(im, 7)
+
+    def cont(im, d):
+        # colegas vizinhos, cortados: o garoto do canto é o mais claro, sorriso normal, mão do colega no ombro
+        _poe(im, K.ALUNOS[3], 1500, 110, 400, "stand", "calm", "open", escuro=0.85)
+        _poe(im, K.EXTRA_LIMPO, 2300, 430, 290, "stand", "happy", "open")
+        d.rect((640, 520, 770, 640), PELE_DAVI, 30, LINE, 3)                          # a mão do colega no ombro
+        # o aro dourado de destaque e a legenda
+        d.ell((200, 30, 660, 520), None, (255, 204, 32), 7)
+        from motor import font
+        d.d.text((wd * d.k / 2, 700 * d.k), "O GAROTO DO CANTO · 2011", font=font("Black", 40 * d.k), fill=(250, 240, 214, 255), anchor="mm")
+        # sépia de foto antiga
+        arr = np.asarray(im.convert("RGB"), np.float32)
+        arr = arr * np.array([1.06, 0.98, 0.86])
+        im.paste(Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA"), (0, 0))
+
+    return _quadro(wd, ht, fundo, cont, borda=(206, 184, 126))
+
+
+TIPOS = {"cadeado": cadeado, "maos_grade": maos_grade, "mao_braco": mao_braco, "maos_boca": maos_boca, "visor_davi": visor_davi,
+         "mic_botao": mic_botao, "garoto_2011": garoto_2011,
+         "pes1": lambda: pes_porta(1), "pes2": lambda: pes_porta(2), "pes3": lambda: pes_porta(3), "pes4": lambda: pes_porta(4), "pes5": lambda: pes_porta(5),
+         "porta1": lambda: porta_racha(1), "porta2": lambda: porta_racha(2), "porta3": lambda: porta_racha(3),
+         "papel1": lambda: papel_dedo(1), "papel2": lambda: papel_dedo(2)}
+
+
+def gerar(tipo):
+    return TIPOS[tipo]()

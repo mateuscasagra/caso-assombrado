@@ -303,9 +303,9 @@ def torso_part(spec, H):
                             fill=s.get("emblem", (40, 80, 160)), outline=LINE, width=max(1, lw // 3))
         d.line((pts[3][0] + Hs * 0.005, hy - Hs * 0.07, pts[2][0] - Hs * 0.005, hy - Hs * 0.07), fill=s.get("collar", (40, 80, 160)), width=max(2, lw))
     if s.get("numero"):      # número da camiseta (21 do Léo e do Extra); numero_a = opacidade (a tinta apagando)
-        fn = ImageFont.truetype(_FONTE_NUM, int(Hs * 0.1))
+        fn = ImageFont.truetype(_FONTE_NUM, int(Hs * s.get("numero_tam", 0.165)))
         nl = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        ImageDraw.Draw(nl).text((hx - Hs * 0.02, sh + Hs * 0.16), s["numero"], font=fn, fill=tuple(s.get("numero_col", (40, 80, 160))) + (int(255 * s.get("numero_a", 1.0)),), anchor="mm")
+        ImageDraw.Draw(nl).text((hx - Hs * 0.012, sh + Hs * 0.2), s["numero"], font=fn, fill=tuple(s.get("numero_col", (40, 80, 160))) + (int(255 * s.get("numero_a", 1.0)),), anchor="mm")
         img.alpha_composite(nl)
     if s.get("mochila"):     # alças da mochila nos ombros
         mc = s["mochila"]
