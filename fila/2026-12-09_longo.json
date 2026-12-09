@@ -29,7 +29,7 @@
       "producao"
     ]
   ],
-  "atualizado": "2026-12-08T21:22:00-03:00",
+  "atualizado": "2026-12-08T21:23:03-03:00",
   "curadoria": {
     "rodada": 1,
     "notas": [
@@ -183,5 +183,29 @@
     "caso assombrado",
     "lenda urbana",
     "mistério"
+  ],
+  "curadoria_animacao": {
+    "rodada": 1,
+    "notas": [
+      5.4,
+      4.8,
+      5.4
+    ],
+    "mediana": 5.4,
+    "decisao": "REFAZER",
+    "travas": []
+  },
+  "curadoria_animacao_rodadas": [
+    {
+      "rodada": 1,
+      "notas": [
+        5.4,
+        4.8,
+        5.4
+      ],
+      "mediana": 5.4,
+      "decisao": "REFAZER",
+      "travas": []
+    }
   ]
 }
