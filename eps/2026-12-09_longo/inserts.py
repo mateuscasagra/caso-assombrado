@@ -212,20 +212,21 @@ def mao_braco():
 
     def cont(im, d):
         # Yasmin grande: rosto e ombros, olhos abertos e secos
-        _poe(im, yas, 2500, 290, 250, "stand", "calm", "open")
-        # braço dela (a que o Léo segura): sai do ombro à direita e desce
-        d.poly([(640, 330), (760, 340), (770, 640), (640, 640)], (240, 240, 236), LINE, 4)
-        d.poly([(650, 440), (760, 440), (748, 700), (662, 700)], (240, 206, 178), LINE, 4)
-        # mão do Léo agarrando o antebraço (dedos envolvendo, polegar do outro lado)
-        d.poly([(512, 590), (586, 520), (632, 548), (560, 630)], (238, 238, 232), LINE, 4)           # manga do Léo (camiseta)
+        _poe(im, yas, 1900, 250, 215, "stand", "calm", "open")
+        # braço dela (a que o Léo segura): manga curta branca e ANTEBRAÇO NU (cor da pele dela), descendo do ombro
+        pele_y = tuple(dict(yas).get("skin", (214, 168, 132)))
+        d.poly([(436, 418), (532, 412), (536, 478), (444, 488)], (240, 240, 236), LINE, 4)          # manga curta, saindo do ombro dela
+        d.poly([(450, 488), (526, 478), (590, 660), (520, 668)], pele_y, LINE, 4)                      # antebraço nu dela, descendo
+        # a mão do Léo FECHADA em volta do antebraço dela: dedos dando a volta, polegar, e o braço dele vindo de baixo (esquerda)
+        d.poly([(240, 660), (290, 610), (452, 570), (500, 630), (380, 668)], PELE_LEO, LINE, 4)         # antebraço do Léo
+        d.poly([(150, 668), (210, 630), (290, 610), (320, 668)], (238, 238, 232), LINE, 4)                 # manga da camiseta dele
+        d.rect((452, 536, 530, 636), PELE_LEO, 26, LINE, 4)                                            # costas da mão
         for j in range(4):
-            yy = 470 + j * 34
-            d.rect((636, yy, 800, yy + 30), PELE_LEO, 14, LINE, 3)
-        d.poly([(600, 470), (676, 440), (690, 500), (610, 540)], PELE_LEO, LINE, 3)
-        d.rect((590, 450, 650, 580), PELE_LEO, 20, LINE, 3)
-        # marcas do aperto
-        for yy in (496, 530):
-            d.line([(790, yy), (820, yy + 8)], (200, 120, 110), 4)
+            yy = 500 + j * 30
+            d.rect((508, yy + 22, 640, yy + 50), PELE_LEO, 14, LINE, 3)                                     # dedos envolvendo o antebraço
+        d.poly([(478, 528), (552, 506), (568, 556), (494, 584)], PELE_LEO, LINE, 3)                      # polegar
+        for yy in (500, 640):                                                                           # marcas vermelhas do aperto na pele dela
+            d.line([(552, yy), (574, yy + 5)], (200, 110, 100), 4)
 
     return _quadro(wd, ht, fundo, cont)
 

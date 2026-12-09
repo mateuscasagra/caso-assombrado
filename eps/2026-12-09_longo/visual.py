@@ -751,10 +751,19 @@ _gate_mem = []
 for _k, _x in enumerate(_gate_x):
     _y = 1088 - (_k % 2) * 16
     _sp = K.ALUNOS[(_k * 2 + 1) % (NA - 1)]
+    # no fim eles VOLTAM UM POR UM (escalonados), andando em fila, em silêncio, para fora do portão (para a esquerda)
     _gate_mem.append(dict(spec=_sp, x=_x, y=_y, keys=[(0, "run"), (1.5, "hands_up"), (16.7, "hands_face"), (21.0, "flinch"), (24.8, "parado"), (31.8, "parado")],
                           mood="worried", sombra=(-0.7, 0.1), some=46.4,
-                          anda=[(0, _x - 60, 1270), (1.5, _x, _y), (32.0 + _k * 0.3, _x, _y), (36.5 + _k * 0.3, _x + (_k - 4) * 70, 1340)],
-                          frente=True, rigido=True, quieto=True, noblink_de=17.1, looks=[(17.1, 0.0), (21.3, 0.6)]))
+                          anda=[(0, _x - 60, 1270), (1.5, _x, _y), (32.3 + _k * 0.9, _x, _y), (38.0 + _k * 0.9, -380, _y)],
+                          rigido=True, quieto=True, noblink_de=17.1, looks=[(17.1, 0.0), (21.3, 0.6)]))
+for _k in range(10):                                  # a segunda fileira: mais gente ("todo mundo corre")
+    _x = 700 + _k * 95
+    _y = 1052 - (_k % 3) * 10
+    _sp = K.ALUNOS[(_k * 3 + 2) % (NA - 1)]
+    _gate_mem.append(dict(spec=_sp, x=_x, y=_y, keys=[(0, "run"), (1.7, "hands_up"), (16.7, "hands_face"), (21.0, "flinch"), (24.8, "parado"), (31.8, "parado")],
+                          mood="worried", sombra=(-0.7, 0.1), some=46.4, escuro=0.1,
+                          anda=[(0, _x - 90, 1250), (1.7, _x, _y), (33.0 + _k * 0.9, _x, _y), (38.5 + _k * 0.9, -380, _y)],
+                          rigido=True, quieto=True, noblink_de=17.2, looks=[(17.1, 0.0), (21.3, 0.6)]))
 VISUAL[3] = dict(
     bg="portao", bg_troca=[(46.4, "patio")], tensao=0.6, foco=0.0, fx=dict(shake=("w:sirene", "w:estala")),
     cam25=[(0, 1230, 800, 1.15, 0.0), (2.2, 1230, 800, 1.45, 0.08), (3.0, 1230, 790, 1.9, 0.1), (6.0, 1230, 800, 1.6, 0.06), (6.4, 700, 640, 1.8, 0.06),
