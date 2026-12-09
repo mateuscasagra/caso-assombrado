@@ -653,8 +653,8 @@ _f4[0]["keys"] = [(0, "stand"), (1.9, "rule"), (2.9, "stand")]
 _f4[1]["keys"] = [(0, "stand"), (16.5, "rule"), (17.5, "stand")]
 _cop4 = []
 for _i, (_a, _b) in enumerate(_nomes4):
-    _cop4.append(zumbi(K.ALUNOS[_i % NA] if _i > 1 else (K.ALUNOS[0] if _i == 0 else K.ALUNOS[1]), 1520 + _i * 92, 770 + (_i % 3) * 20, keys=[(0, "cab_lado")], escuro=0.5,
-                       anda=[(0, 1520 + _i * 92, 770 + (_i % 3) * 20), (_a, 1520 + _i * 92, 770 + (_i % 3) * 20), (_b, _fx4(_i) + 6, _fy4(_i) - 34)], mood="calm",
+    _cop4.append(zumbi(K.ALUNOS[_i % NA] if _i > 1 else (K.ALUNOS[0] if _i == 0 else K.ALUNOS[1]), 1520 + _i * 92, 770 + (_i % 3) * 20, keys=[(0, "cab_lado")], escuro=0.4,
+                       anda=[(0, 1520 + _i * 92, 770 + (_i % 3) * 20), (_a, 1520 + _i * 92, 770 + (_i % 3) * 20), (_b, _fx4(_i) + 40, _fy4(_i) - 84)], mood="calm",
                        sombra=(0.7, 0.1)))
 VISUAL[4] = dict(
     bg="patio", tensao=0.7, foco=0.0,
@@ -818,6 +818,10 @@ for _i, _sp in enumerate(K.ALUNOS[:NA]):
                      mood="worried", sombra=SOMBRA_S, looks=[(0, 0.0), (5.0, 0.4)]))
 for _i, _sp in enumerate(K.ALUNOS[::-1][:NA - 1]):
     _f10.append(dict(spec=_sp, x=374 + _i * 88, y=956 - _i * 2, keys=[(0, "stand")], mood="worried", sombra=SOMBRA_S, escuro=0.08))
+for _m in _f10:                                      # no fim a turma é dispensada e sai pela esquerda (o cartão final fica sem rosto embaixo)
+    _i = _f10.index(_m)
+    _m["anda"] = [(0, _m["x"], _m["y"]), (57.4 + 0.11 * (_i % 12), _m["x"], _m["y"]), (62.2 + 0.08 * (_i % 12), -260, _m["y"] + 6)]
+    _m["rigido"] = False
 VISUAL[10] = dict(
     bg="patio_sol", tensao=0.55, foco=0.0, cta_short="w:Comenta", cta_txt=("QUAL O", "NÚMERO?"), cta_y=230, cta_x=0.3,
     cam25=[(0, 1100, 760, 1.2, 0.0), (9.0, 1150, 760, 1.25, 0.04), (9.5, 1300, 600, 2.7, 0.1), (11.1, 1300, 600, 2.7, 0.1), (11.4, 1300, 900, 1.8, 0.08),

@@ -1,2 +1,16 @@
-# Notas de produção (narrador)
+# Notas de produção
+
+## Narrador (anterior)
 Deixas para o sonoplasta: voz "A" (alto-falante, Lucinda) precisa de filtro de alto-falante + reverb; "E"/"X" são o Extra sussurrado (Marta/Léo); "F" é a falsa Marta; "R" é Rafael com reverb de pátio. Sons (não escritos nas falas): sirene, batidas na porta, passos arrastados, dobradiças, "tunk" das luzes, cadeado, porta batendo, rangido da cantina.
+
+## Animação (agente animador)
+Arquivos: `cenas.py` (cenários em código: patio/patio_sol, poste_sodio, patio_frente, portao, deposito, corredor, diretoria, camadas cantina_frente, mesa_diretoria, mesa_porta), `cast.py`, `visual.py` (12 cenas, todas com cam25; `python ep.py --plan` sem aviso). Ajustes locais em `rig.py` (número na camiseta, props prancheta e microfone); `motor.py` intacto (a troca de cenário no meio da cena 7 é feita em `visual.py`, com `bg_troca`).
+
+Conferido nos quadros (`python ep.py --frames`, quadros pontuais e folhas de `automacao/folhas_animacao.py`):
+- Regra 46: cenários com textura/variação de cor, várias luzes (poste de sódio laranja, luar azul, SAÍDA verde, cantina quente, tubos frios, abajur verde), grade de cor, bloom, neblina, árvores em 3 camadas com luar, poças, folhas; primeiro plano desfocado; câmera sempre se mexendo (mão + dolly); personagens com respiração, piscar e balanço.
+- Ameaça de corpo inteiro já na cena desde o primeiro quadro: Extra na ponta da fila (gancho), cópias paradas e escuras na quadra desde o início da cena 4, silhuetas na quadra (cena 7), falsa Marta já na porta da quadra no corredor (cena 7) e andando atrás deles na cena 8, Extra escuro no canto da diretoria antes de ir para as costas do Léo, cópias no pátio vistas pela janela. Davi cópia entra no visor andando (não surge).
+- Sombra invertida como pista: sombras caem para longe do poste e a do Extra/cópias/falsa Marta cai para perto (cena 1, 2, 4, 6); na cena 10 o sol vem de frente: todas caem para trás e a do Léo cai para a frente.
+- Coerência: o "21" some do Léo só no fim da cena 2 (Léo sem número da cena 3 em diante); relógios dos celulares em 17:40; portão trancado com cadeado por fora (cena 3) e aberto com a corrente no chão (cena 10); cabo de vassoura preso no trinco da porta e cai no chute; porta do depósito abre de verdade na cena 6; objetos presos na mão (prancheta, celular com luz, microfone, lanterna); braço não passa da cabeça; todos com os pés no chão.
+- Texto na tela revisado em português: CAPÍTULO UM..NOVE (falas.py), "SIMULACRO · 17:40", contador "N / 37", números 13 a 21 da chamada, diário "2º B · CHAMADA" (35. Rafaela, 36. Tiago, 37. Yasmin, 38. Rafael Sampaio), cartaz "MERENDA DA SEMANA" (arroz e feijão, macarronada, sopa de legumes, frango com purê, bolo e suco), placa da turma de 2011 ("R. S.", "SIMULACRO · 17:40"), "CHAMADA DA DIRETORIA", placas 5º ANO A/B/C, "PORTARIA", "CANTINA", "SAÍDA", "DIRETORIA", cartão final "QUAL O NÚMERO?" + "CURTE E COMENTA" no terço esquerdo (cta_x=0.3), turma sai de cena para não ficar rosto embaixo do texto.
+- Legenda nunca sobre rostos principais: câmera mantém rostos acima de y≈ 850 nas cenas com close; inserts (diário, foto, placa, chamada) ficam no centro-alto.
+Pendências conhecidas: a mancha azul na camiseta do Davi é uma "palheta" do rig (representa a tinta); fila tem 12+11 alunos em duas fileiras (a contagem de 37 é narrada); sombra de pés sob a porta usa 5 pares.
