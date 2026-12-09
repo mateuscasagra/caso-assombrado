@@ -122,7 +122,7 @@ def _quant(p):
                 ll=(_q(p["ll"][0]), _q(p["ll"][1])), rl=(_q(p["rl"][0]), _q(p["rl"][1])))
 
 
-def _silhueta(im):
+def _silhueta(im, var=1.0):
     """vulto de corpo inteiro (não é preto chapado): azul-noite com degradê, sombreado leve do desenho e contorno de luar (rim light) forte
     do lado da lua e em cima; só os olhos secos (brancos) acesos"""
     arr = np.asarray(im, np.float32).copy()
@@ -138,7 +138,7 @@ def _silhueta(im):
     topo = np.array((46, 60, 104), np.float32)
     base = np.array((18, 22, 46), np.float32)
     col = topo[None, None, :] * (1 - v[..., None]) + base[None, None, :] * v[..., None]
-    col = col * (0.62 + 0.55 * lum[..., None])
+    col = col * (0.62 + 0.55 * lum[..., None]) * var
     out = np.zeros_like(arr)
     out[..., :3] = col
     out[..., 3] = a
@@ -200,7 +200,7 @@ def _sprite_el(spec, h, pose, mood, eyes, look, prop, flip, costas, escuro, lz):
         if costas:
             im = _luar_costas(im)
         if escuro and escuro >= 0.9:
-            im = _silhueta(im)
+            im = _silhueta(im, 0.78 + 0.5 * ((sum(map(ord, str(spec))) % 97) / 97.0))
         elif escuro:
             arr = np.asarray(im, np.float32).copy()
             arr[..., :3] *= 1 - escuro
@@ -841,29 +841,35 @@ VISUAL[5] = dict(
 # ---------------------------------------------------------------- 6 — a falsa Marta
 # Davi (com o celular) à esquerda, Léo no meio, a falsa Marta à direita, perto da porta. Luz do celular vindo da esquerda: a sombra de quem está
 # no escuro cai para a direita (longe do celular); a da falsa Marta cai para a ESQUERDA, em cima do Léo e do Davi.
-_cam6 = [(0, 1250, 800, 1.2, 0.0), (3.0, 1250, 800, 1.3, 0.04), (3.3, 1050, 870, 1.9, 0.08), (5.0, 1060, 860, 2.2, 0.08), (5.3, 1100, 800, 2.5, 0.1), (8.5, 1160, 800, 2.5, 0.1),
-         (8.8, 1250, 850, 1.4, 0.05), (9.4, 1250, 850, 1.4, 0.05), (9.7, 1480, 820, 2.3, 0.1), (13.1, 1480, 820, 2.4, 0.08),
-         (13.4, 1280, 1000, 1.22, 0.04), (16.2, 1300, 1000, 1.27, 0.04), (16.5, 1560, 790, 3.0, 0.1), (19.8, 1560, 790, 3.2, 0.08), (20.1, 1560, 780, 3.4, 0.1),
-         (27.9, 1560, 780, 3.6, 0.1), (28.2, 1560, 790, 3.6, 0.1), (31.0, 1560, 790, 3.7, 0.1), (31.3, 1000, 850, 2.6, 0.1), (33.8, 1000, 850, 2.8, 0.1),
-         (34.0, 1000, 850, 2.6, 0.06), (36.8, 1000, 850, 2.6, 0.05), (37.0, 1250, 870, 1.7, 0.08), (40.0, 1300, 850, 1.5, 0.06), (43.2, 1400, 780, 1.4, 0.08)]
+_cam6 = [(0, 1250, 800, 1.2, 0.0), (3.0, 1250, 800, 1.3, 0.04), (3.3, 1450, 880, 1.5, 0.08), (5.0, 1440, 880, 1.55, 0.06), (5.3, 1100, 800, 2.5, 0.1), (8.5, 1160, 800, 2.5, 0.1),
+         (8.8, 1250, 850, 1.4, 0.05), (9.4, 1250, 850, 1.4, 0.05), (9.7, 1400, 850, 1.6, 0.1), (13.1, 1420, 850, 1.7, 0.08),
+         (13.4, 1300, 980, 1.25, 0.04), (17.9, 1330, 980, 1.3, 0.04), (18.0, 1880, 780, 3.0, 0.1), (20.9, 1880, 780, 3.2, 0.08),
+         (21.0, 1500, 860, 1.5, 0.06), (23.0, 1520, 860, 1.55, 0.06), (23.1, 1880, 790, 3.5, 0.1), (26.0, 1880, 790, 3.7, 0.08),
+         (26.1, 1540, 870, 1.5, 0.06), (28.2, 1560, 870, 1.55, 0.05), (28.3, 1880, 790, 3.8, 0.1), (29.9, 1880, 790, 3.9, 0.06),
+         (30.0, 1300, 900, 1.9, 0.1), (31.2, 1300, 900, 2.0, 0.06), (31.3, 1000, 850, 2.6, 0.1), (33.8, 1000, 850, 2.8, 0.1),
+         (34.0, 1000, 850, 2.6, 0.06), (36.8, 1000, 850, 2.6, 0.05), (37.0, 1330, 870, 1.7, 0.08), (40.0, 1350, 850, 1.55, 0.06), (43.2, 1500, 780, 1.45, 0.08)]
 VISUAL[6] = dict(
     bg="deposito", tensao=0.95, foco=0.0, fx=dict(shake=("w:Chuto", "w:Abro")), cam25=_cam6,
     actors=[dict(desenho="cabo", topo=(1595, 664), pe=(1420, 1012), cai="w:vassoura", d25=1.45),
             dict(desenho="porta", box=C.DEP_PORTA, t0="w:porta", dur=0.5, fundo="deposito_fundo", interior=("patio_fundo", (1480, 300, 1980, 1000)), bisagra="d", amax=80, d25=1.45),
             elenco([dict(spec=K.DAVI, x=860, y=1090, keys=[(0, "stand"), (5.1, "point_r"), (33.8, "tapa_dois"), (36.8, "run")], prop="phone", prop_from=5.1, prop_until=36.8, mood="worried",
-                         moods=[(30.0, "terrified")], look=0.6, sombra=(0.9, 0.22), sombra_de=9.0, talk="D", anda=[(0, 860, 1090), (36.7, 860, 1090), (38.6, 1330, 1100), (41.4, 1330, 1100), (43.0, 1475, 985)], some=43.0),
+                         moods=[(30.0, "terrified")], look=0.6, sombra=None, talk="D", anda=[(0, 860, 1090), (36.7, 860, 1090), (38.6, 1330, 1100), (41.4, 1330, 1100), (43.0, 1475, 985)], some=43.0),
                     dict(spec=LEO_S, x=1230, y=1096, keys=[(0, "stand"), (33.6, "tapa_dois"), (36.2, "stand"), (37.0, "run"), (37.5, "chuta"), (38.6, "stand"), (39.9, "run")], mood="worried",
-                         moods=[(18.1, "scared")], look=0.8, sombra=(1.5, 0.22), sombra_de=9.0, talk="N",
+                         moods=[(18.1, "scared")], look=0.8, sombra=None, talk="N",
                          anda=[(0, 1230, 1096), (33.3, 1230, 1096), (34.1, 940, 1098), (36.6, 940, 1098), (37.5, 1290, 1102), (41.2, 1290, 1102), (43.0, 1455, 985)], some=43.0),
-                    dict(spec=K.MARTA, x=1560, y=1086, keys=[(0, "stand"), (1.5, "point_r"), (3.9, "stand")], noblink=True, mood="calm", moods=[(22.3, "grin")], esc=1.1,
-                         talk="F", talk_forca=True, sombra=(-2.4, 0.24), sombra_alfa=1.0, sombra_de=9.0, look=-0.4,
-                         anda=[(0, 1560, 1196), (36.5, 1560, 1196), (38.6, 1740, 1190), (41.5, 1700, 1190), (43.2, 1760, 1100)], rigido=True)],
+                    dict(spec=K.MARTA, x=1880, y=1086, keys=[(0, "stand"), (1.5, "point_r"), (3.9, "stand")], noblink=True, mood="calm", moods=[(22.3, "grin")], esc=1.1,
+                         talk="F", talk_forca=True, sombra=None, look=-0.4,
+                         anda=[(0, 1880, 1196), (36.5, 1880, 1196), (38.6, 1890, 1190), (41.5, 1850, 1190), (43.2, 1880, 1100)], rigido=True)],
                    d25=_DEP_D, alt=ALT_DEP, sombra_alfa=0.9, sombra_t=[(13.3, (1.0, 1.0), 1.0)]),
             dict(desenho="lanterna", base=0.8, d25=0.7, brilho=0.34,
                  fontes=[dict(x=1320, y=800, r=620, ry=430, k=1.0, cor=(226, 240, 255), de=5.1, tremor=0.12), dict(x=1340, y=1130, r=1100, ry=150, k=1.0, cor=(226, 240, 255), de=9.5, some=36.7), dict(x=1455, y=510, r=150, ry=110, k=0.8, cor=(150, 170, 255), d=1.45),
-                         dict(x=1500, y=800, r=260, ry=330, k=0.7, cor=(236, 244, 255), de=9.1), dict(x=1000, y=900, r=300, ry=300, k=0.25, cor=(120, 130, 170))],
+                         dict(x=1830, y=800, r=300, ry=360, k=0.8, cor=(236, 244, 255), de=9.1), dict(x=1000, y=900, r=300, ry=300, k=0.25, cor=(120, 130, 170))],
                  niveis=[(40.3, 0.15)]),
             dict(desenho="cone", x=1010, y=745, ang_t=[(5.1, -40), (6.8, -60), (8.6, -35), (9.6, 4), (30, 4)], comp=640, abre=19, k=0.62, cor=(236, 244, 255), tremor=0.3, de=5.1, some=36.7, d25=_DEP_D, halo=70),
+            dict(desenho="sombra_chao", d25=_DEP_D, alt=ALT_DEP, itens=[
+                dict(spec=K.DAVI, pose="point_r", x=860, y=1040, h=520, inclina=0.55, alfa=0.8, de=11.9, some=36.7, cresce=(11.9, 13.0)),
+                dict(spec=LEO_S, pose="stand", x=1230, y=1040, h=520, inclina=0.55, alfa=0.8, de=11.9, some=36.7, cresce=(11.9, 13.0)),
+                dict(spec=K.MARTA, pose="stand", x=1820, y=1040, h=930, inclina=-1.8, alfa=0.9, de=11.9, some=36.7, cresce=(12.6, 15.4))]),
             cartao([(34.0, 36.8, "maos_boca", (960, 520), 0.95, dict(fade=0.1))])])
 
 
@@ -884,8 +890,9 @@ VISUAL[7] = dict(
            (10.9, 700, 780, 1.25, 0.0), (11.4, 540, 780, 1.25, 0.0), (14.0, 900, 740, 1.3, 0.06),
            (17.3, 800, 640, 1.5, 0.08), (19.6, 1400, 540, 1.7, 0.1), (21.6, 1400, 560, 1.6, 0.1), (33.6, 1250, 700, 1.3, 0.05), (36.0, 1150, 800, 1.25, 0.04),
            (47.2, 1100, 800, 1.2, 0.04)],
-    actors=[elenco(_cop7 + [dict(spec=LEO_S, x=2260, y=935, keys=[(0, "run")], mood="terrified", sombra=SOMBRA_N, anda=[(0.3, 2260, 935), (10.8, 640, 935)], talk="N"),
-                            dict(spec=K.DAVI, x=2350, y=940, keys=[(0, "run")], mood="terrified", sombra=SOMBRA_N, anda=[(0.3, 2370, 940), (10.8, 750, 940)])],
+    actors=[elenco(_cop7 + [dict(spec=LEO_S, x=2260, y=1085, keys=[(0, "run")], mood="terrified", sombra=SOMBRA_N, anda=[(0.0, 2000, 1085), (10.8, 640, 1085)], talk="N"),
+                            dict(spec=K.DAVI, x=2350, y=940, keys=[(0, "run")], mood="terrified", sombra=SOMBRA_N, anda=[(0.0, 2100, 1090), (10.8, 750, 1090)]),
+                            zumbi(K.MARTA, 1450, 872, keys=[(0, "parado")], mood="grin", escuro=0.25, esc=1.1, sombra=(0.5, 0.1), anda=[(0, 1450, 872), (10.8, 1230, 935)])],
                    d25=_D7, some=11.2, sombra_t=[(0, (1.0, 1.4), 0.7)]),
             hud([(9.3, 10.2, "13", (960, 120), 90, VERMELHO), (10.2, 11.2, "14", (960, 120), 90, VERMELHO)], some=11.2),
             dict(desenho="lanterna", base=0.5, d25=0.7, de=11.2, brilho=0.25, cor=(4, 8, 14),
@@ -1576,6 +1583,61 @@ def d_sombra_parede(w, sh, a, t):
 
 
 DESENHOS["sombra_parede"] = d_sombra_parede
+
+
+# ---------------------------------------------------------------- sombras longas no chão, por cima da escuridão (a pista central da cena 6 e da 1)
+def d_sombra_chao(w, sh, a, t):
+    """a["piso"] = (x, y, rx, ry, cor, alfa, de): poça de luz no chão pra sombra aparecer; a["itens"] = [dict(spec, pose, x, y (pés), esc, sx, sy, alfa,
+    de, some, cresce=(t0, t1), alt)]: a silhueta do boneco deitada no chão e esticada; cresce faz a sombra crescer de 0 até sx"""
+    pz = a.get("piso")
+    if pz and t >= cue(sh, pz[6]):
+        x, y, rx, ry, cor, al, _ = pz
+        gs = Image.new("RGBA", (int(rx * 2), int(ry * 2)), cor + (0,))
+        gy, gx = np.mgrid[0:int(ry * 2), 0:int(rx * 2)].astype(np.float32)
+        r = np.sqrt(((gx - rx) / rx) ** 2 + ((gy - ry) / ry) ** 2)
+        gs.putalpha(Image.fromarray((np.clip(1 - r, 0, 1) ** 1.2 * 255 * al).astype(np.uint8)))
+        w.alpha_composite(gs, (int(x - rx), int(y - ry)))
+    for it in a["itens"]:
+        if it.get("de") is not None and t < cue(sh, it["de"]):
+            continue
+        if it.get("some") is not None and t >= cue(sh, it["some"]):
+            continue
+        h = int(round(it["h"] if it.get("h") else C.altura(it["y"], **a.get("alt", {})) * it.get("esc", 1.0), 0))
+        key = ("sc", it["spec"], h, it.get("pose", "stand"))
+        if key not in _cache_el:
+            _cache_el[key] = draw_actor(it["spec"], h, POSES[it.get("pose", "stand")], "calm", "open", 0.0, False, None, False)
+        im, ax, ay = _cache_el[key]
+        if it.get("inclina") is not None:                          # sombra NA PAREDE: a silhueta em pé, inclinada (topo deslocado), crescendo da base
+            inc = it["inclina"]
+            if it.get("cresce"):
+                c0, c1 = (cue(sh, v) for v in it["cresce"])
+                inc = inc * round(min(1.0, max(0.0, (t - c0) / (c1 - c0))) * 12) / 12
+            k2 = ("sw", id(im), round(inc, 2), it.get("alfa", 0.9), it.get("borrao", 4))
+            if k2 not in _cache_el:
+                pad = int(abs(inc) * ay) + 24
+                al = im.getchannel("A").point(lambda v: 255 if v > 120 else 0)
+                ImageDraw.Draw(al).rectangle((0, int(ay) - 2, im.width, im.height), fill=0)
+                big = Image.new("L", (im.width + 2 * pad, im.height), 0)
+                big.paste(al, (pad, 0))
+                # entrada (x_in) = x_out + inc * (y_out - ay): o topo (y menor) vai para x_out = x_in + inc*(ay - y)  -> + = direita
+                out = big.transform(big.size, Image.AFFINE, (1, inc, -inc * ay, 0, 1, 0), Image.BILINEAR).filter(ImageFilter.GaussianBlur(it.get("borrao", 4)))
+                lay = Image.new("RGBA", big.size, (3, 5, 12, 0))
+                lay.putalpha(out.point(lambda v: int(v * it.get("alfa", 0.9))))
+                _cache_el[k2] = (lay, pad)
+            lay, pad = _cache_el[k2]
+            w.alpha_composite(lay, (int(it["x"] - ax - pad), int(it["y"] - ay)))
+            continue
+        sx = it["sx"]
+        if it.get("cresce"):
+            c0, c1 = (cue(sh, v) for v in it["cresce"])
+            sx = sx * round(min(1.0, max(0.0, (t - c0) / (c1 - c0))) * 12) / 12
+        if abs(sx) < 0.05:
+            continue
+        sd, padx = _sombra_el(None, im, ax, ay, h, round(sx, 2), it["sy"], it.get("alfa", 0.9))
+        w.alpha_composite(sd, (int(it["x"] - ax - padx), int(it["y"] - ay)))
+
+
+DESENHOS["sombra_chao"] = d_sombra_chao
 
 
 # ---------------------------------------------------------------- halo de luz suave (poça de luz no pátio, luz que volta)
