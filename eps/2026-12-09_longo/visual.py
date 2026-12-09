@@ -942,6 +942,30 @@ VISUAL[7] = dict(
                     (29.0, 35.8, "garoto_2011", (1530, 640), 0.68, dict(fade=0.1)), (36.0, "end", "placa", (1450, 260), 0.58, dict(fade=0.1))])])
 
 # ---------------------------------------------------------------- 8 — o corredor, as portas
+def _sai_porta(spec, porta, t0, t1, dx=0, esc=1.0, lado=1):
+    """alguém que sai de dentro da sala pela porta que acabou de abrir (camada da parede, na escala da porta): parado no escuro do vão
+    (escurecido, já com a porta toda aberta), dá um passo para fora, para a luz do corredor, e vira para eles; some no corte (t1), quando o
+    plano aberto o mostra já no corredor, na frente da mesma porta"""
+    x0, _, x1 = C.CR_PORTAS[porta]
+    cx = x0 + (x1 - x0) * (0.66 if lado > 0 else 0.34)
+    xs = x1 + 60 + dx if lado > 0 else x0 - 60 - dx
+    base = dict(spec=spec, y=880, h=int(440 * esc), keys=[(0, "parado")], mood="grin" if spec is K.MARTA_SOLTA else "calm", noblink=True, rigido=True,
+                quieto=True, sombra=None, frente=True)
+    dentro = dict(base, x=cx, escuro=0.78, de=t0, some=_mais(t0, 0.6))
+    fora = dict(base, x=cx, escuro=0.3, de=_mais(t0, 0.6), some=t1, anda=[(_mais(t0, 0.6), cx, 880), (_mais(t0, 1.6), xs, 884)])
+    return [dentro, fora]
+
+
+def _mais(c, s):
+    """deixa + s segundos (aceita número ou 'w:palavra[+x]')"""
+    if isinstance(c, (int, float)):
+        return c + s
+    if "+" in c:
+        base, off = c.split("+")
+        return f"{base}+{float(off) + s:.2f}"
+    return f"{c}+{s:.2f}"
+
+
 # corrida em dois trechos (câmera acompanhando, o fundo passa), depois plano aberto: a falsa Marta e as cópias saem das portas ATRÁS deles
 _P = C.CR_PORTAS
 _cx = lambda x: x + 200
@@ -950,25 +974,27 @@ VISUAL[8] = dict(
     bg="corredor", tensao=0.95, foco=0.0, flash="w:estoura",
     cam25=[(0, 620, 800, 1.5, 0.05), (3.4, 1150, 800, 1.5, 0.05), (3.8, 1250, 600, 1.25, 0.04), (5.85, 1250, 560, 1.2, 0.04), (5.9, 900, 800, 2.2, 0.06), (9.3, 1650, 800, 2.2, 0.06),
            (9.34, 1260, 780, 1.15, 0.0), (12.7, 1260, 780, 1.15, 0.0),
-           (12.9, 420, 640, 1.9, 0.08), (14.6, 440, 650, 2.0, 0.08), (14.64, 1260, 780, 1.15, 0.0), (17.3, 1330, 780, 1.2, 0.03), (17.5, 1850, 650, 1.7, 0.08), (20.0, 1900, 660, 1.8, 0.08),
-           (20.04, 1500, 800, 1.3, 0.04), (26.8, 1560, 800, 1.35, 0.06)],
+           (12.8, 1000, 760, 1.25, 0.03), (14.4, 900, 760, 1.3, 0.03), (14.5, 470, 660, 1.9, 0.06), (17.4, 500, 670, 2.0, 0.06), (17.5, 1560, 680, 1.6, 0.05), (18.95, 1580, 680, 1.65, 0.04), (19.0, 1392, 720, 1.3, 0.03), (20.96, 1392, 720, 1.33, 0.03),
+           (21.0, 1500, 800, 1.3, 0.04), (26.8, 1560, 800, 1.35, 0.06)],
     actors=[dict(desenho="pisca", niveis=[("w:estoura", 0.55)], pisca=[("w:estoura", "w:estoura+0.5", 0.85)], d25=0.7),
             dict(desenho="faisca", t0="w:estoura", fx=1250, fy=255, df=1.5, d25=1.0, tubo=True),
-            dict(desenho="porta", box=(_P["A"][0], 286, _P["A"][2], 880), t0=12.9, dur=0.8, fundo="corredor_fundo", bisagra="e", amax=80, d25=1.5),
-            dict(desenho="porta", box=(_P["B"][0], 286, _P["B"][2], 880), t0="w:Dezessete", dur=0.8, fundo="corredor_fundo", bisagra="e", amax=80, d25=1.5),
-            dict(desenho="porta", box=(_P["C"][0], 286, _P["C"][2], 880), t0="w:Dezoito", dur=0.8, fundo="corredor_fundo", bisagra="e", amax=80, d25=1.5),
+            # as portas abrem sozinhas, uma por uma, ATRÁS deles (A na deixa "abrir", B em "Dezessete", C em "Dezoito"), e de cada uma sai alguém:
+            # a figura nasce no escuro do vão (camada da parede, escala da porta), dá um passo pra fora pelo lado da maçaneta e vira para o corredor
+            dict(desenho="porta", interior="sala", box=(_P["A"][0], 286, _P["A"][2], 880), t0="w:abrir", dur=0.6, fundo="corredor_fundo", bisagra="e", amax=70, d25=1.5),
+            dict(desenho="porta", interior="sala", box=(_P["B"][0], 286, _P["B"][2], 880), t0="w:Dezessete", dur=0.6, fundo="corredor_fundo", bisagra="e", amax=70, d25=1.5),
+            dict(desenho="porta", interior="sala", box=(_P["C"][0], 286, _P["C"][2], 880), t0="w:Dezoito", dur=0.6, fundo="corredor_fundo", bisagra="d", amax=70, d25=1.5),
+            elenco(_sai_porta(K.ALUNOS[0], "A", "w:abrir+0.7", 21.0) + _sai_porta(K.MARTA_SOLTA, "B", "w:Dezessete+0.7", 21.0, esc=1.1, dx=-40)
+                   + _sai_porta(K.ALUNOS[3], "C", "w:Dezoito+0.7", 21.0, lado=-1), d25=1.5, alt=dict(h0=430, y0=880, vpy=300)),
             elenco([dict(spec=LEO_S, x=400, y=1010, keys=[(0, "run"), (17.6, "stand"), (19.5, "flinch"), (20.5, "stand")], mood="terrified", sombra=(-0.6, 0.1), talk="N",
-                         anda=[(0.3, 400, 1010), (5.2, 1300, 1010), (5.85, 1340, 1010), (5.9, 700, 1010), (9.3, 1450, 1010), (9.34, 900, 1010), (13.6, 1450, 1010), (17.5, 2150, 1010), (50, 2150, 1010)]),
+                         anda=[(0.3, 400, 1010), (5.2, 1300, 1010), (5.85, 1340, 1010), (5.9, 700, 1010), (9.3, 1450, 1010), (9.34, 900, 1010), (13.6, 1450, 1010), (17.5, 2235, 1010), (50, 2235, 1010)],
+                         looks=[(17.6, -1.0)]),
                     dict(spec=K.DAVI, x=300, y=1022, keys=[(0, "run"), (17.6, "stand"), (19.0, "bate_porta"), (20.4, "hands_up")], mood="terrified", sombra=(-0.6, 0.1),
-                         anda=[(0.3, 160, 1022), (5.2, 1060, 1022), (5.85, 1100, 1022), (5.9, 460, 1022), (9.3, 1210, 1022), (9.34, 660, 1022), (13.6, 1210, 1022), (17.5, 1910, 1022), (50, 1910, 1022)]),
-                    zumbi(K.MARTA, 200, 1030, keys=[(0, "parado")], mood="grin", esc=1.1, escuro=0.15, sombra=(0.5, 0.1), de=9.04, anda=[(9.04, 90, 1030), (12.9, 160, 1030), (26.8, 1500, 1030)]),
-                    zumbi(K.ALUNOS[0], 390, 900, de=13.1, escuro=0.45, keys=[(0, "cab_lado")], sombra=(0.5, 0.1), anda=[(13.1, 390, 900), (14.2, 390, 900), (26.8, 1100, 1034)]),
-                    zumbi(K.ALUNOS[1], 390, 900, de=13.4, escuro=0.45, keys=[(0, "cab_lado")], sombra=(0.5, 0.1), anda=[(13.4, 390, 900), (15.5, 390, 900), (26.8, 950, 1040)]),
-                    zumbi(K.ALUNOS[2], 1690, 900, de="w:Dezessete+0.2", escuro=0.45, keys=[(0, "cab_lado")], sombra=(0.5, 0.1),
-                          anda=[("w:Dezessete", 1690, 900), ("w:Dezessete+1.0", 1690, 900), (26.8, 1780, 1034)]),
-                    zumbi(K.ALUNOS[3], 1950, 900, de="w:Dezoito+0.2", escuro=0.45, keys=[(0, "cab_lado")], sombra=(0.5, 0.1),
-                          anda=[("w:Dezoito", 1950, 900), ("w:Dezoito+1.0", 1950, 900), (26.8, 1880, 1040)]),
-                    zumbi(K.ALUNOS[5], 390, 900, de=17.8, escuro=0.45, keys=[(0, "cab_lado")], sombra=(0.5, 0.1), anda=[(17.8, 390, 900), (19.0, 390, 900), (26.8, 800, 1046)])],
+                         anda=[(0.3, 160, 1022), (5.2, 1060, 1022), (5.85, 1100, 1022), (5.9, 460, 1022), (9.3, 1210, 1022), (9.34, 660, 1022), (13.6, 1210, 1022), (17.5, 2125, 1022), (50, 2125, 1022)],
+                         looks=[(20.4, -1.0)]),
+                    # depois do corte (20 s) os que saíram das salas já estão no corredor, na frente da porta de onde saíram, vindo atrás deles
+                    zumbi(K.ALUNOS[0], 520, 930, de=21.0, escuro=0.3, keys=[(0, "cab_lado")], sombra=(0.5, 0.1), anda=[(21.0, 520, 930), (26.8, 1000, 1030)]),
+                    zumbi(K.MARTA_SOLTA, 1700, 930, de=21.0, mood="grin", esc=1.1, escuro=0.15, keys=[(0, "parado")], sombra=(0.5, 0.1), anda=[(21.0, 1700, 930), (26.8, 1760, 1030)]),
+                    zumbi(K.ALUNOS[3], 1800, 920, de=21.0, escuro=0.3, keys=[(0, "cab_lado")], sombra=(0.5, 0.1), anda=[(21.0, 1800, 920), (26.8, 1880, 990)])],
                    d25=prof(1010, C.CHAO_COR), alt=ALT_COR),
             hud([(3.1, 6.2, "15", (960, 120), 90, VERMELHO), (6.2, 17.7, "16", (960, 120), 90, VERMELHO), (17.8, 19.0, "17", (960, 120), 90, VERMELHO),
                  (19.1, 25.0, "18", (960, 120), 90, VERMELHO)])])
@@ -1196,6 +1222,31 @@ def d_porta(w, sh, a, t):
         luzj = Image.new("RGBA", (wd, hh), (0, 0, 0, 0))
         ImageDraw.Draw(luzj).rectangle((wd * 0.55, hh * 0.18, wd * 0.9, hh * 0.5), fill=(60, 80, 140, 90))
         vao.alpha_composite(luzj.filter(ImageFilter.GaussianBlur(16)))
+    elif inter == "sala":                               # sala de aula no escuro: janelas ao fundo com luar frio, carteiras em silhueta
+        key_ = ("sala_vao", wd, hh)
+        if key_ not in _cache_el:
+            arr = np.zeros((hh, wd, 4), np.uint8)
+            gy_ = np.linspace(0, 1, hh)[:, None]
+            arr[..., 0] = (16 + 10 * gy_).astype(np.uint8)
+            arr[..., 1] = (22 + 14 * gy_).astype(np.uint8)
+            arr[..., 2] = (44 + 26 * gy_).astype(np.uint8)
+            arr[..., 3] = 255
+            vao = Image.fromarray(arr, "RGBA")
+            lz = Image.new("RGBA", (wd, hh), (0, 0, 0, 0))
+            dl = ImageDraw.Draw(lz)
+            dl.rectangle((wd * 0.12, hh * 0.16, wd * 0.88, hh * 0.46), fill=(120, 160, 230, 200))         # janela da sala, luar
+            dl.rectangle((wd * 0.05, hh * 0.62, wd * 0.95, hh * 1.0), fill=(70, 96, 150, 110))            # luar no chão
+            vao.alpha_composite(lz.filter(ImageFilter.GaussianBlur(10)))
+            dv = ImageDraw.Draw(vao)
+            dv.line((wd * 0.5, hh * 0.16, wd * 0.5, hh * 0.46), fill=(20, 26, 44, 255), width=4)
+            dv.line((wd * 0.12, hh * 0.31, wd * 0.88, hh * 0.31), fill=(20, 26, 44, 255), width=4)
+            for k in range(3):                                                                           # carteiras
+                yy = hh * (0.66 + k * 0.1)
+                dv.rectangle((wd * 0.08, yy, wd * 0.92, yy + hh * 0.025), fill=(14, 16, 26, 255))
+                dv.line((wd * 0.15, yy, wd * 0.15, yy + hh * 0.07), fill=(14, 16, 26, 255), width=3)
+                dv.line((wd * 0.85, yy, wd * 0.85, yy + hh * 0.07), fill=(14, 16, 26, 255), width=3)
+            _cache_el[key_] = vao
+        vao = _cache_el[key_]
     else:
         vao = _crop_bg(inter[0], inter[1]).resize((wd, hh), Image.LANCZOS)
     w.alpha_composite(vao, (x0, y0))

@@ -597,7 +597,7 @@ def corredor():
         pintar(t, R((x0 + 24, 560, x1 - 24, 760), 4), (130, 90, 56), tex="madeira_v", seed=170 + x0, ao=0.3, contorno=2)
         pintar(t, E((x1 - 36, 590, x1 - 14, 612)), (200, 180, 90), ao=0.1, contorno=2)
         pintar(t, R((x0 + 40, 220, x1 - 40, 262), 4), (246, 242, 226) if not dir_ else (30, 34, 50), ao=0.1, contorno=2)
-        txt(t, ((x0 + x1) / 2, 241), "DIRETORIA" if dir_ else {"A": "5º ANO A", "B": "5º ANO B", "C": "5º ANO C"}[nome], font("Black", 17 if dir_ else 22), (230, 190, 90) if dir_ else (40, 40, 60))
+        txt(t, ((x0 + x1) / 2, 241), "DIRETORIA" if dir_ else {"A": "2º ANO A", "B": "2º ANO B", "C": "2º ANO C"}[nome], font("Black", 17 if dir_ else 22), (230, 190, 90) if dir_ else (40, 40, 60))
     # mural de turmas
     pintar(t, R((520, 290, 1560, 650), 4), (120, 86, 58), tex="madeira", seed=180, ao=0.3, contorno=3, var=0.1)            # painel de cortiça
     pintar(t, R((536, 304, 1544, 636)), (178, 132, 84), cor2=(150, 108, 66), tex="reboco", seed=181, ao=0.1, contorno=2, var=0.2, gasto=0.4)
