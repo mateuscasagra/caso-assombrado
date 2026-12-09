@@ -8,7 +8,7 @@
     1920,
     1080
   ],
-  "status": "producao",
+  "status": "erro",
   "pasta": "eps/2026-12-09_longo",
   "tentativas_roteiro": 1,
   "historico": [
@@ -27,9 +27,13 @@
     [
       "2026-12-08T20:37:58-03:00",
       "producao"
+    ],
+    [
+      "2026-12-09T04:23:09-03:00",
+      "erro"
     ]
   ],
-  "atualizado": "2026-12-08T22:02:26-03:00",
+  "atualizado": "2026-12-09T04:23:09-03:00",
   "curadoria": {
     "rodada": 1,
     "notas": [
@@ -185,14 +189,14 @@
     "mistério"
   ],
   "curadoria_animacao": {
-    "rodada": 2,
+    "rodada": 3,
     "notas": [
       6.8,
-      5.8,
+      7.0,
       6.0
     ],
-    "mediana": 6.0,
-    "decisao": "REFAZER",
+    "mediana": 6.8,
+    "decisao": "REPROVADO",
     "travas": []
   },
   "curadoria_animacao_rodadas": [
@@ -217,6 +221,18 @@
       "mediana": 6.0,
       "decisao": "REFAZER",
       "travas": []
+    },
+    {
+      "rodada": 3,
+      "notas": [
+        6.8,
+        7.0,
+        6.0
+      ],
+      "mediana": 6.8,
+      "decisao": "REPROVADO",
+      "travas": []
     }
-  ]
+  ],
+  "erro": "animação reprovada pelos 3 curadores na rodada 3 (mediana 6.8 < 7.0): não vai para o YouTube. Ver eps/2026-12-09_longo/curadoria/animacao-rodada-3.json"
 }
