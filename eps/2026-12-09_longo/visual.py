@@ -849,25 +849,33 @@ VISUAL[7] = dict(
                     (29.0, 35.8, "garoto_2011", (1530, 640), 0.68, dict(fade=0.1)), (36.0, "end", "placa", (1450, 260), 0.58, dict(fade=0.1))])])
 
 # ---------------------------------------------------------------- 8 — o corredor, as portas
+# corrida em dois trechos (câmera acompanhando, o fundo passa), depois plano aberto: a falsa Marta e as cópias saem das portas ATRÁS deles
 _P = C.CR_PORTAS
+_cx = lambda x: x + 200
+_run1 = [(0.3, 700), (4.4, 1550)]
 VISUAL[8] = dict(
     bg="corredor", tensao=0.95, foco=0.0, flash="w:estoura",
-    cam25=[(0, 700, 800, 1.25, 0.04), (8.1, 1700, 780, 1.3, 0.05), (8.4, 2150, 640, 2.0, 0.1), (11.2, 2150, 640, 2.0, 0.1), (11.6, 1200, 800, 1.2, 0.04),
-           (21.0, 1500, 800, 1.2, 0.04), (26.8, 1500, 800, 1.2, 0.04)],
-    actors=[dict(desenho="pisca", niveis=[(5.5, 0.3), (6.3, 0.42)], pisca=[(5.3, 5.6, 0.75)], d25=0.7),
+    cam25=[(0, 620, 800, 1.5, 0.05), (3.4, 1150, 800, 1.5, 0.05), (3.8, 1250, 600, 1.25, 0.04), (5.85, 1250, 560, 1.2, 0.04), (5.9, 900, 800, 2.2, 0.06), (9.3, 1650, 800, 2.2, 0.06),
+           (9.34, 1260, 780, 1.15, 0.0), (12.7, 1260, 780, 1.15, 0.0),
+           (12.9, 420, 640, 1.9, 0.08), (14.6, 440, 650, 2.0, 0.08), (14.64, 1260, 780, 1.15, 0.0), (17.3, 1330, 780, 1.2, 0.03), (17.5, 1850, 650, 1.7, 0.08), (20.0, 1900, 660, 1.8, 0.08),
+           (20.04, 1500, 800, 1.3, 0.04), (26.8, 1560, 800, 1.35, 0.06)],
+    actors=[dict(desenho="pisca", niveis=[("w:estoura", 0.55)], pisca=[("w:estoura", "w:estoura+0.5", 0.85)], d25=0.7),
+            dict(desenho="faisca", t0="w:estoura", fx=1250, fy=255, df=1.5, d25=1.0, tubo=True),
             dict(desenho="porta", box=(_P["A"][0], 286, _P["A"][2], 880), t0=12.9, dur=0.8, fundo="corredor_fundo", bisagra="e", amax=80, d25=1.5),
             dict(desenho="porta", box=(_P["B"][0], 286, _P["B"][2], 880), t0="w:Dezessete", dur=0.8, fundo="corredor_fundo", bisagra="e", amax=80, d25=1.5),
             dict(desenho="porta", box=(_P["C"][0], 286, _P["C"][2], 880), t0="w:Dezoito", dur=0.8, fundo="corredor_fundo", bisagra="e", amax=80, d25=1.5),
-            elenco([dict(spec=LEO_S, x=500, y=1010, keys=[(0, "run")], mood="terrified", sombra=(-0.6, 0.1), anda=[(0.3, 500, 1010), (21.5, 1950, 1010)], talk="N"),
-                    dict(spec=K.DAVI, x=420, y=1016, keys=[(0, "run")], mood="terrified", sombra=(-0.6, 0.1), anda=[(0.3, 400, 1016), (21.5, 1860, 1016)]),
-                    zumbi(K.MARTA, 200, 1030, keys=[(0, "parado")], mood="grin", esc=1.1, escuro=0.15, sombra=(0.5, 0.1), anda=[(0, 200, 1030), (26.8, 1350, 1030)]),
-                    zumbi(K.ALUNOS[0], 390, 900, de=13.1, escuro=0.45, keys=[(0, "cab_lado")], sombra=(0.5, 0.1), anda=[(13.1, 390, 900), (14.2, 390, 900), (26.8, 1000, 1034)]),
-                    zumbi(K.ALUNOS[1], 390, 900, de=13.4, escuro=0.45, keys=[(0, "cab_lado")], sombra=(0.5, 0.1), anda=[(13.4, 390, 900), (15.5, 390, 900), (26.8, 850, 1040)]),
+            elenco([dict(spec=LEO_S, x=400, y=1010, keys=[(0, "run"), (17.6, "stand"), (19.5, "flinch"), (20.5, "stand")], mood="terrified", sombra=(-0.6, 0.1), talk="N",
+                         anda=[(0.3, 400, 1010), (5.2, 1300, 1010), (5.85, 1340, 1010), (5.9, 700, 1010), (9.3, 1450, 1010), (9.34, 900, 1010), (13.6, 1450, 1010), (17.5, 2150, 1010), (50, 2150, 1010)]),
+                    dict(spec=K.DAVI, x=300, y=1022, keys=[(0, "run"), (17.6, "stand"), (19.0, "bate_porta"), (20.4, "hands_up")], mood="terrified", sombra=(-0.6, 0.1),
+                         anda=[(0.3, 300, 1022), (5.2, 1190, 1022), (5.85, 1230, 1022), (5.9, 590, 1022), (9.3, 1340, 1022), (9.34, 790, 1022), (13.6, 1290, 1022), (17.5, 2020, 1022), (50, 2020, 1022)]),
+                    zumbi(K.MARTA, 200, 1030, keys=[(0, "parado")], mood="grin", esc=1.1, escuro=0.15, sombra=(0.5, 0.1), de=9.04, anda=[(9.04, 90, 1030), (12.9, 160, 1030), (26.8, 1500, 1030)]),
+                    zumbi(K.ALUNOS[0], 390, 900, de=13.1, escuro=0.45, keys=[(0, "cab_lado")], sombra=(0.5, 0.1), anda=[(13.1, 390, 900), (14.2, 390, 900), (26.8, 1100, 1034)]),
+                    zumbi(K.ALUNOS[1], 390, 900, de=13.4, escuro=0.45, keys=[(0, "cab_lado")], sombra=(0.5, 0.1), anda=[(13.4, 390, 900), (15.5, 390, 900), (26.8, 950, 1040)]),
                     zumbi(K.ALUNOS[2], 1690, 900, de="w:Dezessete+0.2", escuro=0.45, keys=[(0, "cab_lado")], sombra=(0.5, 0.1),
-                          anda=[("w:Dezessete", 1690, 900), ("w:Dezessete+1.0", 1690, 900), (26.8, 1500, 1034)]),
+                          anda=[("w:Dezessete", 1690, 900), ("w:Dezessete+1.0", 1690, 900), (26.8, 1780, 1034)]),
                     zumbi(K.ALUNOS[3], 1950, 900, de="w:Dezoito+0.2", escuro=0.45, keys=[(0, "cab_lado")], sombra=(0.5, 0.1),
-                          anda=[("w:Dezoito", 1950, 900), ("w:Dezoito+1.0", 1950, 900), (26.8, 1720, 1040)]),
-                    zumbi(K.ALUNOS[5], 390, 900, de=17.8, escuro=0.45, keys=[(0, "cab_lado")], sombra=(0.5, 0.1), anda=[(17.8, 390, 900), (19.0, 390, 900), (26.8, 650, 1046)])],
+                          anda=[("w:Dezoito", 1950, 900), ("w:Dezoito+1.0", 1950, 900), (26.8, 1880, 1040)]),
+                    zumbi(K.ALUNOS[5], 390, 900, de=17.8, escuro=0.45, keys=[(0, "cab_lado")], sombra=(0.5, 0.1), anda=[(17.8, 390, 900), (19.0, 390, 900), (26.8, 800, 1046)])],
                    d25=prof(1010, C.CHAO_COR), alt=ALT_COR),
             hud([(3.1, 6.2, "15", (960, 120), 90, VERMELHO), (6.2, 17.7, "16", (960, 120), 90, VERMELHO), (17.8, 19.0, "17", (960, 120), 90, VERMELHO),
                  (19.1, 25.0, "18", (960, 120), 90, VERMELHO)])])
@@ -1354,18 +1362,33 @@ def d_faisca(w, sh, a, t):
     """a: fx, fy (ponto no fundo, profundidade df), t0 (deixa)"""
     t0 = cue(sh, a["t0"])
     u = t - t0
-    if not 0 <= u <= 1.6:
-        return
     px, py = _ancora(sh, t, a["fx"], a["fy"], a.get("df", 1.7), 1.0)
     E = a.get("df", 1.7)
+    if a.get("tubo"):                                           # a luminária de tubo: acesa e tremendo antes do estouro, apagada e quebrada depois
+        dd_ = ImageDraw.Draw(w)
+        ww, hh = 170 * E, 24 * E
+        dd_.rounded_rectangle((px - ww / 2, py - hh / 2, px + ww / 2, py + hh / 2), int(8 * E), fill=(150, 154, 150, 255), outline=LINE_ + (255,), width=3)
+        if u < 0:
+            fl = 0.6 + 0.4 * (1 if (int(t * 18) % 3) else 0) if u > -1.4 else 1.0
+            dd_.rounded_rectangle((px - ww / 2 + 10, py - hh / 2 + 6, px + ww / 2 - 10, py + hh / 2 - 6), int(6 * E), fill=(235, 250, 240, int(255 * fl)))
+            g_ = glow_sprite(int(260 * E / 1.5), (210, 240, 225))
+            gg_ = g_.copy()
+            gg_.putalpha(g_.getchannel("A").point(lambda v, fl=fl: int(v * 0.6 * fl)))
+            w.alpha_composite(gg_, (int(px - g_.width / 2), int(py - g_.height / 2 + 30 * E)))
+        else:
+            dd_.rounded_rectangle((px - ww / 2 + 10, py - hh / 2 + 6, px + ww / 2 - 10, py + hh / 2 - 6), int(6 * E), fill=(36, 40, 40, 255))
+            dd_.line((px - 30 * E, py + hh / 2, px - 44 * E, py + hh / 2 + 34 * E), fill=(60, 64, 64, 255), width=3)        # fios pendurados
+            dd_.line((px + 40 * E, py + hh / 2, px + 52 * E, py + hh / 2 + 26 * E), fill=(60, 64, 64, 255), width=3)
+    if not 0 <= u <= 1.6:
+        return
     rng = np.random.default_rng(11)
     d = ImageDraw.Draw(w)
     if u < 0.22:
         g = glow_sprite(int(380 * (0.5 + u * 3)), (255, 255, 240))
         w.alpha_composite(g, (int(px - g.width / 2), int(py - g.height / 2)))
-    for j in range(46):
+    for j in range(80):
         ang = rng.uniform(0, math.tau)
-        v = rng.uniform(120, 520) * E
+        v = rng.uniform(200, 800) * E
         life = rng.uniform(0.5, 1.5)
         if u > life:
             continue
@@ -1377,8 +1400,8 @@ def d_faisca(w, sh, a, t):
         if j % 3 == 0:                                                      # caco de vidro do tubo
             d.polygon([(x, y), (x + 9 * E, y + 3 * E), (x + 3 * E, y + 10 * E)], fill=(226, 240, 236, al))
         else:
-            d.line((x2, y2, x, y), fill=(255, 220, 120, al), width=max(2, int(3.4 * E)))
-            d.ellipse((x - 2.4 * E, y - 2.4 * E, x + 2.4 * E, y + 2.4 * E), fill=(255, 250, 220, al))
+            d.line((x2, y2, x, y), fill=(255, 220, 120, al), width=max(3, int(5.5 * E)))
+            d.ellipse((x - 4 * E, y - 4 * E, x + 4 * E, y + 4 * E), fill=(255, 250, 220, al))
 
 
 DESENHOS["faisca"] = d_faisca
