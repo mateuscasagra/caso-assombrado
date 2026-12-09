@@ -635,12 +635,104 @@ def garoto_2011():
     return _quadro(wd, ht, fundo, cont, borda=(206, 184, 126))
 
 
+def _sombra_proj(a, dirx, sq=0.2, comp=1.25):
+    """sombra no chão a partir do alfa do boneco: cada linha (dos pés para cima) vem para a frente (sq) e para o lado (dirx·comp)"""
+    al = np.asarray(a.getchannel("A"), np.float32)
+    bb = a.getchannel("A").getbbox()
+    h = bb[3] - bb[1]
+    W = a.width + int(h * comp * 1.1) * 2
+    Hs = int(h * sq) + 8
+    out = np.zeros((Hs, W), np.float32)
+    off = (W - a.width) // 2
+    for j in range(h):
+        row = al[bb[3] - 1 - j]
+        yy = int(j * sq)
+        dx = off + int(dirx * j * comp)
+        lo, hi = max(0, dx), min(W, dx + a.width)
+        out[yy, lo:hi] = np.maximum(out[yy, lo:hi], row[lo - dx:hi - dx])
+    m = Image.fromarray(out.astype(np.uint8), "L").filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(3))
+    return m, off, Hs
+
+
+def sombra_poste():
+    """chão do pátio rente aos pés: o poste de sódio à direita; as sombras dos alunos caem para a esquerda (longe do poste)
+    e a sombra do Extra (21) se estica para a direita, até o pé do poste"""
+    wd, ht = 1000, 640
+    PE = 470
+
+    def fundo(im, k):
+        _grad(im, (58, 44, 66), (104, 76, 70))
+        d = ImageDraw.Draw(im)
+        d.rectangle((0, 260 * k, wd * k, ht * k), fill=(132, 102, 86, 255))
+        for i in range(-6, 14):                                      # juntas do piso em perspectiva
+            d.line(((500 + i * 40) * k, 300 * k, (500 + i * 150) * k, ht * k), fill=(100, 78, 70, 255), width=2 * k)
+        for yy in (340, 400, 480, 580):
+            d.line((0, yy * k, wd * k, yy * k), fill=(104, 82, 72, 255), width=2 * k)
+        d.rectangle((0, 214 * k, wd * k, 260 * k), fill=(84, 70, 84, 255))     # mureta da quadra ao fundo
+        _glow(im, 880, 470, 420, (255, 170, 80), 0.5)
+        _glow(im, 820, 60, 200, (255, 200, 110), 0.55)
+        _glow(im, 120, 120, 260, (150, 160, 240), 0.18)
+        _ruido(im, 7)
+
+    def cont(im, d):
+        # poste de sódio à direita: coluna, braço e luminária acesa
+        d.rect((890, 20, 922, PE + 10), (62, 66, 74), 6, LINE, 4)
+        d.poly([(906, 50), (906, 70), (770, 92), (770, 76)], (62, 66, 74), LINE, 3)
+        d.ell((716, 80, 820, 112), (255, 214, 140), LINE, 3)
+        d.ell((870, PE - 6, 944, PE + 18), (40, 34, 40), None, 0)
+        figs = [(K.ALUNOS[3], 110, "stand", "worried", -1), (K.ALUNOS[8], 300, "stand", "worried", -1),
+                (K.LEO, 470, "stand", "worried", -1), (K.EXTRA, 650, "cab_lado", "grin", 1)]
+        bonecos = []
+        for spec, cx, pose, mood, dirx in figs:
+            a, ax, ay = draw_actor(spec, 600, POSES[pose], mood, "open", 0.0, False, None, False)
+            bb = a.getchannel("A").getbbox()
+            m, off, Hs = _sombra_proj(a, dirx, 0.26 if dirx < 0 else 0.08, 0.85 if dirx < 0 else 0.42)
+            sh = Image.new("RGBA", m.size, (16, 8, 22, 0))
+            sh.putalpha(m.point(lambda v: int(v * 0.92)))
+            im.alpha_composite(sh, (int(cx * 2 - ax - off), int(PE * 2 - 10)))
+            bonecos.append((a, int(cx * 2 - ax), int(PE * 2 - bb[3])))
+        for a, x, y in bonecos:
+            im.alpha_composite(a, (x, y))
+
+    return _quadro(wd, ht, fundo, cont)
+
+
+def olhos_secos():
+    """close do rosto da Yasmin na fila do portão: olhos arregalados, parados, sem lágrima, sem piscar, veias vermelhas e
+    olheiras; luar azul de um lado e a luz amarela do poste do outro"""
+    wd, ht = 1000, 640
+    yas = K.ALUNOS[-1]
+
+    def fundo(im, k):
+        _grad(im, (20, 24, 54), (54, 46, 70))
+        d = ImageDraw.Draw(im)
+        for i in range(14):                                          # grade do portão desfocada atrás
+            x = (40 + i * 74) * k
+            d.rectangle((x, 0, x + 16 * k, ht * k), fill=(34, 36, 58, 255))
+        _glow(im, 120, 80, 300, (150, 170, 255), 0.3)
+        _glow(im, 900, 120, 280, (255, 190, 110), 0.25)
+        _ruido(im, 6)
+
+    def cont(im, d):
+        r = _poe(im, yas, 3000, 500, 300, "stand", "calm", "open")
+        for ex in (395, 605):                                        # olhos secos: veias finas vermelhas na parte branca, olheira roxa
+            for a0 in (-30, 10, 160, 200):
+                ang = math.radians(a0)
+                x0, y0 = ex + 54 * math.cos(ang), 325 + 54 * math.sin(ang)
+                x1, y1 = ex + 34 * math.cos(ang + 0.2), 325 + 34 * math.sin(ang + 0.2)
+                d.line([(x0, y0), (x1, y1)], (210, 90, 96), 2)
+            d.arc((ex - 66, 330, ex + 66, 400), 20, 160, (150, 110, 150), 5)
+        _glow(im, 500, 300, 360, (120, 150, 255), 0.12)
+
+    return _quadro(wd, ht, fundo, cont)
+
+
 TIPOS = {"visor_sil": visor_sil, "maos_boca1": lambda: maos_boca(False), "cadeado": cadeado, "maos_grade": maos_grade, "mao_braco": mao_braco, "maos_boca": maos_boca, "visor_davi": visor_davi,
          "mic_botao": mic_botao, "garoto_2011": garoto_2011,
          "pes1": lambda: pes_porta(1), "pes2": lambda: pes_porta(2), "pes3": lambda: pes_porta(3), "pes4": lambda: pes_porta(4), "pes5": lambda: pes_porta(5),
          "porta1": lambda: porta_racha(1), "porta2": lambda: porta_racha(2), "porta3": lambda: porta_racha(3),
          "papel1": lambda: papel_dedo(1), "papel2": lambda: papel_dedo(2),
-         "tranca1": lambda: tranca(1), "tranca2": lambda: tranca(2), "marta_dedo": marta_dedo, "sil_fila": sil_fila}
+         "tranca1": lambda: tranca(1), "tranca2": lambda: tranca(2), "marta_dedo": marta_dedo, "sil_fila": sil_fila, "sombra_poste": sombra_poste, "olhos_secos": olhos_secos}
 
 
 def gerar(tipo):
