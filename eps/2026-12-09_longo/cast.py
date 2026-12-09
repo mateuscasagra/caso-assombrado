@@ -1,19 +1,45 @@
 # -*- coding: utf-8 -*-
-"""Elenco do ep. 5 — O Outro: Léo (16 anos), O Outro (igual a ele, de moletom cinza), a mãe e a Dona Lurdes (702)."""
+"""Elenco do longo "Trinta e oito entraram no simulacro": Léo (narrador, nº 21), Davi (nº 9), Marta (professora),
+o Extra (igual a Léo, número 21 em vermelho), os alunos de uniforme e as cópias (mesmo desenho dos alunos, olhos secos)."""
 from chars import P
 
-# Léo: uniforme da escola (camiseta branca com gola e brasão azuis)
-LEO = P(skin=(242, 210, 182), hair="short", hair_col=(30, 22, 18), top_col=(236, 236, 232), bottom_col=(46, 54, 78),
-        shoe=(236, 236, 240), uniform=True, collar=(40, 80, 160), emblem=(40, 80, 160), mochila=(40, 44, 60))
-# O Outro: o mesmo rosto e o mesmo cabelo, mas com o SEU moletom cinza
-OUTRO = P(skin=(242, 210, 182), hair="short", hair_col=(30, 22, 18), top_col=(150, 152, 158), bottom_col=(46, 54, 78),
-          shoe=(236, 236, 240), hoodie=True)
-# Mãe: cabelo comprido castanho, blusa vinho
-MAE = P(skin=(238, 202, 172), hair="long", hair_col=(64, 40, 28), top_col=(150, 44, 62), bottom_col=(60, 52, 70),
-        shoe=(70, 50, 44), earrings=True)
-# Dona Lurdes, a vizinha do 702: senhora de coque grisalho e óculos
-LURDES = P(skin=(222, 192, 164), hair="bun", hair_col=(206, 206, 210), top_col=(150, 120, 170), bottom_col=(90, 76, 100),
-           shoe=(60, 50, 50), glasses=True)
-# O homem do 702 (o "filho" da Dona Lurdes): moço jovem, roupa antiga — não envelheceu nada em trinta anos
-HOMEM = P(skin=(234, 204, 176), hair="short", hair_col=(70, 48, 30), top_col=(150, 120, 90), bottom_col=(70, 70, 80),
-          shoe=(50, 40, 36))
+AZUL = (40, 80, 160)
+MARINHO = (28, 36, 74)
+
+
+def _aluno(skin, hair, hcol, **kw):
+    return P(skin=skin, hair=hair, hair_col=hcol, top_col=(238, 238, 234), bottom_col=MARINHO, shoe=(236, 236, 240), uniform=True,
+             collar=AZUL, emblem=AZUL, **kw)
+
+
+# Léo: uniforme com o número 21 (azul) e mochila; as variações apagam a tinta aos poucos ("como tinta lavada")
+LEO = _aluno((242, 210, 182), "short", (30, 22, 18), mochila=(40, 44, 60), numero="21", numero_col=(40, 80, 160))
+LEO_A = [P(**{**dict(LEO), "numero_a": a}) for a in (0.62, 0.34, 0.12)]
+LEO_SEM = _aluno((242, 210, 182), "short", (30, 22, 18), mochila=(40, 44, 60))
+# O Extra: o mesmo rosto e o mesmo uniforme, com o "21" em vermelho e sem mochila
+EXTRA = _aluno((242, 210, 182), "short", (30, 22, 18), numero="21", numero_col=(206, 30, 36))
+EXTRA_LIMPO = _aluno((242, 210, 182), "short", (30, 22, 18))          # o garoto da foto de 2011, sem número
+# Davi: amigo, camiseta suja de tinta azul (a mancha no peito é a pista da cópia), número 9
+DAVI = P(skin=(176, 124, 92), hair="curly", hair_col=(26, 18, 14), top_col=(214, 214, 204), bottom_col=MARINHO, shoe=(236, 236, 240),
+         uniform=True, collar=AZUL, emblem=AZUL, estampa=(60, 150, 210))
+# Marta: professora, cabelo preso, blusa vinho sobre o uniforme da escola
+MARTA = P(skin=(236, 200, 170), hair="bun", hair_col=(60, 40, 30), top_col=(160, 50, 80), bottom_col=(50, 50, 66), shoe=(60, 46, 44), earrings=True, glasses=True)
+MARTA_SOLTA = P(skin=(236, 200, 170), hair="long", hair_col=(60, 40, 30), top_col=(160, 50, 80), bottom_col=(50, 50, 66), shoe=(60, 46, 44), earrings=True, glasses=True)
+
+# alunos da fila (variados: pele, cabelo, altura vem do visual.py)
+ALUNOS = [
+    _aluno((236, 200, 170), "long", (60, 40, 28)),            # Ana (nº 1)
+    _aluno((120, 84, 62), "short", (22, 16, 14)),             # Bruno (nº 2)
+    _aluno((246, 214, 184), "pony", (150, 100, 50)),
+    _aluno((190, 138, 100), "curly", (30, 20, 16)),
+    _aluno((240, 206, 176), "short", (110, 70, 40)),
+    _aluno((100, 70, 52), "long", (16, 12, 12)),
+    _aluno((232, 196, 164), "bun", (40, 30, 24)),
+    _aluno((210, 160, 120), "short", (20, 16, 14)),
+    _aluno((244, 212, 180), "long", (190, 150, 80)),
+    _aluno((150, 106, 78), "curly", (24, 18, 14)),
+    _aluno((238, 204, 172), "pony", (50, 34, 26)),
+    _aluno((226, 184, 146), "short", (70, 48, 30)),
+    _aluno((96, 66, 50), "short", (14, 10, 10)),
+    _aluno((240, 206, 178), "long", (40, 28, 22)),            # Yasmin (nº 37, a última da fila)
+]

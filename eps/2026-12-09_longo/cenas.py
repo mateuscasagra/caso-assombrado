@@ -232,7 +232,23 @@ def patio(modo="noite"):
     pintar(t, R((1180, 560, QUADRA_X + 40, PISO)), (176, 166, 150) if noite else (226, 196, 150), cor2=(120, 112, 100), tex="reboco", seed=12, grad=(1.0, 0.85), ao=0.2, contorno=3, var=0.16, gasto=0.6)
     pintar(t, R((1170, 548, QUADRA_X + 50, 566)), (200, 196, 186), ao=0.2, contorno=3)
     linhas(t, lambda d: [d.line((1190 + q * 12, 548, 1200 + q * 12, 530), fill=(40, 40, 44, 255), width=3) for q in range(0, 20)])  # pontas de ferro
-    txt(t, (1290, 640), "NÃO PISE NA GRAMA", font("Bold", 16), (60, 54, 48), alpha=120)
+    # o portão da escola no muro: fechado com cadeado (noite) ou aberto com a corrente no chão (fim de tarde)
+    gx0, gy0, gx1 = 1200, 500, 1396
+    pintar(t, R((gx0 - 14, gy0 - 14, gx1 + 14, PISO)), (190, 184, 170), tex="reboco", seed=16, ao=0.3, contorno=3, var=0.1)
+    if noite:
+        pintar(t, R((gx0, gy0, gx1, PISO)), (14, 18, 34), cor2=(30, 34, 58), ao=0.0, contorno=0)
+        for xb in range(gx0 + 8, gx1, 14):
+            pintar(t, R((xb - 2, gy0, xb + 2, PISO)), (34, 36, 42), ao=0.0, contorno=1)
+        pintar(t, R((gx0, 590, gx1, 600)), (40, 42, 50), ao=0.1, contorno=2)
+        pintar(t, R((gx0 + 80, 600, gx0 + 112, 636), 4), (236, 196, 90), tex="metal", ao=0.1, contorno=2)
+    else:
+        pintar(t, R((gx0, gy0, gx1, PISO)), (120, 150, 190), cor2=(250, 190, 130), ao=0.0, contorno=0)
+        pintar(t, R((gx0, 640, gx1, PISO)), (96, 94, 100), tex="reboco", seed=17, ao=0.0, contorno=0)
+        for xb in range(gx0 - 4, gx0 + 40, 12):
+            pintar(t, R((xb, gy0, xb + 4, PISO)), (34, 36, 42), ao=0.0, contorno=1)
+        for xb in range(gx1 - 40, gx1 + 4, 12):
+            pintar(t, R((xb, gy0, xb + 4, PISO)), (34, 36, 42), ao=0.0, contorno=1)
+        linhas(t, lambda d: d.line((1296, 706, 1312, 712, 1334, 706, 1350, 712, 1370, 708), fill=(110, 112, 120, 255), width=4))
     # ---- quadra coberta: telhado de zinco com tesouras de ferro, colunas, fundo escuro, tabelas de basquete
     pintar(t, P([(QUADRA_X, 330), (QUADRA_X + 40, 200), (W, 150), (W, 330)]), (60, 70, 96) if noite else (120, 130, 150), cor2=(30, 34, 52), tex="metal", seed=13, grad=(1.0, 0.7), ao=0.0, contorno=3, var=0.14)
     linhas(t, lambda d: [d.line((x, 330, x + 90, 160 + (x * 0.002)), fill=(20, 22, 34, 200), width=3) for x in range(QUADRA_X, W, 90)]
@@ -345,9 +361,6 @@ def patio_frente(modo="noite"):
     for k, (cx, cy, r) in enumerate(((60, 20, 260), (330, -40, 200), (2600, -30, 240), (2380, 10, 160))):
         _copa(t, cx, cy, r, cor, 70 + k, n=14, borda=bor)
         ms.append(E((cx - r * 1.1, cy - r * 1.0, cx + r * 1.1, cy + r * 0.95)))
-    for k, (cx, cy, r) in enumerate(((2500, H + 40, 260), (150, H + 60, 220))):
-        _copa(t, cx, cy, r, tuple(int(c * 0.8) for c in cor), 80 + k, n=12, borda=bor)
-        ms.append(E((cx - r * 1.1, cy - r * 0.95, cx + r * 1.1, cy + r * 1.0)))
     _sprite(t, ms, f"patio_frente{'' if modo == 'noite' else '_sol'}", blur=9)
 
 
@@ -452,8 +465,8 @@ def portao():
 # ================================================================== DEPÓSITO DE BOLAS (porta de ferro com visor)
 DP_PISO = 960
 CHAO_DEP = ((0, 1.5), (DP_PISO, 1.5), (1180, 1.0), (1296, 0.92))
-DEP_PORTA = (1780, 330, 2230, DP_PISO)
-DEP_VISOR = (1900, 440, 2110, 580)
+DEP_PORTA = (1230, 330, 1680, DP_PISO)
+DEP_VISOR = (1350, 440, 1560, 580)
 
 
 def _bola(t, cx, cy, r, cor, seed, tipo=0):
@@ -485,14 +498,14 @@ def deposito():
         linhas(t, lambda d, yp=yp: [d.line((x, yp - 110, x + 100, yp - 8), fill=(220, 210, 160, 70), width=1) for x in range(100, 1000, 18)])     # a rede
     # colchonetes empilhados, cones, bambolês, cordas na parede
     for k, (cor, yy) in enumerate((((40, 80, 150), 830), ((190, 50, 50), 790), ((40, 80, 150), 750), ((220, 190, 60), 710))):
-        pintar(t, R((1100, yy, 1480, yy + 42), 12), cor, tex="tecido", seed=120 + k, ao=0.3, contorno=3, var=0.15, gasto=0.3)
+        pintar(t, R((1780, yy, 2160, yy + 42), 12), cor, tex="tecido", seed=120 + k, ao=0.3, contorno=3, var=0.15, gasto=0.3)
     for k in range(5):
-        pintar(t, P([(1560 + k * 36, 960), (1590 + k * 36, 960), (1580 + k * 36, 850 - k * 0), (1570 + k * 36, 850)]), (240, 120, 30), ao=0.3, contorno=3)
-    pintar(t, P([(1500, 960), (1700, 960), (1640, 900), (1560, 900)]), (240, 120, 30), ao=0.3, contorno=3, var=0.2)
+        pintar(t, P([(2200 + k * 36, 960), (2230 + k * 36, 960), (2220 + k * 36, 850), (2210 + k * 36, 850)]), (240, 120, 30), ao=0.3, contorno=3)
+    pintar(t, P([(2180, 960), (2380, 960), (2320, 900), (2240, 900)]), (240, 120, 30), ao=0.3, contorno=3, var=0.2)
     for k, cor in enumerate(((220, 60, 70), (60, 160, 220), (240, 200, 60))):
-        linhas(t, lambda d, k=k, cor=cor: d.ellipse((1180 + k * 190, 160, 1330 + k * 190, 310), outline=cor + (255,), width=16))
+        linhas(t, lambda d, k=k, cor=cor: d.ellipse((1760 + k * 190, 160, 1910 + k * 190, 310), outline=cor + (255,), width=16))
     for k in range(3):
-        linhas(t, lambda d, k=k: [d.line((1000 + k * 24, 140, 1006 + k * 24, 230, 990 + k * 24, 330), fill=(210, 190, 120, 255), width=6)])
+        linhas(t, lambda d, k=k: [d.line((1080 + k * 24, 140, 1086 + k * 24, 230, 1070 + k * 24, 330), fill=(210, 190, 120, 255), width=6)])
     pintar(t, R((100, 140, 520, 250), 6), (230, 226, 210), tex="papel", seed=130, ao=0.2, contorno=3)
     txt(t, (310, 180), "MATERIAL DE", font("Black", 34), (40, 60, 120))
     txt(t, (310, 222), "EDUCAÇÃO FÍSICA", font("Black", 34), (40, 60, 120))
@@ -518,7 +531,7 @@ def deposito():
     linhas(t, lambda d: [d.line((vx + (xe - vx) * (DP_PISO - vy) / (H + 300 - vy), DP_PISO, xe, H + 300), fill=(40, 42, 44, 150), width=3) for xe in range(-1600, 4300, 260)]
            + [d.line((0, y, W, y), fill=(40, 42, 44, 110), width=2) for y in (1010, 1080, 1170)])
     rachaduras(t, (100, 1000, 2500, 1280), n=14, seed=12, alpha=130)
-    luz(t, 2005, 1000, 300, (255, 190, 120), 0.2, ry=60)
+    luz(t, 1455, 1000, 300, (255, 190, 120), 0.2, ry=60)
     luz(t, 1344, 1160, 900, (14, 16, 18), -0.3, ry=240)
     escurecer(t, 0.62, (0.9, 1.0, 1.0))
     grade(t, sombra=(0.82, 0.96, 1.0), luzes=(1.08, 1.0, 0.9))
@@ -718,6 +731,11 @@ def cantina_frente():
               enumerate(("SEG: arroz e feijão", "TER: macarronada", "QUA: sopa de legumes", "QUI: frango com purê", "SEX: bolo e suco"))])
     for k in range(4):
         pintar(t, c.m(mask_rect(WW, H, (70 + k * 90, 236, 100 + k * 90, 254))), (230, 220, 150), ao=0.0, contorno=1)                       # fita
+    pintar(t, c.m(mask_rect(WW, H, (164, 606, 436, 1190))), (70, 62, 54), tex="madeira_v", seed=306, ao=0.3, contorno=3)                 # batente da porta dos fundos
+    pintar(t, c.m(mask_rect(WW, H, (180, 622, 420, 1190))), (56, 96, 84), cor2=(36, 66, 58), tex="madeira_v", seed=307, lado=0.4, ao=0.3, contorno=4, var=0.16, gasto=0.7)
+    pintar(t, c.m(mask_rect(WW, H, (210, 660, 390, 860), 4)), (46, 82, 72), tex="madeira_v", seed=308, ao=0.4, contorno=3)
+    pintar(t, c.m(mask_rect(WW, H, (210, 920, 390, 1150), 4)), (46, 82, 72), tex="madeira_v", seed=309, ao=0.4, contorno=3)
+    pintar(t, c.m(mask_ellipse(WW, H, (384, 900, 410, 926))), (214, 188, 100), tex="metal", ao=0.2, contorno=3)
     lx = 470                                                                                      # lixeira de ferro com tampa, junto da quina
     pintar(t, c.m(mask_poly(WW, H, [(lx, 1000), (lx + 170, 1000), (lx + 156, 1210), (lx + 14, 1210)])), (60, 100, 70), cor2=(34, 64, 44), tex="metal", seed=304, lado=-0.6, ao=0.3, contorno=4, var=0.12, gasto=0.6)
     pintar(t, c.m(mask_rect(WW, H, (lx - 8, 984, lx + 178, 1012), 6)), (50, 84, 58), tex="metal", seed=305, ao=0.2, contorno=3)
@@ -731,21 +749,21 @@ def mesa_diretoria():
     """a mesa da diretora (atrás de quem está de pé): tampo, gavetas, abajur verde aceso, papéis, porta-lápis, telefone"""
     c = Camada()
     t = c.t
-    x0, x1, top, base = 1000, 1900, 960, 1140
+    x0, x1, top, base = 1180, 1960, 960, 1140
     sombra(t, c.m(mask_rect(WW, H, (x0, top, x1, base))), 14, 20, 24, 0.0)
     pintar(t, c.m(mask_rect(WW, H, (x0, top + 30, x1, base))), (96, 60, 40), cor2=(60, 38, 26), tex="madeira", seed=310, lado=0.4, ao=0.3, contorno=4, var=0.16, gasto=0.4)
     pintar(t, c.m(mask_poly(WW, H, [(x0 - 20, top + 30), (x1 + 20, top + 30), (x1, top), (x0, top)])), (130, 86, 56), tex="madeira", seed=311, grad=(1.2, 0.9), ao=0.2, contorno=3, var=0.12)
     for k in range(3):
         pintar(t, c.m(mask_rect(WW, H, (x1 - 300 + 0, top + 50 + k * 28, x1 - 20, top + 74 + k * 28), 3)), (84, 52, 34), tex="madeira", seed=312 + k, ao=0.3, contorno=2)
     pintar(t, c.m(mask_rect(WW, H, (x1 - 180, top + 58, x1 - 120, top + 66))), (210, 190, 90), ao=0.0, contorno=1)
-    pintar(t, c.m(mask_poly(WW, H, [(1100, top - 4), (1150, top - 90), (1210, top - 150), (1280, top - 150), (1300, top - 130), (1230, top - 110)])), (24, 120, 70), cor2=(14, 70, 44), ao=0.3, contorno=3)  # abajur
-    pintar(t, c.m(mask_poly(WW, H, [(1160, top - 4), (1240, top - 4), (1210, top - 20), (1190, top - 20)])), (40, 40, 44), ao=0.2, contorno=2)
-    luz(t, 1250, top - 100, 120, (120, 255, 170), 0.7)
-    for k, (px_, py_, a_) in enumerate(((1380, top - 6, 0), (1450, top - 4, 6), (1540, top - 6, -4))):
+    pintar(t, c.m(mask_poly(WW, H, [(1280, top - 4), (1330, top - 90), (1390, top - 150), (1460, top - 150), (1480, top - 130), (1410, top - 110)])), (24, 120, 70), cor2=(14, 70, 44), ao=0.3, contorno=3)  # abajur
+    pintar(t, c.m(mask_poly(WW, H, [(1340, top - 4), (1420, top - 4), (1390, top - 20), (1370, top - 20)])), (40, 40, 44), ao=0.2, contorno=2)
+    luz(t, 1430, top - 100, 120, (120, 255, 170), 0.7)
+    for k, (px_, py_, a_) in enumerate(((1560, top - 6, 0), (1630, top - 4, 6), (1720, top - 6, -4))):
         pintar(t, c.m(mask_poly(WW, H, [(px_, py_), (px_ + 110, py_ - 10 + a_), (px_ + 126, py_ + 4), (px_ + 12, py_ + 14)])), (246, 244, 232), tex="papel", seed=320 + k, ao=0.1, contorno=2)
-    pintar(t, c.m(mask_rect(WW, H, (1700, top - 60, 1750, top), 6)), (170, 60, 60), tex="metal", ao=0.2, contorno=3)
-    linhas(t, lambda d: [d.line((1710 + q * 14, top - 60, 1714 + q * 14, top - 110), fill=(250, 210, 60, 255), width=4) for q in range(3)])
-    luz(t, 1250, top + 20, 380, (80, 220, 150), 0.18, ry=60)
+    pintar(t, c.m(mask_rect(WW, H, (1860, top - 60, 1910, top), 6)), (170, 60, 60), tex="metal", ao=0.2, contorno=3)
+    linhas(t, lambda d: [d.line((1870 + q * 14, top - 60, 1874 + q * 14, top - 110), fill=(250, 210, 60, 255), width=4) for q in range(3)])
+    luz(t, 1430, top + 20, 380, (80, 220, 150), 0.18, ry=60)
     c.salvar("mesa_diretoria", lambda tt: (escurecer(tt, 0.85, (0.92, 0.98, 1.08)), grade(tt)))
 
 
@@ -780,3 +798,5 @@ TODOS = dict(patio=lambda: patio("noite"), patio_sol=lambda: patio("sol"), poste
 if __name__ == "__main__":
     for n in (sys.argv[1:] or TODOS):
         TODOS[n]()
+
+CANTINA_PORTA = (180, 622, 420, 1190)       # porta dos fundos da cantina (na camada cantina_frente)
