@@ -348,8 +348,20 @@ def visor_davi():
 
     def cont(im, d):
         _poe(im, K.DAVI, 2000, wd / 2, 230, "parado", "grin", "open", escuro=0.8)
-        # as grades do visor (quatro barras) e a moldura de ferro
-        for bx in (120, 300, 480, 660, 800):
+        # a camiseta SUJA DE TINTA (respingos e escorridos de várias cores no peito, como a do Davi de verdade depois da aula de artes)
+        rng = np.random.default_rng(21)
+        for (sx, sy, r, cor) in ((395, 500, 26, (60, 150, 210)), (500, 470, 20, (230, 120, 40)), (450, 560, 30, (200, 40, 60)),
+                                 (535, 545, 18, (80, 180, 90)), (370, 585, 16, (230, 200, 40)), (480, 610, 22, (60, 150, 210))):
+            cc = tuple(int(c * 0.82) for c in cor)
+            d.ell((sx - r, sy - r * 0.8, sx + r, sy + r * 0.8), cc, None, 0)
+            for q in range(5):
+                a_ = rng.uniform(0, 6.28)
+                dd = r * rng.uniform(1.2, 1.9)
+                rr = r * rng.uniform(0.15, 0.3)
+                d.ell((sx + math.cos(a_) * dd - rr, sy + math.sin(a_) * dd - rr, sx + math.cos(a_) * dd + rr, sy + math.sin(a_) * dd + rr), cc, None, 0)
+            d.rect((sx - 4, sy, sx + 4, sy + r * 1.6), cc, 4, None, 0)
+        # as grades do visor e a moldura de ferro (as barras do meio afastadas: dá pra ver o rosto e a camiseta)
+        for bx in (110, 260, 640, 790):
             d.rect((bx - 15, 0, bx + 15, ht), (14, 16, 20), 4, None, 0)
             d.rect((bx - 15, 0, bx - 8, ht), (60, 64, 76), 2, None, 0)
         d.rect((0, 0, wd, 34), (30, 34, 42), 0, None, 0)
