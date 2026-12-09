@@ -251,7 +251,12 @@ def patio(modo="noite"):
             pintar(t, R((xb, gy0, xb + 4, PISO)), (34, 36, 42), ao=0.0, contorno=1)
         for xb in range(gx1 - 40, gx1 + 4, 12):
             pintar(t, R((xb, gy0, xb + 4, PISO)), (34, 36, 42), ao=0.0, contorno=1)
-        linhas(t, lambda d: d.line((1296, 706, 1312, 712, 1334, 706, 1350, 712, 1370, 708), fill=(110, 112, 120, 255), width=4))
+        # a corrente solta no chão (elos) e o cadeado dourado aberto ao lado
+        for q in range(9):
+            lx_, ly_ = 1236 + q * 17, 716 + 7 * math.sin(q * 1.4)
+            linhas(t, lambda d, lx_=lx_, ly_=ly_, q=q: d.ellipse((lx_ - 13, ly_ - 7, lx_ + 13, ly_ + 7), outline=(120, 122, 132, 255) if q % 2 else (88, 90, 100, 255), width=4))
+        pintar(t, R((1390, 712, 1426, 744), 6), (236, 196, 90), cor2=(170, 120, 40), tex="metal", seed=18, ao=0.2, contorno=3)
+        linhas(t, lambda d: d.arc((1394, 690, 1418, 724), 200, 340, fill=(200, 204, 214, 255), width=5))
     # ---- quadra coberta: telhado de zinco com tesouras de ferro, colunas, fundo escuro, tabelas de basquete
     pintar(t, P([(QUADRA_X, 330), (QUADRA_X + 40, 200), (W, 150), (W, 330)]), (60, 70, 96) if noite else (120, 130, 150), cor2=(30, 34, 52), tex="metal", seed=13, grad=(1.0, 0.7), ao=0.0, contorno=3, var=0.14)
     linhas(t, lambda d: [d.line((x, 330, x + 90, 160 + (x * 0.002)), fill=(20, 22, 34, 200), width=3) for x in range(QUADRA_X, W, 90)]
@@ -642,7 +647,7 @@ def corredor():
 # ================================================================== DIRETORIA (janela pro pátio, mesa, bandeira, relógio parado em 5:40)
 DR_PISO = 880
 CHAO_DIR = ((0, 1.5), (DR_PISO, 1.5), (1150, 1.0), (1296, 0.92))
-DR_JANELA = (1240, 190, 1860, 640)
+DR_JANELA = (1240, 170, 1880, 860)       # janela de vidro até quase o chão: cabe um reflexo de corpo inteiro
 DR_PORTA = (250, 260, 620, DR_PISO)
 DR_MESA = (700, 1980, 1040, 1130)        # x0, x1, topo do tampo, base (da mesa grande em primeiro plano)
 
@@ -671,11 +676,15 @@ def diretoria():
     for k, (cor, base, alt, dente) in enumerate((((58, 58, 104), 560, 140, 34), ((26, 32, 64), 590, 130, 26))):
         pintar(t, P(_silhueta(jx0, jx1, base, alt, 240 + k, dente)), cor, ao=0.0, contorno=0, var=0.08)
     pintar(t, R((jx0, 560, jx1, jy1)), (90, 90, 120), cor2=(46, 46, 70), tex="reboco", seed=232, grad=(1.0, 0.8), ao=0.0, contorno=0, var=0.16)   # o pátio lá embaixo
-    pintar(t, R((1560, 420, 1860, 520)), (20, 28, 54), ao=0.0, contorno=0)                                                                       # a quadra no escuro
+    pintar(t, R((1560, 420, 1880, 520)), (20, 28, 54), ao=0.0, contorno=0)                                                                       # a quadra no escuro
+    linhas(t, lambda d: [d.line((jx0 + 10, 560 + q * q * 7 + q * 18, jx1 - 10, 560 + q * q * 7 + q * 18), fill=(50, 52, 84, 150), width=3) for q in range(1, 9)]
+           + [d.line((1560 + (xx - 1560) * 0.2, 566, xx, jy1), fill=(50, 52, 84, 120), width=3) for xx in range(1250, 1880, 90)])
+    luz(t, 1500, 700, 360, (255, 170, 90), 0.28, ry=70)
+    luz(t, 1700, 640, 300, (110, 130, 230), 0.2, ry=60)
     pintar(t, R((1306, 300, 1314, 580)), (30, 30, 36), ao=0.0, contorno=0)
     pintar(t, E((1290, 290, 1330, 312)), (255, 214, 140), ao=0.0, contorno=0)
     luz(t, 1310, 300, 120, (255, 160, 70), 0.7)
-    luz(t, 1360, 620, 260, (255, 160, 70), 0.3, ry=50)
+    luz(t, 1360, 700, 300, (255, 160, 70), 0.34, ry=60)
     for box in ((jx0 - 10, (jy0 + jy1) // 2 - 6, jx1 + 10, (jy0 + jy1) // 2 + 6), ((jx0 + jx1) // 2 - 6, jy0, (jx0 + jx1) // 2 + 6, jy1)):
         pintar(t, R(box), (200, 194, 178), ao=0.1, contorno=2)
     pintar(t, R((jx0 - 50, jy1 + 14, jx1 + 50, jy1 + 40), 4), (186, 180, 164), tex="madeira", seed=233, ao=0.2, contorno=3)

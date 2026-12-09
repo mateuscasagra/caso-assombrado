@@ -640,11 +640,11 @@ VISUAL = {
                     cartao([(5.6, 7.9, "diario", (960, 520), 0.9)])]),
     # 2 — a luz apaga
     2: dict(bg="patio", tensao=0.8, foco=0.0, fx=dict(shake=("w:postes", "w:acendem")),
-            cam25=[(0, 1960, 810, 2.1, 0.08), (2.8, 1990, 800, 2.4, 0.08), (3.8, 2040, 760, 2.9, 0.1), (7.6, 2040, 800, 3.0, 0.1), (10.8, 2040, 740, 3.2, 0.1),
+            cam25=[(0, 1880, 810, 2.0, 0.08), (2.8, 1900, 820, 2.3, 0.08), (3.8, 1900, 800, 2.5, 0.1), (7.6, 1910, 800, 2.6, 0.1), (10.6, 1860, 780, 2.6, 0.1), (11.2, 1885, 760, 3.2, 0.1),
                    (12.5, 1250, 700, 1.2, 0.0), (15.0, 1925, 1000, 2.0, 0.1), (21.8, 1500, 760, 1.3, 0.05), (24.3, 1900, 780, 2.3, 0.08),
                    (30.4, 1860, 880, 3.2, 0.1), (33.0, 1830, 900, 3.5, 0.1)],
-            actors=[elenco([marta(x=1925, y=1085, keys=[(0, "stand"), (0.8, "agacha")], moods=[(0, "worried"), (8.0, "terrified")],
-                                  prop=None, some=14.5, noblink=False, anda=[(0, 1925, 1085), (1.0, 1925, 1085)]),
+            actors=[elenco([marta(x=1885, y=1050, keys=[(0, "stand"), (0.8, "agacha")], moods=[(0, "worried"), (11.3, "scared")],
+                                  prop=None, some=14.5, noblink=False, esc=1.0, anda=[(0, 1885, 1050), (1.0, 1885, 1050)], look=0.6),
                             ] + alunos() + [
                                davi(), leo(spec_de=[(34.2, K.LEO_A[0]), (34.5, K.LEO_A[1]), (34.8, K.LEO_A[2]), (35.2, K.LEO_SEM)], looks=[(24.5, 1.0)], tag=[(0.6, 2.8, "LÉO · 21")]),
                                extra(anda=[(0, 2040, YE), (13.9, 2040, YE), (14.2, 1910, YE + 6)], keys=[(0, "stand"), (3.8, "cab_lado"), (14.2, "cab_lado2")],
@@ -882,39 +882,44 @@ VISUAL[8] = dict(
 
 # ---------------------------------------------------------------- 9 — a diretoria e o microfone
 _JX0, _JY0, _JX1, _JY1 = C.DR_JANELA
-_dissolve = [(78.5 + 0.3 * k) for k in range(9)]
+_dissolve = [(80.2 + 0.28 * k) for k in range(10)]
 _fora = []
-_pos_fora = [1300, 1360, 1420, 1480, 1600, 1660, 1720, 1780, 1830]
-for _k, _x in enumerate(_pos_fora):
-    _fora.append(dict(spec=K.ALUNOS[(_k * 2) % NA], x=_x, y=600 + (_k % 3) * 8, h=96 + (_k % 3) * 8, keys=[(0, "cab_lado" if _k % 2 else "parado")], escuro=0.55, noblink=True, quieto=True,
-                      sombra=None, some=_dissolve[_k], sem_luz=False, mood="calm"))
+_pos_fora = [(1330, 700), (1420, 660), (1500, 760), (1590, 690), (1660, 770), (1730, 650), (1790, 730), (1380, 790), (1560, 640), (1700, 820)]
+for _k, (_x, _y) in enumerate(_pos_fora):
+    _fora.append(dict(spec=K.ALUNOS[(_k * 2) % NA], x=_x, y=_y, h=int(110 + (_y - 620) * 1.15), keys=[(0, "cab_lado" if _k % 2 else "parado")], escuro=0.95, noblink=True, quieto=True,
+                      sombra=None, rigido=True, mood="calm", alfa=[(_dissolve[_k], 1.0), (_dissolve[_k] + 0.6, 0.0)], some=_dissolve[_k] + 0.62))
 VISUAL[9] = dict(
     bg="diretoria", tensao=0.9, foco=0.0, flash=80.1, fx=dict(shake=("w:batem", "w:rachando")),
-    cam25=[(0, 1100, 800, 1.2, 0.0), (9.7, 1100, 800, 1.2, 0.0), (10.0, 1560, 860, 2.2, 0.1), (16.0, 1560, 860, 2.2, 0.08), (16.4, 1300, 820, 1.4, 0.04),
-           (19.4, 1500, 900, 1.7, 0.06), (33.0, 1400, 850, 1.4, 0.05), (39.6, 1749, 330, 2.1, 0.08), (51.5, 1749, 310, 2.4, 0.08), (52.3, 1560, 860, 2.4, 0.1),
-           (54.0, 1560, 860, 2.4, 0.1), (54.4, 1749, 300, 2.6, 0.1), (65.0, 1749, 300, 2.6, 0.1), (69.5, 1400, 700, 1.4, 0.05), (70.4, 1400, 700, 1.4, 0.05),
-           (74.0, 1749, 300, 2.6, 0.08), (78.0, 1749, 310, 3.3, 0.12), (83.2, 1749, 310, 3.1, 0.12)],
+    cam25=[(0, 1100, 820, 1.2, 0.0), (3.3, 1100, 830, 1.28, 0.05), (3.7, 700, 870, 1.7, 0.08), (6.7, 760, 880, 1.8, 0.05), (6.9, 700, 860, 1.6, 0.05), (10.0, 1480, 830, 1.8, 0.08),
+           (11.0, 900, 840, 1.4, 0.05), (13.2, 1500, 820, 2.0, 0.06), (14.7, 1520, 800, 2.2, 0.08), (19.0, 1520, 800, 2.2, 0.06), (19.4, 1450, 880, 1.6, 0.06),
+           (35.0, 1480, 860, 1.8, 0.08), (35.4, 1560, 640, 2.1, 0.08), (40.0, 1650, 560, 1.4, 0.08), (42.6, 1700, 620, 1.25, 0.06), (50.0, 1700, 610, 1.3, 0.06),
+           (50.4, 1700, 560, 1.6, 0.08), (58.0, 1700, 520, 2.0, 0.1), (62.6, 1700, 520, 2.1, 0.08), (62.9, 700, 860, 1.5, 0.05), (70.4, 760, 860, 1.7, 0.08),
+           (70.7, 1600, 520, 1.5, 0.06), (77.8, 1600, 520, 1.55, 0.06), (78.1, 1590, 540, 2.0, 0.1), (79.7, 1590, 520, 2.0, 0.05), (83.2, 1600, 470, 1.55, 0.08)],
     actors=[dict(layer="mesa_diretoria", d25=1.2),
             dict(desenho="obj", png="mesa_porta", path=[(0, 400, 0), (3.6, 400, 0), (5.3, 0, 0)], d25=1.12),
-            dict(desenho="dano", box=C.DR_PORTA, cracks=(5.6, 10.5), maos=(6.0, 68.0), n=4, d25=1.5),
+            dict(desenho="dano", box=C.DR_PORTA, cracks=(5.6, 12.5), maos=(6.0, 62.4), n=4, bat=[5.8, 7.3, 9.3, 11.0, 13.3, 14.2, 17.2, 21.3, 26.6], d25=1.5),
             elenco(_fora, d25=1.5, alt=dict(h0=100, y0=600, vpy=100)),
-            dict(desenho="reflexo", caixa=C.DR_JANELA, niveis=[(0, 0.0), (41.2, 0.5), (65.4, 0.5), (74.0, 0.28)], extra=(44.1, 81.4, 78.1), olhos_fechados=52.8, mic=10.4,
-                 cx=300, h=520, d25=1.5),
-            dict(desenho="poeira", pontos=[(_x, 570, _c) for _x, _c in zip(_pos_fora, _dissolve)], esc=0.8, d25=1.5),
+            dict(desenho="halo", x=1560, y=790, r=300, cor=(255, 214, 150), niveis=[(78.1, 0.55), (83.0, 0.7)], d25=1.5),
+            elenco([dict(spec=K.EXTRA_LIMPO, x=1560, y=800, h=200, keys=[(0, "parado")], mood="happy", noblink=False, quieto=False, sombra=None, de=78.1, alfa=[(78.1, 0.0), (78.7, 1.0)], look=0.0)], d25=1.5),
+            dict(desenho="reflexo", caixa=C.DR_JANELA, niveis=[(0, 0.0), (41.2, 0.5), (65.4, 0.5), (74.0, 0.34), (80.1, 0.26)], extra=(44.1, 81.4, 78.1), olhos_fechados=52.8, mic=10.4,
+                 cx=470, h=520, d25=1.5),
             elenco([dict(spec=K.DAVI, x=1180, y=1200, keys=[(0, "stand"), (2.0, "key"), (2.8, "stand"), (3.6, "empurra"), (5.4, "stand")], mood="terrified", prop="key", prop_from=2.0, prop_until=2.9,
                          anda=[(0.4, 1050, 1200), (2.0, 700, 1180), (2.9, 700, 1180), (3.7, 1270, 1175), (5.3, 870, 1175), (80, 870, 1175)], rigido=True, sombra=None, look=0.5,
                          moods=[(5.4, "terrified")]),
                     dict(spec=LEO_S, x=1560, y=1200, keys=[(0, "stand"), (10.0, "reach"), (11.8, "mic_costas")], costas=True, prop="microfone", prop_from=10.5, sombra=None, h=720, quieto=False),
-                    dict(spec=K.EXTRA, x=2150, y=1010, keys=[(0, "parado")], mood="grin", noblink=True, escuro=0.82, some=44.0, sombra=None, quieto=True),
+                    dict(spec=K.EXTRA, x=2150, y=1010, keys=[(0, "parado")], mood="grin", noblink=True, escuro=0.95, some=44.0, sombra=None, quieto=True),
                     dict(spec=K.EXTRA, x=1665, y=1216, keys=[(0, "cab_lado")], costas=True, de=44.1, some=81.4, h=790, sombra=None, quieto=True)],
                    d25=1.01, alt=ALT_DIR),
             hud([(12.4, 13.4, "19", (960, 120), 90, VERMELHO), (13.5, 14.5, "20", (960, 120), 90, VERMELHO), (14.5, 16.0, "21", (960, 120), 90, VERMELHO)]),
-            cartao([(19.6, 32.4, "chamada", (960, 450), 0.95)]),
-            dict(desenho="pisca", niveis=[(0, 0.32), (80.1, 0.0)], pisca=[(43.9, 44.3, 0.9), (81.1, 81.6, 0.9)], d25=0.7)])
+            cartao([(6.9, 8.5, "porta1", (960, 520), 1.0, dict(fade=0.08, tremer=5)), (8.5, 10.2, "porta2", (960, 520), 1.0, dict(fade=0.08, tremer=6)),
+                    (11.0, 12.3, "porta3", (960, 520), 1.0, dict(fade=0.08, tremer=8)), (14.9, 19.1, "mic_botao", (960, 520), 1.0, dict(fade=0.1)),
+                    (19.3, 28.1, "papel1", (960, 520), 1.0, dict(fade=0.1)), (28.2, 35.2, "papel2", (960, 520), 1.0, dict(fade=0.08))]),
+            dict(desenho="pisca", niveis=[(0, 0.34), (80.1, 0.0)], pisca=[(43.9, 44.3, 0.9)], d25=0.7),
+            dict(desenho="flash", picos=[(80.1, 1.1, 1.0), (80.9, 0.7, 0.35)], cor=(255, 246, 214), centro=(1700, 480), raio=1100, d25=1.0)])
 
 
 # ---------------------------------------------------------------- 10 — o pátio ao sol, a sombra
-SOMBRA_S = (0.12, -0.3)          # com o sol de frente, a sombra cai pra trás (pra cima na tela)
+SOMBRA_S = (-0.9, -0.34)        # com o sol de frente (baixo, à direita), a sombra cai pra trás: pra cima e pra esquerda na tela
 _f10 = []
 for _i, _sp in enumerate(K.ALUNOS[:NA]):
     _esf = _i in (1, 5, 8)
@@ -928,19 +933,20 @@ for _m in _f10:                                      # no fim a turma é dispens
     _m["rigido"] = False
 VISUAL[10] = dict(
     bg="patio_sol", tensao=0.55, foco=0.0, cta_short="w:Comenta", cta_txt=("QUAL O", "NÚMERO?"), cta_y=230, cta_x=0.3,
-    cam25=[(0, 1100, 760, 1.2, 0.0), (9.0, 1150, 760, 1.25, 0.04), (9.5, 1300, 600, 2.7, 0.1), (11.1, 1300, 600, 2.7, 0.1), (11.4, 1300, 900, 1.8, 0.08),
-           (14.3, 1300, 900, 1.8, 0.08), (14.5, 1380, 860, 2.3, 0.1), (16.3, 1380, 860, 2.3, 0.08), (16.8, 1450, 900, 1.9, 0.08), (25.6, 1500, 900, 1.9, 0.06),
-           (26.0, 1650, 860, 2.2, 0.08), (28.9, 1650, 860, 2.2, 0.06), (29.1, 1250, 900, 1.3, 0.05), (33.0, 1400, 1000, 1.4, 0.06), (43.0, 1650, 1030, 1.6, 0.08),
+    cam25=[(0, 1100, 760, 1.2, 0.0), (3.5, 1200, 760, 1.3, 0.04), (8.5, 1250, 700, 1.3, 0.04), (8.9, 1404, 580, 2.0, 0.08), (12.5, 1404, 580, 2.1, 0.06), (12.8, 1380, 880, 1.8, 0.08),
+           (14.3, 1380, 880, 1.8, 0.08), (14.5, 1380, 860, 2.3, 0.1), (16.3, 1380, 860, 2.3, 0.08), (16.8, 1450, 900, 1.9, 0.08), (25.6, 1500, 900, 1.9, 0.06),
+           (26.0, 1650, 860, 2.2, 0.08), (28.9, 1650, 860, 2.2, 0.06), (29.1, 1250, 900, 1.3, 0.05), (33.0, 1400, 920, 1.3, 0.05), (33.9, 1560, 880, 1.7, 0.06), (37.5, 1520, 880, 1.7, 0.06),
+           (37.7, 1380, 880, 1.7, 0.06), (40.4, 1330, 880, 1.7, 0.06), (40.6, 900, 900, 1.5, 0.06), (44.1, 1200, 900, 1.5, 0.06), (44.3, 1700, 1020, 1.8, 0.06), (45.2, 1700, 1000, 1.9, 0.06),
            (45.4, 1700, 840, 3.3, 0.1), (47.2, 1700, 840, 3.3, 0.08), (47.5, 1560, 880, 1.8, 0.06), (48.5, 1450, 840, 2.4, 0.08), (51.0, 1400, 800, 2.6, 0.08),
-           (53.9, 1700, 800, 3.2, 0.1), (57.4, 1700, 800, 3.2, 0.08), (57.7, 1250, 880, 1.6, 0.06), (70.4, 1250, 880, 1.6, 0.1)],
+           (53.9, 1740, 790, 3.2, 0.1), (57.4, 1740, 790, 3.2, 0.08), (57.7, 1250, 880, 1.6, 0.06), (70.4, 1250, 880, 1.6, 0.1)],
     actors=[elenco(_f10 + [
         dict(spec=K.MARTA, x=1400, y=1078, keys=[(0, "stand")], mood="worried", moods=[(14.0, "worried"), (49.6, "scared")], prop="prancheta", esc=1.1, talk="L", sombra=SOMBRA_S,
              look=0.5, looks=[(49.6, 0.9)]),
         dict(spec=K.DAVI, x=1560, y=1030, keys=[(0, "stand"), (25.3, "laugh"), (28.0, "stand"), (47.2, "stand")], mood="worried", moods=[(25.3, "happy"), (28.2, "worried"), (46.5, "scared")],
              sombra=SOMBRA_S, anda=[(0, 1560, 1030), (47.4, 1560, 1030), (48.4, 1480, 1034)], look=0.4, flip=False),
         dict(spec=LEO_S, x=1700, y=1040, keys=[(0, "stand"), (27.5, "laugh"), (29.8, "stand")], mood="calm", moods=[(27.5, "happy"), (30.0, "worried"), (43.2, "scared"), (54.4, "terrified")],
-             sombra=(-0.1, 0.55), sombra_alfa=0.6, talk="N", look=-0.4)], d25=prof(1020, C.CHAO_PATIO), alt=dict(h0=500), sombra_alfa=0.4,
-        anda=None),
+             sombra=(0.3, 0.6), sombra_alfa=0.9, talk="N", look=-0.4)], d25=prof(1020, C.CHAO_PATIO), alt=dict(h0=500), sombra_alfa=0.4,
+        anda=None, sombra_t=[(31.0, (1.2, 1.2), 0.85)]),
         cartao([(17.1, 25.6, "diario_preto", (960, 500), 0.95)])])
 
 
@@ -1113,6 +1119,15 @@ def d_dano(w, sh, a, t):
         if n >= 2:
             d.line(pts[:n], fill=(22, 12, 8, 255), width=4, joint="curve")
             d.line([(px + 2, py) for px, py in pts[:n]], fill=(220, 170, 110, 150), width=1)
+    for tb in a.get("bat", []):                                   # poeira e lascas a cada batida
+        u = t - cue(sh, tb)
+        if 0 <= u < 0.6:
+            rr = np.random.default_rng(int(cue(sh, tb) * 10))
+            for j in range(14):
+                px_ = x0 + rr.uniform(0.15, 0.85) * (x1 - x0)
+                py_ = y0 + rr.uniform(0.25, 0.75) * (y1 - y0) - u * 40
+                r_ = (5 + rr.random() * 10) * (1 + u * 2)
+                d.ellipse((px_ - r_, py_ - r_, px_ + r_, py_ + r_), fill=(196, 176, 150, int(150 * (1 - u / 0.6))))
     m0, m1 = (cue(sh, v) for v in a["maos"])
     if m0 <= t <= m1:
         for k in range(a.get("n", 4)):
@@ -1128,9 +1143,16 @@ def d_dano(w, sh, a, t):
 DESENHOS["dano"] = d_dano
 
 
-# ---------------------------------------------------------------- reflexo na janela da diretoria
+# ---------------------------------------------------------------- reflexo na janela da diretoria (escala real: Léo e o Extra de corpo inteiro no vidro)
+def _fantasma(im, k=0.42):
+    """azulado e levemente lavado, como um reflexo em vidro escuro"""
+    arr = np.asarray(im, np.float32).copy()
+    arr[..., :3] = arr[..., :3] * (1 - k) * 1.12 + np.array((120, 165, 255), np.float32) * k
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGBA")
+
+
 def d_reflexo(w, sh, a, t):
-    """a: caixa (janela), niveis = [(deixa, alpha)], extra=(de, some, feliz_a), olhos_fechados (deixa), mic (deixa)"""
+    """a: caixa (janela), niveis = [(deixa, alpha)], extra=(de, some, feliz_a), olhos_fechados (deixa), mic (deixa), cx (x do Léo no vidro), h (altura do Léo)"""
     x0, y0, x1, y1 = a["caixa"]
     al = 0.0
     for tc, v in a["niveis"]:
@@ -1139,29 +1161,30 @@ def d_reflexo(w, sh, a, t):
     if al <= 0.01:
         return
     lay = Image.new("RGBA", (x1 - x0, y1 - y0), (0, 0, 0, 0))
-    cx = a.get("cx", 300)
-    hh = a.get("h", 560)
-    base_y = y1 - y0 + 150
+    cx = a.get("cx", 330)
+    hh = a.get("h", 440)
+    base_y = lay.height - 26
     ed, es, fe = a["extra"]
+    ex_al = 1.0
     if cue(sh, ed) <= t < cue(sh, es):
+        u = t - cue(sh, ed)
+        if u < 0.45:                                          # o Extra aparece piscando, não de uma vez
+            ex_al = 1.0 if int(u * 20) % 2 == 0 else 0.15
         mood = "happy" if t >= cue(sh, fe) else "grin"
-        im, ax, ay = draw_actor(K.EXTRA, hh, POSES["stand"], mood, "open", 0.0, False, None, False)
-        arr = np.asarray(im, np.float32).copy()
-        arr[..., :3] *= 0.8
-        im = Image.fromarray(arr.astype(np.uint8), "RGBA")
-        lay.alpha_composite(im, (int(cx + 40 - ax), int(base_y - ay - 4)))
+        im, ax, ay = draw_actor(K.EXTRA, int(hh * 0.9), POSES["stand"], mood, "open", 0.0, False, None, False)
+        im = _fantasma(im)
+        if ex_al < 0.99:
+            im.putalpha(im.getchannel("A").point(lambda v: int(v * ex_al)))
+        lay.alpha_composite(im, (int(cx - 78 - ax), int(base_y - ay - 8)))
     olhos = "closed" if t >= cue(sh, a["olhos_fechados"]) else "open"
     prop = "microfone" if t >= cue(sh, a["mic"]) else None
     pose = POSES["mic_frente"] if prop else POSES["stand"]
     mouth = bool(prop) and any(wd[3] == "T" and wd[0] <= t < wd[1] for wd in sh["words"]) and int(t * 10) % 2 == 0
     im, ax, ay = draw_actor(K.LEO_SEM, hh, pose, "terrified" if not prop else "determined", olhos, 0.0, mouth, prop, False)
-    arr = np.asarray(im, np.float32).copy()
-    arr[..., :3] *= 0.8
-    im = Image.fromarray(arr.astype(np.uint8), "RGBA")
-    lay.alpha_composite(im, (int(cx - 30 - ax), int(base_y - ay)))
+    lay.alpha_composite(_fantasma(im), (int(cx + 20 - ax), int(base_y - ay)))
     lay = lay.filter(ImageFilter.GaussianBlur(0.8))
     sheen = Image.new("RGBA", lay.size, (0, 0, 0, 0))
-    ImageDraw.Draw(sheen).polygon([(0, 0), (lay.width * 0.35, 0), (lay.width * 0.1, lay.height), (0, lay.height)], fill=(200, 220, 255, 26))
+    ImageDraw.Draw(sheen).polygon([(0, 0), (lay.width * 0.28, 0), (lay.width * 0.06, lay.height), (0, lay.height)], fill=(200, 220, 255, 26))
     lay.alpha_composite(sheen)
     lay.putalpha(lay.getchannel("A").point(lambda v: int(v * al)))
     w.alpha_composite(lay, (x0, y0))
@@ -1467,6 +1490,24 @@ def d_sombra_parede(w, sh, a, t):
 
 
 DESENHOS["sombra_parede"] = d_sombra_parede
+
+
+# ---------------------------------------------------------------- halo de luz suave (poça de luz no pátio, luz que volta)
+def d_halo(w, sh, a, t):
+    """a: x, y, r, cor, niveis=[(deixa, alpha)]"""
+    al = 0.0
+    for tc, v in a["niveis"]:
+        if t >= cue(sh, tc):
+            al = v
+    if al <= 0.01:
+        return
+    g = glow_sprite(int(a["r"]), a.get("cor", (255, 220, 160)))
+    gg = g.copy()
+    gg.putalpha(g.getchannel("A").point(lambda v: int(v * al)))
+    w.alpha_composite(gg, (int(a["x"] - g.width / 2), int(a["y"] - g.height / 2)))
+
+
+DESENHOS["halo"] = d_halo
 
 
 # ---------------------------------------------------------------- acabamento do VISUAL: câmera dentro do plano e camadas de tela por último
