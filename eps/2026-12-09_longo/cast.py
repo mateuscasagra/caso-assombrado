@@ -24,7 +24,7 @@ DAVI = P(skin=(176, 124, 92), hair="curly", hair_col=(26, 18, 14), top_col=(214,
          uniform=True, collar=AZUL, emblem=AZUL, estampa=(60, 150, 210))
 # Marta: professora, cabelo preso, blusa vinho sobre o uniforme da escola
 MARTA = P(skin=(236, 200, 170), hair="bun", hair_col=(60, 40, 30), top_col=(160, 50, 80), bottom_col=(50, 50, 66), shoe=(60, 46, 44), earrings=True, glasses=True)
-MARTA_SOLTA = P(skin=(236, 200, 170), hair="long", hair_col=(60, 40, 30), top_col=(160, 50, 80), bottom_col=(50, 50, 66), shoe=(60, 46, 44), earrings=True, glasses=True)
+MARTA_SOLTA = P(skin=(236, 200, 170), hair="long", hair_col=(60, 40, 30), top_col=(160, 50, 80), bottom_col=(50, 50, 66), shoe=(60, 46, 44), earrings=True, glasses=True, olheiras=True)
 
 # alunos da fila (variados: pele, cabelo, altura vem do visual.py)
 ALUNOS = [

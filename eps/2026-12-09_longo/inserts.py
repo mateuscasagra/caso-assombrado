@@ -254,6 +254,50 @@ def maos_boca(duas=True):
 
 
 # ------------------------------------------------------------------ 5. visor do depósito com o Davi cópia
+def silhueta(im):
+    """vulto escuro de corpo inteiro com os olhos secos acesos e um fio de luar no contorno"""
+    arr = np.asarray(im, np.float32).copy()
+    a = arr[..., 3]
+    ys = np.nonzero(a.max(axis=1) > 20)[0]
+    y0, y1 = (ys[0], ys[-1]) if len(ys) else (0, 1)
+    cab = np.zeros(a.shape, bool)
+    cab[y0:y0 + int((y1 - y0) * 0.27)] = True
+    olhos = cab & (arr[..., :3].min(axis=2) > 222) & (a > 200)
+    out = np.zeros_like(arr)
+    out[..., :3] = (9, 11, 24)
+    out[..., 3] = a
+    borda = np.clip(a - np.asarray(Image.fromarray(a.astype(np.uint8)).filter(ImageFilter.MinFilter(5)), np.float32), 0, 255) / 255.0
+    for c, v in enumerate((90, 120, 215)):
+        out[..., c] = out[..., c] * (1 - borda * 0.8) + v * borda * 0.8
+    for c, v in enumerate((222, 236, 255)):
+        out[..., c] = np.where(olhos, v, out[..., c])
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA")
+
+
+def visor_sil():
+    wd, ht = 900, 640
+
+    def fundo(im, k):
+        _grad(im, (14, 20, 56), (70, 70, 96))
+        _glow(im, 200, 420, 300, (255, 170, 100), 0.55)
+        d = ImageDraw.Draw(im)
+        d.rectangle((0, 450 * k, wd * k, ht * k), fill=(66, 66, 84, 255))
+
+    def cont(im, d):
+        for (cx, H2, pose) in ((200, 760, "cab_lado"), (470, 940, "cab_lado2"), (730, 760, "cab_lado")):
+            a, ax, ay = draw_actor(K.ALUNOS[(cx // 90) % len(K.ALUNOS)], H2, POSES[pose], "calm", "open", 0.0, False, None, False)
+            a = silhueta(a)
+            bb = a.getchannel("A").getbbox()
+            im.alpha_composite(a, (int(cx * 2 - ax), int(500 * 2 - bb[3] - 10)))
+        for bx in (120, 300, 480, 660, 800):
+            d.rect((bx - 15, 0, bx + 15, ht), (14, 16, 20), 4, None, 0)
+            d.rect((bx - 15, 0, bx - 8, ht), (60, 64, 76), 2, None, 0)
+        d.rect((0, 0, wd, 34), (30, 34, 42), 0, None, 0)
+        d.rect((0, ht - 36, wd, ht), (30, 34, 42), 0, None, 0)
+
+    return _quadro(wd, ht, fundo, cont)
+
+
 def visor_davi():
     wd, ht = 900, 640
 
@@ -437,7 +481,7 @@ def garoto_2011():
     return _quadro(wd, ht, fundo, cont, borda=(206, 184, 126))
 
 
-TIPOS = {"cadeado": cadeado, "maos_grade": maos_grade, "mao_braco": mao_braco, "maos_boca": maos_boca, "visor_davi": visor_davi,
+TIPOS = {"visor_sil": visor_sil, "maos_boca1": lambda: maos_boca(False), "cadeado": cadeado, "maos_grade": maos_grade, "mao_braco": mao_braco, "maos_boca": maos_boca, "visor_davi": visor_davi,
          "mic_botao": mic_botao, "garoto_2011": garoto_2011,
          "pes1": lambda: pes_porta(1), "pes2": lambda: pes_porta(2), "pes3": lambda: pes_porta(3), "pes4": lambda: pes_porta(4), "pes5": lambda: pes_porta(5),
          "porta1": lambda: porta_racha(1), "porta2": lambda: porta_racha(2), "porta3": lambda: porta_racha(3),
