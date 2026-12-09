@@ -55,7 +55,7 @@ FALAS = [
                ("A", "Voltem pra fila. / Eu vou terminar a chamada."), ("PAUSE", 0.6),
                ("N", "E eles voltam. / Um por um. / Sem falar nada. / Como quem anda dormindo."),
                ("N", "Eu seguro a Yasmin pelo braço. / Ela nem olha. / Os olhos dela estão **secos.** / Não piscam."),
-               ("N", "Davi me puxa pelo capuz e a gente se joga atrás da cantina.")], hold=0.5),
+               ("N", "Davi me puxa pela camiseta e a gente se joga atrás da cantina.")], hold=0.5),
 
     dict(cena=4, chapter=("CAPÍTULO TRÊS", "A CHAMADA"),
          segs=[("N", "Número um."), ("A", "Ana."), ("PAUSE", 0.3),
