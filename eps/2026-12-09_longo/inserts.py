@@ -439,17 +439,25 @@ def papel_dedo(estagio=1):
         dd.text((220 * k, 232 * k), "R. S.", font=font("Black", 64 * k), fill=(30, 30, 46, 255))
         dd.text((220 * k, 360 * k), "Assinatura da diretora:", font=font("SemiBold", 30 * k), fill=(30, 30, 46, 255))
         dd.text((220 * k, 430 * k), "Rafael Sampaio", font=font("ExtraBold", 58 * k), fill=(30, 30, 100, 255))
-        alvo_y = 318 if estagio == 1 else 524
+        alvo_y = 346 if estagio == 1 else 572
         if estagio == 2:
-            d.line([(220, 500), (700, 500)], (200, 30, 36), 6)
+            d.line([(220, 508), (700, 508)], (200, 30, 36), 6)
         else:
             d.line([(220, 292), (330, 292)], (200, 30, 36), 6)
-        # a mão do Léo: indicador apontando para a linha
-        d.rect((520, alvo_y - 6, 600, alvo_y + 300), PELE_LEO, 36, LINE, 4)
-        d.ell((520, alvo_y - 26, 600, alvo_y + 30), (226, 190, 160), LINE, 3)
-        d.rect((470, alvo_y + 230, 760, alvo_y + 400), PELE_LEO, 40, LINE, 4)
-        for q in range(3):
-            d.rect((610 + q * 50, alvo_y + 190 + q * 12, 658 + q * 50, alvo_y + 290), PELE_LEO, 22, LINE, 3)
+        # a mão do Léo: indicador apontando para a linha (estágio 1: vem da direita na altura de "R. S."; estágio 2: vem de baixo, ponta ABAIXO do nome)
+        if estagio == 1:
+            d.rect((352, 262, 760, 304), PELE_LEO, 20, LINE, 4)
+            d.ell((338, 258, 384, 308), (226, 190, 160), LINE, 3)
+            d.rect((740, 236, 960, 350), PELE_LEO, 40, LINE, 4)
+            for q in range(3):
+                d.rect((770 + q * 50, 330 + q * 6, 818 + q * 50, 420 + q * 6), PELE_LEO, 22, LINE, 3)
+        else:
+            alvo_y = 572
+            d.rect((520, alvo_y - 6, 600, alvo_y + 300), PELE_LEO, 36, LINE, 4)
+            d.ell((520, alvo_y - 26, 600, alvo_y + 30), (226, 190, 160), LINE, 3)
+            d.rect((470, alvo_y + 230, 760, alvo_y + 400), PELE_LEO, 40, LINE, 4)
+            for q in range(3):
+                d.rect((610 + q * 50, alvo_y + 190 + q * 12, 658 + q * 50, alvo_y + 290), PELE_LEO, 22, LINE, 3)
 
     return _quadro(wd, ht, fundo, cont)
 
