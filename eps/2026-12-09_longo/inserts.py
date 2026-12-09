@@ -381,6 +381,45 @@ def porta_racha(estagio=1):
     return _quadro(wd, ht, fundo, cont)
 
 
+def tranca(estagio=1):
+    """close da fechadura da diretoria: a mão do Davi (manga do uniforme) gira a chave; estágio 2 = chave virada, trinco fechado"""
+    wd, ht = 900, 640
+
+    def fundo(im, k):
+        _grad(im, (120, 78, 48), (80, 50, 32))
+        _glow(im, 620, 200, 300, (255, 220, 160), 0.18)
+        _ruido(im, 8)
+
+    def cont(im, d):
+        for q in range(0, wd, 90):                                                    # tábuas da porta
+            d.line([(q, 0), (q, ht)], (60, 36, 22), 4)
+            d.line([(q + 22, 0), (q + 22, ht)], (136, 92, 60), 2)
+        d.rect((330, 120, 520, 560), (196, 156, 80), 18, LINE, 4)                     # espelho da fechadura (latão gasto)
+        d.rect((346, 136, 504, 544), (214, 176, 98), 14, None, 0)
+        d.ell((385, 170, 465, 250), (150, 112, 52), LINE, 3)                          # maçaneta
+        d.ell((398, 183, 452, 237), (226, 192, 116), None, 0)
+        d.ell((410, 380, 440, 410), (24, 16, 12), None, 0)                            # buraco da chave
+        d.poly([(416, 400), (434, 400), (440, 440), (410, 440)], (24, 16, 12), None, 0)
+        d.rect((520, 300, 640, 330) if estagio == 2 else (520, 300, 560, 330), (176, 178, 186), 6, LINE, 3)   # trinco saindo
+        # a chave na fechadura e a mão girando (estágio 2: chave deitada)
+        if estagio == 1:
+            d.rect((418, 300, 432, 420), (200, 196, 160), 4, LINE, 3)
+            d.ell((395, 250, 455, 310), (210, 200, 150), LINE, 3)
+            hx, hy = 470, 300
+        else:
+            d.rect((425, 396, 545, 410), (200, 196, 160), 4, LINE, 3)
+            d.ell((540, 372, 600, 432), (210, 200, 150), LINE, 3)
+            hx, hy = 600, 430
+        d.poly([(hx + 40, hy - 40), (wd + 40, hy + 120), (wd + 40, hy + 260), (hx + 20, hy + 60)], (214, 214, 204), LINE, 4)     # manga
+        d.poly([(hx + 20, hy - 36), (hx + 60, hy - 50), (hx + 70, hy + 70), (hx + 28, hy + 76)], (40, 80, 160), LINE, 3)       # punho azul
+        d.ell((hx - 70, hy - 60, hx + 40, hy + 60), PELE_DAVI, LINE, 4)                                                     # mão fechada na chave
+        for q in range(3):
+            d.ell((hx - 92, hy - 46 + q * 32, hx - 44, hy - 10 + q * 32), (160, 110, 80), LINE, 3)
+        d.ell((hx - 60, hy - 78, hx - 10, hy - 36), PELE_DAVI, LINE, 3)                                                       # polegar
+
+    return _quadro(wd, ht, fundo, cont)
+
+
 # ------------------------------------------------------------------ 8. dedo no botão do microfone
 def mic_botao():
     wd, ht = 1000, 640
@@ -418,6 +457,40 @@ def mic_botao():
 
 
 # ------------------------------------------------------------------ 9. dedo descendo no papel de chamada
+def _mao_aponta(d, ponta, punho):
+    """antebraço (manga branca do uniforme com punho azul) saindo da borda de baixo, mão fechada e o indicador até 'ponta'"""
+    px, py = ponta
+    fx, fy = punho
+    vx, vy = px - fx, py - fy
+    n = math.hypot(vx, vy)
+    ux, uy = vx / n, vy / n                       # direção do dedo
+    nx, ny = -uy, ux                              # perpendicular
+    # antebraço: do punho até fora do quadro, na direção oposta ao dedo
+    bx, by = fx - ux * 420, fy - uy * 420
+    lw = 62
+    d.poly([(fx + nx * lw, fy + ny * lw), (bx + nx * (lw + 8), by + ny * (lw + 8)), (bx - nx * (lw + 8), by - ny * (lw + 8)), (fx - nx * lw, fy - ny * lw)],
+           (238, 238, 232), LINE, 4)
+    cx, cy = fx - ux * 30, fy - uy * 30
+    d.poly([(cx + nx * (lw + 4), cy + ny * (lw + 4)), (cx + nx * (lw + 4) - ux * 36, cy + ny * (lw + 4) - uy * 36),
+            (cx - nx * (lw + 4) - ux * 36, cy - ny * (lw + 4) - uy * 36), (cx - nx * (lw + 4), cy - ny * (lw + 4))], (40, 80, 160), LINE, 3)
+    # mão fechada (punho) e dedos dobrados
+    hx, hy = fx + ux * 40, fy + uy * 40
+    d.ell((hx - 64, hy - 58, hx + 64, hy + 58), PELE_LEO, LINE, 4)
+    for q in (-1, 0, 1):
+        kx, ky = hx + ux * 40 - nx * (q * 30 + 14), hy + uy * 40 - ny * (q * 30 + 14)
+        d.ell((kx - 22, ky - 20, kx + 22, ky + 20), (232, 196, 168), LINE, 3)
+    # polegar por cima
+    tx, ty = hx + nx * 44 + ux * 10, hy + ny * 44 + uy * 10
+    d.ell((tx - 26, ty - 20, tx + 26, ty + 20), PELE_LEO, LINE, 3)
+    # o indicador esticado
+    sx_, sy_ = hx + ux * 50 + nx * 34, hy + uy * 50 + ny * 34
+    fw = 19
+    d.poly([(sx_ + nx * fw, sy_ + ny * fw), (px + nx * (fw - 3), py + ny * (fw - 3)), (px - nx * (fw - 3), py - ny * (fw - 3)), (sx_ - nx * fw, sy_ - ny * fw)],
+           PELE_LEO, LINE, 4)
+    d.ell((px - fw + 2, py - fw + 2, px + fw - 2, py + fw - 2), PELE_LEO, LINE, 3)
+    d.ell((px - 10 + ux * 2, py - 10 + uy * 2, px + 8 + ux * 2, py + 8 + uy * 2), (250, 226, 214), None, 0)
+
+
 def papel_dedo(estagio=1):
     wd, ht = 1000, 640
 
@@ -444,21 +517,13 @@ def papel_dedo(estagio=1):
         if estagio == 2:
             d.line([(220, 508), (700, 508)], (200, 30, 36), 6)
         else:
-            d.line([(220, 292), (330, 292)], (200, 30, 36), 6)
-        # a mão do Léo: indicador apontando para a linha (estágio 1: vem da direita na altura de "R. S."; estágio 2: vem de baixo, ponta ABAIXO do nome)
+            d.line([(220, 316), (352, 316)], (200, 30, 36), 6)
+        # a mão do Léo, presa ao braço dele (manga do uniforme vindo de baixo, à direita): punho fechado e só o indicador apontando,
+        # no tamanho de uma mão de verdade em relação à folha (estágio 1: em "R. S."; estágio 2: logo abaixo de "Rafael Sampaio")
         if estagio == 1:
-            d.rect((352, 262, 760, 304), PELE_LEO, 20, LINE, 4)
-            d.ell((338, 258, 384, 308), (226, 190, 160), LINE, 3)
-            d.rect((740, 236, 960, 350), PELE_LEO, 40, LINE, 4)
-            for q in range(3):
-                d.rect((770 + q * 50, 330 + q * 6, 818 + q * 50, 420 + q * 6), PELE_LEO, 22, LINE, 3)
+            _mao_aponta(d, (392, 300), (520, 430))
         else:
-            alvo_y = 572
-            d.rect((520, alvo_y - 6, 600, alvo_y + 300), PELE_LEO, 36, LINE, 4)
-            d.ell((520, alvo_y - 26, 600, alvo_y + 30), (226, 190, 160), LINE, 3)
-            d.rect((470, alvo_y + 230, 760, alvo_y + 400), PELE_LEO, 40, LINE, 4)
-            for q in range(3):
-                d.rect((610 + q * 50, alvo_y + 190 + q * 12, 658 + q * 50, alvo_y + 290), PELE_LEO, 22, LINE, 3)
+            _mao_aponta(d, (560, 528), (660, 640))
 
     return _quadro(wd, ht, fundo, cont)
 
@@ -494,7 +559,8 @@ TIPOS = {"visor_sil": visor_sil, "maos_boca1": lambda: maos_boca(False), "cadead
          "mic_botao": mic_botao, "garoto_2011": garoto_2011,
          "pes1": lambda: pes_porta(1), "pes2": lambda: pes_porta(2), "pes3": lambda: pes_porta(3), "pes4": lambda: pes_porta(4), "pes5": lambda: pes_porta(5),
          "porta1": lambda: porta_racha(1), "porta2": lambda: porta_racha(2), "porta3": lambda: porta_racha(3),
-         "papel1": lambda: papel_dedo(1), "papel2": lambda: papel_dedo(2)}
+         "papel1": lambda: papel_dedo(1), "papel2": lambda: papel_dedo(2),
+         "tranca1": lambda: tranca(1), "tranca2": lambda: tranca(2)}
 
 
 def gerar(tipo):

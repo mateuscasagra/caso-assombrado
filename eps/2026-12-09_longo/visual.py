@@ -47,7 +47,7 @@ POSES["cab_lado2"] = dict(lean=0, tilt=-20, la=(-12, -6), ra=(12, 6), ll=(-6, 0)
 POSES["parado"] = dict(lean=0, tilt=0, la=(-8, -3), ra=(8, 3), ll=(-5, 0), rl=(5, 0))
 POSES["agacha_boca"] = dict(lean=8, tilt=8, la=(-40, 95), ra=(165, 115), ll=(-95, 150), rl=(95, -150))
 POSES["mic_costas"] = dict(lean=0, tilt=0, la=(-12, -6), ra=(100, 40), ll=(-6, 0), rl=(6, 0))
-POSES["mic_frente"] = dict(lean=0, tilt=2, la=(-12, -6), ra=(135, 120), ll=(-6, 0), rl=(6, 0))
+POSES["mic_frente"] = dict(lean=0, tilt=2, la=(-12, -6), ra=(80, 60), ll=(-6, 0), rl=(6, 0))         # microfone na mão, ao lado da boca (nunca na frente do rosto)
 POSES["bate_porta"] = dict(lean=6, tilt=4, la=(-130, -30), ra=(130, 30), ll=(-8, 0), rl=(8, 0))
 POSES["agacha_dedo"] = dict(lean=8, tilt=8, la=(-165, -115), ra=(100, -20), ll=(-95, 150), rl=(95, -150))
 POSES["empurra_mesa"] = dict(lean=14, tilt=6, la=(26, 14), ra=(36, 14), ll=(-16, 8), rl=(16, -6))
@@ -198,7 +198,7 @@ def _sprite_el(spec, h, pose, mood, eyes, look, prop, flip, costas, escuro, lz):
         if lz:
             im = motor.luz_ator(im, *lz)
         if costas:
-            im = _luar_costas(im)
+            im = _luar_costas(im, costas if isinstance(costas, float) else 1.0)
         if escuro and escuro >= 0.9:
             im = _silhueta(im, 0.78 + 0.5 * ((sum(map(ord, str(spec))) % 97) / 97.0))
         elif escuro:
@@ -331,6 +331,8 @@ def d_elenco(w, sh, a, t):
             costas = t < cue(sh, m["costas_ate"])
         if m.get("costas_int"):
             costas = any(cue(sh, c0) <= t < cue(sh, c1) for c0, c1 in m["costas_int"])
+        if costas and m.get("luar"):
+            costas = float(m["luar"])
         talk = False
         if m.get("talk"):
             talk = any(wd[3] == m["talk"] and wd[0] <= t < wd[1] for wd in sh["words"]) and int(t * 10) % 2 == 0
@@ -1015,7 +1017,7 @@ _LX9 = 1430                        # Léo (x dos pés)
 _EDGE9 = 811                       # borda direita da mesa empurrada (no lugar final)
 VISUAL[9] = dict(
     bg="diretoria", tensao=0.9, foco=0.0, flash=80.1, fx=dict(shake=("w:batem", "w:rachando")),
-    cam25=[(0, 1100, 820, 1.2, 0.0), (3.0, 1100, 830, 1.3, 0.05), (3.3, 1000, 880, 1.6, 0.08), (5.4, 920, 880, 1.6, 0.05), (5.7, 640, 760, 1.5, 0.08), (6.8, 650, 770, 1.55, 0.04),
+    cam25=[(0, 1100, 820, 1.2, 0.0), (0.95, 1060, 820, 1.25, 0.03), (1.0, 704, 820, 1.5, 0.04), (3.2, 720, 830, 1.55, 0.04), (3.3, 1000, 880, 1.6, 0.08), (5.4, 920, 880, 1.6, 0.05), (5.7, 640, 760, 1.5, 0.08), (6.8, 650, 770, 1.55, 0.04),
            (6.9, 760, 880, 1.6, 0.05), (9.8, 780, 880, 1.7, 0.05), (10.0, 1440, 830, 1.8, 0.08), (10.9, 1440, 830, 1.85, 0.05), (11.0, 900, 840, 1.4, 0.05), (12.3, 900, 840, 1.45, 0.04),
            (12.4, 1450, 740, 2.1, 0.08), (14.8, 1460, 740, 2.3, 0.06), (19.0, 1460, 760, 2.3, 0.06), (19.4, 1450, 880, 1.6, 0.06),
            (23.5, 1450, 760, 2.2, 0.08), (25.3, 1450, 770, 2.3, 0.06), (25.4, 1450, 880, 1.6, 0.05), (28.1, 1450, 880, 1.6, 0.05),
@@ -1031,20 +1033,22 @@ VISUAL[9] = dict(
             elenco(_fora, d25=1.5, alt=dict(h0=100, y0=600, vpy=100)),
             dict(desenho="halo", x=1560, y=790, r=300, cor=(255, 214, 150), niveis=[(78.1, 0.55), (83.0, 0.7)], d25=1.5),
             elenco([dict(spec=K.EXTRA_LIMPO, x=1560, y=800, h=200, keys=[(0, "parado")], mood="happy", noblink=False, quieto=False, sombra=None, de=78.1, alfa=[(78.1, 0.0), (78.7, 1.0)], look=0.0)], d25=1.5),
-            dict(desenho="reflexo", caixa=C.DR_JANELA, niveis=[(0, 0.0), (41.2, 0.62), (44.0, 0.8), (65.4, 0.8), (74.0, 0.5), (80.1, 0.34)], extra=(44.1, 81.4, 78.1), olhos_fechados=52.8, mic=10.4,
+            dict(desenho="reflexo", caixa=C.DR_JANELA, niveis=[(0, 0.0), (41.0, 0.86), (65.4, 0.86), (74.0, 0.6), (80.1, 0.34)], extra=(41.0, 81.4, 78.1), olhos_fechados=52.8, mic=10.4,
                  cx=_LX9 + 210 - 1240 - 20, ex_dx=150, ex_k=0.92, h=520, d25=1.5),
-            elenco([dict(spec=K.DAVI, x=1340, y=1175, keys=[(0, "stand"), (1.0, "key"), (2.0, "stand"), (3.3, "empurra_mesa"), (5.1, "stand"), (9.2, "flinch"), (10.0, "stand"), (21.2, "flinch"), (22.0, "stand"),
+            elenco([dict(spec=K.DAVI, x=1340, y=1175, keys=[(0, "stand"), (1.0, "key"), (2.3, "stand"), (3.3, "empurra_mesa"), (5.1, "stand"), (9.2, "flinch"), (10.0, "stand"), (21.2, "flinch"), (22.0, "stand"),
                                                               (36.5, "flinch"), (37.4, "stand"), (62.3, "flinch"), (63.2, "stand")],
-                         mood="terrified", prop="key", prop_from=1.0, prop_until=2.0,
-                         anda=[(0.0, 1050, 1200), (1.0, 700, 1180), (2.0, 700, 1180), (3.1, _EDGE9 + 250 + 135, 1176), (3.3, _EDGE9 + 250 + 135, 1176), (5.1, _EDGE9 + 135, 1176), (80, _EDGE9 + 135, 1176)],
+                         mood="terrified", prop="key", prop_from=1.0, prop_until=2.3,
+                         anda=[(0.0, 1050, 1200), (0.9, 470, 1176), (2.3, 470, 1176), (3.1, _EDGE9 + 250 + 135, 1176), (3.3, _EDGE9 + 250 + 135, 1176), (5.1, _EDGE9 + 135, 1176), (80, _EDGE9 + 135, 1176)],
                          rigido=True, sombra=None, look=0.5, moods=[(5.4, "terrified")]),
                     dict(spec=LEO_S, x=_LX9, y=1200, keys=[(0, "stand"), (10.0, "reach"), (11.8, "mic_frente"), (41.0, "mic_costas"), (81.4, "stand")], mood="worried", moods=[(14.5, "scared"), (59.0, "determined")],
-                         look=-0.9, looks=[(41.0, 0.0), (81.4, 0.3)], costas_int=[(41.0, 81.4)], prop="microfone", prop_from=10.5, sombra=None, h=720, quieto=False, talk="N"),
-                    dict(spec=K.EXTRA, x=2150, y=1010, keys=[(0, "parado")], mood="grin", noblink=True, escuro=0.9, some=44.0, sombra=None, quieto=True),
-                    dict(spec=K.EXTRA, x=_LX9 + 110, y=1216, keys=[(0, "cab_lado")], costas=True, de=44.1, some=81.4, h=790, sombra=None, quieto=True)],
+                         look=-0.9, looks=[(41.0, 0.0), (81.4, 0.3)], costas_int=[(41.0, 81.4)], luar=1.5, prop="microfone", prop_from=10.5, sombra=None, h=720, quieto=False, talk="N"),
+                    # o Extra já está na sala desde o 1º quadro, de pé no canto ao lado da janela, meio na sombra (não é vulto chapado: rosto e o 21
+                    # vermelho dá pra ver); enquanto o Léo lê o papel, ele anda devagar até ficar colado nas costas dele
+                    dict(spec=K.EXTRA, x=1990, y=1000, keys=[(0, "parado")], mood="grin", noblink=True, escuro=0.5, some=41.0, sombra=None, quieto=True, esc=1.12,
+                         anda=[(0, 1990, 1000), (33.0, 1990, 1000), (37.8, 2180, 1170), (40.8, _LX9 + 110, 1216)], frente=True),
+                    dict(spec=K.EXTRA, x=_LX9 + 110, y=1216, keys=[(0, "cab_lado")], costas=True, luar=1.5, de=41.0, some=81.4, h=790, sombra=None, quieto=True)],
                    d25=1.01, alt=ALT_DIR),
-            hud([(12.4, 13.4, "19", (960, 120), 90, VERMELHO), (13.5, 14.5, "20", (960, 120), 90, VERMELHO), (14.5, 16.0, "21", (960, 120), 90, VERMELHO)]),
-            cartao([(6.9, 8.5, "porta1", (960, 520), 1.0, dict(fade=0.08, tremer=5)), (8.5, 10.2, "porta2", (960, 520), 1.0, dict(fade=0.08, tremer=6)),
+            cartao([(1.0, 2.0, "tranca1", (960, 520), 1.0, dict(fade=0.08)), (2.0, 3.2, "tranca2", (960, 520), 1.0, dict(fade=0.0, tremer=3)), (6.9, 8.5, "porta1", (960, 520), 1.0, dict(fade=0.08, tremer=5)), (8.5, 10.2, "porta2", (960, 520), 1.0, dict(fade=0.08, tremer=6)),
                     (11.0, 12.3, "porta3", (960, 520), 1.0, dict(fade=0.08, tremer=8)), (14.9, 19.1, "mic_botao", (960, 520), 1.0, dict(fade=0.1, zoom=(0.95, 1.08))),
                     (19.3, 23.5, "papel1", (960, 520), 1.0, dict(fade=0.1, zoom=(0.92, 1.04))),
                     (25.4, 28.1, "papel1", (1290, 610), 1.55, dict(fade=0.08, zoom=(1.5, 1.7), xy1=(1330, 620))),
@@ -1360,8 +1364,6 @@ def d_reflexo(w, sh, a, t):
     ex_al = 1.0
     if cue(sh, ed) <= t < cue(sh, es):
         u = t - cue(sh, ed)
-        if u < 0.45:                                          # o Extra aparece piscando, não de uma vez
-            ex_al = 1.0 if int(u * 20) % 2 == 0 else 0.15
         mood = "happy" if t >= cue(sh, fe) else "grin"
         im, ax, ay = draw_actor(K.EXTRA, int(hh * a.get("ex_k", 0.9)), POSES["stand"], mood, "open", 0.0, False, None, False)
         im = _fantasma(im, 0.3)
