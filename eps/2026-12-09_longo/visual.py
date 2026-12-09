@@ -50,6 +50,7 @@ POSES["mic_costas"] = dict(lean=0, tilt=0, la=(-12, -6), ra=(100, 40), ll=(-6, 0
 POSES["mic_frente"] = dict(lean=0, tilt=2, la=(-12, -6), ra=(80, 60), ll=(-6, 0), rl=(6, 0))         # microfone na mão, ao lado da boca (nunca na frente do rosto)
 POSES["bate_porta"] = dict(lean=6, tilt=4, la=(-130, -30), ra=(130, 30), ll=(-8, 0), rl=(8, 0))
 POSES["agacha_dedo"] = dict(lean=8, tilt=8, la=(-165, -115), ra=(100, -20), ll=(-95, 150), rl=(95, -150))
+POSES["agacha_lanterna"] = dict(lean=8, tilt=8, la=(-165, -115), ra=(40, 120), ll=(-95, 150), rl=(95, -150))   # dedo na boca, lanterna apontada pro chão
 POSES["empurra_mesa"] = dict(lean=14, tilt=6, la=(26, 14), ra=(36, 14), ll=(-16, 8), rl=(16, -6))
 POSES["tapa_dois"] = dict(lean=8, tilt=6, la=(-140, -90), ra=(140, 90), ll=(-8, 0), rl=(8, 0))
 
@@ -817,7 +818,7 @@ _f4[1]["keys"] = [(0, "stand"), (16.5, "rule"), (17.5, "stand")]
 _sil4 = []
 for _i, _sp in enumerate(K.ALUNOS[::-1][:NA]):
     _nit = {0: [(0, 0.36), (9.6, 0.36), (10.4, 1.0)], 1: [(0, 0.36), (18.0, 0.36), (18.9, 1.0)]}.get(_i, [(0, 0.36), (22.6 + _i * 0.3, 0.36), (24.2 + _i * 0.3, 1.0)])
-    _sil4.append(dict(spec=_sp, x=_fx4(_i) + 90, y=_fy4(_i) - 70, esc=1.25, anda=[(0, _fx4(_i) + 150, _fy4(_i) - 190), (22.8 + _i * 0.15, _fx4(_i) + 150, _fy4(_i) - 190), (27.4 + _i * 0.15, _fx4(_i) + 90, _fy4(_i) - 70), (80, _fx4(_i) + 90, _fy4(_i) - 70)], keys=[(0, "cab_lado"), (23.0 + _i * 0.35, "cab_lado2"), (25.0 + _i * 0.35, "cab_lado")] if _i > 1 else [(0, "cab_lado")],
+    _sil4.append(dict(spec=_sp, x=_fx4(_i) + 56, y=_fy4(_i) - 40, esc=1.6, anda=[(0, _fx4(_i) + 120, _fy4(_i) - 230), (22.8 + _i * 0.15, _fx4(_i) + 120, _fy4(_i) - 230), (27.4 + _i * 0.15, _fx4(_i) + 56, _fy4(_i) - 40), (80, _fx4(_i) + 56, _fy4(_i) - 40)], keys=[(0, "cab_lado"), (23.0 + _i * 0.35, "cab_lado2"), (25.0 + _i * 0.35, "cab_lado")] if _i > 1 else [(0, "cab_lado")],
                       escuro=0.95, noblink=True, rigido=True, quieto=True, mood="calm", sombra=(0.7, 0.1), alfa=_nit,
                       balao=[(10.0, "PRESENTE!")] if _i == 0 else [(18.6, "PRESENTE!")] if _i == 1 else []))
 VISUAL[4] = dict(
@@ -827,7 +828,7 @@ VISUAL[4] = dict(
            (19.8, 800, 930, 2.5, 0.08), (23.0, 760, 920, 2.6, 0.1), (23.3, 1450, 780, 1.3, 0.05), (27.0, 1520, 780, 1.4, 0.06),
            (27.3, 1200, 800, 1.9, 0.08), (30.4, 1600, 800, 1.9, 0.08), (30.7, 800, 930, 2.1, 0.08), (34.4, 820, 930, 2.3, 0.08), (34.6, 740, 840, 3.0, 0.1),
            (37.3, 740, 840, 3.1, 0.1), (37.7, 730, 800, 2.7, 0.1), (41.5, 735, 800, 2.7, 0.08), (41.8, 430, 880, 1.8, 0.06), (46.0, 420, 900, 1.9, 0.08),
-           (46.3, 420, 820, 2.1, 0.1), (49.2, 480, 780, 2.5, 0.1), (53.5, 500, 780, 2.7, 0.12)],
+           (46.3, 760, 880, 1.6, 0.06), (49.2, 760, 900, 1.7, 0.06), (53.9, 770, 900, 1.8, 0.06)],
     bg_troca=[],
     actors=[elenco(_f4 + _sil4, d25=prof(1000, C.CHAO_PATIO), sombra_t=[(23.0, (1.0, 1.6), 0.7)]),
             dict(layer="cantina_frente", d25=0.85),
@@ -835,9 +836,11 @@ VISUAL[4] = dict(
                     dict(spec=K.DAVI, x=595, y=1200, keys=[(0, "stand")], mood="worried", moods=[(35.5, "scared")], look=1.0, esc=1.18, inclina=4, sombra=SOMBRA_N)],
                    d25=0.95),
             dict(desenho="porta", box=C.CANTINA_PORTA, t0=44.6, dur=1.6, fundo="cantina_frente", interior="escuro", bisagra="e", amax=72, d25=0.83, cresce=0.1),
-            elenco([dict(spec=K.MARTA_SOLTA, x=300, y=1196, keys=[(0, "agacha_dedo")], mood="terrified", esc=1.2, de=45.6, noblink=False, prop="lanterna",
-                         anda=[(45.6, 300, 1196), (48.2, 470, 1200)], sombra=SOMBRA_N)], d25=0.8),
-            dict(desenho="cone", path=[(46.2, 607, 946), (48.2, 777, 946), (60, 777, 946)], ang=0, comp=1300, abre=20, k=1.0, cor=(255, 240, 190), tremor=0.5, de=46.2, d25=0.8, halo=110),
+            # Marta agachada na porta da cantina, dedo na boca, lanterna apontada PRO CHÃO (nunca no rosto de ninguém); ela fica longe do Léo
+            elenco([dict(spec=K.MARTA_SOLTA, x=300, y=1196, keys=[(0, "agacha_lanterna")], mood="worried", esc=1.2, de=45.6, noblink=False, prop="lanterna",
+                         anda=[(45.6, 300, 1196), (48.2, 400, 1200)], baixa=[(0, 0.3)], sombra=SOMBRA_N, look=0.6)], d25=0.8),
+            dict(desenho="cone", path=[(46.2, 405, 1060), (48.2, 505, 1064), (60, 505, 1064)], ang=78, comp=320, abre=22, k=0.9, cor=(255, 240, 190), tremor=0.5, de=46.2, d25=0.8, halo=60),
+            dict(desenho="cartao", itens=[("w:Elas", "w:inclinada+0.9", "sil_fila", (960, 500), 1.25, dict(fade=0.1)), ("w:dedo-0.3", "end", "marta_dedo", (960, 500), 1.35, dict(fade=0.1))], d25=0.79, d_fixo=True),   # na frente das camadas de primeiro plano
             hud([(1.0, 14.9, "1 / 37", (960, 120), 40, AMARELO), (15.0, 24.0, "2 / 37", (960, 120), 40, AMARELO),
                  (24.0, 27.0, "5 / 37", (960, 120), 40, AMARELO), (27.0, 33.2, "7 / 37", (960, 120), 40, AMARELO), (33.3, "end", "8 / 37", (960, 120), 40, AMARELO)])])
 

@@ -265,14 +265,51 @@ def silhueta(im):
     cab[y0:y0 + int((y1 - y0) * 0.27)] = True
     olhos = cab & (arr[..., :3].min(axis=2) > 222) & (a > 200)
     out = np.zeros_like(arr)
-    out[..., :3] = (9, 11, 24)
+    h_ = a.shape[0]
+    v_ = np.clip((np.arange(h_, dtype=np.float32) - y0) / max(1, (y1 - y0)), 0, 1)[:, None, None]
+    lum = arr[..., :3].mean(axis=2, keepdims=True) / 255.0
+    col = np.array((44, 58, 102), np.float32) * (1 - v_) + np.array((14, 18, 40), np.float32) * v_          # azul-noite com degradê (não é preto chapado)
+    out[..., :3] = col * (0.7 + 0.45 * lum)
     out[..., 3] = a
-    borda = np.clip(a - np.asarray(Image.fromarray(a.astype(np.uint8)).filter(ImageFilter.MinFilter(5)), np.float32), 0, 255) / 255.0
-    for c, v in enumerate((90, 120, 215)):
-        out[..., c] = out[..., c] * (1 - borda * 0.8) + v * borda * 0.8
+    borda = np.clip(a - np.asarray(Image.fromarray(a.astype(np.uint8)).filter(ImageFilter.MinFilter(7)), np.float32), 0, 255) / 255.0
+    dir_ = np.clip(a - np.roll(a, -9, axis=1), 0, 255) / 255.0
+    topo_ = np.clip(a - np.roll(a, 9, axis=0), 0, 255) / 255.0
+    rim = np.clip(borda * 0.5 + dir_ + topo_ * 0.8, 0, 1)
+    for c, v in enumerate((120, 165, 255)):
+        out[..., c] = out[..., c] * (1 - rim * 0.85) + v * rim * 0.85
     for c, v in enumerate((222, 236, 255)):
         out[..., c] = np.where(olhos, v, out[..., c])
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA")
+
+
+def sil_fila():
+    """plano da fila: três alunos de frente em primeiro plano e, logo atrás de cada um, uma silhueta de corpo inteiro,
+    pés no chão do pátio, cabeça inclinada, olhos secos acesos; luar azul no contorno, poça de luz laranja do poste no chão"""
+    wd, ht = 1000, 640
+
+    def fundo(im, k):
+        _grad(im, (16, 20, 48), (40, 36, 56))
+        _glow(im, 820, 120, 260, (150, 170, 255), 0.25)
+        d = ImageDraw.Draw(im)
+        d.rectangle((0, 470 * k, wd * k, ht * k), fill=(70, 60, 66, 255))
+        _glow(im, 500, 560, 520, (255, 160, 90), 0.35)
+        _ruido(im, 6)
+
+    def cont(im, d):
+        # as silhuetas (mais altas que os alunos), cada uma logo atrás de um aluno: corpo inteiro, pés no chão, cabeça inclinada
+        for j, cx in enumerate((300, 570, 840)):
+            a, ax, ay = draw_actor(K.ALUNOS[(j * 5 + 2) % len(K.ALUNOS)], 840, POSES["cab_lado" if j % 2 == 0 else "cab_lado2"], "calm", "open", 0.0, False, None, False)
+            a = silhueta(a)
+            bb = a.getchannel("A").getbbox()
+            im.alpha_composite(a, (int(cx * 2 - ax), int(500 * 2 - bb[3])))
+            d.ell((cx - 70, 492, cx + 70, 508), (20, 18, 30), None, 0)
+        # os alunos da fila, de frente para a câmera, parados (cabeça e ombros, cortados embaixo); a silhueta fica atrás do ombro de cada um
+        for j, cx in enumerate((170, 440, 710)):
+            a, ax, ay = draw_actor(K.ALUNOS[(j * 3) % len(K.ALUNOS)], 900, POSES["stand"], "worried", "open", 0.0, False, None, False)
+            bb = a.getchannel("A").getbbox()
+            im.alpha_composite(a, (int(cx * 2 - ax), int(2 * 420 - bb[1])))
+
+    return _quadro(wd, ht, fundo, cont)
 
 
 def visor_sil():
@@ -420,6 +457,37 @@ def tranca(estagio=1):
     return _quadro(wd, ht, fundo, cont)
 
 
+def marta_dedo():
+    """close da Marta agachada na porta da cantina: descabelada, olheiras, dedo indicador em pé sobre os lábios (silêncio);
+    a lanterna na outra mão aponta para o chão (o feixe ilumina o piso, não o rosto de ninguém)"""
+    wd, ht = 1000, 640
+
+    def fundo(im, k):
+        _grad(im, (14, 16, 26), (30, 30, 40))
+        _glow(im, 760, 600, 300, (255, 236, 180), 0.45)          # poça da lanterna no chão
+        _glow(im, 200, 120, 260, (120, 150, 230), 0.2)           # luar no batente
+        _ruido(im, 6)
+
+    def cont(im, d):
+        d.rect((40, 0, 120, 640), (70, 60, 52), 0, LINE, 3)      # batente da porta dos fundos
+        cx, cy = 470, 250
+        r = _poe(im, K.MARTA_SOLTA, 2700, cx, cy, "stand", "worried", "open", look=0.0)
+        my = 412                                                  # a boca
+        # mão esquerda: punho fechado embaixo do queixo e o indicador em pé, cruzando os lábios
+        d.poly([(cx - 170, ht + 20), (cx - 90, my + 120), (cx - 20, my + 150), (cx - 60, ht + 20)], (160, 50, 80), LINE, 4)   # manga
+        d.ell((cx - 66, my + 50, cx + 34, my + 146), (236, 200, 170), LINE, 4)
+        d.rect((cx - 18, my - 50, cx + 14, my + 70), (236, 200, 170), 16, LINE, 4)
+        d.ell((cx - 16, my - 46, cx + 10, my - 28), (248, 222, 204), None, 0)
+        # mão direita com a lanterna, apontada pra baixo (cone pro chão)
+        lx, ly = 760, 470
+        d.poly([(wd + 20, 330), (wd + 20, 420), (lx + 30, ly + 10), (lx + 20, ly - 40)], (160, 50, 80), LINE, 4)
+        d.poly([(lx - 30, ly - 50), (lx + 20, ly - 70), (lx + 50, ly + 40), (lx, ly + 60)], (30, 30, 34), LINE, 4)
+        d.ell((lx - 10, ly + 30, lx + 60, ly + 80), (255, 244, 200), LINE, 3)
+        d.ell((lx - 40, ly - 60, lx + 30, ly + 10), (236, 200, 170), LINE, 4)
+
+    return _quadro(wd, ht, fundo, cont)
+
+
 # ------------------------------------------------------------------ 8. dedo no botão do microfone
 def mic_botao():
     wd, ht = 1000, 640
@@ -560,7 +628,7 @@ TIPOS = {"visor_sil": visor_sil, "maos_boca1": lambda: maos_boca(False), "cadead
          "pes1": lambda: pes_porta(1), "pes2": lambda: pes_porta(2), "pes3": lambda: pes_porta(3), "pes4": lambda: pes_porta(4), "pes5": lambda: pes_porta(5),
          "porta1": lambda: porta_racha(1), "porta2": lambda: porta_racha(2), "porta3": lambda: porta_racha(3),
          "papel1": lambda: papel_dedo(1), "papel2": lambda: papel_dedo(2),
-         "tranca1": lambda: tranca(1), "tranca2": lambda: tranca(2)}
+         "tranca1": lambda: tranca(1), "tranca2": lambda: tranca(2), "marta_dedo": marta_dedo, "sil_fila": sil_fila}
 
 
 def gerar(tipo):
