@@ -1,9 +1,9 @@
 # Às 3:03 passa um assobio na minha rua... e ontem um menino destrancou a persiana 😨 O Assobiador (história completa)
-Formato: longo · Duração estimada: 9:40 · Narrador: DUDA, 13 anos, narra em 1ª pessoa, voz feminina jovem, baixa e tensa, de quem viveu e ainda tem medo (ElevenLabs; reserva: `pt-BR-FranciscaNeural` tensa). Falas: PAI AURÉLIO = Marcos (grave, calmo); MÃE MARTA = Lucinda; CAÍQUE (12 anos) = Weverton com tom subido; NOLA (7 anos) = voz infantil com tom subido (como a criança do Short do Chupa-Cabra); VOZ DE FORA = a voz de quem ela imita, com reverb leve e 1 s de atraso (efeito no pós) · Tema: versão completa e brasileira do Short "O Assobiador" (creepypasta r/nosleep, 29/11, 167 s): o assobio das 3:03, a Regra Grande (não olhar), o vizinho que destranca a persiana, o que bate na casa a noite toda e o preço da sorte da rua. O Short inteiro cabe aqui e o longo acrescenta o que ele não tinha: o assobio chegando 2 minutos adiantado, o pai acordado no escuro, a ligação da mãe do Caíque que a coisa repete, o nome escrito no vidro por fora, a pasta do Comitê com a lista de quem olhou e a chave que nunca foi bem escondida · Por que este tema: mira o gargalo **views dos longos (24 de 2.500 válidas, 1% da meta)** e a **retenção dos longos (32,8% → 36%)** de `dados/META.md`. Prioridade 1 do META: longo = versão completa de Short acima da mediana. O Short do Assobiador tem 1.497 views (a 2ª maior entre os Shorts com lenda), 54% vistos e 6,7 inscritos por 1.000 views, e é a "segunda opção" explícita do briefing (`canal.md` §0 ação 1, §6). Não tem longo no ar (Varginha segue parado na conferência de fatos; "38 alunos" foi reprovado; Chupa-Cabra pausado; Monitor e O Outro já têm). Padrão do canal: lenda/creepypasta reconhecível de 134 s+ rende 7,6 inscritos/1.000 contra 2,3 nos curtos (`canal.md` §2). Lições de `retencao.md` aplicadas: pessoa + estranheza concreta nos 2 primeiros segundos (chave na mão do menino, relógio 2:51, nada de regras em texto sobre fundo escuro), sem cartão de título, rótulo de capítulo só depois de 40 s, o gancho continua em cena linear (sem flashback), nenhuma fala acima de 8 s sem imagem nova, virada a cada 60–90 s, a revelação maior (a pasta e a chave) só aos 7:20, fim em pergunta + "segue o Caso Assombrado". Premissa "familiar que age errado" (o pai acordado, a mãe que ouve no sofá) e "a coisa imita a voz de quem está dentro" casam com `concorrencia.md` §2 (mimic e rules horror doméstico).
+Formato: longo · Duração estimada: 9:00 · Narrador: DUDA, 13 anos, narra em 1ª pessoa, voz feminina jovem, baixa e tensa, de quem viveu e ainda tem medo (ElevenLabs; reserva: `pt-BR-FranciscaNeural` tensa). Falas: PAI AURÉLIO = Marcos (grave, calmo); MÃE MARTA = Lucinda; CAÍQUE (12 anos) = Weverton com tom subido; NOLA (7 anos) = voz infantil com tom subido (como a criança do Short do Chupa-Cabra); VOZ DE FORA = a voz de quem ela imita, com reverb leve e 1 s de atraso (efeito no pós) · Tema: versão completa e brasileira do Short "O Assobiador" (creepypasta r/nosleep, 29/11, 167 s): o assobio das 3:03, a Regra Grande (não olhar), o vizinho que destranca a persiana, o que bate na casa a noite toda e o preço da sorte da rua. O Short inteiro cabe aqui e o longo acrescenta o que ele não tinha: o assobio chegando 2 minutos adiantado, o pai acordado no escuro, a ligação da mãe do Caíque que a coisa repete, a Nola sonâmbula atraída pela voz, o nome DUDA escrito inteiro no vidro por fora, a pasta do Comitê com a lista de quem olhou e a chave que nunca foi bem escondida · Por que este tema: mira o gargalo **views dos longos (24 de 2.500 válidas, 1% da meta)** e a **retenção dos longos (32,8% → 36%)** de `dados/META.md`. Prioridade 1 do META: longo = versão completa de Short acima da mediana. O Short do Assobiador tem 1.497 views (a 2ª maior entre os Shorts com lenda), 54% vistos e 6,7 inscritos por 1.000 views, e é a "segunda opção" explícita do briefing (`canal.md` §0 ação 1, §6). Não tem longo no ar (Varginha segue parado na conferência de fatos; "38 alunos" foi reprovado; Chupa-Cabra pausado; Monitor e O Outro já têm). Padrão do canal: lenda/creepypasta reconhecível de 134 s+ rende 7,6 inscritos/1.000 contra 2,3 nos curtos (`canal.md` §2). Lições de `retencao.md` aplicadas: pessoa + estranheza concreta nos 2 primeiros segundos (chave na mão do menino, relógio 2:51), sem cartão de título, rótulo de capítulo só depois de 40 s, cena linear (sem flashback), nenhuma fala acima de 8 s sem imagem nova, virada a cada 60–90 s e perigo ativo em toda cena (rodada 1 da curadoria: sem resumo narrado), a revelação maior (a pasta) só aos ~6:50, fim em pergunta curta + "segue o Caso Assombrado". Premissa "familiar que age errado" e "a coisa imita a voz de quem está dentro" casam com `concorrencia.md` §2 (mimic e rules horror doméstico).
 
 Crédito (vai na descrição): baseado no conto "Something walks whistling past my house every night at 3:03", de u/Grand_Theft_Motto (r/nosleep), adaptado e ampliado para o Brasil; personagens, cenas novas e final são do canal. Link na descrição: https://www.reddit.com/r/nosleep/comments/dyqd5e/ . Permissão do autor: pedir antes de publicar (regra 17 do guia); sem resposta, manter o crédito e as mudanças acima.
 
-Capítulos (só o rótulo "CAPÍTULO N — NOME" no canto superior esquerdo, sobre a cena em andamento, sem cartão de título; o primeiro só aos 0:42): 1 A CHAVE (0:42) · 2 DOIS MINUTOS ANTES (1:10) · 3 A PERSIANA (2:08) · 4 ELE OLHOU (3:18) · 5 A VOZ (4:06) · 6 O NOME NO VIDRO (5:36) · 7 A MUDANÇA (6:31) · 8 A PASTA (7:21) · 9 O QUE VEM DEPOIS DO ÚLTIMO TOM (8:56).
+Capítulos (só o rótulo "CAPÍTULO N — NOME" no canto superior esquerdo, sobre a cena em andamento, sem cartão de título; o primeiro só aos 0:42): 1 A CHAVE (0:42) · 2 DOIS MINUTOS ANTES (1:05) · 3 A PERSIANA (2:00) · 4 ELE OLHOU (3:08) · 5 A VOZ (3:54) · 6 O NOME NO VIDRO (5:25) · 7 A PASTA (6:50) · 8 O QUE VEM DEPOIS DO ÚLTIMO TOM (8:25).
 
 Personagens: DUDA (13, pele morena, cabelo preso, camiseta de pijama grande), NOLA (7, cabelo com maria-chiquinha, pijama de estrelas, muito magrinha), CAÍQUE (12, branco, cabelo espetado, sorriso de lado, moletom azul), PAI AURÉLIO (alto, forte, camiseta regata, barba curta, calmo), MÃE MARTA (cabelo solto, camisola, sempre de olho no pai). Cenários: a casa (quarto da Duda com beliche e pufe, quarto dos pais, sala com o sofá vermelho grande e a janela da frente, cozinha, corredor) e a rua do interior de Goiás (casas pequenas, quintais, poste de luz amarela, beco sem saída), tudo com acabamento da regra 46: reboco manchado, cortina, luz quente de abajur contra o azul da rua, neblina baixa, poeira. Toda janela da casa tem a persiana de lona grossa com uma trava e um cadeadinho de diário. A COISA NUNCA É VISTA (creepypasta, regra 40): só a sombra na lona, de corpo inteiro e alta demais (uns dois metros e meio, fina, cabeça inclinada), projetada pela luz do poste, e o assobio.
 
@@ -12,12 +12,12 @@ NARRAÇÃO: "Toda noite, às três e três da manhã, alguma coisa passa assobia
 TELA: já em cena, quarto da Duda, luz de abajur quente e azul de luar na cortina, Duda, Nola e Caíque sentados na cama de baixo do beliche. Close do Caíque de lado, sorriso torto, erguendo uma chavinha pequena de latão contra a luz do abajur (balança, brilha). Duda no primeiro plano, de frente, `mood="scared"`, olhos na chave. Relógio digital do criado-mudo mostrando 2:51 (vermelho). Sem cartão de título, sem logo.
 SOM: silêncio de casa, relógio digital com zumbido baixo. Pulso grave quando a chave brilha. Música de suspense baixíssima.
 
-## Cena 1 — O quarto da Duda (~60 s)
-NARRAÇÃO: "O nome dele é Caíque. Os pais dele se mudaram faz um mês pra casa da dona Maddie, do outro lado da rua, e hoje viajaram. Ele dormiu aqui. E a chave que ele tá segurando abre a persiana da sala."
+## Cena 1 — O quarto da Duda (~50 s)
+NARRAÇÃO: "O nome dele é Caíque. Ele dormiu aqui hoje. E a chave que ele tá segurando abre a persiana da sala."
 TELA: Caíque levanta a chave. Corte para a sala vazia, escura: a janela da frente coberta pela lona cinza-esverdeada, a trava e o cadeadinho do tamanho de um diário brilhando. Câmera passa devagar pela lona (2.5D, paralaxe do sofá vermelho em primeiro plano).
 CAÍQUE: "Seu pai guarda a chave no chaveiro, na mesinha de cabeceira. Eu vi. Vamos olhar."
 DUDA: "Não fala isso, Caíque."
-NARRAÇÃO: "A gente tem uma regra só, a Regra Grande. Quando o assobio passar, ninguém olha. Meu pai tranca todas as janelas antes de dormir, e todo mundo da rua faz igual."
+NARRAÇÃO: "A gente tem uma regra só, a Regra Grande. Quando o assobio passar, ninguém olha. Meu pai tranca todas as janelas antes de dormir."
 TELA: corte rápido por três janelas da casa: cozinha, quarto, banheiro, todas com lona e cadeadinho. Volta ao quarto: Nola abraçando o travesseiro, olhando pra Duda sem piscar. Cada plano dura 2 a 3 s.
 NARRAÇÃO: "Eu mandei os dois ficarem quietos. E fui ver se ele tava mentindo."
 TELA: Duda se levanta, abre a porta devagar, o corredor escuro com o abajur da mesinha e os porta-retratos da família. Ela anda de pés descalços.
@@ -56,9 +56,9 @@ TELA: close do Caíque, rosto pálido, olhos sem foco e a linha de sangue no que
 PAI: "O que aconteceu?"
 DUDA: "Ele olhou."
 TELA: Duda de costas, olhando por cima do ombro pro pai. O rosto do pai: ele solta o ar devagar, os ombros descem. Alívio. Câmera segura no rosto dele por 2 s, sem corte.
-NARRAÇÃO: "Eu nunca tinha visto meu pai com medo. Naquela noite vi. Ele perguntou, só mexendo os lábios: 'Só o Caíque?'. Eu disse que sim. E ele parecia aliviado."
+NARRAÇÃO: "Meu pai não tem medo de nada. E naquela noite, pela primeira vez, vi o rosto dele soltar. Ele perguntou, só mexendo os lábios: 'Só o Caíque?'. Eu disse que sim. E ele respirou aliviado."
 TELA: corte pra Duda, a testa franzida. Atrás dela, a mãe olhando pro pai, a boca apertada.
-NARRAÇÃO: "Só que eu ainda lembrava do dedo dele na boca."
+NARRAÇÃO: "Aliviado. Eu ainda lembrava do dedo dele na boca."
 SOM: o coração batendo baixo, o taco raspando no chão. Corte seco na última frase.
 
 ## Cena 5 — A voz (~90 s) [CAPÍTULO 5 — A VOZ]
@@ -89,75 +89,80 @@ SOM: tudo para.
 CAÍQUE (soluçando): "Eu não vou contar pra ninguém. Eu prometo. Só vão embora."
 TELA: Caíque no chão da sala abraçado ao pai da Duda. Silêncio de 2 s. Depois, um tap suave, bem de leve, na janela onde ele olhou.
 
-## Cena 6 — O nome no vidro (~55 s) [CAPÍTULO 6 — O NOME NO VIDRO]
-NARRAÇÃO: "Ficaram batendo na janela a noite toda. Quando a gente tentou ir pro quarto, o barulho voltou mais alto. Voltamos pra sala. Parou. A gente aprendeu rápido."
-TELA: montagem de 3 planos (corte a cada 2 s): a família amontoada no sofá vermelho; Nola dormindo no colo da mãe, sem tirar o olho da lona; o relógio da cozinha passando 4:12, 5:30, 6:48. O tap tap contínuo, o mesmo em todos.
-NARRAÇÃO: "Às sete, quando o sol nasce, parou. Esperamos mais duas horas. Meu pai mandou todo mundo pro quarto e foi abrir uma persiana."
+## Cena 6 — O nome no vidro (~85 s) [CAPÍTULO 6 — O NOME NO VIDRO] (cenas 6 e 7 antigas fundidas: a noite inteira e a manhã, com perigo em cada plano)
+NARRAÇÃO: "Ficaram batendo na janela a noite toda. Quando a gente tentou ir pro quarto, o barulho voltou mais alto, e a parede tremeu. Voltamos pra sala. Parou. A gente aprendeu rápido."
+TELA: a família amontoada no sofá vermelho, a lona da janela da frente atrás deles com o tap contínuo fazendo ela tremer. Corte a cada 2 s: relógio da cozinha marcando 4:12, depois 5:30. Nola dormindo no colo da mãe, sem tirar o olho da lona.
+SOM: tap, tap, tap, contínuo, o mesmo em todos os planos.
+NARRAÇÃO: "Perto das cinco e meia, a Nola levantou do colo da minha mãe. De olhos abertos. E andou até a janela."
+TELA: Nola de pijama de estrelas, passos miúdos de sonâmbula, atravessa a sala até a lona. Todos adormecidos de cansaço menos Duda, que acorda com a sombra da irmã passando por ela. A sombra alta na lona se abaixa até a altura do rosto de Nola.
+VOZ DE FORA (a voz da Nola, com 1 s de atraso): "Abre. Abre. Abre."
+NARRAÇÃO: "Era a voz dela. Pedindo pra abrir."
+TELA: Duda pula do sofá, agarra a irmã pela cintura pelas costas e arrasta ela pra trás; a mão da Nola ainda estendida, os dedos a um palmo do cordão da lona. O tap vira batida forte na janela, uma só.
+SOM: uma batida seca no vidro. Silêncio. Nola pisca, acorda e começa a chorar baixinho.
+NARRAÇÃO: "Às sete, quando o sol nasceu, parou. Esperamos mais duas horas. Meu pai mandou eu e a Nola pro quarto dele e foi abrir uma persiana."
 TELA: Duda e Nola fechadas no quarto dos pais, ouvindo atrás da porta: passos do pai, o cadeado, a lona subindo. Silêncio. Passos de volta.
 PAI: "Pronto. Acabou."
-NARRAÇÃO: "Eu não aguentei. Esperei meu pai sair, fui até a janela, e olhei o vidro. Só o vidro."
-TELA: close do vidro da janela da frente com a manhã dourada, a lona levantada. Por fora, na película de orvalho, alguém desenhou com a ponta do dedo, bem na altura dos olhos de uma criança de doze anos, letras tortas: CAÍQUE. Embaixo, mais fino, outro nome ainda sendo escrito, já pela metade: "DU".
-SOM: pulso grave. Vento. Um canto de passarinho que para no meio. Corte seco.
+NARRAÇÃO: "Mas ele não foi pra cozinha. Foi direto pro quarto. Direto pro armário. Sem acender a luz. Como quem sabe exatamente onde tá o que procura."
+TELA: pelo vão da porta entreaberta, Duda vê o pai de costas, de joelhos no fundo do armário, tirando uma pasta de papel pardo, abrindo, anotando algo com uma caneta. Ele guarda a pasta e passa a mão no rosto, aliviado, os ombros baixos.
+NARRAÇÃO: "Eu não entendi. Por que um pai teria alívio de uma noite daquelas? Quando ele saiu, fui até a janela olhar o vidro. Só o vidro."
+TELA: close do vidro da janela da frente com a manhã dourada, a lona levantada. Por fora, na película de orvalho, alguém desenhou com a ponta do dedo letras tortas, na altura dos olhos de uma criança: CAÍQUE. Embaixo, mais fino: "DU". Duda esfrega o vidro com a manga do pijama e apaga tudo.
+SOM: pulso grave. Vento. Um canto de passarinho que para no meio.
+NARRAÇÃO: "Eu apaguei com a manga. Aí olhei de novo."
+TELA: sem corte, no mesmo vidro limpo, as letras se formando de novo de fora pra dentro, sozinhas, o orvalho escorrendo sob um dedo invisível: D, U, D, A. O nome inteiro, torto, bem na altura do rosto dela. A respiração dela embaça o vidro em volta. Corte seco.
+SOM: o rangido do dedo no vidro molhado, o último A. Silêncio.
 
-## Cena 7 — A mudança (~50 s) [CAPÍTULO 7 — A MUDANÇA]
-NARRAÇÃO: "Os pais do Caíque voltaram no almoço. Meu pai e minha mãe levaram ele pra casa deles e ficaram lá dentro muito tempo. Eu e a Nola ficamos olhando da janela, e eu apaguei o nome do vidro com a manga."
-TELA: a rua de dia, sol de fim de manhã com poeira, a casa dos vizinhos do outro lado. Duda e Nola na janela da sala (agora com a lona levantada), as duas lado a lado, Duda esfregando o vidro com a manga de pijama.
-NARRAÇÃO: "Na quinta-feira tinha um caminhão de mudança na porta deles."
-TELA: caminhão de mudança baú aberto, o pai do Caíque carregando um sofá. Os três, Caíque, o pai e a mãe, de rosto fundo, pálidos, olheiras, bocas apertadas, sem olhar pra nada.
-NARRAÇÃO: "O que mais me marcou foi o rosto deles. Os três com a mesma cara. Cansados. Sem luz nenhuma nos olhos. Mesmo do outro lado da rua, dava pra ver. Foram embora antes do pôr do sol."
-TELA: o caminhão sai pela rua de terra, a poeira no sol baixo. Caíque, no banco do carro da família, olha pra trás pela janela, direto pra Duda, sem expressão. O carro vira a esquina.
-SOM: motor distante, silêncio de rua, nenhum pássaro.
-
-## Cena 8 — A pasta (~95 s) [CAPÍTULO 8 — A PASTA]
-NARRAÇÃO: "Foi nessa noite que eu procurei a pasta."
-TELA: noite, 22h, Duda de pijama no quarto dos pais vazio (eles na cozinha), mexendo no fundo do armário, caixa de sapato, uma pasta de papel pardo com elástico, já amarelada. Ela abre sobre a cama, luz do abajur sobre as folhas.
+## Cena 7 — A pasta (~100 s) [CAPÍTULO 7 — A PASTA]
+NARRAÇÃO: "Os pais do Caíque voltaram no almoço. Na quinta tinha um caminhão de mudança na porta deles, e os três com a mesma cara, sem luz nenhuma nos olhos. O Caíque olhou pra trás pelo vidro do carro, direto pra mim. Mas o que me prendeu foi a pasta."
+TELA: a rua de dia, poeira, o caminhão de mudança com o baú aberto e a família de rosto fundo, pálida. Caíque, no banco do carro, olha pra trás direto pra Duda, sem expressão. Corte seco pra noite: 22h, o quarto dos pais vazio, Duda de pijama (eles na cozinha) mexendo no fundo do armário, caixa de sapato, a pasta de papel pardo com elástico, amarelada. Ela abre sobre a cama, luz do abajur sobre as folhas.
 NARRAÇÃO: "A pasta que o Comitê de Boas-Vindas deu pros meus pais quando a gente se mudou. A que meu pai nunca deixou eu ver."
 TELA: close dos recortes de jornal: manchetes sobre acidentes, um carro batido, uma casa incendiada, fotos de gente sorrindo. Em cima de cada um, uma data e um nome em caneta azul.
 NARRAÇÃO: "Cada recorte era de alguém que olhou. Um acidente de carro. Uma casa que pegou fogo. E do lado de cada nome, na letra do meu pai, uma outra anotação."
 TELA: close de uma folha quadriculada colada na pasta, em duas colunas, letra do pai: "Quem olhou" e "O que a rua ganhou". Linhas: "Seu Anselmo, 2003: Dona Maddie curada"; "Rita, 1998: o concurso do rádio"; "Zé do Posto, 2011: o poço do Toles deu água". Ela passa o dedo pelas linhas.
 NARRAÇÃO: "Toda sorte da rua tinha um nome do lado. Alguém olhou. E a rua ganhou."
-TELA: Duda para na última linha preenchida. Close na letra do pai: "Casa do Anselmo, 11 de março: Nola respirou sozinha."
-NARRAÇÃO: "A semana em que a minha irmã parou de depender da máquina. Era a mesma semana em que o Seu Anselmo olhou."
+TELA: Duda para na última linha preenchida. Close na letra do pai: "Casa do Anselmo, 11 de março: Nola respirou sozinha." Embaixo, com a tinta ainda fresca, a linha de hoje: "Caíque."
+NARRAÇÃO: "A semana em que a minha irmã parou de depender da máquina. Era a mesma semana em que o Seu Anselmo olhou. E hoje de manhã meu pai tinha escrito o nome do Caíque."
 TELA: câmera lenta em Duda, a mão cobrindo a boca. Atrás dela, na porta aberta, a mãe aparece devagar, sem som, de camisola, olhando a pasta aberta, o rosto cansado, sem nenhuma surpresa.
-NARRAÇÃO: "E eu lembrei do chaveiro. Da chave que ele sempre escondia tão bem... estar lá, em cima da mesinha, justo na noite que o Caíque dormiu aqui. Do dedo dele na boca. Do alívio."
+NARRAÇÃO: "E eu lembrei da chave. Tão fácil de achar, justo na noite que o Caíque dormiu aqui. Do dedo dele na boca. Do alívio."
 TELA: corte pra Duda no escuro, fecha a pasta e a empurra pro fundo do armário. Os olhos arregalados, sem lágrima.
 SOM: silêncio. Um batimento só.
 NARRAÇÃO: "Eu nunca perguntei. Minha mãe nunca falou."
 
-## Cena 9 — O que vem depois do último tom (~58 s) [CAPÍTULO 9 — O QUE VEM DEPOIS DO ÚLTIMO TOM]
-NARRAÇÃO: "Uma semana depois, tinha uma família nova na casa do Caíque. Meu pai entrou no Comitê de Boas-Vindas faz anos. Foi lá com a caçarola e a pasta de papel pardo, como sempre. Eu fiquei olhando a cara dele voltando pra casa."
-TELA: rua de tarde, o pai atravessando a rua com a caçarola vazia debaixo do braço, a pasta pardo no outro. A cara dele fechada, séria, os olhos baixos. Do outro lado, a nova família descarregando caixas, uma menina de uns dez anos olhando o pai de longe.
-NARRAÇÃO: "Pela cara dele, eu sei quando a família levou a sério. E quando vai ter vizinho novo de novo, logo, logo."
+## Cena 8 — O que vem depois do último tom (~65 s) [CAPÍTULO 8 — O QUE VEM DEPOIS DO ÚLTIMO TOM]
+NARRAÇÃO: "Uma semana depois, tinha uma família nova na casa do Caíque. Meu pai foi lá de caçarola, como sempre."
+TELA: rua de tarde, o pai atravessando a rua com a caçarola debaixo do braço, a pasta pardo no outro. Do outro lado, a nova família descarregando caixas, uma menina de uns dez anos olhando o pai de longe. Ele sorri pra ela, calmo.
+NARRAÇÃO: "Na noite seguinte, eu fiquei acordada."
 TELA: noite, 3:02, Duda no sofá vermelho com a mãe, as duas sentadas no escuro, ouvindo com a cabeça meio de lado, a lona fechada, o cadeadinho. No chão, ao lado do sofá, Nola dorme no tapete. Na mesinha de centro, o chaveiro do pai, aberto, esquecido, brilhando com a luz do poste que bate no cadeado.
 SOM: o assobio, fino, a melodia alegre, chegando ao longe. Dá, dá, dá-dá, dá, dum. Dá, dá, dá-dá, dá, dum.
 NARRAÇÃO: "Eu ouvi o assobio passar na frente da minha casa, como em todas as noites. E desta vez, depois do último tom... teve uma nota a mais."
 SOM: o assobio passa pela janela e segue para o beco. Depois do último tom, uma nota extra, aguda, num timbre de menino. A exata nota que o Caíque assobiava no sofá.
-TELA: Duda de olhos arregalados, a mão da mãe apertando a dela. Sombra alta na lona se afastando, pausa, e a cabeça da sombra vira pra dentro, pra sala, por um segundo. Fade.
-NARRAÇÃO: "Se você soubesse onde a chave está... e que sempre esteve ao alcance, você olharia? Comenta aí. E segue o Caso Assombrado."
+TELA: Duda de olhos arregalados, a mão da mãe apertando a dela. Sombra alta na lona se afastando, pausa, e a cabeça da sombra vira pra dentro, pra sala, por um segundo.
+NARRAÇÃO: "Você olharia? Comenta aí. E segue o Caso Assombrado."
 TELA: Duda de frente, sentada no sofá vermelho, olhando direto pra câmera, em plano médio, com o chaveiro em primeiro plano desfocado na mesinha. Terço direito da tela livre para o cartão "VOCÊ OLHARIA?" (amarelo) e "SIGA @CasoAssombrados" (vermelho). Fade para preto.
 SOM: o último tom do assobio, abaixando até sumir. Silêncio. Música cortada.
 
 ## Pontos de retenção
 - 0:00 gancho: chave de latão na mão do Caíque + relógio 2:51 (pessoa e perigo na tela em 2 s; sem cartão, sem fundo escuro com texto).
-- ~0:10 mistério 1: de onde veio a chave e o que ela abre (a persiana da sala), com plano novo a cada 2–3 s (janelas com cadeado, Nola de olho parado).
+- ~0:10 mistério 1: de onde veio a chave e o que ela abre (a persiana da sala), com plano novo a cada 2–3 s.
 - ~0:42 rótulo CAPÍTULO 1 só aqui, sobre a cena andando (corredor escuro).
-- ~1:25 virada 1: o assobio começa 2 minutos adiantado, dentro do quarto dos pais ("nunca chegou adiantado").
-- ~1:50 virada 2: o pai está acordado no escuro e põe o dedo na boca: ele já sabia. Clique no corredor.
-- ~2:20 tensão: a corrida, a sombra na lona na altura do rosto da Nola, a persiana subindo.
-- ~2:50 virada 3: o vidro esquentando com o zumbido e o grito do Caíque.
-- ~3:40 virada 4: o alívio do pai ("Só o Caíque?"), com o dedo na boca ainda na lembrança.
-- ~4:20 virada 5: a coisa repete a voz da mãe, e a ligação do telefone.
-- ~5:00 virada 6: a coisa repete a frase do pai ("Tá bem. Tá aqui com a gente"): está aprendendo com o que se fala dentro da casa.
-- ~6:15 virada 7: o nome CAÍQUE e o "DU" pela metade, escritos por fora do vidro.
-- ~6:55 virada 8: a mudança da família do Caíque, a cara sem luz, o olhar pra trás.
-- ~7:21 REVELAÇÃO MAIOR (depois dos 5 min): a pasta, a coluna "Quem olhou / O que a rua ganhou", Nola respirando sozinha na semana em que o Anselmo olhou.
-- ~8:10 virada 9: a chave sempre à mão, a mãe na porta sem surpresa, o pai com o dedo na boca: eles sabiam. A pergunta fica pra quem assiste.
-- ~9:15 virada final: nota extra no assobio, com o timbre do Caíque. Pergunta + "segue o Caso Assombrado" em ≤ 4 s.
+- ~1:15 virada 1: o assobio começa 2 minutos adiantado, dentro do quarto dos pais.
+- ~1:40 virada 2: o pai está acordado no escuro e põe o dedo na boca: ele já sabia. Clique no corredor.
+- ~2:10 tensão: a corrida, a sombra na lona na altura do rosto da Nola, a persiana subindo.
+- ~2:40 virada 3: o vidro esquentando com o zumbido e o grito do Caíque.
+- ~3:20 virada 4: o alívio do pai ("Só o Caíque?"), com o dedo na boca ainda na lembrança.
+- ~4:00 virada 5: a coisa repete a voz da mãe, e a ligação do telefone.
+- ~4:40 virada 6: a coisa repete a frase do pai: está aprendendo com o que se fala dentro da casa.
+- ~5:45 virada 7: a Nola sonâmbula caminha até a janela com a voz dela pedindo "Abre" (perigo ativo, antes do resumo).
+- ~6:20 virada 8: o pai aliviado vai direto ao armário e anota na pasta (a pergunta da pasta plantada).
+- ~6:40 virada 9: o nome CAÍQUE e o "DU" no vidro, apagado e reescrito sozinho: DUDA completo.
+- ~7:00 REVELAÇÃO MAIOR (depois dos 5 min): a pasta, a coluna "Quem olhou / O que a rua ganhou", Nola respirando sozinha na semana em que o Anselmo olhou, o nome do Caíque com tinta fresca.
+- ~8:00 virada 10: a mãe na porta sem surpresa, a chave sempre à mão, o dedo na boca: eles sabiam. Sem explicação, a pergunta fica pra quem assiste.
+- ~8:35 virada final: a nota extra no assobio, com o timbre do Caíque, e a sombra que vira a cabeça pra dentro. Pergunta curta + "segue o Caso Assombrado" em ≤ 4 s, sem explicar.
 
 Notas de produção:
 - Nenhuma fala passa de 8 s sem imagem nova (cortes de 2–3 s em todas as cenas; ver TELA).
 - Onomatopeias ("tum", "tap", "clique") ficam no `sons.py`, nunca na narração ou nas falas (regra 49e).
 - Sem "matar", "morto", "morrer" (regra 37); "Nem todo mundo é levado" quando o Comitê aparecer em fala.
-- A criatura não aparece, só sombra e assobio. A sombra na lona tem de estar na cena desde o primeiro quadro da cena 3 (nunca "surge" quando o narrador fala; regra 49b).
+- A criatura não aparece, só sombra e assobio. A sombra na lona tem de estar na cena desde o primeiro quadro da cena 3 (nunca "surge" quando o narrador fala; regra 49b). Na Cena 6 a sombra alta já está na lona quando Nola se levanta.
+- O nome DUDA na Cena 6 se forma no vidro com animação de traço (de fora pra dentro), sem sombra ou rosto.
 - Concordância: Duda, Nola, Caíque, pai Aurélio, mãe Marta; confira "o menino/a menina" em todas as falas.
 - Capa: Caíque pálido (olhos vidrados, sangue no lábio) diante da persiana de lona aberta, a sombra alta e fina contra a luz laranja do poste, Duda abraçando a Nola de costas; texto num terço: "ELE OLHOU PRA FORA" (última palavra em vermelho). Títulos A/B: A "Toda noite às 3:03 alguma coisa assobia na rua... e o vizinho destrancou a persiana", B "O QUE ELE VIU quando abriu a persiana às 3:03?", C "Se o assobio passar às 3:03, NÃO OLHE (a história completa)".
