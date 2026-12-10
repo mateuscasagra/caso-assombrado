@@ -358,13 +358,13 @@ def d_poeira2(w, sh, a, t):
     rng = np.random.default_rng(5)
     lay = Image.new("RGBA", w.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    for k in range(70):
+    for k in range(110):
         x = rng.uniform(a["x"][0], a["x"][1])
         v = rng.uniform(60, 160)
         ph = rng.uniform(0, 5)
         y = 70 + ((t - t0) * v + ph * 80) % 900
-        al = int(110 * (1 - min(1, max(0, t - t1) / 1.5)))
-        d.ellipse((x, y, x + rng.uniform(3, 8), y + rng.uniform(3, 8)), fill=(214, 204, 190, al))
+        al = int(220 * (1 - min(1, max(0, t - t1) / 1.5)))
+        d.ellipse((x, y, x + rng.uniform(6, 15), y + rng.uniform(6, 15)), fill=(226, 216, 200, al))
     w.alpha_composite(lay.filter(ImageFilter.GaussianBlur(1.2)))
 
 
@@ -866,11 +866,11 @@ NOLA5 = A(NOLA, 2060, S_FEET(470), 470, [(0, "sit")], mood="scared", looks=[(0, 
 PAI5 = A(PAI, 650, 1160, 760, [(0, "hug"), (46.0, "stand"), (50.8, "phone"), (60.0, "stand")], mood="determined", looks=[(0, 0.7), (50.8, -0.9)],
          walk=(46.0, 48.5, FX(650), FX(800)), prop="fone", prop_from="w:atendeu", prop_until=61.0, talk_voice="P", some=84.3)
 PAI5B = A(PAI, 650, 1160, 760, [(0, "hug")], mood="determined", looks=[(0, 0.7)], de=84.3)
-CAI5 = A(CAIQUE, 705, 1130, 570, [(0, "hug"), (46.2, "hands_up"), (84.2, "chora"), (85.6, "hug")], mood="terrified", drained=True, noblink=True,
+CAI5 = A(CAIQUE, 520, 1130, 560, [(0, "hug"), (46.2, "hands_up"), (84.2, "chora"), (85.6, "hug")], mood="terrified", drained=True, noblink=True,
          looks=[(0, -0.8)], talk_voice="C")
 LONA5 = LONA(7, luz=[(0, 0.15), (94.5, 0.15), (95.6, 0.8)],
              nivel=[(0, 0)], cad=[(0, "fechado")],
-             sombra=[(0, 1.6, 0.0, 1.0), (94.8, 1.6, 0.0, 1.0), (96.5, 0.62, 0.0, 1.0), (98.8, 0.62, 0.8, 1.0)],
+             sombra=[(0, 1.02, 0.0, 1.0), (94.8, 1.02, 0.0, 1.0), (96.5, 0.62, 0.0, 1.0), (98.8, 0.62, 0.8, 1.0)],
              tremor=[(97.2, 97.4, 2.5), (98.0, 98.2, 2.5), (98.9, 99.1, 2.5)])
 PORTA5 = dict(desenho="porta_frente", tremor=[(0.3, 2.3, 3.0), (10.0, 10.5, 1.8), (13.2, 13.6, 1.8), (16.0, 16.4, 2.0), (19.5, 19.9, 2.0), (72.8, 84.0, 3.5), (84.0, 84.3, 6.0)],
               pes=[(0, 0.5, 1.0), (24.0, 0.5, 1.0), (26.0, 0.58, 1.0), (50.8, 0.5, 1.0), (58.0, 0.42, 1.0), (72.0, 0.5, 1.0), (86.0, 0.5, 1.0)])
@@ -893,15 +893,17 @@ VISUAL[5] = dict(
                 (56.9, 58.3, (530, 880, 2.1, 0.0), (530, 880, 2.3, 0.04)),
                 (58.3, 66.7, (780, 640, 1.8, 0.0), (800, 640, 1.9, 0.04)),
                 (66.7, 72.7, (2000, 740, 2.0, 0.0), (2000, 740, 2.2, 0.05)),
-                (72.7, 77.9, (530, 560, 1.4, 0.0), (530, 560, 1.5, 0.06)),
-                (77.9, 82.1, (1180, 500, 1.25, 0.0), (1180, 500, 1.3, 0.05)),
-                (82.1, 84.1, (1900, 400, 1.4, 0.0), (1900, 400, 1.5, 0.05)),
+                (72.7, 76.2, (530, 560, 1.5, 0.0), (530, 560, 1.65, 0.06)),
+                (76.2, 77.9, (200, 560, 1.5, 0.0), (200, 560, 1.6, 0.04)),
+                (77.9, 79.1, (1180, 500, 1.3, 0.0), (1180, 500, 1.35, 0.05)),
+                (79.1, 82.0, (800, 330, 1.35, 0.0), (900, 330, 1.45, 0.05)),
+                (82.0, 84.1, (1700, 260, 1.4, 0.0), (1600, 260, 1.5, 0.05)),
                 (84.1, 91.5, (705, 700, 2.1, 0.0), (705, 700, 2.3, 0.06)),
                 (91.5, 94.7, (1150, 700, 1.0, 0.0), (1150, 700, 1.05, 0.04)),
                 (94.7, 100.3, (1180, 500, 1.25, 0.0), (1180, 520, 1.5, 0.08))),
     actors=[LONA5, PORTA5, dict(desenho="ring", pos=(764, 636), de="w:tocou", ate="w:atendeu"),
-            dict(desenho="poeira2", x=(900, 2250), de="w:Tudo", ate="w:PAREM"),
-            PAI5, PAI5B, CAI5, DUDA5, MAE5, NOLA5,
+            dict(desenho="poeira2", x=(400, 2250), de="w:Tudo", ate="w:PAREM"),
+            CAI5, PAI5, PAI5B, DUDA5, MAE5, NOLA5,
             dict(layer="sala_sofa_frente"),
             dict(desenho="lagrimas", ator=8, de="w:lágrima"),
             dict(layer="sala25_frente", d25=0.62)])
@@ -947,11 +949,16 @@ def d_vao(w, sh, a, t):
 
 
 def d_cacarola(w, sh, a, t):
-    """caçarola (nos braços, na frente da barriga) e a pasta de papel pardo (presa debaixo do braço) do pai"""
+    """caçarola (nos braços, na frente da barriga) e a pasta de papel pardo com elástico (presa debaixo do outro braço) do pai"""
     fx, fy, h = ator_pos(sh, sh["actors"][a["ator"]], t)
     d = ImageDraw.Draw(w)
     cx, cy = fx, fy - h * 0.43
-    d.rounded_rectangle((fx + h * 0.1, fy - h * 0.62, fx + h * 0.15, fy - h * 0.33), 4, fill=(176, 142, 96, 255), outline=(40, 28, 20, 255), width=3)
+    px0, py0 = fx + h * 0.09, fy - h * 0.60                                      # pasta: ombro->quadril, junto ao corpo, o braço por cima
+    d.polygon([(px0, py0), (px0 + h * 0.15, py0 + h * 0.02), (px0 + h * 0.15, py0 + h * 0.33), (px0, py0 + h * 0.31)], fill=(178, 142, 96, 255), outline=(40, 28, 20, 255))
+    d.polygon([(px0 + h * 0.012, py0 - h * 0.012), (px0 + h * 0.14, py0 + h * 0.008), (px0 + h * 0.14, py0 + h * 0.02), (px0 + h * 0.012, py0)], fill=(236, 232, 214, 255))
+    d.line((px0 + h * 0.1, py0 + h * 0.01, px0 + h * 0.1, py0 + h * 0.32), fill=(70, 40, 36, 255), width=max(3, int(h * 0.012)))
+    d.line((px0, py0 + h * 0.07, px0 + h * 0.15, py0 + h * 0.08), fill=(140, 108, 70, 255), width=2)
+    d.line((fx + h * 0.06, fy - h * 0.53, px0 + h * 0.15, py0 + h * 0.2), fill=(22, 16, 14, 255), width=max(3, int(h * 0.014)))   # o antebraço por cima da pasta
     d.rounded_rectangle((cx - h * 0.13, cy - h * 0.05, cx + h * 0.13, cy + h * 0.09), int(h * 0.03), fill=(200, 202, 208, 255), outline=(22, 16, 14, 255), width=3)
     d.rounded_rectangle((cx - h * 0.12, cy - h * 0.09, cx + h * 0.12, cy - h * 0.04), int(h * 0.02), fill=(176, 178, 186, 255), outline=(22, 16, 14, 255), width=3)
     d.ellipse((cx - h * 0.02, cy - h * 0.12, cx + h * 0.02, cy - h * 0.08), fill=(60, 60, 66, 255))
@@ -1134,8 +1141,8 @@ VISUAL[7] = dict(
 
 # ------------------------------------------------------------------ 8: o que vem depois do último tom (73,5 s)
 LONA8 = LONA(7, luz=[(0, 0.3), (38.5, 0.3), (39.6, 0.9)], cad=[(0, "fechado")],
-             sombra=[(0, 1.6, 0.0, 1.0, 0.0), (39.7, 1.6, 0.0, 1.0, 0.0), (46.0, 1.0, 0.0, 1.0, 0.0), (58.5, 0.55, 0.0, 1.0, 0.0), (60.8, 0.2, 0.0, 1.0, 0.0),
-                     (62.0, 0.2, 0.0, 1.0, 0.0), (63.2, 0.2, 0.12, 1.0, 1.0), (73.5, 0.2, 0.12, 1.0, 1.0)])
+             sombra=[(0, 1.6, 0.0, 1.0, 0.0), (39.8, 1.6, 0.0, 1.0, 0.0), (43.0, 1.0, 0.0, 1.0, 0.0), (50.0, 0.84, 0.0, 1.0, 0.0), (58.5, 0.55, 0.0, 1.0, 0.0),
+                     (60.8, 0.2, 0.0, 1.0, 0.0), (62.0, 0.2, 0.0, 1.0, 0.0), (63.2, 0.2, 0.12, 1.0, 1.0), (73.5, 0.2, 0.12, 1.0, 1.0)])
 POSES["sit_ouve"] = dict(lean=0, tilt=14, la=(-40, 95), ra=(40, -95), ll=(-12, 0), rl=(12, 0))
 VISUAL[8] = dict(
     bg="sala", tensao=0.85, foco=0, cta_short="w:Você", cta_txt=("VOCÊ", "OLHARIA?"), cta_y=330, cta_x=0.3,
@@ -1143,27 +1150,28 @@ VISUAL[8] = dict(
                 (7.7, 12.7, (1400, 720, 1.3, 0.0), (1100, 720, 1.4, 0.04)),
                 (12.7, 16.6, (700, 820, 1.8, 0.0), (700, 820, 1.95, 0.04)),
                 (16.6, 19.9, (1000, 780, 1.6, 0.0), (1000, 780, 1.8, 0.04)),
-                (19.9, 23.2, (1760, 700, 1.7, 0.0), (1740, 700, 1.8, 0.04)),
-                (23.2, 33.1, (1700, 720, 1.2, 0.0), (1500, 740, 1.3, 0.05)),
-                (33.1, 39.3, (1180, 1010, 2.4, 0.0), (1180, 1010, 2.6, 0.04)),
-                (39.3, 45.2, (1180, 480, 1.2, 0.0), (1150, 480, 1.25, 0.04)),
-                (45.2, 51.0, (1720, 640, 2.2, 0.0), (1720, 640, 2.4, 0.05)),
-                (51.0, 58.4, (1720, 650, 2.0, 0.0), (1720, 650, 2.2, 0.05)),
+                (19.9, 23.2, (1760, 640, 1.5, 0.0), (1740, 640, 1.6, 0.04)),
+                (23.2, 30.6, (1700, 700, 1.2, 0.0), (1500, 720, 1.3, 0.05)),
+                (30.6, 33.0, (1000, 880, 1.5, 0.0), (900, 900, 1.6, 0.04)),
+                (33.0, 39.3, (1000, 930, 1.8, 0.0), (1000, 950, 1.95, 0.04)),
+                (39.3, 46.0, (1330, 520, 1.25, 0.0), (1350, 530, 1.3, 0.04)),
+                (46.0, 52.0, (1500, 560, 1.6, 0.0), (1550, 580, 1.75, 0.05)),
+                (52.0, 58.4, (1450, 540, 1.5, 0.0), (1420, 540, 1.6, 0.05)),
                 (58.4, 66.5, (1200, 480, 1.25, 0.0), (1150, 500, 1.5, 0.06)),
-                (66.5, 73.5, (1250, 820, 1.3, 0.0), (1250, 820, 1.3, 0.04))),
+                (66.5, 73.5, (1050, 780, 1.1, 0.0), (1050, 780, 1.12, 0.04))),
     actors=[LONA8,
             dict(desenho="chaveiro_mesa", pos=(1180, 1032)),
-            A(NOLA, 1420, 1195, 470, [(0, "stand")], eyes_at=0.05, deitada=90, mood="calm"),
+            A(NOLA, 840, 1150, 470, [(0, "stand")], eyes_at=0.05, deitada=90, mood="calm"),
             A(MAE, 1900, S_FEET(700), 700, [(0, "sit_ouve")], mood="scared", looks=[(0, -0.8)], noblink=True),
             A(DUDA, 1720, S_FEET(620), 620, [(0, "sit_ouve"), (45.0, "sit"), (66.4, "sit")], mood="worried", moods=[(39.5, "scared"), (46.0, "terrified"), (66.4, "scared")],
               looks=[(0, -0.8), (66.4, 0.0)], noblink=True),
             dict(layer="sala_sofa_frente"),
             dict(layer="sala25_frente", d25=0.62),
-            # inserto: a rua à tarde, a nova família e o pai com a caçarola
+            # inserto: a rua à tarde, a nova família e o pai com a caçarola e a pasta
             dict(desenho="painel", img="rua_tarde", some=19.9),
             A(PAI_N, 300, 905, 400, [(0, "stand")], mood="calm", some=19.9),
             A(MAE_N, 450, 905, 380, [(0, "stand")], mood="calm", looks=[(0, 0.4)], some=19.9),
-            A(MENINA, 680, 905, 330, [(0, "stand")], mood="worried", looks=[(0, 0.9)], noblink=True, some=19.9),
+            A(MENINA, 860, 868, 235, [(0, "stand")], mood="worried", looks=[(0, 0.9)], noblink=True, some=19.9),
             A(PAI, 2050, 1020, 470, [(0, "hug"), (16.7, "hug")], mood="calm", looks=[(0, -0.6)], some=19.9, moods=[(16.7, "happy")],
               mov=[(0, FX(2050), FY(1020), 470), (7.8, FX(2050), FY(1020), 470), (16.2, FX(1000), FY(1000), 470)]),
             dict(desenho="cacarola", ator=11, some=19.9)])
