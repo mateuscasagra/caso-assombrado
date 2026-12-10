@@ -8,7 +8,7 @@
     1920,
     1080
   ],
-  "status": "renderizando",
+  "status": "agendado",
   "pasta": "eps/2026-12-11_longo",
   "tentativas_roteiro": 0,
   "historico": [
@@ -31,9 +31,17 @@
     [
       "2026-12-10T05:41:48-03:00",
       "renderizando"
+    ],
+    [
+      "2026-12-10T08:24:22-03:00",
+      "renderizado"
+    ],
+    [
+      "2026-12-10T08:26:13-03:00",
+      "agendado"
     ]
   ],
-  "atualizado": "2026-12-10T05:41:48-03:00",
+  "atualizado": "2026-12-10T08:26:13-03:00",
   "curadoria": {
     "rodada": 2,
     "notas": [
@@ -194,5 +202,9 @@
   "render": [
     "python cenas.py",
     "python ep.py"
-  ]
+  ],
+  "render_minutos": 162.5,
+  "video_id": "o94RiIXx-oE",
+  "atrasado": false,
+  "etiqueta_ia": true
 }
