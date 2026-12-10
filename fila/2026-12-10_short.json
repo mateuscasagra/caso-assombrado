@@ -8,18 +8,22 @@
     1080,
     1920
   ],
-  "status": "curadoria",
+  "status": "roteiro",
   "pasta": "eps/2026-12-10_short",
-  "tentativas_roteiro": 0,
+  "tentativas_roteiro": 1,
   "historico": [
     [
       "2026-12-10T05:42:07-03:00",
       "curadoria"
+    ],
+    [
+      "2026-12-10T05:44:19-03:00",
+      "roteiro"
     ]
   ],
-  "atualizado": "2026-12-10T05:42:46-03:00",
+  "atualizado": "2026-12-10T05:44:19-03:00",
   "curadoria": {
-    "rodada": 1,
+    "rodada": 2,
     "notas": [
       6.8,
       6.8,
@@ -27,27 +31,27 @@
     ],
     "nota_media": 6.8,
     "notas_baixas": 0,
-    "decisao": "REVISAR",
-    "retencao_media_pct": 64.7,
+    "decisao": "DESCARTADO",
+    "retencao_media_pct": 70.7,
     "retencao_media_segundos": 0,
     "quedas": [
       {
-        "onde": "Cenas 4-5",
-        "por_que": "contagem previsível, perigo só na casa"
+        "onde": "0:12-0:30",
+        "por_que": "exposição calma após o gancho"
       },
       {
-        "onde": "Cenas 1-2",
-        "por_que": "flashback e regras sem perigo novo; ordens do avô não cobradas"
+        "onde": "0:50-1:05",
+        "por_que": "contagem previsível e fala do avô repetida"
       },
       {
-        "onde": "Cenas 4-5",
-        "por_que": "contagem dia a dia previsível, sem risco direto à Bia"
+        "onde": "0:55-1:15",
+        "por_que": "repetição do mesmo susto; Short longo"
       }
     ],
     "ajustes": [
-      "Cortar a lista 5/6 e pôr evento de perigo pessoal na Bia (rolha na testa, pegadinha ao lado do travesseiro); reduzir para ~90 s.",
-      "Cena 1 vira uma frase colada ao gancho; cada ordem do avô é quebrada numa noite da contagem (rolha frouxa, Bia entra no redemoinho, garrafa fora da prateleira).",
-      "Fundir 4 e 5 (~20 s) com ameaças contra a Bia (assobio sobre o quarto, garrafa na cama com rolha frouxa, pegadas até a porta); cortar a explicação da Cena 1; mais uma virada no meio."
+      "Cortar cena 1983, fundir abertura e sábado e levar a primeira ameaça física ao segundo 15.",
+      "Cortar 'quinta, cinco. sexta, seis' e a 2ª fala do avô; ir direto ao redemoinho antes dos 50 s; terminar na imagem do sorriso.",
+      "Fundir farinha e contagem numa linha, antecipar o clímax; ~1:15-1:25."
     ]
   },
   "curadoria_rodadas": [
@@ -81,6 +85,38 @@
         "Cortar a lista 5/6 e pôr evento de perigo pessoal na Bia (rolha na testa, pegadinha ao lado do travesseiro); reduzir para ~90 s.",
         "Cena 1 vira uma frase colada ao gancho; cada ordem do avô é quebrada numa noite da contagem (rolha frouxa, Bia entra no redemoinho, garrafa fora da prateleira).",
         "Fundir 4 e 5 (~20 s) com ameaças contra a Bia (assobio sobre o quarto, garrafa na cama com rolha frouxa, pegadas até a porta); cortar a explicação da Cena 1; mais uma virada no meio."
+      ]
+    },
+    {
+      "rodada": 2,
+      "notas": [
+        6.8,
+        6.8,
+        6.8
+      ],
+      "nota_media": 6.8,
+      "notas_baixas": 0,
+      "decisao": "DESCARTADO",
+      "retencao_media_pct": 70.7,
+      "retencao_media_segundos": 0,
+      "quedas": [
+        {
+          "onde": "0:12-0:30",
+          "por_que": "exposição calma após o gancho"
+        },
+        {
+          "onde": "0:50-1:05",
+          "por_que": "contagem previsível e fala do avô repetida"
+        },
+        {
+          "onde": "0:55-1:15",
+          "por_que": "repetição do mesmo susto; Short longo"
+        }
+      ],
+      "ajustes": [
+        "Cortar cena 1983, fundir abertura e sábado e levar a primeira ameaça física ao segundo 15.",
+        "Cortar 'quinta, cinco. sexta, seis' e a 2ª fala do avô; ir direto ao redemoinho antes dos 50 s; terminar na imagem do sorriso.",
+        "Fundir farinha e contagem numa linha, antecipar o clímax; ~1:15-1:25."
       ]
     }
   ]
