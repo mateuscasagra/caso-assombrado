@@ -25,7 +25,7 @@
       "producao"
     ]
   ],
-  "atualizado": "2026-12-10T04:23:03-03:00",
+  "atualizado": "2026-12-10T05:08:06-03:00",
   "curadoria": {
     "rodada": 2,
     "notas": [
@@ -123,5 +123,28 @@
         "Cena 5: cortar para ~55 s, só dois ecos (mãe e pai ao telefone), sem Polícia x3 nem rodada de batidas."
       ]
     }
+  ],
+  "titulo": "Toda noite às 3:03 algo assobia na rua... e ELE OLHOU pra fora",
+  "titulos_ab": [
+    "Toda noite às 3:03 algo assobia na rua... e ELE OLHOU pra fora",
+    "O QUE ELE VIU quando abriu a persiana às 3:03?",
+    "Se o assobio passar às 3:03, NÃO OLHE (a história completa)"
+  ],
+  "capa": "capa_a.jpg",
+  "capas_ab": [
+    "capa_a.jpg",
+    "capa_b.jpg",
+    "capa_c.jpg"
+  ],
+  "descricao_arquivo": "descricao.txt",
+  "tags": [
+    "terror",
+    "creepypasta",
+    "historias de terror",
+    "animacao",
+    "assobiador",
+    "3:03 da manha",
+    "caso assombrado",
+    "nosleep"
   ]
 }
