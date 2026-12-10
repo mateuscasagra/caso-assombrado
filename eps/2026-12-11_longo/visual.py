@@ -18,7 +18,7 @@ from motor import _fx, _fy, ator_pos
 
 import cenas as C
 from cast import CAIQUE, DUDA, MAE, MAE_C, MAE_N, MAE_T, MENINA, NOLA, PAI, PAI_C, PAI_N
-from materiais import Tela, mask_rect, pintar, textura
+from materiais import Tela, bloom, escurecer, grade, grao, linhas, luz, mask_ellipse, mask_poly, mask_rect, pintar, sombra, textura, vinheta
 
 import os
 
@@ -268,13 +268,43 @@ def d_porta_frente(w, sh, a, t):
 
 
 # ------------------------------------------------------------------ objetos presos aos atores
+def _obj(chave, w, h, pinta):
+    """sprite RGBA (w x h) pintado com os materiais: pinta(tela) devolve a máscara do objeto"""
+    if chave not in _cache2:
+        tl = Tela(w, h, (0, 0, 0))
+        m = pinta(tl)
+        im = Image.fromarray(np.clip(tl.a, 0, 255).astype(np.uint8)).convert("RGBA")
+        im.putalpha(m)
+        _cache2[chave] = im
+    return _cache2[chave]
+
+
+def _travesseiro_img(wp, hp):
+    def pinta(tl):
+        W_, H_ = tl.W, tl.H
+        m = mask_rect(W_, H_, (8, 8, W_ - 8, H_ - 8), int(hp * 0.42))
+        pintar(tl, m, (226, 216, 222), cor2=(176, 168, 190), tex="tecido", seed=5, escala=1.3, grad=(1.12, 0.8), ao=0.55, contorno=3, var=0.2, gasto=0.3)
+        linhas(tl, lambda d: ([d.arc((8 + k * 8, 8 + k * 6, 60 + k * 30, 70 + k * 12), 180 + k * 15, 300, fill=(120, 108, 136, 120), width=2) for k in range(3)]
+                              + [d.arc((W_ - 70 - k * 30, H_ - 80 + k * 6, W_ - 8 - k * 8, H_ - 8 - k * 6), 0, 120, fill=(120, 108, 136, 120), width=2) for k in range(3)]
+                              + [d.line((W_ * 0.12, H_ * 0.5, W_ * 0.88, H_ * 0.5), fill=(150, 140, 164, 100), width=2),
+                                 d.ellipse((W_ * 0.44, H_ * 0.3, W_ * 0.56, H_ * 0.42), outline=(184, 130, 150, 160), width=3)]))
+        return m
+    return _obj(("trav", wp, hp), wp, hp, pinta)
+
+
 def d_travesseiro(w, sh, a, t):
-    """travesseiro abraçado: acompanha o peito do ator a['ator']"""
+    """travesseiro abraçado (tecido, dobras, costura): acompanha o peito do ator a['ator']; as mãozinhas dela seguram por cima"""
     fx, fy, h = ator_pos(sh, sh["actors"][a["ator"]], t)
     cx, cy = fx + a.get("dx", 0), fy - h * 0.46
+    wp, hp = int(h * 0.44), int(h * 0.24)
+    im = _travesseiro_img(wp, hp)
+    w.alpha_composite(im, (int(cx - wp / 2), int(cy - hp * 0.5 + math.sin(t * 2.2) * 1.5)))
     d = ImageDraw.Draw(w)
-    d.rounded_rectangle((cx - h * 0.2, cy - h * 0.1, cx + h * 0.2, cy + h * 0.12), int(h * 0.06), fill=(244, 236, 240, 255), outline=(22, 16, 14, 255), width=3)
-    d.line((cx - h * 0.14, cy - h * 0.02, cx + h * 0.12, cy - h * 0.02), fill=(214, 204, 212, 255), width=3)
+    sk = a.get("pele", (196, 142, 106))
+    for sg in (-1, 1):                                                                  # as duas mãos agarradas na borda de cima
+        hx, hy = cx + sg * wp * 0.36, cy - hp * 0.42
+        d.line((hx + sg * wp * 0.1, hy + hp * 0.55, hx, hy), fill=(22, 16, 14, 255), width=max(3, int(h * 0.014)))
+        d.ellipse((hx - h * 0.026, hy - h * 0.026, hx + h * 0.026, hy + h * 0.026), fill=sk + (255,), outline=(22, 16, 14, 255), width=2)
 
 
 def d_sangue(w, sh, a, t):
@@ -339,16 +369,38 @@ def d_poeira2(w, sh, a, t):
 
 
 def d_dedo_boca(w, sh, a, t):
-    """dedo na frente da boca (shh) do ator a['ator'] depois de 'de'"""
-    if t < cue(sh, a["de"]):
+    """a mão do ator a['ator'] sai de baixo do cobertor e o indicador sobe até a boca (shh): sobe em 'sobe' s depois de 'de'; some em 'some'"""
+    t0 = cue(sh, a["de"])
+    t1 = cue(sh, a["some"]) if a.get("some") is not None else 1e9
+    if not (t0 <= t < t1 + 0.4):
         return
+    k = ease((t - t0) / a.get("sobe", 1.2))
+    if t >= t1:
+        k *= 1 - ease((t - t1) / 0.4)
     fx, fy, h = ator_pos(sh, sh["actors"][a["ator"]], t)
-    cy = fy - h * 0.79
     r = h * 0.2
-    d = ImageDraw.Draw(w)
-    x, y = fx + r * 0.05, cy + r * 0.55
-    d.rounded_rectangle((x - r * 0.1, y - r * 0.45, x + r * 0.1, y + r * 0.35), int(r * 0.1), fill=(176, 124, 90, 255), outline=(22, 16, 14, 255), width=3)
-    d.rounded_rectangle((x - r * 0.07, y - r * 0.42, x + r * 0.07, y - r * 0.2), int(r * 0.07), fill=(190, 136, 100, 255))
+    cy = fy - h * 0.79
+    mx, my = fx + r * 0.1, cy + r * 0.62                                 # a boca
+    off = 1 - k
+    bx, by = mx + r * 0.7 * off, my + r * 1.9 * off + math.sin(t * 2.3) * 1.2
+    sk, ln = a.get("pele", (176, 124, 90)), (22, 16, 14)
+    lay = Image.new("RGBA", w.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    lw = max(3, int(r * 0.035))
+    # antebraço (manga do pijama) saindo de baixo do cobertor, na diagonal
+    ax, ay = mx + r * 1.5, my + r * 3.1
+    nx, ny = (ay - by), -(ax - bx)
+    nn = math.hypot(nx, ny) or 1
+    nx, ny = nx / nn * r * 0.2, ny / nn * r * 0.2
+    d.polygon([(bx - nx, by + r * 0.6 - ny), (bx + nx, by + r * 0.6 + ny), (ax + nx * 1.3, ay + ny * 1.3), (ax - nx * 1.3, ay - ny * 1.3)], fill=(70, 66, 104, 255), outline=ln)
+    # punho fechado + polegar + indicador esticado até a boca
+    d.ellipse((bx - r * 0.3, by + r * 0.34, bx + r * 0.3, by + r * 0.9), fill=sk + (255,), outline=ln, width=lw)
+    d.ellipse((bx + r * 0.16, by + r * 0.42, bx + r * 0.42, by + r * 0.64), fill=sk + (255,), outline=ln, width=lw)             # polegar
+    for q in range(3):                                                                                                         # dedos dobrados
+        d.line((bx - r * 0.24 + q * r * 0.12, by + r * 0.5, bx - r * 0.24 + q * r * 0.12, by + r * 0.64), fill=ln, width=max(2, lw - 1))
+    d.rounded_rectangle((bx - r * 0.085, by - r * 0.3, bx + r * 0.085, by + r * 0.6), int(r * 0.085), fill=sk + (255,), outline=ln, width=lw)    # indicador
+    d.line((bx - r * 0.07, by - r * 0.1, bx + r * 0.07, by - r * 0.1), fill=(120, 80, 56, 255), width=2)
+    w.alpha_composite(lay)
 
 
 # ------------------------------------------------------------------ o orvalho no vidro e as letras (CAÍQUE, DU, DUDA)
@@ -647,12 +699,15 @@ CAI_Q = lambda **kw: A(CAIQUE, 800, SENTA(570), 570, [(0, "senta_chave")], look=
 REL_Q = dict(desenho="digital", box=C.Q_RELOGIO, texto=[(0, "2:51")])
 
 VISUAL[0] = dict(
-    bg="quarto", tensao=0.35, foco=0,
-    cam25=corta((0, 4.3, (900, 650, 1.8, 0.0), (905, 640, 2.0, 0.04)),
-                (4.3, 7.7, (690, 720, 1.5, 0.0), (650, 710, 1.7, 0.06)),
+    bg="quarto", tensao=0.4, foco=0,
+    cam25=corta((0, 2.9, (1770, 470, 1.75, 0.0), (1775, 478, 1.95, 0.04)),
+                (2.9, 5.2, (900, 650, 1.8, 0.0), (905, 640, 2.0, 0.04)),
+                (5.2, 7.7, (690, 720, 1.5, 0.0), (650, 710, 1.7, 0.06)),
                 (7.7, 10.1, (1140, 770, 2.3, 0.0), (1140, 765, 2.45, 0.04)),
                 (10.1, 14.6, (700, 690, 1.15, 0.0), (680, 700, 1.45, 0.12))),
-    actors=[NOLA_Q(), DUDA_Q(), CAI_Q(), dict(layer="quarto_cama_frente"), REL_Q,
+    actors=[dict(desenho="lona", box=C.Q_JANELA, seed=31, luz=[(0, 0.75), (3.4, 0.75), (5.0, 0.3)],
+                 sombra=[(0, 0.1, 0.0, 1.0), (1.5, 0.45, 0.0, 1.0), (3.0, 0.9, 0.0, 1.0), (3.9, 1.5, 0.0, 1.0)], cad=[(0, "fechado")]),
+            NOLA_Q(), DUDA_Q(), CAI_Q(), dict(layer="quarto_cama_frente"), REL_Q,
             dict(desenho="brilho", pos=(940, 590), r=120, cor=(255, 230, 170), k=0.8, pisca=[(1.0, 2.2), (3.0, 4.2), ("w:chave", "end")]),
             dict(layer="quarto25_frente", d25=0.62)])
 
@@ -663,18 +718,18 @@ DUDA1 = A(DUDA, 610, SENTA(620), 620, [(0, "sit"), (47.8, "stand")], look=0.8, m
           passos=(48.7, 51.8))
 VISUAL[1] = dict(
     bg="quarto", tensao=0.4, foco=0,
-    cam25=corta((0, 4.2, (900, 650, 1.8, 0.0), (905, 645, 1.95, 0.03)),
-                (4.2, 6.8, (680, 690, 1.2, 0.0), (700, 690, 1.3, 0.1)),
+    cam25=corta((0, 4.2, (900, 620, 1.8, 0.0), (905, 615, 1.95, 0.03)),
+                (4.2, 6.8, (680, 650, 1.2, 0.0), (700, 650, 1.3, 0.1)),
                 (6.8, 8.4, (1152, 648, 1.05, 0.0), (1152, 640, 1.2, 0.1)),
-                (8.4, 14.3, (905, 650, 1.9, 0.0), (905, 640, 2.05, 0.05)),
-                (14.3, 18.2, (610, 690, 1.85, 0.0), (615, 690, 2.0, 0.04)),
-                (18.2, 25.2, (610, 700, 2.1, 0.0), (612, 705, 2.35, 0.05)),
-                (25.2, 29.3, (1770, 470, 1.3, 0.0), (1770, 480, 1.5, 0.06)),
-                (29.3, 30.9, (1152, 648, 1.05, 0.0), (1152, 650, 1.2, 0.08)),
-                (30.9, 32.0, (1770, 640, 1.8, 0.0), (1770, 690, 2.2, 0.06)),
-                (32.0, 33.3, (1152, 648, 1.05, 0.0), (1152, 650, 1.2, 0.08)),
-                (33.3, 38.2, (1770, 700, 2.4, 0.0), (1770, 725, 2.7, 0.04)),
-                (38.2, 47.6, (420, 700, 2.0, 0.0), (425, 705, 2.3, 0.08)),
+                (8.4, 14.3, (905, 610, 1.9, 0.0), (905, 605, 2.05, 0.05)),
+                (14.3, 18.2, (610, 600, 1.85, 0.0), (615, 600, 2.0, 0.04)),
+                (18.2, 25.2, (610, 600, 2.0, 0.0), (612, 600, 2.15, 0.05)),
+                (25.2, 28.2, (1770, 470, 1.3, 0.0), (1770, 480, 1.5, 0.06)),
+                (28.2, 30.6, (1152, 648, 1.05, 0.0), (1152, 650, 1.16, 0.08)),
+                (30.6, 31.95, (1770, 640, 1.8, 0.0), (1770, 690, 2.2, 0.06)),
+                (31.95, 34.9, (1152, 648, 1.05, 0.0), (1152, 650, 1.12, 0.08)),
+                (34.9, 38.2, (1770, 700, 2.4, 0.0), (1770, 725, 2.7, 0.04)),
+                (38.2, 47.6, (500, 600, 1.9, 0.0), (505, 600, 2.1, 0.08)),
                 (47.6, 49.5, (800, 760, 1.4, 0.0), (900, 800, 1.2, 0.0)),
                 (49.5, 53.0, (1500, 700, 1.2, 0.0), (1900, 640, 1.35, 0.1))),
     actors=[A(NOLA, 420, SENTA(470), 470, [(0, "senta_abraco")], look=0.0, mood="scared", noblink=True),
@@ -684,10 +739,10 @@ VISUAL[1] = dict(
             dict(desenho="travesseiro", ator=0, dx=0),
             dict(desenho="porta_q", abre=[(0, 0.0), (50.2, 0.0), (51.4, 1.0)]),
             dict(layer="quarto25_frente", d25=0.62),
-            dict(desenho="painel", img="jan_sala", de="w:persiana", some="w:Seu"),
-            dict(desenho="painel", img="jan_sofa_frente", de="w:persiana", some="w:Seu", d25=0.7),
-            dict(desenho="painel", img="jan_cozinha", de="w:cozinha", some=30.9),
-            dict(desenho="painel", img="jan_banheiro", de=32.0, some=33.3)])
+            dict(desenho="painel", img="jan_sala", de=6.4, some="w:Seu"),
+            dict(desenho="painel", img="jan_sofa_frente", de=6.4, some="w:Seu", d25=0.7),
+            dict(desenho="painel", img="jan_cozinha", de=28.2, some=30.6),
+            dict(desenho="painel", img="jan_banheiro", de=31.95, some=34.9)])
 
 # ------------------------------------------------------------------ 2: dois minutos antes (70,7 s) — o quarto dos pais, 3:01
 PY_P, PY_M = 1293, 1277
@@ -706,16 +761,18 @@ VISUAL[2] = dict(
                 (19.6, 30.1, (1460, 335, 2.6, 0.0), (1460, 335, 3.0, 0.05)),
                 (30.1, 40.4, (600, 470, 1.4, 0.0), (520, 470, 1.55, 0.06)),
                 (40.4, 44.1, (1150, 660, 1.5, 0.0), (1150, 660, 1.65, 0.05)),
-                (44.1, 58.9, (1590, 740, 2.0, 0.0), (1600, 745, 2.3, 0.06)),
+                (44.1, 50.0, (1590, 740, 2.0, 0.0), (1600, 745, 2.3, 0.06)),
+                (50.0, 54.6, (1620, 785, 3.1, 0.0), (1620, 790, 3.4, 0.04)),
+                (54.6, 58.9, (1600, 745, 2.3, 0.0), (1600, 745, 2.1, 0.06)),
                 (58.9, 67.3, (1100, 660, 1.1, 0.0), (900, 660, 1.2, 0.06)),
                 (67.3, 70.7, (260, 600, 1.5, 0.0), (240, 590, 1.9, 0.12))),
     actors=[dict(desenho="lona", box=C.PA_JANELA, seed=70,
                  luz=[(0, 0.35), (32.6, 0.35), (34.0, 0.95), (58.5, 0.95), (60.2, 0.3)],
-                 sombra=[(0, 0.8, 0.0, 0.95), (32.4, 0.8, 0.0, 0.95), (38.9, 0.22, 0.0, 0.95), (59.0, 0.22, 0.0, 0.95), (60.8, -0.6, 0.0, 0.95)]),
+                 sombra=[(0, 1.7, 0.0, 0.95), (32.5, 1.7, 0.0, 0.95), (36.5, 0.62, 0.0, 0.95), (40.6, 0.22, 0.0, 0.95), (59.0, 0.16, 0.0, 0.95), (60.8, -0.6, 0.0, 0.95)]),
             dict(desenho="ponteiros", pos=C.PA_RELOGIO[:2] + (C.PA_RELOGIO[2],), hora=[(0, (3, 1))]),
             MAE_DORME, PAI_DORME, PAI_ACORDA, DUDA_PORTA, DUDA_P,
             dict(layer="pais_cobertor"),
-            dict(desenho="dedo_boca", ator=4, de="w:dedo", some="w:Depois"),
+            dict(desenho="dedo_boca", ator=4, de=50.1, some="w:Depois", sobe=1.3),
             dict(desenho="brilho", pos=(155, 545), r=170, cor=(255, 180, 100), k=0.5, pisca=[("w:corredor", "end")]),
             dict(layer="pais25_frente", d25=0.62)])
 
@@ -773,23 +830,31 @@ VISUAL[3]["fx"] = dict(shake=(80.2, 84.6))
 LONA4 = LONA(7, luz=[(0, 0.3)], nivel=[(0, 0)], sombra=None, cad=[(0, "fechado")])
 VISUAL[4] = dict(
     bg="sala", tensao=0.55, foco=0,
-    cam25=corta((0, 7.6, (1130, 650, 2.0, 0.0), (1130, 655, 2.25, 0.05)),
+    cam25=corta((0, 3.6, (1130, 650, 2.0, 0.0), (1130, 655, 2.2, 0.05)),
+                (3.6, 7.6, (1000, 650, 1.6, 0.0), (1130, 660, 1.9, 0.05)),
                 (7.6, 11.1, (420, 700, 1.3, 0.0), (300, 700, 1.3, 0.04)),
                 (11.1, 16.2, (450, 700, 1.3, 0.0), (560, 700, 1.3, 0.05)),
-                (16.2, 18.0, (560, 610, 2.0, 0.0), (560, 610, 2.15, 0.04)),
-                (18.0, 22.3, (900, 700, 1.9, 0.0), (900, 700, 2.05, 0.04)),
-                (22.3, 34.2, (560, 615, 2.4, 0.0), (560, 615, 2.7, 0.06)),
-                (34.2, 42.6, (560, 630, 2.9, 0.0), (565, 630, 3.1, 0.04)),
-                (42.6, 47.7, (700, 690, 1.45, 0.0), (680, 690, 1.55, 0.06))),
+                (16.2, 18.0, (620, 565, 2.3, 0.0), (620, 565, 2.5, 0.04)),
+                (18.0, 20.3, (900, 640, 2.2, 0.0), (900, 640, 2.4, 0.04)),
+                (20.3, 22.4, (1130, 650, 2.2, 0.0), (1130, 650, 2.4, 0.04)),
+                (22.4, 25.6, (620, 600, 1.8, 0.0), (620, 590, 2.0, 0.05)),
+                (25.6, 29.4, (620, 565, 2.9, 0.0), (620, 565, 3.2, 0.04)),
+                (29.4, 31.6, (620, 780, 2.1, 0.0), (620, 800, 2.0, 0.04)),
+                (31.6, 34.2, (620, 570, 2.6, 0.0), (620, 575, 2.8, 0.04)),
+                (34.2, 38.3, (630, 610, 3.6, 0.0), (630, 610, 3.9, 0.03)),
+                (38.3, 39.9, (900, 640, 2.4, 0.0), (900, 640, 2.2, 0.04)),
+                (39.9, 42.6, (620, 565, 2.6, 0.0), (620, 570, 2.9, 0.05)),
+                (42.6, 44.0, (900, 650, 1.6, 0.0), (900, 650, 1.8, 0.04)),
+                (44.0, 47.7, (900, 640, 2.4, 0.0), (900, 640, 2.8, 0.05))),
     actors=[LONA4,
             A(NOLA, 1290, 1120, 470, [(0, "cross")], mood="scared", look=-0.6),
             A(CAIQUE, 1130, 1110, 570, [(0, "stand")], mood="sad", drained=True, noblink=True, looks=[(0, -0.9)]),
             dict(desenho="sangue", ator=2),
             A(DUDA, 900, 1150, 620, [(0, "stand")], mood="worried", looks=[(0, -0.9), (18.0, -0.7)]),
-            A(PAI, 560, 1160, 760, [(0, "bat")], mood="determined", looks=[(0, 0.8)], moods=[(29.1, "calm")], prop="bat", de=11.2,
-              walk=(11.2, 14.2, FX(120), FX(560)), talk_voice="P"),
-            A(MAE, 420, 1160, 700, [(0, "bat")], mood="scared", looks=[(0, 0.4), (36.0, 0.9)], prop="bat", de=11.6,
-              walk=(11.6, 14.6, FX(110), FX(420))),
+            A(PAI, 620, 1160, 760, [(0, "bat")], mood="determined", looks=[(0, 0.8)], moods=[(29.1, "calm")], prop="bat", de=11.2,
+              walk=(11.2, 14.2, FX(120), FX(620)), talk_voice="P"),
+            A(MAE, 340, 1160, 700, [(0, "bat")], mood="scared", looks=[(0, 0.4), (36.0, 0.9)], prop="bat", de=11.6,
+              walk=(11.6, 14.6, FX(110), FX(340))),
             dict(desenho="brilho", pos=(190, 420), r=200, cor=(255, 214, 150), k=0.45, de=8.4),
             dict(desenho="brilho", pos=(190, 640), r=220, cor=(255, 214, 150), k=0.5, de=9.5),
             dict(desenho="brilho", pos=(190, 820), r=240, cor=(255, 214, 150), k=0.55, de=10.4)])
@@ -1102,4 +1167,3 @@ VISUAL[8] = dict(
             A(PAI, 2050, 1020, 470, [(0, "hug"), (16.7, "hug")], mood="calm", looks=[(0, -0.6)], some=19.9, moods=[(16.7, "happy")],
               mov=[(0, FX(2050), FY(1020), 470), (7.8, FX(2050), FY(1020), 470), (16.2, FX(1000), FY(1000), 470)]),
             dict(desenho="cacarola", ator=11, some=19.9)])
-VISUAL["titulo"] = dict(tensao=0.6)

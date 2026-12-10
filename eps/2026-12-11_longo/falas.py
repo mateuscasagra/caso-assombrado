@@ -133,7 +133,7 @@ FALAS = [
                ("N", "Fechei a pasta. / Empurrei pro fundo do armário. / Sem chorar."), ("PAUSE", 1.2),
                ("N", "Eu nunca perguntei. / Minha mãe nunca falou.")], hold=1.0, punch=["w:Caíque"]),
 
-    dict(cena=8, chapter=("CAPÍTULO OITO", "O QUE VEM DEPOIS DO ÚLTIMO TOM"), end_fade=True, hold=1.0,
+    dict(cena=8, chapter=("CAPÍTULO OITO", "DEPOIS DO ÚLTIMO TOM"), end_fade=True, hold=1.0,
          segs=[("N", "Uma semana depois, tinha uma família nova na casa do Caíque. / Meu pai foi lá de caçarola, como sempre."), ("PAUSE", 0.4),
                ("N", "Atravessou a rua com a caçarola debaixo de um braço e a pasta no outro. / Uma menina de uns dez anos olhava ele de longe. / Ele sorriu pra ela. / Calmo."), ("PAUSE", 0.8),
                ("N", "Na noite seguinte, eu fiquei acordada."), ("PAUSE", 0.6),

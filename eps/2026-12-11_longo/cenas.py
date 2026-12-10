@@ -669,7 +669,7 @@ def _insert_janela(nome, tipo):
     else:
         pintar(t, R((0, 0, W, H)), (150, 196, 210), cor2=(120, 168, 186), tex="reboco", seed=204, ao=0, contorno=0, var=0.1)
         linhas(t, lambda d: [d.line((x, 0, x, H), fill=(110, 150, 164, 200), width=3) for x in range(0, W, 80)] + [d.line((0, y, W, y), fill=(110, 150, 164, 200), width=3) for y in range(0, H, 80)])
-    box = (860, 150, 1440, 860)
+    box = {"sala": (860, 150, 1440, 860), "cozinha": (640, 240, 1580, 720), "banheiro": (1020, 150, 1320, 500)}[tipo]
     moldura_janela(t, box, esp=24)
     lona_estatica(t, box, seed=205 + len(tipo), brilho=0.0)
     luz(t, 1150, 500, 520, (255, 170, 80), 0.12 if tipo == "sala" else 0.06, ry=520)
@@ -677,17 +677,25 @@ def _insert_janela(nome, tipo):
         abajur(t, 520, 880, alt=240, seed=206, forte=0.5)
         pintar(t, R((380, 880, 660, 1010), 6), (110, 76, 54), tex="madeira", seed=207, ao=0.3, contorno=3)
     elif tipo == "cozinha":
-        pintar(t, R((1500, 560, 1900, 870)), (240, 240, 232), tex="metal", seed=208, ao=0.3, contorno=3, var=0.06)                        # geladeira
-        pintar(t, R((1880, 600, 1900, 760)), (150, 152, 158), tex="metal", ao=0.1, contorno=2)
-        pintar(t, R((180, 880, 700, 1296)), (160, 150, 132), tex="madeira", seed=209, ao=0.3, contorno=3)                                  # bancada
-        pintar(t, R((260, 790, 460, 880), 12), (170, 174, 184), tex="metal", seed=210, ao=0.3, contorno=3)                                   # panela
-        pintar(t, R((240, 770, 480, 796), 8), (140, 144, 154), tex="metal", ao=0.3, contorno=2)
+        pintar(t, R((1700, 420, 2100, 830)), (240, 240, 232), tex="metal", seed=208, ao=0.3, contorno=3, var=0.06)                        # geladeira
+        pintar(t, R((2080, 480, 2100, 660)), (150, 152, 158), tex="metal", ao=0.1, contorno=2)
+        pintar(t, R((0, 820, W, H)), (160, 150, 132), tex="madeira", seed=209, ao=0.3, contorno=3)                                        # bancada
+        pintar(t, R((1200, 800, 1480, 860), 14), (190, 194, 202), tex="metal", seed=210, ao=0.3, contorno=3)                                 # pia
+        pintar(t, R((1330, 740, 1344, 806)), (170, 174, 184), tex="metal", ao=0.1, contorno=2)                                              # torneira
+        pintar(t, R((1290, 732, 1344, 746), 6), (170, 174, 184), tex="metal", ao=0.1, contorno=2)
+        pintar(t, R((260, 700, 460, 820), 12), (170, 174, 184), tex="metal", seed=210, ao=0.3, contorno=3)                                   # panela
+        pintar(t, R((240, 680, 480, 706), 8), (140, 144, 154), tex="metal", ao=0.3, contorno=2)
+        for k in range(4):                                                                                                                   # utensílios pendurados
+            pintar(t, R((1640 + k * 50, 300, 1650 + k * 50, 420 + (k % 2) * 40)), (150, 154, 162), tex="metal", ao=0.1, contorno=2)
         luz(t, 1150, 60, 320, (255, 214, 160), 0.3, ry=240)
     else:
-        pintar(t, R((1500, 640, 1900, 1296)), (236, 236, 240), tex="metal", seed=211, ao=0.3, contorno=3, var=0.05)                         # pia
-        pintar(t, R((1560, 560, 1840, 650), 30), (230, 230, 236), tex="metal", ao=0.25, contorno=3)
-        pintar(t, R((1690, 480, 1710, 560)), (190, 194, 202), tex="metal", ao=0.1, contorno=2)
-        pintar(t, R((220, 380, 520, 900), 18), (190, 214, 226), tex="metal", ao=0.3, contorno=3, var=0.08)                                  # espelho, escovas
+        pintar(t, R((1500, 760, 1900, 1296)), (236, 236, 240), tex="metal", seed=211, ao=0.3, contorno=3, var=0.05)                         # pia
+        pintar(t, R((1560, 700, 1840, 770), 30), (230, 230, 236), tex="metal", ao=0.25, contorno=3)
+        pintar(t, R((1690, 620, 1710, 700)), (190, 194, 202), tex="metal", ao=0.1, contorno=2)
+        pintar(t, R((1560, 300, 1840, 580), 14), (190, 214, 226), tex="metal", ao=0.3, contorno=3, var=0.08)                                # espelho
+        pintar(t, R((140, 700, 760, 1296), 40), (232, 232, 238), tex="metal", seed=212, ao=0.3, contorno=3, var=0.05)                       # banheira
+        pintar(t, R((190, 740, 710, 1000), 30), (200, 214, 226), tex="metal", ao=0.3, contorno=2)
+        linhas(t, lambda d: d.line((300, 150, 300, 640), fill=(210, 210, 220, 255), width=10))                                                # cano do chuveiro
     finaliza(t, nome, esc=0.78, cor=(0.88, 0.92, 1.1), seed=155, painel=True)
 
 

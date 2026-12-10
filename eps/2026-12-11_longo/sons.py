@@ -267,7 +267,6 @@ SONS = {
                  "click@w:clique+0.1"],
            music_off=True),
 
-    "titulo": dict(sfx=["boom"]),
 
     # a persiana: assobio do outro lado da lona até parar de uma vez; silêncio; grito do Caíque
     3: dict(sfx=["steps@w:corri~w:sala+0.4",

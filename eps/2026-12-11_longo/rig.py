@@ -519,12 +519,33 @@ def draw_actor(spec, H, pose, mood="calm", eyes="open", look=0.0, mouth_open=Fal
     # mãos por cima (e objeto na mão)
     d = ImageDraw.Draw(img)
     for key, (hx, hy, ang) in hands.items():
-        if prop == "bat" and key == "ra":
+        if prop == "bat" and key == "ra":           # taco de beisebol: cabo fino, cabeça larga (afunila), nó na base
             a = math.radians(ang)
-            ex_, ey_ = hx - math.sin(a) * Hs * 0.36, hy - math.cos(a) * Hs * 0.36
-            d.line((hx + math.sin(a) * Hs * 0.04, hy + math.cos(a) * Hs * 0.04, ex_, ey_), fill=LINE, width=int(lw * 4.2))
-            d.line((hx + math.sin(a) * Hs * 0.04, hy + math.cos(a) * Hs * 0.04, ex_, ey_), fill=(196, 150, 96), width=int(lw * 2.4))
-            d.ellipse((ex_ - lw * 2.2, ey_ - lw * 2.2, ex_ + lw * 2.2, ey_ + lw * 2.2), fill=(196, 150, 96), outline=LINE, width=max(1, lw // 2))
+            ux, uy = -math.sin(a), -math.cos(a)
+            nx_, ny_ = -uy, ux
+            bx_, by_ = hx - ux * Hs * 0.04, hy - uy * Hs * 0.04
+            tx_, ty_ = hx + ux * Hs * 0.36, hy + uy * Hs * 0.36
+            for cor, grow in ((LINE, lw * 0.7), ((196, 150, 96), 0.0)):
+                pts = [(bx_ + nx_ * (lw * 0.9 + grow), by_ + ny_ * (lw * 0.9 + grow)),
+                       (hx + ux * Hs * 0.17 + nx_ * (lw * 1.3 + grow), hy + uy * Hs * 0.17 + ny_ * (lw * 1.3 + grow)),
+                       (tx_ - ux * Hs * 0.05 + nx_ * (lw * 3.4 + grow), ty_ - uy * Hs * 0.05 + ny_ * (lw * 3.4 + grow)),
+                       (tx_ + nx_ * (lw * 3.0 + grow), ty_ + ny_ * (lw * 3.0 + grow)),
+                       (tx_ - nx_ * (lw * 3.0 + grow), ty_ - ny_ * (lw * 3.0 + grow)),
+                       (tx_ - ux * Hs * 0.05 - nx_ * (lw * 3.4 + grow), ty_ - uy * Hs * 0.05 - ny_ * (lw * 3.4 + grow)),
+                       (hx + ux * Hs * 0.17 - nx_ * (lw * 1.3 + grow), hy + uy * Hs * 0.17 - ny_ * (lw * 1.3 + grow)),
+                       (bx_ - nx_ * (lw * 0.9 + grow), by_ - ny_ * (lw * 0.9 + grow))]
+                d.polygon(pts, fill=cor)
+            d.line((tx_ - ux * Hs * 0.03 + nx_ * lw * 1.5, ty_ - uy * Hs * 0.03 + ny_ * lw * 1.5, tx_ - ux * Hs * 0.11 + nx_ * lw * 0.9, ty_ - uy * Hs * 0.11 + ny_ * lw * 0.9), fill=(222, 182, 126), width=max(2, lw // 2))
+            d.ellipse((bx_ - lw * 1.4, by_ - lw * 1.4, bx_ + lw * 1.4, by_ + lw * 1.4), fill=(150, 108, 66), outline=LINE, width=max(1, lw // 2))
+        if prop == "pasta_caneta" and key == "la":   # pasta fina de papel pardo com elástico, segurada pela mão esquerda
+            pw_, ph_ = Hs * 0.15, Hs * 0.2
+            x0_, y0_ = hx - pw_ * 0.5, hy - ph_ * 0.8
+            d.rectangle((x0_, y0_, x0_ + pw_, y0_ + ph_), fill=(178, 142, 96), outline=LINE, width=max(2, lw // 2))
+            d.rectangle((x0_ + 3, y0_ - Hs * 0.012, x0_ + pw_ - 3, y0_ + Hs * 0.004), fill=(236, 232, 214), outline=LINE, width=max(1, lw // 3))
+            d.rectangle((x0_ + pw_ * 0.74, y0_, x0_ + pw_ * 0.82, y0_ + ph_), fill=(70, 40, 36))
+        if prop == "pasta_caneta" and key == "ra":   # caneta azul na mão direita
+            a = math.radians(ang)
+            d.line((hx - math.sin(a) * Hs * 0.01, hy - math.cos(a) * Hs * 0.01, hx + math.sin(a) * Hs * 0.05, hy + math.cos(a) * Hs * 0.05), fill=(40, 70, 190), width=max(3, int(lw * 1.4)))
         if prop == "key" and key == "ra":
             kk = key_part(H)        # argola centrada na mão; a chave pende para baixo
             img.alpha_composite(kk, (int(hx - kk.width * 0.4), int(hy - kk.width * 0.25)))
