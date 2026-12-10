@@ -884,7 +884,7 @@ def titulo_fundo():
     _casa(t, 200, 900, 1040, 420, (110, 100, 118), (74, 52, 56), 510, porta=False)
     lona_estatica(t, (330, 760, 560, 960), seed=511)
     luz(t, 1660, 460, 520, (255, 170, 80), 0.3, ry=420)
-    finaliza(t, "titulo_fundo", esc=0.8, cor=(0.88, 0.92, 1.1), vig=0.4, seed=159)
+    finaliza(t, "titulo_fundo", esc=1.5, cor=(0.88, 0.92, 1.1), vig=0.4, seed=159)
 
 
 # ------------------------------------------------------------------ cenários 2.5D que o motor usa (o ep.py lê este C25)
