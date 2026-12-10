@@ -8,9 +8,14 @@
     1080,
     1920
   ],
-  "status": "roteiro",
+  "status": "curadoria",
   "pasta": "eps/2026-12-10_short",
   "tentativas_roteiro": 0,
-  "historico": [],
-  "atualizado": "2026-12-10T05:40:31-03:00"
+  "historico": [
+    [
+      "2026-12-10T05:42:07-03:00",
+      "curadoria"
+    ]
+  ],
+  "atualizado": "2026-12-10T05:42:07-03:00"
 }
