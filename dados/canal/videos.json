@@ -1,15 +1,57 @@
 [
  {
+  "id": "o94RiIXx-oE",
+  "titulo": "Toda noite às 3:03 algo assobia na rua... e ELE OLHOU pra fora",
+  "publicado": "2026-12-10T11:24:25Z",
+  "duracao_s": 750,
+  "tipo": "longo",
+  "privacidade": "private",
+  "views": 0,
+  "likes": 0,
+  "comentarios": 0,
+  "engagedViews": 0
+ },
+ {
   "id": "olYcPpDPKgY",
   "titulo": "Ele dançou com todas as meninas e NUNCA tirou o chapéu 😨 #shorts",
   "publicado": "2026-12-08T22:00:16Z",
   "duracao_s": 70,
   "tipo": "short",
   "privacidade": "public",
-  "views": 39,
-  "likes": 3,
+  "views": 34,
+  "likes": 1,
   "comentarios": 0,
-  "engagedViews": 0
+  "estimatedMinutesWatched": 14,
+  "averageViewDuration": 51,
+  "averageViewPercentage": 72.99,
+  "subscribersGained": 0,
+  "shares": 0,
+  "comments": 0,
+  "engagedViews": 14,
+  "retido_5pct": 1,
+  "retido_50pct": 0.7143,
+  "maiores_quedas": [
+   {
+    "segundo": 68.6,
+    "queda": 0.143
+   },
+   {
+    "segundo": 65.8,
+    "queda": 0.072
+   },
+   {
+    "segundo": 9.1,
+    "queda": 0.072
+   },
+   {
+    "segundo": 67.9,
+    "queda": 0.071
+   },
+   {
+    "segundo": 67.2,
+    "queda": 0.071
+   }
+  ]
  },
  {
   "id": "cDc9s0uw7a4",
@@ -18,16 +60,40 @@
   "duracao_s": 790,
   "tipo": "longo",
   "privacidade": "public",
-  "views": 4,
+  "views": 23,
   "likes": 0,
   "comentarios": 0,
-  "estimatedMinutesWatched": 0,
-  "averageViewDuration": 13,
-  "averageViewPercentage": 1.72,
+  "estimatedMinutesWatched": 32,
+  "averageViewDuration": 83,
+  "averageViewPercentage": 10.62,
   "subscribersGained": 0,
   "shares": 0,
   "comments": 0,
-  "engagedViews": 3
+  "engagedViews": 19,
+  "retido_5pct": 0.31579999999999997,
+  "retido_50pct": 0.0526,
+  "maiores_quedas": [
+   {
+    "segundo": 23.7,
+    "queda": 0.368
+   },
+   {
+    "segundo": 15.8,
+    "queda": 0.211
+   },
+   {
+    "segundo": 387.1,
+    "queda": 0.053
+   },
+   {
+    "segundo": 94.8,
+    "queda": 0.053
+   },
+   {
+    "segundo": 55.3,
+    "queda": 0.053
+   }
+  ]
  },
  {
   "id": "cpZvELQ3y88",
@@ -36,38 +102,38 @@
   "duracao_s": 53,
   "tipo": "short",
   "privacidade": "public",
-  "views": 372,
-  "likes": 13,
+  "views": 450,
+  "likes": 15,
   "comentarios": 0,
-  "estimatedMinutesWatched": 144,
-  "averageViewDuration": 40,
-  "averageViewPercentage": 76.42,
+  "estimatedMinutesWatched": 169,
+  "averageViewDuration": 39,
+  "averageViewPercentage": 73.74,
   "subscribersGained": 1,
   "shares": 0,
   "comments": 0,
-  "engagedViews": 190,
-  "retido_5pct": 1.3368,
-  "retido_50pct": 0.6947,
+  "engagedViews": 226,
+  "retido_5pct": 1.3156,
+  "retido_50pct": 0.6756,
   "maiores_quedas": [
    {
     "segundo": 8.5,
-    "queda": 0.074
-   },
-   {
-    "segundo": 6.9,
-    "queda": 0.047
-   },
-   {
-    "segundo": 5.3,
-    "queda": 0.047
+    "queda": 0.071
    },
    {
     "segundo": 9.5,
-    "queda": 0.047
+    "queda": 0.049
+   },
+   {
+    "segundo": 6.9,
+    "queda": 0.049
    },
    {
     "segundo": 9.0,
-    "queda": 0.042
+    "queda": 0.045
+   },
+   {
+    "segundo": 5.3,
+    "queda": 0.04
    }
   ]
  },
@@ -78,38 +144,38 @@
   "duracao_s": 61,
   "tipo": "short",
   "privacidade": "public",
-  "views": 545,
-  "likes": 12,
+  "views": 643,
+  "likes": 13,
   "comentarios": 0,
-  "estimatedMinutesWatched": 260,
-  "averageViewDuration": 48,
-  "averageViewPercentage": 80.28,
+  "estimatedMinutesWatched": 310,
+  "averageViewDuration": 49,
+  "averageViewPercentage": 80.37,
   "subscribersGained": 1,
   "shares": 1,
   "comments": 0,
-  "engagedViews": 272,
-  "retido_5pct": 1.1771,
-  "retido_50pct": 0.8266,
+  "engagedViews": 326,
+  "retido_5pct": 1.1692,
+  "retido_50pct": 0.8215,
   "maiores_quedas": [
    {
+    "segundo": 59.8,
+    "queda": 0.052
+   },
+   {
     "segundo": 59.2,
-    "queda": 0.055
+    "queda": 0.052
    },
    {
     "segundo": 4.9,
-    "queda": 0.055
+    "queda": 0.052
    },
    {
     "segundo": 1.8,
-    "queda": 0.044
+    "queda": 0.04
    },
    {
-    "segundo": 59.8,
-    "queda": 0.041
-   },
-   {
-    "segundo": 1.2,
-    "queda": 0.041
+    "segundo": 58.6,
+    "queda": 0.037
    }
   ]
  },
@@ -120,38 +186,38 @@
   "duracao_s": 49,
   "tipo": "short",
   "privacidade": "public",
-  "views": 863,
-  "likes": 13,
+  "views": 918,
+  "likes": 14,
   "comentarios": 0,
-  "estimatedMinutesWatched": 220,
-  "averageViewDuration": 34,
-  "averageViewPercentage": 69.44,
+  "estimatedMinutesWatched": 234,
+  "averageViewDuration": 33,
+  "averageViewPercentage": 68.2,
   "subscribersGained": 0,
   "shares": 0,
   "comments": 0,
-  "engagedViews": 313,
-  "retido_5pct": 1.1281999999999999,
-  "retido_50pct": 0.6506000000000001,
+  "engagedViews": 339,
+  "retido_5pct": 1.1268,
+  "retido_50pct": 0.6401,
   "maiores_quedas": [
    {
     "segundo": 48.5,
-    "queda": 0.125
+    "queda": 0.124
    },
    {
     "segundo": 47.5,
-    "queda": 0.074
-   },
-   {
-    "segundo": 47.0,
-    "queda": 0.061
+    "queda": 0.068
    },
    {
     "segundo": 46.5,
-    "queda": 0.058
+    "queda": 0.062
+   },
+   {
+    "segundo": 47.0,
+    "queda": 0.062
    },
    {
     "segundo": 5.4,
-    "queda": 0.051
+    "queda": 0.05
    }
   ]
  },
@@ -162,22 +228,22 @@
   "duracao_s": 77,
   "tipo": "short",
   "privacidade": "public",
-  "views": 2796,
+  "views": 2828,
   "likes": 52,
   "comentarios": 1,
-  "estimatedMinutesWatched": 1925,
+  "estimatedMinutesWatched": 1942,
   "averageViewDuration": 55,
-  "averageViewPercentage": 72.17,
+  "averageViewPercentage": 72.12,
   "subscribersGained": 4,
   "shares": 1,
   "comments": 2,
-  "engagedViews": 1675,
-  "retido_5pct": 1.1257,
-  "retido_50pct": 0.7127,
+  "engagedViews": 1692,
+  "retido_5pct": 1.1249,
+  "retido_50pct": 0.7123999999999999,
   "maiores_quedas": [
    {
     "segundo": 77,
-    "queda": 0.138
+    "queda": 0.137
    },
    {
     "segundo": 73.9,
@@ -185,7 +251,7 @@
    },
    {
     "segundo": 74.7,
-    "queda": 0.057
+    "queda": 0.056
    },
    {
     "segundo": 75.5,
@@ -193,7 +259,7 @@
    },
    {
     "segundo": 76.2,
-    "queda": 0.049
+    "queda": 0.048
    }
   ]
  },
@@ -204,7 +270,7 @@
   "duracao_s": 389,
   "tipo": "longo",
   "privacidade": "public",
-  "views": 46,
+  "views": 47,
   "likes": 3,
   "comentarios": 0,
   "estimatedMinutesWatched": 119,
@@ -246,18 +312,18 @@
   "duracao_s": 88,
   "tipo": "short",
   "privacidade": "public",
-  "views": 780,
+  "views": 778,
   "likes": 31,
   "comentarios": 0,
   "estimatedMinutesWatched": 508,
   "averageViewDuration": 53,
-  "averageViewPercentage": 60.38,
+  "averageViewPercentage": 60.58,
   "subscribersGained": 8,
   "shares": 0,
   "comments": 1,
-  "engagedViews": 463,
-  "retido_5pct": 1.0542,
-  "retido_50pct": 0.5488000000000001,
+  "engagedViews": 462,
+  "retido_5pct": 1.0541,
+  "retido_50pct": 0.5498,
   "maiores_quedas": [
    {
     "segundo": 83.6,
@@ -265,7 +331,7 @@
    },
    {
     "segundo": 85.4,
-    "queda": 0.063
+    "queda": 0.065
    },
    {
     "segundo": 6.2,
@@ -288,18 +354,18 @@
   "duracao_s": 51,
   "tipo": "short",
   "privacidade": "public",
-  "views": 1188,
+  "views": 1189,
   "likes": 14,
   "comentarios": 2,
   "estimatedMinutesWatched": 420,
   "averageViewDuration": 31,
-  "averageViewPercentage": 62.53999999999999,
+  "averageViewPercentage": 62.49,
   "subscribersGained": 2,
   "shares": 0,
   "comments": 1,
-  "engagedViews": 648,
-  "retido_5pct": 1.0895000000000001,
-  "retido_50pct": 0.5771999999999999,
+  "engagedViews": 649,
+  "retido_5pct": 1.0894,
+  "retido_50pct": 0.5763,
   "maiores_quedas": [
    {
     "segundo": 50.5,
@@ -330,37 +396,37 @@
   "duracao_s": 79,
   "tipo": "short",
   "privacidade": "public",
-  "views": 256,
+  "views": 257,
   "likes": 6,
   "comentarios": 0,
-  "estimatedMinutesWatched": 48,
-  "averageViewDuration": 23,
-  "averageViewPercentage": 29.98,
+  "estimatedMinutesWatched": 49,
+  "averageViewDuration": 24,
+  "averageViewPercentage": 30.65,
   "subscribersGained": 0,
   "shares": 0,
   "comments": 0,
-  "engagedViews": 98,
-  "retido_5pct": 1.0408,
-  "retido_50pct": 0.2143,
+  "engagedViews": 99,
+  "retido_5pct": 1.0404,
+  "retido_50pct": 0.22219999999999998,
   "maiores_quedas": [
    {
     "segundo": 7.9,
-    "queda": 0.133
+    "queda": 0.131
    },
    {
     "segundo": 5.5,
-    "queda": 0.102
+    "queda": 0.101
    },
    {
     "segundo": 6.3,
-    "queda": 0.092
-   },
-   {
-    "segundo": 7.1,
-    "queda": 0.061
+    "queda": 0.091
    },
    {
     "segundo": 12.6,
+    "queda": 0.061
+   },
+   {
+    "segundo": 7.1,
     "queda": 0.061
    }
   ]
@@ -372,7 +438,7 @@
   "duracao_s": 65,
   "tipo": "short",
   "privacidade": "public",
-  "views": 1518,
+  "views": 1519,
   "likes": 26,
   "comentarios": 2,
   "estimatedMinutesWatched": 688,
@@ -498,38 +564,38 @@
   "duracao_s": 431,
   "tipo": "longo",
   "privacidade": "public",
-  "views": 18,
+  "views": 21,
   "likes": 2,
   "comentarios": 0,
-  "estimatedMinutesWatched": 15,
-  "averageViewDuration": 83,
-  "averageViewPercentage": 19.44,
+  "estimatedMinutesWatched": 31,
+  "averageViewDuration": 133,
+  "averageViewPercentage": 31.010000000000005,
   "subscribersGained": 0,
   "shares": 0,
   "comments": 0,
-  "engagedViews": 11,
-  "retido_5pct": 0.2727,
-  "retido_50pct": 0.1818,
+  "engagedViews": 14,
+  "retido_5pct": 0.35710000000000003,
+  "retido_50pct": 0.2857,
   "maiores_quedas": [
    {
     "segundo": 8.6,
-    "queda": 0.273
-   },
-   {
-    "segundo": 17.2,
-    "queda": 0.182
+    "queda": 0.214
    },
    {
     "segundo": 12.9,
-    "queda": 0.182
-   },
-   {
-    "segundo": 25.9,
-    "queda": 0.091
+    "queda": 0.214
    },
    {
     "segundo": 431,
-    "queda": 0.091
+    "queda": 0.143
+   },
+   {
+    "segundo": 17.2,
+    "queda": 0.143
+   },
+   {
+    "segundo": 21.6,
+    "queda": 0.071
    }
   ]
  },
@@ -582,38 +648,38 @@
   "duracao_s": 134,
   "tipo": "short",
   "privacidade": "public",
-  "views": 84,
+  "views": 85,
   "likes": 6,
   "comentarios": 0,
-  "estimatedMinutesWatched": 50,
-  "averageViewDuration": 63,
-  "averageViewPercentage": 47.03,
+  "estimatedMinutesWatched": 52,
+  "averageViewDuration": 64,
+  "averageViewPercentage": 48.01,
   "subscribersGained": 1,
   "shares": 1,
   "comments": 0,
-  "engagedViews": 47,
-  "retido_5pct": 0.9148999999999999,
-  "retido_50pct": 0.4255,
+  "engagedViews": 48,
+  "retido_5pct": 0.9167000000000001,
+  "retido_50pct": 0.4375,
   "maiores_quedas": [
    {
+    "segundo": 132.7,
+    "queda": 0.083
+   },
+   {
     "segundo": 10.7,
-    "queda": 0.085
+    "queda": 0.083
    },
    {
     "segundo": 6.7,
-    "queda": 0.085
+    "queda": 0.083
    },
    {
-    "segundo": 132.7,
-    "queda": 0.085
-   },
-   {
-    "segundo": 2.7,
-    "queda": 0.064
+    "segundo": 131.3,
+    "queda": 0.062
    },
    {
     "segundo": 16.1,
-    "queda": 0.064
+    "queda": 0.062
    }
   ]
  },
@@ -624,7 +690,7 @@
   "duracao_s": 149,
   "tipo": "short",
   "privacidade": "public",
-  "views": 1411,
+  "views": 1413,
   "likes": 46,
   "comentarios": 0,
   "estimatedMinutesWatched": 1053,
