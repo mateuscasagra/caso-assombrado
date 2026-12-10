@@ -8,46 +8,54 @@
     1920,
     1080
   ],
-  "status": "curadoria",
+  "status": "producao",
   "pasta": "eps/2026-12-11_longo",
   "tentativas_roteiro": 0,
   "historico": [
     [
       "2026-12-10T04:18:55-03:00",
       "curadoria"
+    ],
+    [
+      "2026-12-10T04:23:03-03:00",
+      "aprovado"
+    ],
+    [
+      "2026-12-10T04:23:03-03:00",
+      "producao"
     ]
   ],
-  "atualizado": "2026-12-10T04:20:20-03:00",
+  "atualizado": "2026-12-10T04:23:03-03:00",
   "curadoria": {
-    "rodada": 1,
+    "rodada": 2,
     "notas": [
       7.0,
-      6.8,
-      7.0
+      7.4,
+      7.6
     ],
-    "nota_media": 6.93,
+    "nota_media": 7.33,
     "notas_baixas": 0,
-    "decisao": "REVISAR",
-    "retencao_media_pct": 47.3,
+    "decisao": "APROVADO",
+    "retencao_media_pct": 49.0,
     "retencao_media_segundos": 0,
     "quedas": [
       {
-        "onde": "Cena 7",
-        "por_que": "resumo narrado sem perigo"
+        "onde": "Cena 6 início",
+        "por_que": "resumo da noite sem perigo"
       },
       {
-        "onde": "Cena 7",
-        "por_que": "resumo sem perigo"
+        "onde": "Cena 7 início",
+        "por_que": "exposição da pasta sem perigo imediato"
       },
       {
-        "onde": "Cenas 6-7",
-        "por_que": "resumo narrado"
+        "onde": "Cena 5 3:10-4:40",
+        "por_que": "batida/eco repetidos 90 s"
       }
     ],
     "ajustes": [
-      "Cortar a Cena 7 para ~20 s e fazer o DU reaparecer completo (DUDA) no vidro antes da pasta; final em pergunta enfraquece a nota extra do Caíque.",
-      "Cortar a Cena 7 para ~20 s e fechar com pergunta aberta: meu pai não ficou com medo, ficou aliviado; cortar direto para a pasta.",
-      "Fundir cenas 6 e 7, cortar o resumo pela metade, plantar a pergunta da pasta antes da cena 8; DU vira ameaça ativa; final explica demais."
+      "Cena 6: cortar o parágrafo-resumo e começar direto na Nola sonâmbula, uma linha de ponte antes.",
+      "Cena 7: reduzir a lista a um caso (Anselmo/Nola) e pôr pressão de tempo: relógio 2:49, assobio começando ao fundo, passos da mãe no corredor.",
+      "Cena 5: cortar para ~55 s, só dois ecos (mãe e pai ao telefone), sem Polícia x3 nem rodada de batidas."
     ]
   },
   "curadoria_rodadas": [
@@ -81,6 +89,38 @@
         "Cortar a Cena 7 para ~20 s e fazer o DU reaparecer completo (DUDA) no vidro antes da pasta; final em pergunta enfraquece a nota extra do Caíque.",
         "Cortar a Cena 7 para ~20 s e fechar com pergunta aberta: meu pai não ficou com medo, ficou aliviado; cortar direto para a pasta.",
         "Fundir cenas 6 e 7, cortar o resumo pela metade, plantar a pergunta da pasta antes da cena 8; DU vira ameaça ativa; final explica demais."
+      ]
+    },
+    {
+      "rodada": 2,
+      "notas": [
+        7.0,
+        7.4,
+        7.6
+      ],
+      "nota_media": 7.33,
+      "notas_baixas": 0,
+      "decisao": "APROVADO",
+      "retencao_media_pct": 49.0,
+      "retencao_media_segundos": 0,
+      "quedas": [
+        {
+          "onde": "Cena 6 início",
+          "por_que": "resumo da noite sem perigo"
+        },
+        {
+          "onde": "Cena 7 início",
+          "por_que": "exposição da pasta sem perigo imediato"
+        },
+        {
+          "onde": "Cena 5 3:10-4:40",
+          "por_que": "batida/eco repetidos 90 s"
+        }
+      ],
+      "ajustes": [
+        "Cena 6: cortar o parágrafo-resumo e começar direto na Nola sonâmbula, uma linha de ponte antes.",
+        "Cena 7: reduzir a lista a um caso (Anselmo/Nola) e pôr pressão de tempo: relógio 2:49, assobio começando ao fundo, passos da mãe no corredor.",
+        "Cena 5: cortar para ~55 s, só dois ecos (mãe e pai ao telefone), sem Polícia x3 nem rodada de batidas."
       ]
     }
   ]
