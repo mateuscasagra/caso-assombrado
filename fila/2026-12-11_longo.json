@@ -8,7 +8,7 @@
     1920,
     1080
   ],
-  "status": "producao",
+  "status": "pronto_render",
   "pasta": "eps/2026-12-11_longo",
   "tentativas_roteiro": 0,
   "historico": [
@@ -23,9 +23,13 @@
     [
       "2026-12-10T04:23:03-03:00",
       "producao"
+    ],
+    [
+      "2026-12-10T05:40:21-03:00",
+      "pronto_render"
     ]
   ],
-  "atualizado": "2026-12-10T05:12:41-03:00",
+  "atualizado": "2026-12-10T05:40:21-03:00",
   "curadoria": {
     "rodada": 2,
     "notas": [
@@ -148,14 +152,14 @@
     "nosleep"
   ],
   "curadoria_animacao": {
-    "rodada": 1,
+    "rodada": 2,
     "notas": [
-      7.0,
-      5.6,
-      5.8
+      7.6,
+      7.6,
+      7.2
     ],
-    "mediana": 5.8,
-    "decisao": "REFAZER",
+    "mediana": 7.6,
+    "decisao": "APROVADO",
     "travas": []
   },
   "curadoria_animacao_rodadas": [
@@ -169,6 +173,22 @@
       "mediana": 5.8,
       "decisao": "REFAZER",
       "travas": []
+    },
+    {
+      "rodada": 2,
+      "notas": [
+        7.6,
+        7.6,
+        7.2
+      ],
+      "mediana": 7.6,
+      "decisao": "APROVADO",
+      "travas": []
     }
+  ],
+  "video": "video.mp4",
+  "render": [
+    "python cenas.py",
+    "python ep.py"
   ]
 }
