@@ -124,7 +124,7 @@ def head_part(spec, H, mood, eyes, look, mouth_open):
     cx, cy = W / 2, r * 2.0
     lw = max(3, int(Hs * 0.014))
     hair, hcol = s.get("hair", "short"), s.get("hair_col", (40, 26, 18))
-    if hair in ("pony", "bun", "curly"):
+    if hair in ("pony", "bun", "curly", "chiquinha"):
         C.hair_back(img, cx, cy, r, lw, hair, hcol)
     if s.get("headphones"):
         d = ImageDraw.Draw(img)
@@ -142,7 +142,7 @@ def head_part(spec, H, mood, eyes, look, mouth_open):
     m = mood
     if mouth_open and mood in ("calm", "worried", "determined", "talk", "smirk"):
         m = "talk"
-    fr = r * (0.95 if hair in ("long", "pony", "bun", "braids") else 1.0)
+    fr = r * (0.95 if hair in ("long", "pony", "bun", "braids", "chiquinha") else 1.0)
     fcy = cy + (r * 0.06 if hair in ("long", "pony", "bun", "braids") else 0)
     if m == "smirk":
         C.face(img, cx, fcy, fr, lw, "smirk", eyes, look)

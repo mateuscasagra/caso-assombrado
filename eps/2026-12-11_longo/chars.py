@@ -183,6 +183,10 @@ def hair_back(img, cx, cy, r, lw, style, col):
         ImageDraw.Draw(img).rounded_rectangle((cx - r * 1.12, cy - r * 1.1, cx + r * 1.12, cy + r * 2.1), int(r * 0.9), outline=LINE, width=lw)
     elif style == "pony":
         d.ellipse((cx + r * 0.7, cy - r * 0.9, cx + r * 1.45, cy + r * 0.9), fill=col, outline=LINE, width=lw)
+    elif style == "chiquinha":      # maria-chiquinha: dois rabos de cada lado, com elástico rosa
+        for sg in (-1, 1):
+            d.ellipse((cx + sg * r * 0.78 - r * 0.36, cy - r * 0.35, cx + sg * r * 0.78 + r * 0.36, cy + r * 1.0), fill=col, outline=LINE, width=lw)
+            d.ellipse((cx + sg * r * 0.78 - r * 0.2, cy - r * 0.5, cx + sg * r * 0.78 + r * 0.2, cy - r * 0.22), fill=(236, 90, 130), outline=LINE, width=max(1, lw // 2))
     elif style == "bun":
         d.ellipse((cx - r * 0.42, cy - r * 1.55, cx + r * 0.42, cy - r * 0.75), fill=col, outline=LINE, width=lw)
     elif style == "curly":
@@ -194,7 +198,7 @@ def hair_back(img, cx, cy, r, lw, style, col):
 
 def hair_front(img, cx, cy, r, lw, style, col):
     d = ImageDraw.Draw(img)
-    if style in ("long", "pony", "bun"):
+    if style in ("long", "pony", "bun", "chiquinha"):
         d.chord((cx - r * 1.02, cy - r * 1.06, cx + r * 1.02, cy - r * 0.02), 180, 360, fill=col, outline=LINE, width=lw)
         if style == "long":
             d.chord((cx - r * 1.02, cy - r * 1.06, cx + r * 0.2, cy + r * 0.2), 180, 270, fill=col)
