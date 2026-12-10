@@ -31,9 +31,13 @@
     [
       "2026-12-09T04:23:09-03:00",
       "erro"
+    ],
+    [
+      "2026-12-09T21:16:15-03:00",
+      "erro"
     ]
   ],
-  "atualizado": "2026-12-09T04:23:09-03:00",
+  "atualizado": "2026-12-09T21:16:15-03:00",
   "curadoria": {
     "rodada": 1,
     "notas": [
@@ -189,13 +193,13 @@
     "mistério"
   ],
   "curadoria_animacao": {
-    "rodada": 3,
+    "rodada": 4,
     "notas": [
-      6.8,
-      7.0,
-      6.0
+      6.6,
+      6.6,
+      7.2
     ],
-    "mediana": 6.8,
+    "mediana": 6.6,
     "decisao": "REPROVADO",
     "travas": []
   },
@@ -232,7 +236,18 @@
       "mediana": 6.8,
       "decisao": "REPROVADO",
       "travas": []
+    },
+    {
+      "rodada": 4,
+      "notas": [
+        6.6,
+        6.6,
+        7.2
+      ],
+      "mediana": 6.6,
+      "decisao": "REPROVADO",
+      "travas": []
     }
   ],
-  "erro": "animação reprovada pelos 3 curadores na rodada 3 (mediana 6.8 < 7.0): não vai para o YouTube. Ver eps/2026-12-09_longo/curadoria/animacao-rodada-3.json"
+  "erro": "animação reprovada pelos 3 curadores na rodada 4 (mediana 6.6 < 7.0): não vai para o YouTube. Ver eps/2026-12-09_longo/curadoria/animacao-rodada-4.json"
 }

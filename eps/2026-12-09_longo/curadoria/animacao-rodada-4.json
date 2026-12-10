@@ -1,0 +1,219 @@
+[
+ {
+  "nota": 6.6,
+  "resumo": "1 grave: reflexo do Extra na cena 9 não lê como reflexo. Médios: sombra 'pra frente' da cena 10, 21 do Léo some antes de 'apaga' (2), cena 5 parada, cabeças que não viram (7), corredor escuro sem diretoria (8).",
+  "ajustes": [
+   {
+    "gravidade": "grave",
+    "cena": "9",
+    "tempo": "7:05-7:20",
+    "folha": "cena_10.jpg",
+    "correcao": "vidro com caixilho, Extra atrás do vidro alpha ~0,5, Léo de costas à frente; tirar a cabeça azul gigante do primeiro plano"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "10",
+    "tempo": "8:21-8:35",
+    "folha": "cena_11.jpg",
+    "correcao": "sombras da fila para trás, plano aberto do chão em ~510 s com a do Léo vindo para a câmera"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "2",
+    "tempo": "1:20",
+    "folha": "cena_02.jpg",
+    "correcao": "21 do Léo some em w:apaga com 2 piscadas"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "5",
+    "tempo": "3:30-4:04",
+    "folha": "cena_06.jpg",
+    "correcao": "planos novos a cada ≤8 s: POV da fresta, porta tremendo, pés sob a porta no plano principal"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "7",
+    "tempo": "5:08-5:16",
+    "folha": "cena_08.jpg",
+    "correcao": "cabeças das silhuetas girando em sequência; contador em área livre"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "8",
+    "tempo": "5:55-6:21",
+    "folha": "cena_09.jpg",
+    "correcao": "porta da DIRETORIA ao fundo, portas batendo na parede em 'Dezessete/Dezoito', lâmpada estourando, corredor mais claro"
+   },
+   {
+    "gravidade": "polimento",
+    "cena": "6",
+    "tempo": "4:36-4:58",
+    "correcao": "sombra com forma da Marta; separar Davi e Léo em 303 s"
+   },
+   {
+    "gravidade": "polimento",
+    "cena": "10",
+    "tempo": "8:48",
+    "correcao": "cartão final em área livre"
+   }
+  ]
+ },
+ {
+  "nota": 6.6,
+  "resumo": "1 grave: silhuetas da cena 4 viraram cabeças gigantes translúcidas sem corpo. Médios: reflexo confuso e mesa/batidas ausentes (9), porta das batidas (5), sombras do fim (10), corredor parado (7), lâmpada/portas/corrida (8), sombra do Extra (1).",
+  "ajustes": [
+   {
+    "gravidade": "grave",
+    "cena": "4",
+    "tempo": "2:29-2:56",
+    "folha": "cena_05.jpg",
+    "correcao": "silhuetas de corpo inteiro, pés no chão, menores que os alunos da frente, mais escuras, cabeça inclinada; contador n/37 em área limpa"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "9",
+    "tempo": "7:05-7:40",
+    "folha": "cena_10.jpg",
+    "correcao": "janela com caixilho/vidro; reflexo fraco do Extra a um palmo da nuca de Léo; microfone na mão de Léo"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "9",
+    "tempo": "6:21-6:30",
+    "folha": "cena_10.jpg",
+    "correcao": "Davi empurrando a mesa até a porta; porta vibrando nas batidas"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "5",
+    "tempo": "3:50-4:20",
+    "folha": "cena_06.jpg",
+    "correcao": "porta inteira com cabo tremendo a cada batida; sombras de pés antecipadas"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "10",
+    "tempo": "8:20-8:30",
+    "folha": "cena_11.jpg",
+    "correcao": "sol de frente; sombras de todos para trás (para cima no quadro), só a de Léo para a câmera; plano do chão com as duas sombras"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "7",
+    "tempo": "5:20-5:53",
+    "folha": "cena_08.jpg",
+    "correcao": "personagens se movendo, feixe do celular nas fotos, silhuetas virando a cabeça uma a uma, close legível da placa R. S./Hoje 17:40"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "8",
+    "tempo": "5:58-6:20",
+    "folha": "cena_09.jpg",
+    "correcao": "lâmpada estourando com flash/faíscas/apagão; portas abrindo em sequência ao fundo com gente saindo menor e mais longe; travelling da corrida"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "1",
+    "tempo": "0:44",
+    "folha": "cena_01.jpg",
+    "correcao": "sombra do Extra com silhueta do corpo, esticada até o poste, legível"
+   },
+   {
+    "gravidade": "polimento",
+    "cena": "2",
+    "tempo": "1:11",
+    "correcao": "rótulo NA FILA/NA LISTA legível em área limpa"
+   },
+   {
+    "gravidade": "polimento",
+    "cena": "3",
+    "tempo": "2:15",
+    "correcao": "Davi puxando Léo pela camiseta atrás da cantina"
+   },
+   {
+    "gravidade": "polimento",
+    "cena": "10",
+    "tempo": "8:48-8:55",
+    "correcao": "cartão final em área limpa, três legíveis"
+   }
+  ]
+ },
+ {
+  "nota": 7.2,
+  "resumo": "Sem erros graves; médios: silhuetas gigantes (4,7), sombras do fim ambíguas contra a fala (10), planos longos parados (5,7), reflexo confuso (9).",
+  "ajustes": [
+   {
+    "gravidade": "medio",
+    "cena": "4",
+    "tempo": "2:29",
+    "folha": "cena_05.jpg",
+    "correcao": "silhuetas do fundo em escala de profundidade (cenas 4 e 7)"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "7",
+    "tempo": "5:09",
+    "folha": "cena_07.jpg",
+    "correcao": "dividir 320-353s em 3 planos, luz do celular varrendo fotos, cabeças das silhuetas virando uma a uma"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "10",
+    "tempo": "8:25",
+    "folha": "cena_11.jpg",
+    "correcao": "sol de frente: sombras do grupo para o fundo, só a de Léo vindo para a câmera, close no chão"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "9",
+    "tempo": "7:05",
+    "folha": "cena_10.jpg",
+    "correcao": "Extra só no reflexo, rosto colado atrás da nuca de Léo; microfone na mão de Léo; close 'a um palmo'"
+   },
+   {
+    "gravidade": "medio",
+    "cena": "5",
+    "tempo": "3:27",
+    "folha": "cena_06.jpg",
+    "correcao": "plano da porta sacudida com cabo tremendo e sombras de pés; tirar quadro quase preto de 257s"
+   },
+   {
+    "gravidade": "polimento",
+    "cena": "6",
+    "tempo": "4:44",
+    "correcao": "dolly lento no close da falsa Marta; plano da chave na parede"
+   },
+   {
+    "gravidade": "polimento",
+    "cena": "2",
+    "tempo": "0:54",
+    "correcao": "Marta agachada na frente do Extra"
+   },
+   {
+    "gravidade": "polimento",
+    "cena": "8",
+    "tempo": "6:12",
+    "correcao": "recentrar Davi/Léo aos 372s; portas abrindo mais legíveis"
+   },
+   {
+    "gravidade": "polimento",
+    "cena": "4",
+    "tempo": "3:10",
+    "correcao": "contador acompanhando 'faltam treze'; mão contando nos dedos"
+   },
+   {
+    "gravidade": "polimento",
+    "cena": "7",
+    "tempo": "5:30",
+    "correcao": "placas 2º ANO B coerentes com o diário"
+   },
+   {
+    "gravidade": "polimento",
+    "cena": "10",
+    "tempo": "8:48",
+    "correcao": "cartão final sem encostar nas cabeças"
+   }
+  ]
+ }
+]
