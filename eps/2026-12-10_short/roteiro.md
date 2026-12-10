@@ -58,3 +58,8 @@ SOM: batida de coração, galo cantando longe; corte seco no fim da chamada.
 - Nenhuma fala passa de ~5 s sem imagem nova (cortes a cada 1-3 s). Texto: ~185 palavras faladas + ~4 s de pausas, ~85 s no ritmo do canal.
 - Coerência de animação (regra 48e): hora progride 3:10 → 3:11 no relógio do rádio; as portas e janelas ficam fechadas até o fim (a ameaça nunca entra); o galo está no muro em todos os planos do quintal; a vó da cama dorme (olhos fechados, boca fechada) até a cena 5; só a cena 4 mostra patas de galo (no quintal, de corpo inteiro, já presente quando a luz abre a fresta); as duas "vós" têm a mesma camisola na cena 6; a escala do vulto no quintal (adulta, no capim, longe) é menor que a de Duda na janela.
 - Onomatopeia ("tec, tec") só vai no `sons.py`; fora da narração. Concordância: narradora no feminino. Sem "matar" nem derivados.
+
+## AJUSTES DA CURADORIA (obrigatórios na produção)
+- Cena 4: NÃO mostrar patas de galo pela fresta; só a "vó" do quintal de costas, imóvel, cabeça virando devagar, pés escondidos pela névoa/capim. A dúvida (qual é a vó?) dura até o fim: no último segundo, um pé de galo aparece saindo de baixo do lençol da vó da CAMA.
+- Cena 2: a regra do galo em uma linha só ("Vó sempre disse: galo depois das três, ninguém responde."), a voz do quintal já interrompe.
+- Fecho: a última fala é a pergunta "Qual delas você deixa entrar?" e "Segue o Caso Assombrado" (≤ 4 s).

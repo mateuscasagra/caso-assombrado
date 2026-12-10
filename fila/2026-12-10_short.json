@@ -8,7 +8,7 @@
     1080,
     1920
   ],
-  "status": "curadoria",
+  "status": "producao",
   "pasta": "eps/2026-12-10_short",
   "tentativas_roteiro": 1,
   "historico": [
@@ -23,39 +23,47 @@
     [
       "2026-12-10T05:45:22-03:00",
       "curadoria"
+    ],
+    [
+      "2026-12-10T05:46:00-03:00",
+      "aprovado"
+    ],
+    [
+      "2026-12-10T05:46:00-03:00",
+      "producao"
     ]
   ],
-  "atualizado": "2026-12-10T05:45:22-03:00",
+  "atualizado": "2026-12-10T05:46:00-03:00",
   "curadoria": {
-    "rodada": 2,
+    "rodada": 1,
     "notas": [
-      6.8,
-      6.8,
-      6.8
+      7.2,
+      7.3,
+      7.3
     ],
-    "nota_media": 6.8,
+    "nota_media": 7.27,
     "notas_baixas": 0,
-    "decisao": "DESCARTADO",
-    "retencao_media_pct": 70.7,
+    "decisao": "APROVADO",
+    "retencao_media_pct": 76.7,
     "retencao_media_segundos": 0,
     "quedas": [
       {
-        "onde": "0:12-0:30",
-        "por_que": "exposição calma após o gancho"
+        "onde": "Cena 4",
+        "por_que": "patas de galo entregam o monstro"
       },
       {
-        "onde": "0:50-1:05",
-        "por_que": "contagem previsível e fala do avô repetida"
+        "onde": "Cena 2",
+        "por_que": "regra em cima do gancho"
       },
       {
-        "onde": "0:55-1:15",
-        "por_que": "repetição do mesmo susto; Short longo"
+        "onde": "Cena 4",
+        "por_que": "patas entregam qual é o monstro"
       }
     ],
     "ajustes": [
-      "Cortar cena 1983, fundir abertura e sábado e levar a primeira ameaça física ao segundo 15.",
-      "Cortar 'quinta, cinco. sexta, seis' e a 2ª fala do avô; ir direto ao redemoinho antes dos 50 s; terminar na imagem do sorriso.",
-      "Fundir farinha e contagem numa linha, antecipar o clímax; ~1:15-1:25."
+      "Cortar as patas na cena 4: pela fresta só a vó de costas; patas só no fim, na da cama; fecho com a pergunta.",
+      "Fundir cenas 2 e 3, regra em uma linha, voz interrompe; fecho com pergunta.",
+      "Sem patas na cena 4; dúvida até o fim (pé de galo da vó da cama no último segundo)."
     ]
   },
   "curadoria_rodadas": [
@@ -121,6 +129,38 @@
         "Cortar cena 1983, fundir abertura e sábado e levar a primeira ameaça física ao segundo 15.",
         "Cortar 'quinta, cinco. sexta, seis' e a 2ª fala do avô; ir direto ao redemoinho antes dos 50 s; terminar na imagem do sorriso.",
         "Fundir farinha e contagem numa linha, antecipar o clímax; ~1:15-1:25."
+      ]
+    },
+    {
+      "rodada": 1,
+      "notas": [
+        7.2,
+        7.3,
+        7.3
+      ],
+      "nota_media": 7.27,
+      "notas_baixas": 0,
+      "decisao": "APROVADO",
+      "retencao_media_pct": 76.7,
+      "retencao_media_segundos": 0,
+      "quedas": [
+        {
+          "onde": "Cena 4",
+          "por_que": "patas de galo entregam o monstro"
+        },
+        {
+          "onde": "Cena 2",
+          "por_que": "regra em cima do gancho"
+        },
+        {
+          "onde": "Cena 4",
+          "por_que": "patas entregam qual é o monstro"
+        }
+      ],
+      "ajustes": [
+        "Cortar as patas na cena 4: pela fresta só a vó de costas; patas só no fim, na da cama; fecho com a pergunta.",
+        "Fundir cenas 2 e 3, regra em uma linha, voz interrompe; fecho com pergunta.",
+        "Sem patas na cena 4; dúvida até o fim (pé de galo da vó da cama no último segundo)."
       ]
     }
   ]
