@@ -47,7 +47,6 @@ FALAS = [
                ("N", "O assobio sumiu dentro da casa. / Ficou um silêncio de um segundo inteiro."), ("PAUSE", 0.9),
                ("N", "Ele já sabia. / E lá do corredor... / veio um clique.")], hold=0.7, punch=["w:abertos"]),
 
-    dict(cena="titulo", title=True, dur=2.3),
 
     dict(cena=3, chapter=("CAPÍTULO TRÊS", "A PERSIANA"),
          segs=[("N", "Eu corri. / Eu não corro. / Nunca fui de esporte. / Mas cheguei na sala num segundo."), ("PAUSE", 0.4),
