@@ -14,7 +14,13 @@ Efeitos prontos (motor.py): whoosh boom hit sting creak heartbeat wind crickets 
 Efeito novo: escreva a função aqui (recebe a duração em s, devolve np.float32 a 48 kHz) e registre em SFX_EXTRA e GAIN_EXTRA.
 Mixagem (teto rígido, o motor aplica): efeitos 6,5 dB abaixo da voz e abaixados enquanto alguém fala; música ~20 dB abaixo.
 """
-from motor import np, SR, noise, _bp, _env, _norm  # noqa: F401
+from motor import np, SR, noise, lp, _env, _norm  # noqa: F401
+
+
+def _bp(x, lo, hi):
+    """passa-faixa por media movel (o _bp do motor zera o sinal); janela = SR/frequencia"""
+    return (lp(x, hi / SR) - lp(x, lo / SR)).astype(np.float32)
+
 
 SONS = {
     # gancho: canto seco do galo, silencio, e a voz doce responde
@@ -104,4 +110,4 @@ def s_unha(dur=None):
 
 
 SFX_EXTRA = dict(galo=s_galo, galo_longe=s_galo_longe, grama=s_grama, assoalho=s_assoalho, unha=s_unha)
-GAIN_EXTRA = dict(galo=0.3, galo_longe=0.3, grama=0.3, assoalho=0.3, unha=0.4)
+GAIN_EXTRA = dict(galo=0.14, galo_longe=0.1, grama=0.25, assoalho=0.25, unha=0.3)
