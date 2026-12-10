@@ -408,7 +408,7 @@ def _letras_mask(txt, tam, tilt, seed):
     k = ("letras", txt, tam, tilt, seed)
     if k not in _cache2:
         rng = np.random.default_rng(seed)
-        f = font("ExtraBold", tam)
+        f = font("SemiBold", tam)
         larg = int(tam * 0.85 * len(txt)) + 60
         im = Image.new("L", (larg, int(tam * 1.8)), 0)
         x = 30
@@ -421,7 +421,7 @@ def _letras_mask(txt, tam, tilt, seed):
             im.paste(ci, (x - int(tam * 0.65) + adv // 2, int(rng.uniform(-0.06, 0.06) * tam)), ci)
             boxes.append((x - 4, x + adv + 4))
             x += adv
-        _cache2[k] = (im.filter(ImageFilter.MaxFilter(3)), boxes)
+        _cache2[k] = (im, boxes)
     return _cache2[k]
 
 
@@ -461,8 +461,9 @@ def d_nome_vidro(w, sh, a, t):
         if t < t0:
             continue
         fim = cue(sh, e["some"]) if e.get("some") is not None else None
-        if fim is not None and t >= fim:
+        if fim is not None and t >= fim + 0.8:
             continue
+        fo = 1.0 if fim is None or t < fim else 1 - (t - fim) / 0.8
         mk, boxes = _letras_mask(e["txt"], e["tam"], e.get("tilt", 7), e.get("seed", 3))
         ox, oy = int(e["cx"] - x0 - mk.width / 2), int(e["cy"] - y0 - mk.height / 2)
         arr = np.asarray(mk, np.float32) / 255
@@ -481,7 +482,7 @@ def d_nome_vidro(w, sh, a, t):
                 pi = min(max(p * n - i, 0), 1)
             cut = int(arr.shape[0] * pi)
             gate[:cut, max(bx0, 0):min(bx1, arr.shape[1])] = 1                  # o traço desce de cima pra baixo, letra por letra
-        arr = arr * gate
+        arr = arr * gate * fo
         sx0, sy0 = max(ox, 0), max(oy, 0)
         sx1, sy1 = min(ox + arr.shape[1], bw), min(oy + arr.shape[0], bh)
         if sx1 > sx0 and sy1 > sy0:
@@ -999,13 +1000,16 @@ def VAIVEM(t0, t1, a, b, passo=0.3):
     return ks
 
 
+POSES["ajoelha"] = dict(lean=6, tilt=6, la=(-35, 80), ra=(35, 70), ll=(-95, 150), rl=(95, -150))
+POSES["ajoelha_a"] = dict(lean=8, tilt=8, la=(-35, 80), ra=(45, 80), ll=(-95, 150), rl=(95, -150))
+POSES["ajoelha_b"] = dict(lean=8, tilt=8, la=(-35, 80), ra=(60, 95), ll=(-95, 150), rl=(95, -150))
 POSES["esfrega_a"] = dict(lean=3, tilt=2, la=(-12, -6), ra=(120, 10), ll=(-6, 0), rl=(6, 0))
 POSES["esfrega_b"] = dict(lean=3, tilt=2, la=(-12, -6), ra=(150, 60), ll=(-6, 0), rl=(6, 0))
 
 # ------------------------------------------------------------------ 6: o nome no vidro (153,8 s)
 LONA6 = LONA(7, luz=[(0, 0.5), (30.0, 0.5), (32.8, 0.85), (66.0, 0.85), (67.6, 0.1)], cad=[(0, "fechado"), (74.0, "aberto")], cord_y=790,
              nivel=[(0, 0), (73.8, 0), (74.4, 0.5), (75.6, 1.0), (153.8, 1.0)],
-             sombra=[(0, 0.7, 0.0, 1.0), (33.0, 0.7, 0.0, 1.0), (35.6, 0.64, 1.0, 1.0), (43.0, 0.64, 1.0, 1.0), (54.8, 0.64, 1.0, 1.0), (67.5, 0.64, 1.0, 1.0),
+             sombra=[(0, 0.7, 0.0, 1.0), (33.0, 0.7, 0.0, 1.0), (35.6, 0.78, 1.0, 1.0), (43.0, 0.78, 1.0, 1.0), (54.8, 0.78, 1.0, 1.0), (67.5, 0.78, 1.0, 1.0),
                      (69.5, 1.7, 0.4, 1.0)],
              tremor=[(0.3, 0.45, 2.2), (1.2, 1.35, 2.2), (2.1, 2.25, 2.2), (3.0, 3.15, 2.2), (54.9, 55.3, 8.0)])
 SOFA6 = [A(MAE, 1890, S_FEET(700), 700, [(0, "sit")], mood="calm", eyes_at=0.05),
@@ -1013,8 +1017,8 @@ SOFA6 = [A(MAE, 1890, S_FEET(700), 700, [(0, "sit")], mood="calm", eyes_at=0.05)
          A(DUDA, 1700, S_FEET(620), 620, [(0, "sit")], mood="worried", noblink=True, looks=[(0, 0.9)], de=30.2, some=43.6),
          A(DUDA, 1700, S_FEET(620), 620, [(0, "sit")], mood="worried", looks=[(0, 0.5)], de=60.0, some=71.8),
          A(NOLA, 2040, S_FEET(470), 470, [(0, "sit")], mood="calm", eyes_at=0.05, some=24.5),
-         A(PAI, 1500, 1135, 760, [(0, "senta_chao")], mood="calm", eyes_at=0.05, some=70.4),
-         A(CAIQUE, 1380, 1130, 570, [(0, "senta_chao")], mood="sad", drained=True, eyes_at=0.05)]
+         A(PAI, 1800, 1135, 760, [(0, "senta_chao")], mood="calm", eyes_at=0.05, some=70.4),
+         A(CAIQUE, 1620, 1130, 570, [(0, "senta_chao")], mood="sad", drained=True, eyes_at=0.05)]
 NOLA6A = A(NOLA, 1990, 1140, 470, [(0, "stand")], mood="calm", noblink=True, looks=[(0, 0.5)], de=24.5, some=28.0)
 NOLA6B = A(NOLA, 2050, 1130, 470, [(0, "reach_up")], mood="calm", noblink=True, costas=True, de=28.0, some=59.5,
            mov=[(28.0, FX(2050), FY(1130), 470), (36.0, FX(1330), FY(1130), 470), (47.2, FX(1330), FY(1130), 470), (48.6, FX(1450), FY(1130), 470)],
@@ -1037,7 +1041,8 @@ VISUAL[6] = dict(
                 (28.0, 30.9, (1700, 720, 1.2, 0.0), (1500, 720, 1.3, 0.06)),
                 (30.9, 32.8, (1700, 690, 2.1, 0.0), (1700, 690, 2.3, 0.04)),
                 (32.8, 37.3, (1200, 500, 1.25, 0.0), (1290, 700, 1.7, 0.06)),
-                (37.3, 43.5, (1300, 740, 2.0, 0.0), (1300, 740, 2.2, 0.05)),
+                (37.3, 40.2, (1300, 720, 2.2, 0.0), (1310, 720, 2.35, 0.05)),
+                (40.2, 43.5, (1400, 800, 3.0, 0.0), (1400, 800, 3.3, 0.04)),
                 (43.5, 48.5, (1550, 760, 1.3, 0.0), (1420, 760, 1.4, 0.05)),
                 (48.5, 54.4, (1400, 770, 2.3, 0.0), (1410, 770, 2.5, 0.03)),
                 (54.4, 59.4, (1180, 500, 1.3, 0.0), (1180, 520, 1.45, 0.06)),
@@ -1047,7 +1052,11 @@ VISUAL[6] = dict(
                 (71.8, 75.2, (350, 640, 1.5, 0.0), (330, 640, 1.65, 0.05)),
                 (75.2, 77.8, (1190, 650, 1.6, 0.0), (1190, 650, 1.7, 0.04)),
                 (77.8, 88.8, (900, 700, 1.2, 0.0), (300, 700, 1.3, 0.05)),
-                (88.8, 103.6, (2100, 640, 1.4, 0.0), (2100, 650, 1.6, 0.06)),
+                (88.8, 92.0, (1152, 648, 1.0, 0.0), (1152, 648, 1.06, 0.05)),
+                (92.0, 96.0, (1480, 700, 1.8, 0.0), (1480, 700, 1.95, 0.04)),
+                (96.0, 99.0, (1450, 800, 2.6, 0.0), (1450, 800, 2.8, 0.04)),
+                (99.0, 100.0, (1300, 650, 1.3, 0.0), (1300, 650, 1.35, 0.04)),
+                (100.0, 103.6, (1480, 640, 2.4, 0.0), (1480, 640, 2.7, 0.05)),
                 (103.6, 108.9, (1075, 640, 2.0, 0.0), (1075, 640, 2.2, 0.05)),
                 (108.9, 113.0, (1000, 700, 1.25, 0.0), (1050, 700, 1.4, 0.06)),
                 (113.0, 127.5, (1180, 620, 1.6, 0.0), (1180, 640, 1.75, 0.06)),
@@ -1064,22 +1073,25 @@ VISUAL[6] = dict(
             dict(desenho="painel", img="pais_full", de=71.8, some=75.2),
             A(DUDA, 420, 1150, 620, [(0, "stand")], mood="worried", looks=[(0, -1.0)], de=71.8, some=75.2),
             A(NOLA, 330, 1130, 470, [(0, "stand")], mood="sad", looks=[(0, -1.0)], de=71.8, some=75.2),
-            dict(desenho="painel", img="pais_full", de=88.8, some=103.6),
-            dict(desenho="armario", abre=[(0, 0.0), (89.0, 0.0), (89.8, 1.0)], pasta=[(89.0, 93.6), (98.9, 103.6)]),
-            A(PAI, 2130, 1140, 760, [(0, "agacha"), (93.5, "write"), (98.7, "agacha"), (100.1, "hands_face"), (102.0, "agacha")], costas=True, mood="calm",
-              de=88.8, some=103.6),
-            dict(desenho="vao", slit=(1900, 2300), de=88.8, some=103.6),
+            dict(desenho="painel", img="vao_armario", de=88.8, some=103.6),
+            A(PAI, 1480, 1150, 640, [(0, "ajoelha"), (96.1, "ajoelha_a"), *VAIVEM(96.2, 98.5, "ajoelha_b", "ajoelha_a", 0.35), (98.6, "ajoelha"), (100.1, "hands_face"), (102.0, "ajoelha")],
+              mood="calm", moods=[(100.1, "worried"), (101.85, "happy")], prop="pasta_caneta", prop_from=93.5, prop_until=99.4, de=88.8, some=103.6, look=0.0),
+            A(DUDA, 400, 1400, 900, [(0, "stand")], mood="worried", looks=[(0, 0.9)], de=88.8, some=103.6),
+            dict(desenho="brilho", pos=(560, 690), r=190, cor=(255, 200, 140), k=0.35, de=88.8, ate=103.6),
+            dict(desenho="painel", img="vao_frente", de=88.8, some=103.6),
             dict(desenho="painel", img="pais_full", de=103.6, some=108.9),
             A(DUDA, 1075, 1085, 580, [(0, "stand")], mood="worried", looks=[(0, 0.4)], de=103.6, some=108.9),
             dict(desenho="painel", img="sala_manha", de=108.9),
-            A(DUDA, 300, 1170, 620, [(0, "stand"), (127.6, "esfrega_a"), *VAIVEM(127.7, 129.7, "esfrega_a", "esfrega_b"), (129.9, "stand")], costas=True, mood="worried",
+            A(DUDA, 300, 1170, 620, [(0, "stand"), (127.8, "esfrega_a"), *VAIVEM(127.9, 129.5, "esfrega_a", "esfrega_b"), (129.7, "stand")], costas=True, mood="worried",
               de=108.9, walk=(109.4, 113.0, FX(300), FX(830))),
             dict(desenho="nome_vidro", box=C.SA_JANELA, fog=[(108.9, 0.0), (115.0, 0.0), (117.0, 0.55), (153.8, 0.6)], respira=(1010, 700), respira_de="w:Inteiro",
-                 letras=[dict(txt="CAÍQUE", t0=122.1, t1=124.2, cx=1180, cy=640, tam=62, seed=3, some=128.9),
-                         dict(txt="DU", t0=125.3, t1=127.2, cx=1180, cy=730, tam=42, seed=5, some=128.9),
-                         dict(txt="DUDA", t0=137.0, t1=147.5, cx=1180, cy=690, tam=100, seed=9, tilt=9,
-                              t_letras=[(137.0, 144.3), (144.4, 145.2), (145.2, 145.9), (146.1, 147.4)])],
-                 limpa=(128.6, 129.7))])
+                 letras=[dict(txt="CAÍQUE", t0=122.1, t1=124.4, cx=1180, cy=640, tam=70, seed=3, some=130.0),
+                         dict(txt="DU", t0=125.4, t1=127.3, cx=1180, cy=730, tam=50, seed=5, some=130.0, t_letras=[(125.4, 126.3), (126.4, 127.3)]),
+                         dict(txt="CAÍQUE", t0=133.3, t1=137.0, cx=1180, cy=640, tam=70, seed=3, some=143.9),
+                         dict(txt="DU", t0=137.2, t1=139.4, cx=1180, cy=730, tam=50, seed=5, some=143.9, t_letras=[(137.2, 138.2), (138.3, 139.4)]),
+                         dict(txt="DUDA", t0=143.9, t1=147.3, cx=1180, cy=690, tam=110, seed=9, tilt=9,
+                              t_letras=[(143.9, 144.65), (144.7, 145.4), (145.4, 146.1), (146.2, 147.3)])],
+                 limpa=(127.9, 129.4))])
 
 # ------------------------------------------------------------------ 7: a pasta (151,7 s) — rua de dia (inserto), quarto dos pais à noite
 PX = 2060                                  # onde Duda para na frente do guarda-roupa

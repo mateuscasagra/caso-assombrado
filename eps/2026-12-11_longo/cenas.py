@@ -895,6 +895,61 @@ def titulo_fundo():
     finaliza(t, "titulo_fundo", esc=1.5, cor=(0.88, 0.92, 1.1), vig=0.4, seed=159)
 
 
+
+# ================================================================== O ARMÁRIO VISTO PELO VÃO DA PORTA (cena 6): guarda-roupa de quarto aberto, roupas, caixa de sapato
+def vao_armario():
+    """painel 2304x1296: o quarto dos pais no escuro e, no meio, o guarda-roupa aberto (cabides, roupas, prateleira, caixas) com uma luz fraca vinda do abajur"""
+    t = Tela(W, H, (24, 20, 24))
+    parede(t, (0, 0, W, 1040), (96, 88, 82), (70, 66, 64), seed=301, escala=1.0)
+    piso_madeira(t, 1040, (92, 66, 48), seed=302, vp=(1344, 520), claro=0.9)
+    sanca(t, 56, (60, 56, 54))
+    ax0, ay0, ax1, ay1 = 980, 110, 2100, 1090
+    sombra(t, R((ax0, ay0, ax1, ay1)), 18, 12, 26, 0.5)
+    pintar(t, R((ax0, ay0, ax1, ay1)), (112, 78, 54), cor2=(84, 58, 42), tex="madeira_v", seed=303, grad=(1.05, 0.8), ao=0.4, contorno=3, var=0.12, gasto=0.3)
+    ix0, iy0, ix1, iy1 = ax0 + 60, ay0 + 60, ax1 - 60, ay1 - 40
+    pintar(t, R((ix0, iy0, ix1, iy1)), (36, 26, 24), cor2=(20, 14, 14), tex="madeira_v", seed=304, ao=0.5, contorno=3, var=0.08)           # interior
+    pintar(t, R((ix0, iy0 + 120, ix1, iy0 + 134)), (150, 154, 160), tex="metal", ao=0.2, contorno=2)                                  # barra dos cabides
+    pintar(t, R((ix0 + 30, iy0 + 20, ix1 - 30, iy0 + 100), 6), (170, 160, 150), tex="tecido", seed=305, ao=0.4, contorno=2, var=0.2)   # lençóis dobrados
+    pintar(t, R((ix0, iy0 + 110, ix1, iy0 + 120)), (90, 62, 44), tex="madeira", seed=306, ao=0.2, contorno=2)                          # prateleira
+    cores = [(70, 84, 120), (122, 70, 74), (86, 108, 86), (140, 122, 92), (64, 62, 86), (150, 100, 120), (90, 96, 104)]
+    for k in range(13):
+        cx = ix0 + 50 + k * 72
+        cor = cores[k % 7]
+        linhas(t, lambda d, cx=cx: d.line((cx, iy0 + 120, cx, iy0 + 150), fill=(170, 172, 178, 255), width=4))
+        larg = 30 + (k * 7) % 14
+        comp = 330 + (k * 37) % 120
+        pintar(t, P([(cx - 7, iy0 + 150), (cx + 7, iy0 + 150), (cx + larg, iy0 + 196), (cx + larg + 12, iy0 + 150 + comp), (cx - larg - 12, iy0 + 150 + comp), (cx - larg, iy0 + 196)]), cor, tex="tecido", seed=310 + k,
+               grad=(1.0, 0.7), ao=0.4, contorno=2, var=0.22)
+    pintar(t, R((ix0, iy1 - 140, ix1, iy1)), (44, 32, 28), tex="madeira", seed=330, ao=0.3, contorno=2)                                # fundo do armário
+    pintar(t, R((ix0 + 70, iy1 - 120, ix0 + 330, iy1 - 10)), (228, 222, 206), tex="papel", seed=331, ao=0.3, contorno=3, var=0.1)     # caixa de sapato
+    pintar(t, R((ix0 + 62, iy1 - 138, ix0 + 340, iy1 - 108)), (196, 56, 56), tex="papel", seed=332, ao=0.3, contorno=3, var=0.1)
+    pintar(t, R((ix0 + 400, iy1 - 90, ix0 + 560, iy1 - 10)), (176, 148, 112), tex="papel", seed=333, ao=0.3, contorno=3, var=0.1)    # outra caixa
+    for xx in (ax0 - 20, ax1 - 40):                                                                                                    # as duas folhas da porta, abertas
+        lado = -1 if xx < 1500 else 1
+        bx = ax0 if lado < 0 else ax1
+        pintar(t, P([(bx, ay0), (bx + lado * 150, ay0 + 40), (bx + lado * 150, ay1 - 30), (bx, ay1)]), (104, 72, 50), tex="madeira_v", seed=340 + lado, lado=lado * 0.3, ao=0.4, contorno=3)
+    luz(t, 1500, 640, 520, (255, 190, 120), 0.34, ry=520)                                                                              # abajur do quarto, quente
+    luz(t, 1500, 700, 220, (255, 210, 150), 0.18, ry=260)
+    luz(t, 300, 300, 500, (110, 130, 215), 0.1, ry=420)                                                                                  # luar frio vindo da esquerda
+    finaliza(t, "vao_armario", esc=0.62, cor=(0.9, 0.92, 1.08), vig=0.45, seed=160, painel=True)
+
+
+def vao_frente():
+    """a folha da porta entreaberta (borda de madeira escura com um filete de luz) e a escuridão dos lados: tudo em primeiro plano, por cima dos atores"""
+    im = Image.new("RGBA", (WW, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    gx = np.linspace(0, 1, WW, dtype=np.float32)
+    al = np.clip((0.55 - gx) / 0.55, 0, 1) ** 1.2 * 235                                   # lado esquerdo no escuro
+    al2 = np.clip((gx - 0.86) / 0.14, 0, 1) * 235                                         # lado direito no escuro
+    A_ = np.tile(np.maximum(al, al2)[None, :], (H, 1)).astype(np.uint8)
+    base = Image.fromarray(np.dstack([np.full((H, WW), 6, np.uint8), np.full((H, WW), 5, np.uint8), np.full((H, WW), 8, np.uint8), A_]), "RGBA")
+    im.alpha_composite(base)
+    d.polygon([(690, 0), (770, 0), (790, H), (700, H)], fill=(40, 28, 22, 255))               # a quina da porta
+    d.polygon([(770, 0), (782, 0), (800, H), (790, H)], fill=(190, 140, 90, 200))             # o filete de luz na quina
+    im = im.filter(ImageFilter.GaussianBlur(1.2))
+    im.save(os.path.join(OUT, "vao_frente.png"))
+    print("ok vao_frente")
+
 # ------------------------------------------------------------------ cenários 2.5D que o motor usa (o ep.py lê este C25)
 # fundo: PNG em bg/; chao: (y do fundo, profundidade); sprites: (nome, d, desfoque). Chão plano (d = 1): quem está na sala não "escorrega"
 # em relação ao cenário quando a câmera anda; a paralaxe vem das camadas de primeiro plano (d < 1) e dos planos dos bonecos (d25).
@@ -902,7 +957,7 @@ _PLANO = ((0, 1.0), (H, 1.0))
 C25 = dict(quarto=dict(fundo="quarto25_fundo", chao=_PLANO, sprites=(), desfoque=7),
            pais=dict(fundo="pais25_fundo", chao=_PLANO, sprites=(), desfoque=7),
            sala=dict(fundo="sala25_fundo", chao=_PLANO, sprites=(), desfoque=7))
-TODOS = dict(quarto25=quarto25, pais25=pais25, sala25=sala25, sala_manha=sala_manha, jan_sala=jan_sala, jan_cozinha=jan_cozinha,
+TODOS = dict(vao_armario=vao_armario, vao_frente=vao_frente, quarto25=quarto25, pais25=pais25, sala25=sala25, sala_manha=sala_manha, jan_sala=jan_sala, jan_cozinha=jan_cozinha,
              jan_banheiro=jan_banheiro, pais_full=pais_full, cozinha_rel=cozinha_rel, rua_dia=rua_dia, rua_tarde=rua_tarde, titulo_fundo=titulo_fundo)
 
 if __name__ == "__main__":
