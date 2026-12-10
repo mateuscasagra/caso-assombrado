@@ -17,5 +17,71 @@
       "curadoria"
     ]
   ],
-  "atualizado": "2026-12-10T04:18:55-03:00"
+  "atualizado": "2026-12-10T04:20:20-03:00",
+  "curadoria": {
+    "rodada": 1,
+    "notas": [
+      7.0,
+      6.8,
+      7.0
+    ],
+    "nota_media": 6.93,
+    "notas_baixas": 0,
+    "decisao": "REVISAR",
+    "retencao_media_pct": 47.3,
+    "retencao_media_segundos": 0,
+    "quedas": [
+      {
+        "onde": "Cena 7",
+        "por_que": "resumo narrado sem perigo"
+      },
+      {
+        "onde": "Cena 7",
+        "por_que": "resumo sem perigo"
+      },
+      {
+        "onde": "Cenas 6-7",
+        "por_que": "resumo narrado"
+      }
+    ],
+    "ajustes": [
+      "Cortar a Cena 7 para ~20 s e fazer o DU reaparecer completo (DUDA) no vidro antes da pasta; final em pergunta enfraquece a nota extra do Caíque.",
+      "Cortar a Cena 7 para ~20 s e fechar com pergunta aberta: meu pai não ficou com medo, ficou aliviado; cortar direto para a pasta.",
+      "Fundir cenas 6 e 7, cortar o resumo pela metade, plantar a pergunta da pasta antes da cena 8; DU vira ameaça ativa; final explica demais."
+    ]
+  },
+  "curadoria_rodadas": [
+    {
+      "rodada": 1,
+      "notas": [
+        7.0,
+        6.8,
+        7.0
+      ],
+      "nota_media": 6.93,
+      "notas_baixas": 0,
+      "decisao": "REVISAR",
+      "retencao_media_pct": 47.3,
+      "retencao_media_segundos": 0,
+      "quedas": [
+        {
+          "onde": "Cena 7",
+          "por_que": "resumo narrado sem perigo"
+        },
+        {
+          "onde": "Cena 7",
+          "por_que": "resumo sem perigo"
+        },
+        {
+          "onde": "Cenas 6-7",
+          "por_que": "resumo narrado"
+        }
+      ],
+      "ajustes": [
+        "Cortar a Cena 7 para ~20 s e fazer o DU reaparecer completo (DUDA) no vidro antes da pasta; final em pergunta enfraquece a nota extra do Caíque.",
+        "Cortar a Cena 7 para ~20 s e fechar com pergunta aberta: meu pai não ficou com medo, ficou aliviado; cortar direto para a pasta.",
+        "Fundir cenas 6 e 7, cortar o resumo pela metade, plantar a pergunta da pasta antes da cena 8; DU vira ameaça ativa; final explica demais."
+      ]
+    }
+  ]
 }
