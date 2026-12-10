@@ -517,113 +517,161 @@ def _manuscrito(txt, tam, cor, fonte="SemiBold", incl=0.22):
     return im, cor
 
 
-def _cola_texto(base, xy, txt, tam, cor, k=1.0, fonte="SemiBold", rot=0.0):
+def _cola_texto(base, xy, txt, tam, cor, k=1.0, fonte="SemiBold", rot=0.0, rev=1.0, brilho=False):
+    """escreve um texto 'manuscrito' (inclinado) em base; rev = fração da largura já escrita (0..1, da esquerda pra direita); brilho = tinta fresca"""
     im, _ = _manuscrito(txt, tam, cor, fonte)
+    if rev < 1.0:
+        m_ = Image.new("L", im.size, 0)
+        m_.paste(255, (0, 0, int(im.width * max(rev, 0.001)), im.height))
+        im = Image.fromarray(np.minimum(np.asarray(im), np.asarray(m_)))
     if rot:
         im = im.rotate(rot, resample=Image.BILINEAR, expand=True)
     col = Image.new("RGBA", im.size, cor + (255,))
     col.putalpha(im.point(lambda v: int(v * k)))
+    if brilho:                                                      # tinta molhada: halo azul e um fio de brilho
+        halo = Image.new("RGBA", im.size, (60, 110, 255, 255))
+        halo.putalpha(im.filter(ImageFilter.GaussianBlur(6)).point(lambda v: int(v * 0.55 * k)))
+        base.alpha_composite(halo, (int(xy[0]), int(xy[1])))
     base.alpha_composite(col, (int(xy[0]), int(xy[1])))
+    if brilho:
+        hl = Image.new("RGBA", im.size, (190, 215, 255, 255))
+        hl.putalpha(im.point(lambda v: int(v * 0.5 * k)))
+        base.alpha_composite(hl, (int(xy[0]) - 2, int(xy[1]) - 3))
+
+
+def _mesa_pasta(w_, h_, folha):
+    """a cama sob a luz do abajur com a pasta fina de papel pardo aberta (duas folhas, lombada, elástico); folha=True: sem os recortes"""
+    k = ("mesa_pasta", w_, h_)
+    if k in _cache2:
+        return _cache2[k].copy()
+    t = Tela(w_, h_, (50, 38, 62))
+    pintar(t, mask_rect(w_, h_, (0, 0, w_, h_)), (92, 72, 118), cor2=(54, 40, 72), tex="tecido", seed=21, escala=1.6, grad=(1.1, 0.8), ao=0, contorno=0, var=0.2)       # colcha
+    luz(t, 1850, 120, 900, (255, 190, 110), 0.28, ry=700)                                                                                                                # abajur
+    sombra(t, mask_rect(w_, h_, (160, 90, 2150, 1210)), 18, 24, 26, 0.55)
+    pintar(t, mask_rect(w_, h_, (170, 100, 1150, 1200), 10), (190, 154, 102), cor2=(160, 124, 80), tex="papel", seed=22, grad=(1.08, 0.86), ao=0.25, contorno=3, var=0.22, gasto=0.5)   # folha esquerda
+    pintar(t, mask_rect(w_, h_, (1150, 100, 2140, 1200), 10), (196, 160, 108), cor2=(164, 128, 82), tex="papel", seed=23, grad=(1.1, 0.86), ao=0.25, contorno=3, var=0.22, gasto=0.5)  # folha direita
+    def det(d):
+        d.rectangle((1138, 100, 1162, 1200), fill=(120, 90, 56, 200))                                                  # lombada
+        for q in range(5):                                                                                           # a borda das folhas, fina
+            d.line((170 + q * 2, 104 + q, 170 + q * 2, 1196 - q), fill=(140, 106, 66, 190), width=2)
+            d.line((2140 - q * 2, 104 + q, 2140 - q * 2, 1196 - q), fill=(140, 106, 66, 190), width=2)
+        d.rectangle((1940, 100, 1990, 1200), fill=(52, 30, 30, 235))                                                  # elástico (faixa escura) preso à folha da direita
+        d.ellipse((1928, 1170, 2002, 1240), fill=(52, 30, 30, 235))
+        d.polygon([(1940, 1200), (1990, 1200), (2010, 1280), (1960, 1296)], fill=(52, 30, 30, 235))                   # a ponta solta do elástico, pendurada
+        d.rectangle((1952, 100, 1957, 1200), fill=(96, 64, 60, 160))
+    linhas(t, det)
+    im = Image.fromarray(np.clip(t.a, 0, 255).astype(np.uint8)).convert("RGBA")
+    _cache2[k] = im
+    return im.copy()
+
+
+def _recorte(h1, h2, foto, rot, u):
+    rec = Image.new("RGBA", (820, 470), (0, 0, 0, 0))
+    rd = ImageDraw.Draw(rec)
+    rd.rectangle((0, 0, 819, 469), fill=(222, 208, 170, 255), outline=(70, 56, 40, 255), width=3)         # jornal envelhecido
+    for i in range(0, 820, 5):
+        rd.line((i, 0, i, 469), fill=(206, 190, 150, 70))
+    for yy in range(300, 460, 14):                                                                          # colunas de texto miúdo
+        rd.line((30, yy, 400 + (yy * 7) % 300, yy), fill=(120, 110, 92, 160), width=3)
+    ft = font("Black", 38)
+    lns = _quebra(h1, ft, 760)
+    for i, l_ in enumerate(lns):
+        rd.text((30, 22 + i * 46), l_, font=ft, fill=(36, 30, 26, 255))
+    fy = 22 + len(lns) * 46 + 8
+    rd.rectangle((30, fy, 790, fy + 5), fill=(36, 30, 26, 255))
+    rd.rectangle((30, fy + 22, 420, fy + 230), fill=(150, 146, 136, 255))                                   # foto granulada
+    if foto == "carro":
+        rd.rectangle((120, fy + 120, 330, fy + 190), fill=(66, 66, 70, 255)); rd.ellipse((140, fy + 170, 190, fy + 220), fill=(20, 20, 20, 255)); rd.ellipse((260, fy + 170, 310, fy + 220), fill=(20, 20, 20, 255)); rd.rectangle((340, fy + 50, 362, fy + 210), fill=(96, 96, 96, 255))
+    elif foto == "casa":
+        rd.polygon([(80, fy + 110), (230, fy + 40), (380, fy + 110)], fill=(74, 74, 74, 255)); rd.rectangle((100, fy + 110, 360, fy + 220), fill=(104, 104, 104, 255)); rd.polygon([(210, fy + 110), (260, fy + 10), (300, fy + 100)], fill=(224, 224, 224, 255))
+    else:
+        for q in range(5):
+            cxp = 90 + q * 70
+            rd.ellipse((cxp - 22, fy + 70, cxp + 22, fy + 114), fill=(206, 190, 170, 255), outline=(40, 30, 24, 255), width=2)
+            rd.arc((cxp - 12, fy + 82, cxp + 12, fy + 106), 20, 160, fill=(40, 30, 24, 255), width=3)
+            rd.rectangle((cxp - 24, fy + 118, cxp + 24, fy + 220), fill=(110 + q * 15, 110, 120, 255))
+    fs = font("SemiBold", 26)
+    for i, l_ in enumerate(_quebra(h2, fs, 330)):
+        rd.text((440, fy + 26 + i * 34), l_, font=fs, fill=(46, 38, 32, 255))
+    return rec
 
 
 def d_pasta(w, sh, a, t):
-    """modo 'recortes': três recortes de jornal sobre a pasta de papel pardo, cada um com data e nome em caneta azul.
-       modo 'folha': folha quadriculada colada na pasta, duas colunas, letra do pai; as linhas aparecem nas deixas (linhas=[(deixa, esq, dir)])."""
+    """a pasta do Comitê vista de cima, na cama, na luz do abajur. modo 'recortes': três recortes de jornal sobre a pasta aberta, cada um com data e nome em
+    caneta azul. modo 'folha': folha de caderno envelhecida (colada na pasta), duas colunas, letra do pai; as linhas aparecem nas deixas
+    (linhas=[(deixa, esq, dir)]); a última, com tinta_fresca, é escrita da esquerda pra direita, azul molhada."""
     modo = a["modo"]
+    W_, H_ = w.size
+    base = _mesa_pasta(W_, H_, modo == "folha")
     if modo == "recortes":
-        k = ("pasta_rec",)
-        base = Image.new("RGBA", w.size, (56, 40, 32, 255))
-        bt = Tela(w.size[0], w.size[1], (56, 40, 32))
-        pintar(bt, mask_rect(w.size[0], w.size[1], (0, 0, w.size[0], w.size[1])), (86, 62, 46), tex="madeira", seed=9, escala=1.6, grad=(0.8, 1.0), ao=0, contorno=0, var=0.16)
-        base = Image.fromarray(np.clip(bt.a, 0, 255).astype(np.uint8)).convert("RGBA")
-        d = ImageDraw.Draw(base)
-        d.rectangle((120, 70, 2184, 1230), fill=(176, 142, 96, 255), outline=(40, 28, 20, 255), width=5)                       # a pasta aberta, papel pardo
-        d.rectangle((1140, 70, 1150, 1230), fill=(150, 118, 78, 255))
-        base.alpha_composite(Image.new("RGBA", w.size, (255, 255, 255, 0)))
         recs = [
-            (230, 150, -3.0, "CARRO BATE EM POSTE NA RUA DOS IPÊS", "Motorista foi levado ao hospital.", "Seu Anselmo, 2003", "carro", 47.9, 55.9),
-            (1230, 130, 2.5, "INCÊNDIO DESTRÓI CASA NO FIM DA RUA", "Família perdeu tudo, mas ninguém se feriu.", "Rita, 1998", "casa", 49.8, 56.5),
-            (700, 650, -1.5, "MORADORES SE REÚNEM EM FESTA DO BAIRRO", "Fotos: vizinhos sorrindo na praça.", "Zé do Posto, 2011", "gente", 51.8, 57.1),
+            (230, 190, -3.0, "CARRO BATE EM POSTE NA RUA DOS IPÊS", "Motorista foi levado ao hospital.", "Seu Anselmo, 2003", "carro", 47.9, 55.8),
+            (1250, 170, 2.5, "INCÊNDIO DESTRÓI CASA NO FIM DA RUA", "Família perdeu tudo, mas ninguém se feriu.", "Rita, 1998", "casa", 49.8, 56.4),
+            (700, 650, -1.5, "MORADORES SE REÚNEM EM FESTA DO BAIRRO", "Fotos: vizinhos sorrindo na praça.", "Zé do Posto, 2011", "gente", 51.8, 57.0),
         ]
         for (rx, ry, rot, h1, h2, nome, foto, tc, tn) in recs:
-            u = ease((t - tc) / 0.35) if a.get("ao_vivo", True) else 1
+            u = ease((t - tc) / 0.35)
             if u <= 0:
                 continue
-            rec = Image.new("RGBA", (820, 470), (0, 0, 0, 0))
-            rd = ImageDraw.Draw(rec)
-            rd.rectangle((0, 0, 819, 469), fill=(224, 216, 192, 255), outline=(60, 50, 40, 255), width=3)
-            for i in range(0, 820, 6):
-                rd.line((i, 0, i, 469), fill=(214, 206, 182, 60))
-            ft = font("Black", 40)
-            lns = _quebra(h1, ft, 760)
-            for i, l_ in enumerate(lns):
-                rd.text((30, 24 + i * 50), l_, font=ft, fill=(30, 26, 24, 255))
-            fy = 24 + len(lns) * 50 + 10
-            rd.rectangle((30, fy, 790, fy + 6), fill=(30, 26, 24, 255))
-            rd.rectangle((30, fy + 24, 420, fy + 250), fill=(140, 140, 132, 255))                                                       # foto granulada
-            if foto == "carro":
-                rd.rectangle((120, fy + 130, 330, fy + 200), fill=(60, 60, 64, 255)); rd.ellipse((140, fy + 180, 190, fy + 230), fill=(20, 20, 20, 255)); rd.ellipse((260, fy + 180, 310, fy + 230), fill=(20, 20, 20, 255)); rd.rectangle((340, fy + 60, 362, fy + 220), fill=(90, 90, 90, 255))
-            elif foto == "casa":
-                rd.polygon([(80, fy + 120), (230, fy + 50), (380, fy + 120)], fill=(70, 70, 70, 255)); rd.rectangle((100, fy + 120, 360, fy + 230), fill=(100, 100, 100, 255)); rd.polygon([(210, fy + 120), (260, fy + 20), (300, fy + 110)], fill=(220, 220, 220, 255))
-            else:
-                for q in range(5):
-                    cxp = 90 + q * 70
-                    rd.ellipse((cxp - 22, fy + 80, cxp + 22, fy + 124), fill=(206, 190, 170, 255), outline=(40, 30, 24, 255), width=2)
-                    rd.arc((cxp - 12, fy + 92, cxp + 12, fy + 116), 20, 160, fill=(40, 30, 24, 255), width=3)
-                    rd.rectangle((cxp - 24, fy + 128, cxp + 24, fy + 230), fill=(110 + q * 15, 110, 120, 255))
-            fs = font("SemiBold", 26)
-            for i, l_ in enumerate(_quebra(h2, fs, 330)):
-                rd.text((440, fy + 30 + i * 36), l_, font=fs, fill=(40, 34, 30, 255))
-            rec = rec.rotate(rot, resample=Image.BILINEAR, expand=True)
+            rec = _recorte(h1, h2, foto, rot, u).rotate(rot, resample=Image.BILINEAR, expand=True)
             sc = 0.8 + 0.2 * u
             rec = rec.resize((int(rec.width * sc), int(rec.height * sc)), Image.BILINEAR)
             rec.putalpha(rec.getchannel("A").point(lambda v: int(v * u)))
             sd = Image.new("RGBA", rec.size, (0, 0, 0, 0))
-            sd.putalpha(rec.getchannel("A").point(lambda v: int(v * 0.4)))
-            base.alpha_composite(sd, (rx + 10, ry + 14))
+            sd.putalpha(rec.getchannel("A").point(lambda v: int(v * 0.45)))
+            base.alpha_composite(sd.filter(ImageFilter.GaussianBlur(5)), (rx + 10, ry + 14))
             base.alpha_composite(rec, (rx, ry))
             if t > tn:
-                _cola_texto(base, (rx + 60, ry + 395 * sc + 20), nome, 46, (36, 70, 190), k=ease((t - tn) / 0.6), rot=rot * 0.6)
+                _cola_texto(base, (rx + 60, ry + 395 * sc + 14), nome, 44, (28, 60, 200), k=1.0, rot=rot * 0.6, rev=min(1.0, (t - tn) / 1.1))
         w.alpha_composite(base)
         return
-    # folha quadriculada
-    bt = Tela(w.size[0], w.size[1], (76, 56, 44))
-    pintar(bt, mask_rect(w.size[0], w.size[1], (0, 0, w.size[0], w.size[1])), (170, 136, 92), tex="papel", seed=4, escala=1.0, grad=(0.9, 1.0), ao=0, contorno=0, var=0.16)
-    base = Image.fromarray(np.clip(bt.a, 0, 255).astype(np.uint8)).convert("RGBA")
-    d = ImageDraw.Draw(base)
-    px0, py0, px1, py1 = 330, 50, 1980, 1250
-    d.rectangle((px0 + 14, py0 + 16, px1 + 14, py1 + 16), fill=(30, 20, 16, 120))
-    d.rectangle((px0, py0, px1, py1), fill=(244, 242, 230, 255), outline=(50, 40, 34, 255), width=4)
-    for gx in range(px0, px1, 36):
-        d.line((gx, py0, gx, py1), fill=(150, 176, 214, 120), width=1)
-    for gy in range(py0, py1, 36):
-        d.line((px0, gy, px1, gy), fill=(150, 176, 214, 120), width=1)
-    d.line((px0 + 150, py0, px0 + 150, py1), fill=(214, 90, 90, 200), width=3)
-    d.rectangle((px0 - 40, py0 + 40, px0 + 80, py0 + 90), fill=(214, 198, 150, 230))                                               # fita
+    # folha de caderno envelhecida
+    kf = ("folha_env", W_, H_)
+    if kf not in _cache2:
+        tf = Tela(W_, H_, (0, 0, 0))
+        px0, py0, px1, py1 = 330, 50, 1990, 1250
+        pintar(tf, mask_rect(W_, H_, (px0, py0, px1, py1), 6), (226, 208, 160), cor2=(196, 172, 122), tex="papel", seed=24, grad=(1.08, 0.88), ao=0.35, contorno=3, var=0.3, gasto=0.7)
+        def gr(d):
+            for gx in range(px0, px1, 36):
+                d.line((gx, py0, gx, py1), fill=(130, 150, 176, 70), width=1)
+            for gy in range(py0, py1, 36):
+                d.line((px0, gy, px1, gy), fill=(130, 150, 176, 70), width=1)
+            d.line((px0 + 140, py0, px0 + 140, py1), fill=(190, 80, 80, 150), width=3)
+            d.line((px0 + 140 + 6, py0, px0 + 140 + 6, py1), fill=(190, 80, 80, 80), width=1)
+            d.line((px0, 640, px1, 650), fill=(120, 96, 60, 70), width=3)                       # dobra no meio
+            d.line((1090, py0 + 130, 1090, py1 - 30), fill=(60, 60, 100, 220), width=3)
+            d.line((px0 + 170, py0 + 130, px1 - 40, py0 + 130), fill=(60, 60, 100, 220), width=3)
+            d.rectangle((px0 - 36, py0 + 40, px0 + 70, py0 + 86), fill=(206, 190, 140, 230), outline=(120, 100, 60, 160))      # fita
+            d.rounded_rectangle((px1 - 120, py0 - 18, px1 - 90, py0 + 120), 10, outline=(150, 154, 160, 255), width=6)           # clipe
+        linhas(tf, gr)
+        sombra_ = Image.fromarray(np.clip(tf.a, 0, 255).astype(np.uint8)).convert("RGBA")
+        ma = mask_rect(W_, H_, (px0, py0, px1, py1), 6)
+        sombra_.putalpha(ma)
+        _cache2[kf] = sombra_
+    sh_ = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    ImageDraw.Draw(sh_).rectangle((344, 64, 2004, 1264), fill=(10, 6, 4, 150))
+    base.alpha_composite(sh_.filter(ImageFilter.GaussianBlur(14)))
+    base.alpha_composite(_cache2[kf])
+    px0, py0 = 330, 50
     mid = 1090
-    d.line((mid, py0 + 140, mid, py1 - 30), fill=(60, 60, 100, 255), width=3)
-    d.line((px0 + 190, py0 + 140, px1 - 40, py0 + 140), fill=(60, 60, 100, 255), width=3)
-    pen = (28, 34, 70)
-    _cola_texto(base, (px0 + 200, py0 + 50), "Quem olhou", 54, pen, fonte="Bold")
-    _cola_texto(base, (mid + 40, py0 + 50), "O que a rua ganhou", 54, pen, fonte="Bold")
+    pen = (28, 34, 80)
+    _cola_texto(base, (px0 + 190, py0 + 44), "Quem olhou", 54, pen, fonte="Bold", k=ease((t - cue(sh, a.get("h1", 68.5))) / 0.6))
+    _cola_texto(base, (mid + 40, py0 + 44), "O que a rua ganhou", 54, pen, fonte="Bold", k=ease((t - cue(sh, a.get("h2", 70.0))) / 0.6))
+    n = len(a["linhas"])
     for i, (c, esq, dire) in enumerate(a["linhas"]):
         tc = cue(sh, c)
         if t < tc:
             continue
-        fresca = i == len(a["linhas"]) - 1 and a.get("tinta_fresca")
+        fresca = i == n - 1 and a.get("tinta_fresca")
         y = py0 + 190 + i * 100
-        kk = ease((t - tc) / 0.8)
-        cor = (20, 30, 120) if fresca else pen
+        cor = (24, 64, 235) if fresca else pen
         tam_ = 50
-        while font("SemiBold", tam_).getlength(esq) > 540 and tam_ > 28:
+        while font("SemiBold", tam_).getlength(esq) > 520 and tam_ > 28:
             tam_ -= 2
-        _cola_texto(base, (px0 + 200, y + (50 - tam_) // 2), esq, tam_, cor, k=kk)
+        dur = 1.4 if fresca else 1.2
+        _cola_texto(base, (px0 + 190, y + (50 - tam_) // 2), esq, tam_, cor, rev=min(1.0, (t - tc) / dur), brilho=fresca)
         if dire:
-            _cola_texto(base, (mid + 40, y), dire, 50, cor, k=ease((t - tc - 0.9) / 0.8))
-        if fresca:
-            br = Image.new("RGBA", base.size, (0, 0, 0, 0))
-            ImageDraw.Draw(br).rounded_rectangle((px0 + 196, y + 8, px0 + 196 + 300, y + 76), 20, fill=(180, 200, 255, int(60 + 40 * math.sin(t * 3))))
-            base.alpha_composite(br.filter(ImageFilter.GaussianBlur(10)))
+            _cola_texto(base, (mid + 40, y), dire, 46, cor, rev=min(1.0, max(0.0, (t - tc - 1.0) / 1.2)))
     w.alpha_composite(base)
 
 
@@ -929,9 +977,9 @@ def d_armario(w, sh, a, t):
     d.rectangle((x0 + 60, y1 - 138, x0 + 290, y1 - 112), fill=(200, 60, 60, 255), outline=(16, 12, 12, 255), width=3)
     for (p0, p1) in a.get("pasta", []):
         if cue(sh, p0) <= t < cue(sh, p1):
-            d.rectangle((x0 + 310, y1 - 150, x0 + 470, y1 - 30), fill=(176, 142, 96, 255), outline=(40, 28, 20, 255), width=3)    # a pasta, atrás da caixa
-            d.line((x0 + 390, y1 - 150, x0 + 390, y1 - 30), fill=(120, 90, 60, 255), width=3)
-            d.rectangle((x0 + 306, y1 - 100, x0 + 474, y1 - 88), fill=(60, 50, 44, 255))                                          # elástico
+            d.polygon([(x0 + 300, y1 - 40), (x0 + 520, y1 - 40), (x0 + 520, y1 - 62), (x0 + 300, y1 - 62)], fill=(176, 142, 96, 255), outline=(40, 28, 20, 255))    # a pasta fina, deitada atrás da caixa
+            d.rectangle((x0 + 300, y1 - 58, x0 + 520, y1 - 55), fill=(236, 232, 214, 255))
+            d.rectangle((x0 + 450, y1 - 62, x0 + 464, y1 - 40), fill=(60, 36, 34, 255))                                          # elástico
     for lado in (-1, 1):                                                                                                    # portas abertas
         bx = x0 if lado < 0 else x1
         wd = 60 + 120 * v
@@ -968,19 +1016,22 @@ def d_cacarola(w, sh, a, t):
 
 
 def d_pasta_colo(w, sh, a, t):
-    """a pasta de papel pardo no colo de quem está sentado: fechada (com elástico) ou aberta (abre = deixa); some em 'ate'"""
+    """a pasta fina de papel pardo no colo de quem está sentado: fechada (com elástico) ou aberta (duas folhas finas em V, elástico pendurado); some em 'ate'"""
     if t >= cue(sh, a.get("ate", 9999)):
         return
     fx, fy, h = ator_pos(sh, sh["actors"][a["ator"]], t)
     hip = fy - 0.255 * h
     d = ImageDraw.Draw(w)
+    ln, man, man2 = (40, 28, 20, 255), (182, 146, 98, 255), (160, 124, 82, 255)
     ab = cue(sh, a.get("abre", 9999)) <= t < cue(sh, a.get("fecha", 99999))
-    x0, x1, y0, y1 = fx - h * 0.2, fx + h * 0.2, hip - h * 0.12, hip + h * 0.05
-    d.rounded_rectangle((x0, y0, x1, y1), 6, fill=(176, 142, 96, 255), outline=(40, 28, 20, 255), width=3)
+    x0, x1, yb = fx - h * 0.22, fx + h * 0.22, hip - h * 0.015
     if ab:
-        d.rounded_rectangle((x0 + 6, y0 - h * 0.06, x1 - 6, y0 + 8), 4, fill=(236, 232, 214, 255), outline=(40, 28, 20, 255), width=2)
+        d.polygon([(fx, yb), (x0, yb - h * 0.09), (x0 + h * 0.02, yb - h * 0.12), (fx, yb - h * 0.03)], fill=man2, outline=ln)       # folha esquerda, levantada
+        d.polygon([(fx, yb), (x1, yb - h * 0.09), (x1 - h * 0.02, yb - h * 0.12), (fx, yb - h * 0.03)], fill=man, outline=ln)
+        d.line((fx + h * 0.15, yb - h * 0.04, fx + h * 0.15, yb + h * 0.045), fill=(60, 36, 34, 255), width=max(3, int(h * 0.012)))   # elástico solto, pendurado
     else:
-        d.rectangle((fx + h * 0.08, y0, fx + h * 0.1, y1), fill=(60, 50, 44, 255))
+        d.polygon([(x0, yb), (x1, yb), (x1, yb - h * 0.028), (x0, yb - h * 0.028)], fill=man, outline=ln)
+        d.rectangle((fx + h * 0.1, yb - h * 0.03, fx + h * 0.115, yb + h * 0.003), fill=(60, 36, 34, 255))
 
 
 DESENHOS.update(armario=d_armario, vao=d_vao, cacarola=d_cacarola, pasta_colo=d_pasta_colo)
@@ -1102,7 +1153,7 @@ DUDA7B = A(DUDA, 1700, 1063, 620, [(0, "stand"), (35.8, "sit"), (116.5, "cobre_b
            mov=[(34.6, FX(PX), FY(1150), 620), (35.8, FX(1700), FY(1063), 620)], passos=(34.7, 35.7))
 DUDA7C = A(DUDA, 1700, 1063, 620, [(0, "hug")], costas=True, mood="calm", de=141.6, mov=[(141.6, FX(1700), FY(1063), 620), (142.3, FX(1700), FY(1150), 620),
                                                                                       (144.4, FX(PX), FY(1150), 620)], passos=(142.4, 144.4))
-MAE7 = A(MAE_T, 170, 1110, 680, [(0, "stand")], mood="calm", noblink=False, looks=[(0, 0.9), (128.0, 0.0)], de=120.6)
+MAE7 = A(MAE_T, 235, 1110, 680, [(0, "stand")], mood="calm", noblink=False, looks=[(0, 0.9), (128.0, 0.0)], de=120.6)
 VISUAL[7] = dict(
     bg="pais", tensao=0.75, foco=0,
     cam25=corta((0, 4.4, (1000, 640, 1.1, 0.0), (1050, 640, 1.2, 0.04)),
@@ -1115,18 +1166,23 @@ VISUAL[7] = dict(
                 (30.9, 34.9, (2190, 950, 2.4, 0.0), (2190, 950, 2.6, 0.03)),
                 (34.9, 38.4, (1700, 720, 1.6, 0.0), (1700, 720, 1.7, 0.04)),
                 (38.4, 45.8, (1700, 700, 1.9, 0.0), (1700, 700, 2.1, 0.05)),
-                (45.8, 51.8, (1152, 648, 1.05, 0.0), (1152, 648, 1.12, 0.04)),
-                (51.8, 55.5, (1100, 860, 1.7, 0.0), (1100, 860, 1.8, 0.03)),
-                (55.5, 57.3, (700, 520, 1.9, 0.0), (700, 520, 2.0, 0.03)),
-                (57.3, 60.0, (1640, 440, 1.9, 0.0), (1640, 440, 2.0, 0.03)),
-                (60.0, 67.0, (1152, 648, 1.05, 0.0), (1152, 648, 1.1, 0.04)),
-                (67.0, 72.0, (1000, 300, 1.5, 0.0), (1000, 300, 1.6, 0.03)),
-                (72.0, 94.5, (1000, 540, 1.3, 0.0), (1100, 620, 1.35, 0.04)),
-                (94.5, 101.5, (1100, 580, 1.8, 0.0), (1100, 600, 1.9, 0.03)),
-                (101.5, 109.6, (1152, 648, 1.1, 0.0), (1152, 648, 1.05, 0.03)),
-                (109.6, 116.4, (900, 700, 2.0, 0.0), (900, 700, 2.15, 0.03)),
+                (45.8, 53.8, (1152, 648, 1.05, 0.0), (1152, 648, 1.12, 0.04)),
+                (53.8, 55.4, (1700, 700, 1.9, 0.0), (1700, 700, 2.1, 0.04)),
+                (55.4, 61.2, (1152, 648, 1.1, 0.0), (1152, 648, 1.2, 0.04)),
+                (61.2, 64.2, (1700, 650, 2.1, 0.0), (1700, 650, 2.3, 0.04)),
+                (64.2, 72.0, (1150, 648, 1.05, 0.0), (1150, 648, 1.12, 0.04)),
+                (72.0, 77.0, (1150, 430, 1.5, 0.0), (1150, 440, 1.55, 0.04)),
+                (77.0, 82.0, (1150, 490, 1.5, 0.0), (1150, 500, 1.55, 0.04)),
+                (82.0, 87.2, (1150, 560, 1.5, 0.0), (1150, 570, 1.55, 0.04)),
+                (87.2, 90.6, (1700, 650, 1.9, 0.0), (1700, 650, 2.1, 0.04)),
+                (90.6, 96.5, (1150, 648, 1.1, 0.0), (1150, 648, 1.0, 0.04)),
+                (96.5, 101.8, (1150, 610, 1.55, 0.0), (1150, 620, 1.6, 0.04)),
+                (101.8, 105.2, (1700, 640, 2.0, 0.0), (1700, 640, 2.2, 0.04)),
+                (105.2, 109.6, (1150, 610, 1.7, 0.0), (1150, 610, 1.75, 0.04)),
+                (109.6, 113.0, (1150, 648, 1.05, 0.0), (1150, 648, 1.1, 0.04)),
+                (113.0, 116.4, (1150, 700, 1.65, 0.0), (1150, 710, 1.7, 0.04)),
                 (116.4, 120.5, (1700, 700, 2.0, 0.0), (1700, 700, 2.1, 0.04)),
-                (120.5, 128.6, (1150, 660, 1.0, 0.0), (1150, 660, 1.05, 0.04)),
+                (120.5, 128.6, (1000, 660, 1.12, 0.0), (1000, 660, 1.18, 0.04)),
                 (128.6, 130.8, (170, 620, 2.3, 0.0), (190, 620, 2.45, 0.03)),
                 (130.8, 141.1, (1700, 650, 2.0, 0.0), (1700, 650, 2.3, 0.05)),
                 (141.1, 142.5, (1700, 720, 1.6, 0.0), (1750, 720, 1.5, 0.03)),
@@ -1144,12 +1200,14 @@ VISUAL[7] = dict(
             A(CAIQUE, 1730, 902, 250, [(0, "stand")], costas=True, costas_ate="w:olhou", mood="calm", drained=True, noblink=True, corte_y=748, some=19.1),
             dict(desenho="painel", img="rua_carro_frente", some=19.1),
             dict(desenho="painel", img="rua_dia", de=999, some=1000),
-            # os recortes e a folha quadriculada
-            dict(desenho="pasta", modo="recortes", de=45.8, some=67.0),
-            dict(desenho="pasta", modo="folha", de=67.0, some=116.4, tinta_fresca=True,
-                 linhas=[(72.3, "Seu Anselmo, 2003", "Dona Maddie curada"), (77.2, "Rita, 1998", "o concurso do rádio"),
-                         (82.2, "Zé do Posto, 2011", "o poço do Toles deu água"), (96.8, "Casa do Anselmo, 11 de março", "a Nola respirou sozinha."),
-                         (114.5, "Caíque", "")])])
+            # os recortes e a folha de caderno (intercalados com a Duda lendo)
+            *[dict(desenho="pasta", modo="recortes", de=d0, some=d1) for d0, d1 in ((45.8, 53.8), (55.4, 61.2))],
+            *[dict(desenho="pasta", modo="folha", de=d0, some=d1, tinta_fresca=True, h1=68.5, h2=70.0,
+                   linhas=[(72.3, "Seu Anselmo, 2003", "Dona Maddie curada"), (77.2, "Rita, 1998", "o concurso do rádio"),
+                           (82.2, "Zé do Posto, 2011", "o poço do Toles deu água"), (96.8, "Casa do Anselmo, 11 de março", "a Nola respirou sozinha."),
+                           (114.4, "Caíque", "")])
+              for d0, d1 in ((64.2, 87.2), (90.6, 101.8), (105.2, 116.4))]])
+
 
 # ------------------------------------------------------------------ 8: o que vem depois do último tom (73,5 s)
 LONA8 = LONA(7, luz=[(0, 0.3), (38.5, 0.3), (39.6, 0.9)], cad=[(0, "fechado")],

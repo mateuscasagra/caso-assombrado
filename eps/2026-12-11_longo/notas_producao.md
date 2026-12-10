@@ -16,3 +16,15 @@ Conferido nos quadros (`python ep.py --frames`, montagens de ~10 momentos por ce
 - Texto na tela revisado: título "TODA NOITE, ÀS 3:03, ALGO PASSA ASSOBIANDO / O ASSOBIADOR / NUNCA OLHE PARA FORA"; recortes ("CARRO BATE EM POSTE NA RUA DOS IPÊS", "INCÊNDIO DESTRÓI CASA NO FIM DA RUA", "MORADORES SE REÚNEM EM FESTA DO BAIRRO"); folha "Quem olhou / O que a rua ganhou" com as linhas da fala; CTA "VOCÊ OLHARIA?" num terço (cta_x=0.3) e Duda no outro.
 - Acabamento: textura/variação de cor em todo objeto, abajur quente x luar azul x poste laranja, bloom, grão, neblina e árvores em camadas na vista da janela, câmera sempre em movimento, cortes secos a cada 2-6 s, atores vivos (respiração, piscar).
 Limites conhecidos: chão plano (d=1) nos cenários, então sem desfoque de profundidade; a paralaxe vem das camadas de primeiro plano e do dolly. O rótulo "CAPÍTULO UM" aparece no início da cena 1 (0:15) e há um cartão de título (cena "titulo" no falas.py): ambos vêm do falas.py, que o animador não altera.
+
+# Animação r1 (refação após o painel de curadores, 2026-12-10)
+Conferido nos quadros (fr.py por tempo + folhas_animacao.py; ep.py --plan sem ATENÇÃO; cena "titulo" removida de visual.py e sons.py; rótulo do cap. 8 = "DEPOIS DO ÚLTIMO TOM" em falas.py):
+- Cena 0: abre com a sombra alta passando na lona da janela do quarto (visível desde o 1o quadro), depois o relógio 2:51.
+- Cena 1: janelas de cozinha (azulejo, pia), quarto e banheiro (pequena e alta, banheira) em planos longos o bastante p/ aparecerem; travesseiro com tecido/dobras/costura e mãos agarradas; câmera sem cortar cabeças.
+- Cena 2: lona sem sombra até "A luz do poste"; a sombra entra andando pela direita (32,5-40,6 s); mão sai do cobertor e o indicador sobe até a boca, close de ~4 s.
+- Cena 4: cortes a cada 2-4 s (pai, Duda, Caíque, lábios, ombros); tacos com cabeça larga; pai e mãe afastados p/ não cobrirem rostos.
+- Cena 5: Caíque atrás do pai (z-order), planos de porta tremendo, corredor, parede e teto com poeira grande; sombra já presente (sliver no canto da lona) desde o início.
+- Cena 6: Nola sonâmbula com a sombra baixando até o rosto dela, mão perto do cordão; vão da porta com Duda em primeiro plano, armário de quarto (sem planta), pai ajoelhado com pasta + caneta nas mãos, mão no rosto e alívio; CAÍQUE / DU letra a letra, manga apaga, letras voltam, D-U-D-A letra a letra (traço fino).
+- Cena 7: pasta fina com elástico (no armário, no colo e vista de cima), papel envelhecido com vinheta e luz de abajur, texto inteiro no quadro, linha "Caíque" em tinta azul fresca escrita da esquerda p/ direita, planos intercalados com a Duda, mão na boca, mãe inteira na porta.
+- Cena 8: pasta (com elástico) debaixo do braço do pai; menina menor e mais longe; sombra caminhando desde o assobio; Nola inteira no tapete; cartão final num terço, Duda no outro.
+- Texto na tela revisado: "DEPOIS DO ÚLTIMO TOM", recortes, folha ("Quem olhou" / "O que a rua ganhou"), "VOCÊ OLHARIA?".
