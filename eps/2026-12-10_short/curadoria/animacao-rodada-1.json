@@ -1,0 +1,24 @@
+[{"nota":5.5,"ajustes":[
+{"gravidade":"grave","cena":"1","o_que_se_ve":"vó 'deitada' desenhada sentada; cena 5 reusa a mesma pose","correcao":"pose deitada (cabeça no travesseiro, corpo horizontal) nas cenas 1-3; na cena 5 o tronco se levanta visivelmente, rígida"},
+{"gravidade":"grave","cena":"7","o_que_se_ve":"as duas vós dentro do quarto abraçando Duda","correcao":"vó da janela atrás do vidro/caixilho/cortina, vó da cama sentada, Duda de costas no meio; nenhuma toca Duda; pé de galo saindo do lençol da vó da cama no fim"},
+{"gravidade":"medio","cena":"5","o_que_se_ve":"vó olha para a frente, não para o teto; Duda enorme e parada","correcao":"pupilas para cima, corrida no corredor nos primeiros 2 s"},
+{"gravidade":"medio","cena":"6","o_que_se_ve":"figura da janela é cabeça cinza em corpo preto; sem relógio 3:11 nem galo; Duda deformada ao recuar","correcao":"mesma camisola e rosto da vó, escurecida pelo vidro; relógio 3:11 e galo no muro; recuo simples"},
+{"gravidade":"medio","cena":"3","o_que_se_ve":"Duda não tapa a boca; vulto preto chapado","correcao":"pose cobre_boca; vulto com textura e esticando"},
+{"gravidade":"medio","cena":"4","o_que_se_ve":"fresta parada ~8 s; cabeça vira pouco","correcao":"2 planos, dolly, cabeça girando contínua; Duda na ponta dos pés"},
+{"gravidade":"medio","cena":"7","o_que_se_ve":"plano parado 7,7 s; cartão CURTE E COMENTA","correcao":"dolly e respiração; cartão QUAL É A VÓ? + SIGA @CasoAssombrados"}]},
+{"nota":5.0,"ajustes":[
+{"gravidade":"grave","cena":"1","o_que_se_ve":"vó deitada aparece sentada","correcao":"pose deitada e levantar visível na cena 5"},
+{"gravidade":"grave","cena":"5","o_que_se_ve":"olhos de frente; sem batidas de unha na janela","correcao":"pupilas para cima; mão com unha batendo 3 vezes no vidro"},
+{"gravidade":"grave","cena":"6","o_que_se_ve":"vó da cama minúscula, não vira o rosto; sem relógio nem galo","correcao":"reenquadrar: vó da cama grande virando o rosto devagar, janela à direita sem ser coberta, relógio 3:11, galo"},
+{"gravidade":"grave","cena":"6","o_que_se_ve":"vó da janela blob preto colada à frente do vidro","correcao":"ordem de camadas fundo/criatura/vidro/cortina/caixilho; camisola com textura"},
+{"gravidade":"grave","cena":"4","o_que_se_ve":"pé de galo exigido pela curadoria do roteiro não existe","correcao":"close de 1 s do lençol com pé de galo no fim; cabeça da vó da fresta vira de verdade"},
+{"gravidade":"medio","cena":"1","o_que_se_ve":"Duda parece menino; vó com touca","correcao":"Duda com cabelo longo e camisola; vó com camisola de flor; ventilador e mosquiteiro"},
+{"gravidade":"medio","cena":"0","o_que_se_ve":"legenda cobre o relógio 3:10; galo e vó quase parados","correcao":"mover o relógio fora de CAP_Y; animar o canto do galo"}]},
+{"nota":5.4,"ajustes":[
+{"gravidade":"grave","cena":"5","o_que_se_ve":"vó na mesma pose sentada da cena 1, olhando a câmera","correcao":"deitada nas cenas 1-3; erguer rígida na 5 olhando o teto, plano mais próximo"},
+{"gravidade":"grave","cena":"0","o_que_se_ve":"galo do tamanho da velha, pés no capim; relógio flutuando no muro","correcao":"galo menor sobre o muro; velha afastada com galinheiro; relógio dentro do quarto"},
+{"gravidade":"grave","cena":"7","o_que_se_ve":"as duas vós dentro do quarto","correcao":"vó da janela atrás do vidro; cartão em y≈1480 com SIGA @CasoAssombrados"},
+{"gravidade":"medio","cena":"6","o_que_se_ve":"vó da janela é cabeça colada num recorte preto; sem relógio 3:11 e galo","correcao":"mesma camisola; vó da cama virando o rosto; 3:11 e galo"},
+{"gravidade":"medio","cena":"4","o_que_se_ve":"9 s no mesmo plano; Duda nunca encosta o olho na fresta; falta pé de galo","correcao":"3-4 tomadas curtas incluindo Duda de perfil na fresta; pé de galo no fim"},
+{"gravidade":"medio","cena":"5","o_que_se_ve":"sem mão batendo no vidro","correcao":"mão com unhas batendo 3x; Duda correndo"},
+{"gravidade":"medio","cena":"3","o_que_se_ve":"Duda não cobre a boca; sombra não estica","correcao":"pose cobre_boca; sombra crescente; plano do pé da vó"}]}]
