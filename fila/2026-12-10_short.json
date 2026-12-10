@@ -17,5 +17,71 @@
       "curadoria"
     ]
   ],
-  "atualizado": "2026-12-10T05:42:07-03:00"
+  "atualizado": "2026-12-10T05:42:46-03:00",
+  "curadoria": {
+    "rodada": 1,
+    "notas": [
+      6.8,
+      6.8,
+      6.8
+    ],
+    "nota_media": 6.8,
+    "notas_baixas": 0,
+    "decisao": "REVISAR",
+    "retencao_media_pct": 64.7,
+    "retencao_media_segundos": 0,
+    "quedas": [
+      {
+        "onde": "Cenas 4-5",
+        "por_que": "contagem previsível, perigo só na casa"
+      },
+      {
+        "onde": "Cenas 1-2",
+        "por_que": "flashback e regras sem perigo novo; ordens do avô não cobradas"
+      },
+      {
+        "onde": "Cenas 4-5",
+        "por_que": "contagem dia a dia previsível, sem risco direto à Bia"
+      }
+    ],
+    "ajustes": [
+      "Cortar a lista 5/6 e pôr evento de perigo pessoal na Bia (rolha na testa, pegadinha ao lado do travesseiro); reduzir para ~90 s.",
+      "Cena 1 vira uma frase colada ao gancho; cada ordem do avô é quebrada numa noite da contagem (rolha frouxa, Bia entra no redemoinho, garrafa fora da prateleira).",
+      "Fundir 4 e 5 (~20 s) com ameaças contra a Bia (assobio sobre o quarto, garrafa na cama com rolha frouxa, pegadas até a porta); cortar a explicação da Cena 1; mais uma virada no meio."
+    ]
+  },
+  "curadoria_rodadas": [
+    {
+      "rodada": 1,
+      "notas": [
+        6.8,
+        6.8,
+        6.8
+      ],
+      "nota_media": 6.8,
+      "notas_baixas": 0,
+      "decisao": "REVISAR",
+      "retencao_media_pct": 64.7,
+      "retencao_media_segundos": 0,
+      "quedas": [
+        {
+          "onde": "Cenas 4-5",
+          "por_que": "contagem previsível, perigo só na casa"
+        },
+        {
+          "onde": "Cenas 1-2",
+          "por_que": "flashback e regras sem perigo novo; ordens do avô não cobradas"
+        },
+        {
+          "onde": "Cenas 4-5",
+          "por_que": "contagem dia a dia previsível, sem risco direto à Bia"
+        }
+      ],
+      "ajustes": [
+        "Cortar a lista 5/6 e pôr evento de perigo pessoal na Bia (rolha na testa, pegadinha ao lado do travesseiro); reduzir para ~90 s.",
+        "Cena 1 vira uma frase colada ao gancho; cada ordem do avô é quebrada numa noite da contagem (rolha frouxa, Bia entra no redemoinho, garrafa fora da prateleira).",
+        "Fundir 4 e 5 (~20 s) com ameaças contra a Bia (assobio sobre o quarto, garrafa na cama com rolha frouxa, pegadas até a porta); cortar a explicação da Cena 1; mais uma virada no meio."
+      ]
+    }
+  ]
 }
