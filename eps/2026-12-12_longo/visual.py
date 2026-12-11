@@ -1486,7 +1486,7 @@ VISUAL[9] = dict(
                    mov=[(10.6, _fx(900), _fy(1190), 540), (11.6, _fx(780), _fy(1130), 540), (15.4, _fx(480), _fy(QY), 540)], passos=(11.6, 15.4)),
                DUDA_(1060, 1225, 600, [(10.6, "reach_up"), (14.0, "reach_up")], mood="terrified", de=10.6, some=19.6, d25=1.0, flip=False,
                      mov=[(10.6, _fx(1060), _fy(1225), 600), (11.8, _fx(900), _fy(1180), 600), (15.5, _fx(640), _fy(QY), 600)], passos=(11.8, 15.5))]
-            + [dict(desenho="png", nome="qt_cama_v_tras", d25=0.97, dx=[(0, 330.0)]), dict(desenho="png", nome="qt_cama_v_manta", d25=0.97, dx=[(0, 330.0)])]
+            + [dict(desenho="png", nome="qt_cama_v_tras", d25=0.97, dx=[(0, 330.0)], some=19.6), dict(desenho="png", nome="qt_cama_v_manta", d25=0.97, dx=[(0, 330.0)], some=19.6)]
             + CAMA_D_VAZIA()
             # o corredor: vazio, a coisa já está lá atrás da porta; a tramela cai, a porta abre
             + [dict(desenho="coisa25", x=235, y=960, h=560, mov=_c1, dir=1, estende=57.3, boca=[(0, 0)], inclina=[(66.0, 0.0), (69.7, 1.0), (79.8, 1.0), (82.0, 0.3)],
@@ -1501,11 +1501,11 @@ VISUAL[9] = dict(
                         (84.0, _fx(700), _fy(CY), 540)], costas_ate=59.1, passos=(58.9, 63.8), looks=[(59.2, -1.0)], talk_voice=None),
                DUDA_(1400, 960, 470, [(28.9, "stand"), (63.8, "reach"), (66.0, "flinch"), (74.0, "flinch")], costas=True, mood="terrified", de=28.9, some=84.4, d25=1.0,
                      costas_ate=63.5, mov=[(28.9, _fx(1400), _fy(960), 470), (31.0, _fx(1500), _fy(CY), 700), (63.8, _fx(1500), _fy(CY), 700),
-                                           (65.4, _fx(860), _fy(CY), 700), (84.0, _fx(860), _fy(CY), 700)], passos=(63.8, 65.4), noblink=True,
+                                           (65.4, _fx(1000), _fy(CY), 700), (84.0, _fx(1000), _fy(CY), 700)], passos=(63.8, 65.4), noblink=True,
                      looks=[(63.8, -0.8)])]
             + [dict(desenho="fio25", p0=(700, 778), p1=(600, 770), de=75.8, ate=79.4, d25=1.0)]
             + [COVER("quintal_manha16_fundo", 84.4, None)]
-            + [dict(desenho="galo25", x=GALO_Q[0], y=GALO_Q[1], h=190, canta=[(98.4, 100.6)], olha=None, escuro=1.0, d25=1.0, de=84.4),
+            + [dict(desenho="galo25", x=1000, y=GALO_Q[1], h=190, canta=[(98.4, 100.6)], olha=None, escuro=1.0, d25=1.0, de=84.4),
                dict(desenho="nevoa25", y=1000, cor=(196, 192, 188), alfa=50, d25=1.0, de=84.4),
                VO_(1400, 1040 + 0.255 * 540, 540, [(84.4, "sit")], mood="calm", noblink=True, talk_voice="N", looks=[(84.4, 0.0)], de=84.4, d25=1.0, drained=True),
                DUDA_(1590, 1040 + 0.255 * 600, 600, [(84.4, "sit")], mood="sad", looks=[(84.4, -0.8)], de=84.4, d25=1.0),
@@ -1513,9 +1513,9 @@ VISUAL[9] = dict(
 
 # ---------------------------------------------------------------- 10 — chamada: o quintal ao amanhecer, Duda e a vó de costas olhando o muro; cartão no terço esquerdo
 VISUAL[10] = dict(
-    bg="quintal_manha", tensao=0.6, foco=0.55, cta_short="w:conseguiria", cta_txt=("VOCÊ FICARIA", "CALADO?"), cta_y=400, cta_x=0.3,
+    bg="quintal_manha", tensao=0.6, foco=0.55, cta_short="w:conseguiria", cta_txt=("VOCÊ FICARIA", "CALADO?"), cta_y=250, cta_x=0.3,
     cam25=[(0, 1100, 700, 1.0, 0.0), ("end", 1200, 720, 1.1, 0.05)],
-    actors=[dict(desenho="galo25", x=GALO_Q[0], y=GALO_Q[1], h=190, escuro=1.0, d25=2.1, canta=[(8.0, 10.0)]),
+    actors=[dict(desenho="galo25", x=1000, y=GALO_Q[1], h=190, escuro=1.0, d25=2.1, canta=[(8.0, 10.0)]),
             VO_(1420, 1040 + 0.255 * 540, 540, [(0, "sit")], costas=True, mood="calm", d25=1.0),
             DUDA_(1600, 1040 + 0.255 * 600, 600, [(0, "sit")], costas=True, mood="sad", d25=1.0),
             dict(desenho="fade25", fade_in=(0, 0.6), d25=0.5)])
