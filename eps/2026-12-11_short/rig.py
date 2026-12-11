@@ -28,7 +28,7 @@ POSES = {
     "shh":        dict(lean=0, tilt=2, la=(-12, -6), ra=(150, 118), ll=(-6, 0), rl=(6, 0)),
     "estende":    dict(lean=3, tilt=5, la=(-12, -6), ra=(62, 22), ll=(-6, 0), rl=(6, 0)),
     "segura_c":   dict(lean=0, tilt=2, la=(-12, -6), ra=(30, 40), ll=(-6, 0), rl=(6, 0)),
-    "toca":       dict(lean=10, tilt=8, la=(-12, -6), ra=(40, 12), ll=(-6, 0), rl=(8, 0)),
+    "toca":       dict(lean=14, tilt=10, la=(-12, -6), ra=(72, 6), ll=(-6, 0), rl=(8, 0)),
     "hands_face": dict(lean=-3, tilt=-3, la=(-120, -96), ra=(120, 96), ll=(-7, 0), rl=(7, 0)),
     "cobre_boca": dict(lean=-3, tilt=-4, la=(-40, 95), ra=(165, 115), ll=(-12, 0), rl=(12, 0)),
     "hands_up":   dict(lean=-4, tilt=-4, la=(-130, -12), ra=(130, 12), ll=(-9, 0), rl=(9, 0)),

@@ -60,7 +60,7 @@ CZ_PISO, CZ_CHAO = 1500, 1980
 CZ_JAN = (610, 730, 970, 1300)
 CZ_PORTA = (1000, 740, 1290, 1500)
 CZ_MESA = (190, 760, 1500, 1560, 1980)       # x0, x1, fundo do tampo, frente do tampo, pé das pernas
-CZ_LAMP = (480, 1190)                         # pendente (x, y da cúpula)
+CZ_LAMP = (560, 1190)                         # pendente (x, y da cúpula)
 
 def font(n, s):
     return ImageFont.truetype(os.path.join(FONTS, f"Poppins-{n}.ttf"), int(s))
@@ -329,13 +329,13 @@ def pasto():
 
     # moldura da janela do quarto (primeiro plano): parede, madeira, peitoril, cortinas puxadas, reflexo leve no vidro
     t2 = Tela(W, H, (0, 0, 0))
-    bx0, by0, bx1, by1 = 120, 150, 1416, 2040
+    bx0, by0, bx1, by1 = 96, 150, 1200, 2040
     cx_m = (bx0 + bx1) // 2
     paredes = [R((0, 0, W, by0)), R((0, by1, W, H)), R((0, 0, bx0, H)), R((bx1, 0, W, H))]
     for k, m in enumerate(paredes):
         pintar(t2, m, (66, 46, 40) if k != 1 else (46, 32, 30), cor2=(48, 34, 30), tex="reboco" if k != 1 else "madeira", seed=70 + k, ao=0.0, contorno=0, var=0.15)
     fr = [R((bx0 - 26, by0 - 26, bx1 + 26, by0 + 14)), R((bx0 - 26, by0 - 26, bx0 + 14, by1 + 26)), R((bx1 - 14, by0 - 26, bx1 + 26, by1 + 26)),
-          R((cx_m - 9, by0, cx_m + 9, by1)), R((bx0, 1020 - 9, bx1, 1020 + 9)), R((bx0 - 50, by1 - 10, bx1 + 50, by1 + 70), 6)]
+          R((bx0 - 50, by1 - 10, bx1 + 50, by1 + 70), 6)]
     for k, m in enumerate(fr):
         pintar(t2, m, (176, 168, 150), tex="madeira", seed=74 + k, lado=-0.4, ao=0.25, contorno=3, var=0.12, gasto=0.3)
     cort = []
@@ -636,8 +636,8 @@ def porta_f():
     pintar(t, P([(x0 + 40, PF_PISO + 60), (x1 - 40, PF_PISO + 60), (x1 + 200, 2200), (x0 - 200, 2200)]), (116, 46, 52), cor2=(88, 36, 44), tex="tapete", seed=6, escala=0.9, ao=0.2, contorno=2, var=0.2, gasto=0.2)
     linhas(t, lambda d: [d.line((x0 + 40 + (x1 - x0 - 80) * k / 8 - (k - 4) * 12 * 0, PF_PISO + 60, x0 - 200 + (x1 - x0 + 400) * k / 8, 2200), fill=(180, 120, 90, 70), width=4) for k in range(1, 8)])
     # luar frio pela bandeira / de fora, escuro
-    luz(t, 650, 700, 500, (90, 120, 200), 0.18, ry=900)
-    escurecer(t, 0.55, (0.8, 0.9, 1.25))
+    luz(t, 650, 700, 500, (90, 120, 200), 0.22, ry=900)
+    escurecer(t, 0.72, (0.8, 0.9, 1.25))
     luz(t, 650, 2300, 600, (90, 120, 200), 0.18, ry=200)
     grade(t, sombra=(0.8, 0.9, 1.25), luzes=(1.06, 1.0, 0.92))
     vinheta(t, 0.35)
