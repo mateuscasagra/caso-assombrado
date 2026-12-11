@@ -1,8 +1,8 @@
 {
   "inicio": "2026-12-11T01:45:42-03:00",
   "fim": null,
-  "passo": "short animação pronta; curadoria anim",
-  "ultimo_sinal": "2026-12-11T02:44:49-03:00",
+  "passo": "short capa ok",
+  "ultimo_sinal": "2026-12-11T02:45:32-03:00",
   "disparo_em": "2026-12-11T01:45:24-03:00",
   "disparo_resposta": "HTTP 200: {\"claude_code_session_id\":\"cse_012ovVXaZoLjppUPaaeFTJua\",\"claude_code_session_url\":\"https://claude.ai/code/cse_012ovVXaZoLjppUPaaeFTJua\",\"type\":\"routine_fire\"}"
 }

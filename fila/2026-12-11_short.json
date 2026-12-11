@@ -33,7 +33,7 @@
       "producao"
     ]
   ],
-  "atualizado": "2026-12-11T02:45:18-03:00",
+  "atualizado": "2026-12-11T02:45:29-03:00",
   "curadoria": {
     "rodada": 2,
     "notas": [
@@ -213,5 +213,6 @@
     "folclore brasileiro",
     "meia-noite",
     "shorts"
-  ]
+  ],
+  "relacionado": "2026-12-11_longo"
 }

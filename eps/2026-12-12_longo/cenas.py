@@ -975,7 +975,7 @@ def fresta16():
     # moldura de madeira da porta com a abertura (lente); a velha entra por baixo dela
     mold = Tela(WW, H, (0, 0, 0))
     mk = Image.new("L", (WW, H), 255)
-    ImageDraw.Draw(mk).polygon(_lente(cx, 40, 1256, 190), fill=0)
+    ImageDraw.Draw(mk).polygon(_lente(cx, 40, 1256, 330), fill=0)
     mk = mk.filter(ImageFilter.GaussianBlur(3))
     pintar(mold, R((0, 0, WW, H), 0, WW), (46, 30, 24), cor2=(24, 16, 14), tex="madeira_v", seed=13, escala=1.2, ao=0.0, contorno=0, var=0.25,
            gasto=0.5, grad=(1.1, 0.7))
@@ -991,7 +991,7 @@ def fresta16():
     cores = [(20, 40, 36), (30, 58, 48), (46, 82, 70), (84, 118, 112)]
     lams = []
     for _ in range(1500):
-        x, y = rng.uniform(cx - 330, cx + 330), rng.uniform(1100, 1290)
+        x, y = rng.uniform(cx - 460, cx + 460), rng.uniform(1100, 1290)
         al = rng.uniform(70, 200)
         c = cores[int(rng.integers(0, 4))]
         dx = rng.uniform(-1, 1) * al * 0.3

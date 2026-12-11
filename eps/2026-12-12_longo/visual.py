@@ -854,21 +854,21 @@ def d_fresta16(w, sh, a, t):
     d_galo25(w, sh, dict(x=cx + 150, y=712, h=180, olha=None, escuro=0.7, canta=a.get("canta", [])), t)
     # a velha de costas (some quando a dona Zefa entra no quadro)
     if a.get("velha", True):
-        d_velha25(w, sh, dict(x=cx - 20, y=1210, h=860, tom=0.82, virar=a.get("virar", []), baixa=0, camisola=(190, 180, 206), fade_pe=False), t)
+        d_velha25(w, sh, dict(x=cx - 20, y=1215, h=960, tom=0.82, virar=a.get("virar", []), baixa=0, camisola=(190, 180, 206), fade_pe=False), t)
     # dona Zefa: rosto grudado na fresta (entra, fala, cai), depois recua de costas pela névoa
     if a.get("rosto") is not None and t >= cue(sh, a["rosto"]):
         u = ease((t - cue(sh, a["rosto"])) / 0.25)
         cai = ease((t - cue(sh, a["cai"])) / 0.9) if a.get("cai") is not None else 0.0
         if cai < 1.0:
             mouth = _talk(sh, "Q", t) and int(t * 10) % 2 == 0
-            face, hcx, hcy = _zefa_cabeca(t, sh, a, 360, mouth)
+            face, hcx, hcy = _zefa_cabeca(t, sh, a, 560, mouth)
             sc = (0.6 + 0.4 * u) * (1 - 0.2 * cai)
             face = face.resize((int(face.width * sc), int(face.height * sc)), Image.LANCZOS)
             fx = cx + math.sin(t * 3) * 2 + (math.sin(t * 40) * 6 if (a.get("treme") and 0 < cai < 0.5) else 0)
-            fy = 600 + 1200 * cai ** 1.5
+            fy = 640 + 1300 * cai ** 1.5
             w.alpha_composite(face, (int(fx - hcx * sc), int(fy - hcy * sc)))
             pesc = Image.new("RGBA", w.size, (0, 0, 0, 0))
-            ImageDraw.Draw(pesc).rounded_rectangle((fx - 80, fy + 260 * sc, fx + 80, 1400), 40, fill=(70, 100, 160, 255))
+            ImageDraw.Draw(pesc).rounded_rectangle((fx - 190, fy + 330 * sc, fx + 190, 1400), 60, fill=(70, 100, 160, 255))
             w.alpha_composite(_tom(pesc, 0.7, 0.8, 1.0))
     if a.get("recua") is not None and t >= cue(sh, a["recua"]):
         u = (t - cue(sh, a["recua"])) / 3.0
@@ -888,8 +888,8 @@ def d_fresta16(w, sh, a, t):
 
 
 def d_mao_fresta25(w, sh, a, t):
-    """a mão fria da dona Zefa passando pela fresta da porta de fundo (cozinha): entra, apalpa a madeira até a tramela, puxa, agarra o pulso.
-    pos = ponto da fresta (x, y); ate = onde a mão chega; fresta=[(deixa, largura)] largura do vão de luz"""
+    """a mão fria da dona Zefa passando pela fresta da porta de fundo (cozinha): o braço sai da fresta, apalpa a madeira até a tramela, puxa,
+    agarra o pulso. pos = a fresta (x, y); trilha = [(deixa, x, y)] por onde a mão vai; fresta=[(deixa, largura)] largura do vão de luz"""
     fx, fy = a["pos"]
     lg = _interp(sh, a["fresta"], t) if a.get("fresta") else 6
     d = ImageDraw.Draw(w)
@@ -897,23 +897,24 @@ def d_mao_fresta25(w, sh, a, t):
     g = Image.new("RGBA", w.size, (0, 0, 0, 0))
     ImageDraw.Draw(g).polygon([(fx - lg, 230), (fx + lg, 230), (fx + lg * 2, 880), (fx - lg * 2, 880)], fill=(150, 190, 255, 90))
     w.alpha_composite(g.filter(ImageFilter.GaussianBlur(10)))
-    if a.get("mao") is None or t < cue(sh, a["mao"]):
+    if a.get("mao") is None or t < cue(sh, a["mao"]) or (a.get("mao_ate") is not None and t >= cue(sh, a["mao_ate"])):
         return
     u = ease((t - cue(sh, a["mao"])) / 0.8)
-    alvo = _path(sh, a["trilha"], t)                                 # (x, y, aberta) pra onde a mão vai
-    hx, hy = alvo[0], alvo[1]
-    ex = fx + 40 + 160 * (1 - u)
-    sx, sy = fx + 60, 720
-    skin = (206, 200, 206, 255)
-    d.line((sx + 200, sy + 40, hx + 70, hy + 20), fill=LINEC, width=44)                 # antebraço (de fora, escuro)
-    d.line((sx + 200, sy + 40, hx + 70, hy + 20), fill=(60, 66, 100, 255), width=36)
-    abre = 0.5 + 0.5 * math.sin(t * 3)
-    for i in range(5):                                               # dedos abertos
-        ang = math.radians(-50 + i * 26 + (10 * abre if a.get("apalpa") and cue(sh, a["apalpa"][0]) <= t <= cue(sh, a["apalpa"][1]) else 0))
-        ex2, ey2 = hx - math.cos(ang) * 62, hy + math.sin(ang) * 62
-        d.line((hx, hy, ex2, ey2), fill=LINEC, width=22)
-        d.line((hx, hy, ex2, ey2), fill=skin, width=15)
-    d.ellipse((hx - 6, hy - 34, hx + 76, hy + 40), fill=skin, outline=LINEC, width=4)
+    hx, hy = _path(sh, a["trilha"], t)[:2]
+    ox, oy = fx, fy
+    ex, ey = ox + (hx - ox) * (0.25 + 0.75 * u), oy + (hy - oy) * (0.25 + 0.75 * u)
+    skin = (204, 198, 208, 255)
+    d.line((ox, oy, ex, ey), fill=LINEC, width=50)
+    d.line((ox, oy, ex, ey), fill=(60, 66, 104, 255), width=40)                                   # manga da camisola de fora
+    ang = math.atan2(ey - oy, ex - ox)
+    abre = 0.5 + 0.5 * math.sin(t * 5)
+    ap = a.get("apalpa") is not None and cue(sh, a["apalpa"][0]) <= t <= cue(sh, a["apalpa"][1])
+    d.ellipse((ex - 34, ey - 30, ex + 34, ey + 30), fill=skin, outline=LINEC, width=4)
+    for i in range(5):                                                                            # dedos abertos
+        fa = ang + math.radians(-55 + i * 27 + (12 * abre if ap else 0))
+        x2, y2 = ex + math.cos(fa) * 82, ey + math.sin(fa) * 82
+        d.line((ex, ey, x2, y2), fill=LINEC, width=23)
+        d.line((ex, ey, x2, y2), fill=skin, width=16)
 
 
 # ------------------------------------------------------------------ a "vó" do quintal, de corpo inteiro (só no final)
@@ -1358,9 +1359,9 @@ VISUAL[5] = dict(
            (67.9, 1152, 648, 1.0, 0.0), (68.0, 1152, 648, 1.0, 0.0), (73.0, 1152, 648, 1.05, 0.0), (73.2, 1400, 720, 1.5, 0.0), ("end", 1400, 720, 1.4, 0.0)],
     actors=(_cz + [
         dict(desenho="tramela25", pos=(1648, 560), len=150, esp=14, desl=[(0, 0), (48.1, 0), (49.4, 1), (72.5, 1), (73.6, 0)], treme=[(49.9, 51.8)], d25=1.35),
-        dict(desenho="mao_fresta25", pos=(1642, 600), fresta=[(0, 6), (49.9, 6), (51.6, 70), (72.0, 70)], mao=40.6, apalpa=(44.4, 47.2),
-             trilha=[(40.6, 1660, 780), (44.4, 1690, 640), (47.0, 1700, 575), (48.2, 1690, 570), (50.0, 1680, 620), (60.0, 1670, 700), (60.6, 1650, 700),
-                     (67.0, 1650, 700)], d25=1.35, de=0.0, some=68.2),
+        dict(desenho="mao_fresta25", pos=(1642, 600), fresta=[(0, 6), (49.9, 6), (51.6, 70), (72.0, 70)], mao=40.6, mao_ate=68.2, apalpa=(44.4, 47.2),
+             trilha=[(40.6, 1660, 720), (44.4, 1700, 640), (47.0, 1705, 575), (48.2, 1695, 570), (50.0, 1690, 620), (60.0, 1675, 690), (60.6, 1655, 690),
+                     (67.0, 1655, 690)], d25=1.35),
         DUDA_(300, KY, 600, [(0.3, "stand")], passos=(0.3, 5.8), mood="scared",
               mov=[(0.3, _fx(300), _fy(KY), 600), (5.8, _fx(1450), _fy(KY), 600)], some=6.6),
         _pexp,
@@ -1375,7 +1376,7 @@ VISUAL[6] = dict(
     bg="quarto", tensao=0.95, foco=0.3,
     cam25=[(0, 500, 760, 1.3, 0.0), (1.4, 480, 760, 1.35, 0.0), (5.0, 900, 760, 1.2, 0.0), (9.0, 1250, 760, 1.3, 0.0), (17.0, 1330, 520, 1.7, 0.0),
            (21.0, 1330, 760, 1.6, 0.0), (27.0, 1200, 760, 1.3, 0.0), (31.5, 600, 780, 1.4, 0.0), (33.6, 400, 780, 1.5, 0.0), (34.0, 1152, 648, 1.0, 0.0),
-           (36.0, 1250, 700, 1.3, 0.0), (47.0, 1700, 700, 1.4, 0.0), (49.2, 1700, 700, 1.4, 0.0), (49.3, 1152, 648, 1.0, 0.0), (49.5, 1550, 720, 1.5, 0.0),
+           (36.0, 1250, 700, 1.3, 0.0), (47.0, 1400, 700, 1.4, 0.0), (49.2, 1400, 700, 1.4, 0.0), (49.3, 1152, 648, 1.0, 0.0), (49.5, 1500, 720, 1.5, 0.0),
            (53.0, 1560, 720, 1.7, 0.0), (55.0, 1530, 700, 2.3, 0.0), (63.0, 1530, 700, 2.4, 0.0), (66.8, 1500, 720, 1.7, 0.0), ("end", 1450, 720, 1.5, 0.0)],
     actors=([GALO_J(canta=[]), dict(desenho="vent25", d25=1.3), RELOGIO_Q([(0, "3:29")]),
              SOMBRA(alt=[(0, 400)], r=62)]
@@ -1439,7 +1440,7 @@ VISUAL[7] = dict(
 # ---------------------------------------------------------------- 8 — a voz da Duda: o retrato, a contagem, "Vó! Me ajuda!"
 VISUAL[8] = dict(
     bg="quarto", tensao=0.9, foco=0.3, fx=dict(shake=(59.2, 61.6)),
-    cam25=[(0, 1000, 790, 1.35, 0.0), (4.4, 1000, 790, 1.5, 0.0), (9.0, 1000, 780, 1.35, 0.0), (28.4, 1000, 780, 1.35, 0.0), (28.8, 1340, 440, 2.3, 0.0),
+    cam25=[(0, 1000, 790, 1.35, 0.0), (4.4, 1000, 790, 1.5, 0.0), (4.5, 1152, 648, 1.0, 0.0), (8.8, 1152, 648, 1.0, 0.0), (9.0, 1000, 780, 1.35, 0.0), (12.1, 1000, 780, 1.35, 0.0), (12.2, 1152, 648, 1.0, 0.0), (17.5, 1152, 648, 1.0, 0.0), (17.7, 1000, 780, 1.35, 0.0), (28.4, 1000, 780, 1.35, 0.0), (28.8, 1340, 440, 2.3, 0.0),
            (33.0, 1340, 440, 2.4, 0.0), (33.4, 1000, 780, 1.35, 0.0), (46.2, 1000, 780, 1.35, 0.0), (46.3, 1320, 745, 3.2, 0.0), (47.9, 1320, 745, 3.2, 0.0),
            (48.0, 1152, 648, 1.0, 0.0), (51.1, 1152, 648, 1.0, 0.0), (51.2, 1152, 648, 1.0, 0.0), (52.5, 1152, 648, 1.0, 0.0), (52.6, 230, 760, 2.2, 0.0),
            (54.6, 230, 760, 2.2, 0.0), (54.8, 1000, 780, 1.35, 0.0), (58.6, 1000, 780, 1.4, 0.0), (58.8, 1340, 440, 2.2, 0.0), (61.9, 1340, 440, 2.2, 0.0),
@@ -1474,7 +1475,7 @@ VISUAL[9] = dict(
            (16.8, 600, 780, 1.3, 0.0), (17.0, 1340, 440, 2.0, 0.0), (19.4, 1340, 440, 2.0, 0.0), (19.6, 1152, 650, 1.0, 0.0), (29.0, 1152, 650, 1.0, 0.0),
            (33.0, 900, 700, 1.3, 0.0), (49.5, 800, 720, 1.5, 0.0), (51.0, 340, 940, 2.8, 0.0), (55.0, 340, 940, 2.8, 0.0), (57.0, 700, 760, 1.5, 0.0),
            (68.5, 700, 760, 1.5, 0.0), (70.0, 600, 720, 2.5, 0.0), (80.0, 600, 720, 2.5, 0.0), (81.0, 700, 740, 1.9, 0.0), (84.3, 700, 740, 1.9, 0.0),
-           (84.6, 1350, 770, 1.15, 0.0), ("end", 1450, 800, 1.4, 0.0)],
+           (84.6, 1250, 770, 1.15, 0.0), ("end", 1450, 800, 1.4, 0.0)],
     fx=dict(shake=(17.3, 18.2)),
     actors=([GALO_J(canta=[], olha=None), dict(desenho="vent25", d25=1.3), RELOGIO_Q([(0, "3:34"), (19.0, "3:35")]),
              dict(desenho="trinca25", de=17.4, d25=1.3), PORTA_Q([(0, 0), (10.4, 0), (11.6, 0.95)])]
