@@ -17,5 +17,71 @@
       "curadoria"
     ]
   ],
-  "atualizado": "2026-12-11T02:01:19-03:00"
+  "atualizado": "2026-12-11T02:01:46-03:00",
+  "curadoria": {
+    "rodada": 1,
+    "notas": [
+      6.5,
+      6.5,
+      6.8
+    ],
+    "nota_media": 6.6,
+    "notas_baixas": 0,
+    "decisao": "REVISAR",
+    "retencao_media_pct": 63.3,
+    "retencao_media_segundos": 79,
+    "quedas": [
+      {
+        "onde": "C4 para C5, 50 a 65 s",
+        "por_que": "Cena do reflexo e vó batendo confusa; diálogo explicativo da tia desacelera."
+      },
+      {
+        "onde": "C1, 8 a 19 s",
+        "por_que": "Explica a regra dos espelhos sem perigo e C2 repete o gancho."
+      },
+      {
+        "onde": "C1, 8 a 19 s",
+        "por_que": "Repete o gancho e gasta 14s explicando a regra sem perigo novo."
+      }
+    ],
+    "ajustes": [
+      "C5: tia revela perigo em uma fala só; C4: reflexo sorri e sai um dedo pra fora do vidro.",
+      "Reescrever C1 em 2 frases com ameaça; mover 'alma presa no vidro' para o C5.",
+      "Trocar C1 por 5s com perigo imediato; final termina na imagem do espelho com a tia sorrindo; CTA mais curto."
+    ]
+  },
+  "curadoria_rodadas": [
+    {
+      "rodada": 1,
+      "notas": [
+        6.5,
+        6.5,
+        6.8
+      ],
+      "nota_media": 6.6,
+      "notas_baixas": 0,
+      "decisao": "REVISAR",
+      "retencao_media_pct": 63.3,
+      "retencao_media_segundos": 79,
+      "quedas": [
+        {
+          "onde": "C4 para C5, 50 a 65 s",
+          "por_que": "Cena do reflexo e vó batendo confusa; diálogo explicativo da tia desacelera."
+        },
+        {
+          "onde": "C1, 8 a 19 s",
+          "por_que": "Explica a regra dos espelhos sem perigo e C2 repete o gancho."
+        },
+        {
+          "onde": "C1, 8 a 19 s",
+          "por_que": "Repete o gancho e gasta 14s explicando a regra sem perigo novo."
+        }
+      ],
+      "ajustes": [
+        "C5: tia revela perigo em uma fala só; C4: reflexo sorri e sai um dedo pra fora do vidro.",
+        "Reescrever C1 em 2 frases com ameaça; mover 'alma presa no vidro' para o C5.",
+        "Trocar C1 por 5s com perigo imediato; final termina na imagem do espelho com a tia sorrindo; CTA mais curto."
+      ]
+    }
+  ]
 }
