@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-11_short",
+  "data": "2026-12-11",
+  "tipo": "short",
+  "hora": "11:00",
+  "publicar_em": "2026-12-11T11:00:00-03:00",
+  "formato": [
+    1080,
+    1920
+  ],
+  "status": "roteiro",
+  "pasta": "eps/2026-12-11_short",
+  "tentativas_roteiro": 0,
+  "historico": [],
+  "atualizado": "2026-12-11T01:59:44-03:00"
+}

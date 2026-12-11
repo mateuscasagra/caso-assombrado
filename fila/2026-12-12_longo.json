@@ -8,9 +8,9 @@
     1920,
     1080
   ],
-  "status": "curadoria",
+  "status": "roteiro",
   "pasta": "eps/2026-12-12_longo",
-  "tentativas_roteiro": 1,
+  "tentativas_roteiro": 2,
   "historico": [
     [
       "2026-12-11T01:48:56-03:00",
@@ -23,39 +23,43 @@
     [
       "2026-12-11T01:56:12-03:00",
       "curadoria"
+    ],
+    [
+      "2026-12-11T01:59:44-03:00",
+      "roteiro"
     ]
   ],
-  "atualizado": "2026-12-11T01:57:03-03:00",
+  "atualizado": "2026-12-11T01:59:44-03:00",
   "curadoria": {
-    "rodada": 1,
+    "rodada": 2,
     "notas": [
+      7.2,
       6.6,
-      6.8,
       6.8
     ],
-    "nota_media": 6.73,
+    "nota_media": 6.87,
     "notas_baixas": 0,
-    "decisao": "REVISAR",
+    "decisao": "DESCARTADO",
     "retencao_media_pct": 47.0,
     "retencao_media_segundos": 254,
     "quedas": [
       {
-        "onde": "C3, ligação com o Dinho, 2:20 a 3:00",
-        "por_que": "Dinho despeja regras em bloco; o perigo de relógio some."
+        "onde": "C5, 4:30 a 5:30",
+        "por_que": "Perigo para de andar numa cena longa e parada; revelação dos capacetes/mesa cedo."
       },
       {
-        "onde": "C3, 2:30 a 3:30",
-        "por_que": "Monólogo de regras sem perigo físico em tela."
+        "onde": "C4-C5, 3:30 a 4:40",
+        "por_que": "Perseguidor vira ajudante cedo demais; C5/C6 viram regras e explicação sem ameaça física."
       },
       {
-        "onde": "C3, 2:10 a 3:10",
-        "por_que": "Monólogo de regras no meio de perseguição travada em loop."
+        "onde": "C5, 4:00 a 5:30",
+        "por_que": "Cena mais longa com perigo parado e regras que se contradizem."
       }
     ],
     "ajustes": [
-      "Cortar a fala do Dinho para 3 frases curtas com o relógio entre elas; tirar a explicação do pedido.",
-      "Cortar o monólogo pela metade; terceira regra (capacete) só aparece em C5; ligação cai com a moto buzinando; corrigir contagem 3:24 vs onze minutos.",
-      "Dinho em 3 linhas, linha cai antes de 'capacete'; pagar a regra do capacete em C7 (Raul quase olha, Wellington vira o rosto)."
+      "Cortar C5 para ~60s, tirar desfile de nomes, relógio em contagem regressiva na tela.",
+      "Wellington ambíguo e ameaçador na C4, adiar a revelação para C6; relógio pulando a cada beco.",
+      "Quebrar C5 com relógio a cada ~20s, reduzir a uma só regra dita já na C3."
     ]
   },
   "curadoria_rodadas": [
@@ -153,6 +157,38 @@
         "Cortar a fala do Dinho para 3 frases curtas com o relógio entre elas; tirar a explicação do pedido.",
         "Cortar o monólogo pela metade; terceira regra (capacete) só aparece em C5; ligação cai com a moto buzinando; corrigir contagem 3:24 vs onze minutos.",
         "Dinho em 3 linhas, linha cai antes de 'capacete'; pagar a regra do capacete em C7 (Raul quase olha, Wellington vira o rosto)."
+      ]
+    },
+    {
+      "rodada": 2,
+      "notas": [
+        7.2,
+        6.6,
+        6.8
+      ],
+      "nota_media": 6.87,
+      "notas_baixas": 0,
+      "decisao": "DESCARTADO",
+      "retencao_media_pct": 47.0,
+      "retencao_media_segundos": 254,
+      "quedas": [
+        {
+          "onde": "C5, 4:30 a 5:30",
+          "por_que": "Perigo para de andar numa cena longa e parada; revelação dos capacetes/mesa cedo."
+        },
+        {
+          "onde": "C4-C5, 3:30 a 4:40",
+          "por_que": "Perseguidor vira ajudante cedo demais; C5/C6 viram regras e explicação sem ameaça física."
+        },
+        {
+          "onde": "C5, 4:00 a 5:30",
+          "por_que": "Cena mais longa com perigo parado e regras que se contradizem."
+        }
+      ],
+      "ajustes": [
+        "Cortar C5 para ~60s, tirar desfile de nomes, relógio em contagem regressiva na tela.",
+        "Wellington ambíguo e ameaçador na C4, adiar a revelação para C6; relógio pulando a cada beco.",
+        "Quebrar C5 com relógio a cada ~20s, reduzir a uma só regra dita já na C3."
       ]
     }
   ]
