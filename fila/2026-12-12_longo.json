@@ -8,46 +8,50 @@
     1920,
     1080
   ],
-  "status": "curadoria",
+  "status": "roteiro",
   "pasta": "eps/2026-12-12_longo",
-  "tentativas_roteiro": 0,
+  "tentativas_roteiro": 1,
   "historico": [
     [
       "2026-12-11T01:48:56-03:00",
       "curadoria"
+    ],
+    [
+      "2026-12-11T01:53:02-03:00",
+      "roteiro"
     ]
   ],
-  "atualizado": "2026-12-11T01:49:58-03:00",
+  "atualizado": "2026-12-11T01:53:02-03:00",
   "curadoria": {
-    "rodada": 1,
+    "rodada": 2,
     "notas": [
-      6.4,
-      6.6,
-      6.3
+      6.5,
+      6.5,
+      6.6
     ],
-    "nota_media": 6.43,
+    "nota_media": 6.53,
     "notas_baixas": 0,
-    "decisao": "REVISAR",
-    "retencao_media_pct": 45.0,
-    "retencao_media_segundos": 256,
+    "decisao": "DESCARTADO",
+    "retencao_media_pct": 44.3,
+    "retencao_media_segundos": 239,
     "quedas": [
       {
-        "onde": "C5 a C7, 3:00 a 4:40",
-        "por_que": "Depois da fuga não há perigo imediato; policial prometido só volta na C8; C7 repete 'segundo moradores'."
+        "onde": "C7, 4:30 a 5:55",
+        "por_que": "Trecho longo de hospital/exames sem nada na tela; desfecho antecipado."
       },
       {
-        "onde": "C5 a C7, 3:10 a 5:00",
-        "por_que": "Promete o policial e despeja 2 min de vizinho, viatura, bombeiro e comboio sem perigo novo."
+        "onde": "C7, 5:00 a 6:30",
+        "por_que": "Lista de febre/exames sem imagem nova nem pergunta aberta; morte previsível."
       },
       {
-        "onde": "C5 a C7, 3:40 a 5:10",
-        "por_que": "Promete o policial duas vezes e entrega 2 min de vizinho, viatura, bombeiro e caminhões sem perigo novo."
+        "onde": "C7, 4:00 a 5:30",
+        "por_que": "~3 min sem criatura nem perigo imediato, só narração resumindo."
       }
     ],
     "ajustes": [
-      "Cortar C7 para ~15s e pôr a cena do policial (C8) logo depois da C6, cumprindo a promessa antes dos 4 min.",
-      "Fundir C5, C6 e C7 em uma cena de ~50s e colocar a C8 logo depois; cortar 'segundo moradores' repetidos.",
-      "Cortar C5 e C7 para ~15s cada e mover o toque do policial para logo depois da C4; final com último susto forte e CTA mais forte."
+      "Cortar C7 de 85s para ~35s abrindo com fato visual assustador e ir direto ao 'não sobreviveu'.",
+      "Cortar C7 para ~40s, abrir com imagem concreta perturbadora; CTA final mais específico.",
+      "Cortar C7 para ~40s com cena e fala (esposa e médico), mão com mancha crescendo; manter 'segundo o relato' mais enxuto."
     ]
   },
   "curadoria_rodadas": [
@@ -81,6 +85,38 @@
         "Cortar C7 para ~15s e pôr a cena do policial (C8) logo depois da C6, cumprindo a promessa antes dos 4 min.",
         "Fundir C5, C6 e C7 em uma cena de ~50s e colocar a C8 logo depois; cortar 'segundo moradores' repetidos.",
         "Cortar C5 e C7 para ~15s cada e mover o toque do policial para logo depois da C4; final com último susto forte e CTA mais forte."
+      ]
+    },
+    {
+      "rodada": 2,
+      "notas": [
+        6.5,
+        6.5,
+        6.6
+      ],
+      "nota_media": 6.53,
+      "notas_baixas": 0,
+      "decisao": "DESCARTADO",
+      "retencao_media_pct": 44.3,
+      "retencao_media_segundos": 239,
+      "quedas": [
+        {
+          "onde": "C7, 4:30 a 5:55",
+          "por_que": "Trecho longo de hospital/exames sem nada na tela; desfecho antecipado."
+        },
+        {
+          "onde": "C7, 5:00 a 6:30",
+          "por_que": "Lista de febre/exames sem imagem nova nem pergunta aberta; morte previsível."
+        },
+        {
+          "onde": "C7, 4:00 a 5:30",
+          "por_que": "~3 min sem criatura nem perigo imediato, só narração resumindo."
+        }
+      ],
+      "ajustes": [
+        "Cortar C7 de 85s para ~35s abrindo com fato visual assustador e ir direto ao 'não sobreviveu'.",
+        "Cortar C7 para ~40s, abrir com imagem concreta perturbadora; CTA final mais específico.",
+        "Cortar C7 para ~40s com cena e fala (esposa e médico), mão com mancha crescendo; manter 'segundo o relato' mais enxuto."
       ]
     }
   ]
