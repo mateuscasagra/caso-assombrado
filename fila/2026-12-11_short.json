@@ -8,7 +8,7 @@
     1080,
     1920
   ],
-  "status": "curadoria",
+  "status": "producao",
   "pasta": "eps/2026-12-11_short",
   "tentativas_roteiro": 1,
   "historico": [
@@ -23,39 +23,47 @@
     [
       "2026-12-11T02:05:01-03:00",
       "curadoria"
+    ],
+    [
+      "2026-12-11T02:07:22-03:00",
+      "aprovado"
+    ],
+    [
+      "2026-12-11T02:07:22-03:00",
+      "producao"
     ]
   ],
-  "atualizado": "2026-12-11T02:05:29-03:00",
+  "atualizado": "2026-12-11T02:07:22-03:00",
   "curadoria": {
-    "rodada": 1,
+    "rodada": 2,
     "notas": [
+      7.4,
       6.8,
-      6.8,
-      6.9
+      7.4
     ],
-    "nota_media": 6.83,
+    "nota_media": 7.2,
     "notas_baixas": 0,
-    "decisao": "REVISAR",
-    "retencao_media_pct": 73.3,
-    "retencao_media_segundos": 73,
+    "decisao": "APROVADO",
+    "retencao_media_pct": 70.0,
+    "retencao_media_segundos": 88,
     "quedas": [
       {
-        "onde": "C4, 44-58 s",
-        "por_que": "Lista de cômodos sem perigo novo; mula some da tela."
+        "onde": "C4, 55-75 s",
+        "por_que": "Repete a informação de que a mãe sumiu."
       },
       {
-        "onde": "C4, 44-58 s",
-        "por_que": "Procura em cômodos vazios sem perigo; falta perigo físico real em C2-C4; 'nunca sair do quarto' não plantado."
+        "onde": "C3-C4, 35-60 s",
+        "por_que": "Cama vazia em C1 entrega a mãe; meio repete a escalada."
       },
       {
-        "onde": "C4, 35-45 s",
-        "por_que": "Lista de cômodos para a ação; meio repete 'a mula chega perto' sem escalar; final entrega explicação cedo, CTA genérico."
+        "onde": "C4, 55-70 s",
+        "por_que": "Chinelo repete a pista da cama vazia; perigo pára."
       }
     ],
     "ajustes": [
-      "Cortar a lista de cômodos; mula continua ameaçando por perto enquanto a mãe segue sumida.",
-      "Trocar lista por perigo (janela estoura, mula respira no buraco da fechadura); plantar a regra do quarto cedo.",
-      "Trocar por pista que assusta sem entregar o final (lado da mãe frio na cama); escalar o miolo; CTA específico."
+      "Cortar 'Voltei no quarto...' da C4 e levar o chinelo para a C7.",
+      "Ausência da mãe só em C4 como golpe novo; segunda virada no meio.",
+      "Passar o chinelo para a C5 em cima do susto."
     ]
   },
   "curadoria_rodadas": [
@@ -153,6 +161,38 @@
         "Cortar a lista de cômodos; mula continua ameaçando por perto enquanto a mãe segue sumida.",
         "Trocar lista por perigo (janela estoura, mula respira no buraco da fechadura); plantar a regra do quarto cedo.",
         "Trocar por pista que assusta sem entregar o final (lado da mãe frio na cama); escalar o miolo; CTA específico."
+      ]
+    },
+    {
+      "rodada": 2,
+      "notas": [
+        7.4,
+        6.8,
+        7.4
+      ],
+      "nota_media": 7.2,
+      "notas_baixas": 0,
+      "decisao": "APROVADO",
+      "retencao_media_pct": 70.0,
+      "retencao_media_segundos": 88,
+      "quedas": [
+        {
+          "onde": "C4, 55-75 s",
+          "por_que": "Repete a informação de que a mãe sumiu."
+        },
+        {
+          "onde": "C3-C4, 35-60 s",
+          "por_que": "Cama vazia em C1 entrega a mãe; meio repete a escalada."
+        },
+        {
+          "onde": "C4, 55-70 s",
+          "por_que": "Chinelo repete a pista da cama vazia; perigo pára."
+        }
+      ],
+      "ajustes": [
+        "Cortar 'Voltei no quarto...' da C4 e levar o chinelo para a C7.",
+        "Ausência da mãe só em C4 como golpe novo; segunda virada no meio.",
+        "Passar o chinelo para a C5 em cima do susto."
       ]
     }
   ]
