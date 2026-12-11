@@ -25,6 +25,10 @@ THIGH, SHIN = 0.13, 0.125
 
 POSES = {
     "stand":      dict(lean=0, tilt=0, la=(-12, -6), ra=(12, 6), ll=(-6, 0), rl=(6, 0)),
+    "shh":        dict(lean=0, tilt=2, la=(-12, -6), ra=(150, 118), ll=(-6, 0), rl=(6, 0)),
+    "estende":    dict(lean=3, tilt=5, la=(-12, -6), ra=(62, 22), ll=(-6, 0), rl=(6, 0)),
+    "segura_c":   dict(lean=0, tilt=2, la=(-12, -6), ra=(30, 40), ll=(-6, 0), rl=(6, 0)),
+    "toca":       dict(lean=10, tilt=8, la=(-12, -6), ra=(40, 12), ll=(-6, 0), rl=(8, 0)),
     "hands_face": dict(lean=-3, tilt=-3, la=(-120, -96), ra=(120, 96), ll=(-7, 0), rl=(7, 0)),
     "cobre_boca": dict(lean=-3, tilt=-4, la=(-40, 95), ra=(165, 115), ll=(-12, 0), rl=(12, 0)),
     "hands_up":   dict(lean=-4, tilt=-4, la=(-130, -12), ra=(130, 12), ll=(-9, 0), rl=(9, 0)),
@@ -204,6 +208,16 @@ def head_part(spec, H, mood, eyes, look, mouth_open):
         d = ImageDraw.Draw(img)
         for dx in (-1, 1):
             d.ellipse((cx + dx * r * 1.0 - r * 0.09, cy + r * 0.25, cx + dx * r * 1.0 + r * 0.09, cy + r * 0.43), outline=(240, 190, 60), width=lw)
+    if s.get("manchas"):                          # manchas na pele (o motorista): borrões escuros esverdeados, sem cobrir os olhos
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        dl = ImageDraw.Draw(lay)
+        for dx, dy, rr in ((-0.62, 0.28, 0.16), (0.55, -0.52, 0.13), (0.7, 0.42, 0.1), (-0.3, -0.62, 0.09), (0.12, 0.78, 0.12), (-0.78, -0.15, 0.08)):
+            dl.ellipse((cx + fr * (dx - rr), fcy + fr * (dy - rr * 0.8), cx + fr * (dx + rr), fcy + fr * (dy + rr * 0.8)), fill=s["manchas"] + (110,))
+        lay = lay.filter(ImageFilter.GaussianBlur(max(1, fr * 0.03)))
+        m = Image.new("L", img.size, 0)
+        ImageDraw.Draw(m).ellipse((cx - r + lw, cy - r + lw, cx + r - lw, cy + r - lw), fill=255)
+        lay.putalpha(ImageChops.multiply(lay.getchannel("A"), m))
+        img.alpha_composite(lay)
     if s.get("hat"):
         C.hat(img, cx, cy, r, lw, s["hat"])
     return img, cx, cy
@@ -472,6 +486,42 @@ def draw_actor(spec, H, pose, mood="calm", eyes="open", look=0.0, mouth_open=Fal
             _gira_cola(img, hb_img, hbx, hby, -tilt0 * 0.5, hc0[0], hc0[1])
     # ombros e pescoço acompanham a inclinação
     sh_len = (SHOULDER_Y - HIP_Y) * Hs
+    if s.get("camisola"):                         # camisola longa até os tornozelos (por cima das pernas, por baixo dos braços); 'flores' = estampa
+        gc = s["camisola"]
+        top_y = hip[1] - math.cos(lean) * sh_len + Hs * 0.01
+        bot_y = fy - Hs * 0.06
+        gx = hip[0] + math.sin(lean) * sh_len
+        pts = [(gx - Hs * 0.085, top_y), (gx + Hs * 0.085, top_y), (hip[0] + Hs * 0.2, bot_y - Hs * 0.03), (hip[0] + Hs * 0.13, bot_y + Hs * 0.012),
+               (hip[0] + Hs * 0.04, bot_y - Hs * 0.01), (hip[0] - Hs * 0.05, bot_y + Hs * 0.014), (hip[0] - Hs * 0.13, bot_y - Hs * 0.006),
+               (hip[0] - Hs * 0.2, bot_y - Hs * 0.03)]
+        C._poly(img, pts, gc, C._darker(gc, 0.72), lw)
+        dg = ImageDraw.Draw(img)
+        for kx in (-0.1, -0.03, 0.05, 0.12):
+            dg.line((hip[0] + kx * Hs * 0.5, hip[1] + Hs * 0.05, hip[0] + kx * Hs * 1.1, bot_y - Hs * 0.01), fill=C._darker(gc, 0.6), width=max(1, lw // 2))
+        dg.arc((gx - Hs * 0.05, top_y - Hs * 0.02, gx + Hs * 0.05, top_y + Hs * 0.05), 20, 160, fill=C._darker(gc, 0.55), width=max(1, lw // 2))
+        if s.get("flores"):                       # florzinhas espalhadas (camisola de flor), só dentro do vestido
+            fm = Image.new("L", img.size, 0)
+            ImageDraw.Draw(fm).polygon(pts, fill=255)
+            fl = Image.new("RGBA", img.size, (0, 0, 0, 0))
+            fd = ImageDraw.Draw(fl)
+            xs_, ys_ = [p_[0] for p_ in pts], [p_[1] for p_ in pts]
+            k_ = 0
+            for yy_ in range(int(min(ys_)) + int(Hs * 0.03), int(max(ys_)), max(6, int(Hs * 0.055))):
+                for xx_ in range(int(min(xs_)) + (int(Hs * 0.03) if k_ % 2 else 0), int(max(xs_)), max(6, int(Hs * 0.07))):
+                    rr_ = Hs * 0.012
+                    for a_ in range(5):
+                        ax_ = xx_ + math.cos(a_ * 1.2566) * rr_ * 1.1
+                        ay_ = yy_ + math.sin(a_ * 1.2566) * rr_ * 1.1
+                        fd.ellipse((ax_ - rr_, ay_ - rr_, ax_ + rr_, ay_ + rr_), fill=s["flores"] + (235,))
+                    fd.ellipse((xx_ - rr_ * 0.6, yy_ - rr_ * 0.6, xx_ + rr_ * 0.6, yy_ + rr_ * 0.6), fill=(250, 220, 110, 255))
+                k_ += 1
+            fl.putalpha(ImageChops.multiply(fl.getchannel("A"), fm))
+            img.alpha_composite(fl)
+            dg.line(pts + [pts[0]], fill=LINE, width=lw)
+        if s.get("queimada"):                     # bainha queimada: franja escura e esfarrapada embaixo
+            for k_ in range(14):
+                bx_ = hip[0] - Hs * 0.19 + k_ * Hs * 0.028
+                dg.polygon([(bx_, bot_y - Hs * 0.045), (bx_ + Hs * 0.028, bot_y - Hs * 0.045), (bx_ + Hs * 0.014, bot_y + Hs * (0.004 + 0.012 * (k_ % 3)))], fill=(34, 26, 22))
     if capuz:
         tcol = s.get("top_col", (150, 152, 158))
         sx_, sy_ = hip[0] + math.sin(lean) * sh_len, hip[1] - math.cos(lean) * sh_len
@@ -596,6 +646,20 @@ def draw_actor(spec, H, pose, mood="calm", eyes="open", look=0.0, mouth_open=Fal
                 d.line((hx - bw_ * 0.38, hy - bh_ * 0.82 + k_ * bh_ * 0.15, hx + bw_ * (0.3 - (k_ % 2) * 0.15), hy - bh_ * 0.82 + k_ * bh_ * 0.15),
                        fill=(60, 70, 120), width=max(1, lw // 3))
             d.rectangle((hx - bw_ * 0.62, hy - bh_ * 1.12, hx + bw_ * 0.62, hy + Hs * 0.01), outline=(200, 220, 236), width=max(2, lw // 2))
+        if prop == "dedo" and key == "ra":          # dedo indicador esticado pra cima, na frente dos lábios (shhh)
+            hy += Hs * 0.03
+            d.ellipse((hx - lw * 2.4, hy - Hs * 0.01, hx + lw * 2.4, hy + Hs * 0.03), fill=skin, outline=LINE, width=max(2, lw // 2))
+            d.rounded_rectangle((hx - lw * 1.3, hy - Hs * 0.075, hx + lw * 1.3, hy + Hs * 0.01), int(lw * 1.2), fill=skin, outline=LINE, width=max(2, lw // 2))
+        if prop == "cabresto" and key == "ra":      # cabresto de couro: orelha de nós na mão, tiras pendendo, fivela, argola
+            cc = (118, 78, 46)
+            d.ellipse((hx - Hs * 0.02, hy - Hs * 0.012, hx + Hs * 0.02, hy + Hs * 0.03), fill=skin, outline=LINE, width=max(2, lw // 2))
+            for dx_, ln_ in ((-0.028, 0.15), (0.0, 0.2), (0.03, 0.12)):
+                d.line((hx + dx_ * Hs, hy, hx + dx_ * Hs * 1.4, hy + ln_ * Hs), fill=LINE, width=int(lw * 2.4))
+                d.line((hx + dx_ * Hs, hy, hx + dx_ * Hs * 1.4, hy + ln_ * Hs), fill=cc, width=int(lw * 1.3))
+            ax_, ay_ = hx + 0.0 * Hs * 1.4, hy + 0.2 * Hs
+            d.ellipse((ax_ - Hs * 0.026, ay_ - Hs * 0.01, ax_ + Hs * 0.026, ay_ + Hs * 0.04), outline=(176, 176, 182), width=max(2, lw))
+            d.rectangle((hx - Hs * 0.016, hy + Hs * 0.07, hx + Hs * 0.012, hy + Hs * 0.09), outline=(190, 190, 196), width=max(2, lw // 2))
+            d.polygon([(hx - Hs * 0.06, hy + Hs * 0.02), (hx - Hs * 0.04, hy + Hs * 0.1), (hx - Hs * 0.056, hy + Hs * 0.11), (hx - Hs * 0.074, hy + Hs * 0.03)], fill=(70, 60, 54), outline=LINE)   # nó chamuscado
         if prop == "mao_boca" and key == "ra":     # mão aberta tapando a boca (palma grande + dedos)
             for k_ in range(4):
                 fx_ = hx - lw * 3.2 + k_ * lw * 2.1

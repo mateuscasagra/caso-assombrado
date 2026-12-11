@@ -1,19 +1,21 @@
 # -*- coding: utf-8 -*-
-"""Elenco do ep. 5 — O Outro: Léo (16 anos), O Outro (igual a ele, de moletom cinza), a mãe e a Dona Lurdes (702)."""
+"""Elenco do Short "Mula sem Cabeça": Bia (15 anos, camisola, descalça), a mãe (camisola de flor, cabelo solto) e o pai (pijama).
+Descalça = o "sapato" tem a cor da pele (os pés aparecem nus). Acessórios novos no rig.py desta pasta:
+  camisola=<cor>, flores=<cor>, queimada=True (bainha chamuscada), manchas=<cor> (fuligem no rosto), prop "cabresto", prop "dedo"."""
 from chars import P
 
-# Léo: uniforme da escola (camiseta branca com gola e brasão azuis)
-LEO = P(skin=(242, 210, 182), hair="short", hair_col=(30, 22, 18), top_col=(236, 236, 232), bottom_col=(46, 54, 78),
-        shoe=(236, 236, 240), uniform=True, collar=(40, 80, 160), emblem=(40, 80, 160), mochila=(40, 44, 60))
-# O Outro: o mesmo rosto e o mesmo cabelo, mas com o SEU moletom cinza
-OUTRO = P(skin=(242, 210, 182), hair="short", hair_col=(30, 22, 18), top_col=(150, 152, 158), bottom_col=(46, 54, 78),
-          shoe=(236, 236, 240), hoodie=True)
-# Mãe: cabelo comprido castanho, blusa vinho
-MAE = P(skin=(238, 202, 172), hair="long", hair_col=(64, 40, 28), top_col=(150, 44, 62), bottom_col=(60, 52, 70),
-        shoe=(70, 50, 44), earrings=True)
-# Dona Lurdes, a vizinha do 702: senhora de coque grisalho e óculos
-LURDES = P(skin=(222, 192, 164), hair="bun", hair_col=(206, 206, 210), top_col=(150, 120, 170), bottom_col=(90, 76, 100),
-           shoe=(60, 50, 50), glasses=True)
-# O homem do 702 (o "filho" da Dona Lurdes): moço jovem, roupa antiga — não envelheceu nada em trinta anos
-HOMEM = P(skin=(234, 204, 176), hair="short", hair_col=(70, 48, 30), top_col=(150, 120, 90), bottom_col=(70, 70, 80),
-          shoe=(50, 40, 36))
+PELE_BIA = (240, 204, 176)
+PELE_MAE = (232, 196, 166)
+PELE_PAI = (214, 172, 138)
+
+# Bia: cabelo castanho preso num rabo, camisola azul-clara de algodão, descalça, olheiras leves de quem não dormiu
+BIA = P(skin=PELE_BIA, hair="pony", hair_col=(60, 38, 28), top_col=(176, 200, 232), bottom_col=(176, 200, 232), shoe=PELE_BIA,
+        camisola=(176, 200, 232))
+# a mãe: cabelo comprido solto, camisola de flor (creme com florzinhas rosa), descalça
+MAE = P(skin=PELE_MAE, hair="long", hair_col=(62, 40, 30), top_col=(238, 226, 206), bottom_col=(238, 226, 206), shoe=PELE_MAE,
+        camisola=(238, 226, 206), flores=(214, 118, 138))
+# a mãe depois do fogo: a mesma camisola, bainha queimada, rosto e braços sujos de fuligem, olheiras
+MAE_CINZA = P(skin=(206, 176, 152), hair="long", hair_col=(58, 38, 30), top_col=(224, 212, 194), bottom_col=(224, 212, 194), shoe=(150, 138, 130),
+              camisola=(224, 212, 194), flores=(190, 112, 128), queimada=True, manchas=(40, 34, 32), olheiras=True)
+# o pai: pijama listrado verde, cabelo curto grisalho, barba por fazer, descalço
+PAI = P(skin=PELE_PAI, hair="short", hair_col=(78, 70, 66), top_col=(86, 132, 112), bottom_col=(70, 110, 96), shoe=PELE_PAI, stripe=(214, 226, 214))
