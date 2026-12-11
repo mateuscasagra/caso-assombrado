@@ -1,8 +1,8 @@
 {
   "inicio": "2026-12-11T01:45:42-03:00",
   "fim": null,
-  "passo": "produção em andamento",
-  "ultimo_sinal": "2026-12-11T02:09:37-03:00",
+  "passo": "sons short ok; animação/narração em curso",
+  "ultimo_sinal": "2026-12-11T02:10:37-03:00",
   "disparo_em": "2026-12-11T01:45:24-03:00",
   "disparo_resposta": "HTTP 200: {\"claude_code_session_id\":\"cse_012ovVXaZoLjppUPaaeFTJua\",\"claude_code_session_url\":\"https://claude.ai/code/cse_012ovVXaZoLjppUPaaeFTJua\",\"type\":\"routine_fire\"}"
 }
