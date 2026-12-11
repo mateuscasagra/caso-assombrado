@@ -33,37 +33,37 @@
       "curadoria"
     ]
   ],
-  "atualizado": "2026-12-11T02:03:05-03:00",
+  "atualizado": "2026-12-11T02:03:57-03:00",
   "curadoria": {
-    "rodada": 2,
+    "rodada": 1,
     "notas": [
-      7.2,
-      6.6,
+      6.8,
+      6.8,
       6.8
     ],
-    "nota_media": 6.87,
+    "nota_media": 6.8,
     "notas_baixas": 0,
-    "decisao": "DESCARTADO",
-    "retencao_media_pct": 47.0,
-    "retencao_media_segundos": 254,
+    "decisao": "REVISAR",
+    "retencao_media_pct": 46.7,
+    "retencao_media_segundos": 247,
     "quedas": [
       {
-        "onde": "C5, 4:30 a 5:30",
-        "por_que": "Perigo para de andar numa cena longa e parada; revelação dos capacetes/mesa cedo."
+        "onde": "C8, 5:45 a 6:55",
+        "por_que": "Vó despeja regras e história (tia Eulália, lua) em fala longa depois de três cenas de voz atrás da porta."
       },
       {
-        "onde": "C4-C5, 3:30 a 4:40",
-        "por_que": "Perseguidor vira ajudante cedo demais; C5/C6 viram regras e explicação sem ameaça física."
+        "onde": "C8, 6:50 a 7:55",
+        "por_que": "Ação para e a vó despeja regra do galo, tia e saída em bloco."
       },
       {
-        "onde": "C5, 4:00 a 5:30",
-        "por_que": "Cena mais longa com perigo parado e regras que se contradizem."
+        "onde": "C5, 3:40 a 4:30",
+        "por_que": "Dona Zefa surge sem construção; cinco cenas repetem 'voz pede, ela resiste'; final ambíguo."
       }
     ],
     "ajustes": [
-      "Cortar C5 para ~60s, tirar desfile de nomes, relógio em contagem regressiva na tela.",
-      "Wellington ambíguo e ameaçador na C4, adiar a revelação para C6; relógio pulando a cada beco.",
-      "Quebrar C5 com relógio a cada ~20s, reduzir a uma só regra dita já na C3."
+      "Cortar C8 pela metade, deixar só 'Quem responde, ele aprende a voz. Depois ele usa.' e a tia Eulália em uma frase; relógio dentro da cena.",
+      "Uma frase da vó; contagem regressiva com voz da Duda do quintal dizendo frases novas a cada 30 s; final claro.",
+      "Plantar Dona Zefa na C1 e torná-la ameaça física; cortar metade da C4; final claro com susto, não pergunta fraca."
     ]
   },
   "curadoria_rodadas": [
@@ -193,6 +193,38 @@
         "Cortar C5 para ~60s, tirar desfile de nomes, relógio em contagem regressiva na tela.",
         "Wellington ambíguo e ameaçador na C4, adiar a revelação para C6; relógio pulando a cada beco.",
         "Quebrar C5 com relógio a cada ~20s, reduzir a uma só regra dita já na C3."
+      ]
+    },
+    {
+      "rodada": 1,
+      "notas": [
+        6.8,
+        6.8,
+        6.8
+      ],
+      "nota_media": 6.8,
+      "notas_baixas": 0,
+      "decisao": "REVISAR",
+      "retencao_media_pct": 46.7,
+      "retencao_media_segundos": 247,
+      "quedas": [
+        {
+          "onde": "C8, 5:45 a 6:55",
+          "por_que": "Vó despeja regras e história (tia Eulália, lua) em fala longa depois de três cenas de voz atrás da porta."
+        },
+        {
+          "onde": "C8, 6:50 a 7:55",
+          "por_que": "Ação para e a vó despeja regra do galo, tia e saída em bloco."
+        },
+        {
+          "onde": "C5, 3:40 a 4:30",
+          "por_que": "Dona Zefa surge sem construção; cinco cenas repetem 'voz pede, ela resiste'; final ambíguo."
+        }
+      ],
+      "ajustes": [
+        "Cortar C8 pela metade, deixar só 'Quem responde, ele aprende a voz. Depois ele usa.' e a tia Eulália em uma frase; relógio dentro da cena.",
+        "Uma frase da vó; contagem regressiva com voz da Duda do quintal dizendo frases novas a cada 30 s; final claro.",
+        "Plantar Dona Zefa na C1 e torná-la ameaça física; cortar metade da C4; final claro com susto, não pergunta fraca."
       ]
     }
   ]
