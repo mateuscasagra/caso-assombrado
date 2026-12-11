@@ -8,7 +8,7 @@
     1920,
     1080
   ],
-  "status": "curadoria",
+  "status": "producao",
   "pasta": "eps/2026-12-12_longo",
   "tentativas_roteiro": 2,
   "historico": [
@@ -31,39 +31,47 @@
     [
       "2026-12-11T02:03:05-03:00",
       "curadoria"
+    ],
+    [
+      "2026-12-11T02:06:41-03:00",
+      "aprovado"
+    ],
+    [
+      "2026-12-11T02:06:41-03:00",
+      "producao"
     ]
   ],
-  "atualizado": "2026-12-11T02:03:57-03:00",
+  "atualizado": "2026-12-11T02:06:41-03:00",
   "curadoria": {
-    "rodada": 1,
+    "rodada": 2,
     "notas": [
-      6.8,
-      6.8,
-      6.8
+      7.2,
+      6.9,
+      7.0
     ],
-    "nota_media": 6.8,
+    "nota_media": 7.03,
     "notas_baixas": 0,
-    "decisao": "REVISAR",
-    "retencao_media_pct": 46.7,
-    "retencao_media_segundos": 247,
+    "decisao": "APROVADO",
+    "retencao_media_pct": 48.0,
+    "retencao_media_segundos": 245,
     "quedas": [
       {
-        "onde": "C8, 5:45 a 6:55",
-        "por_que": "Vó despeja regras e história (tia Eulália, lua) em fala longa depois de três cenas de voz atrás da porta."
+        "onde": "C7-C8, 4:00 a 5:00",
+        "por_que": "Exposição da vó sem perigo imediato depois de três cenas de perseguição."
       },
       {
-        "onde": "C8, 6:50 a 7:55",
-        "por_que": "Ação para e a vó despeja regra do galo, tia e saída em bloco."
+        "onde": "C5-C6, 3:20 a 4:30",
+        "por_que": "'Abre a porta' pela terceira vez seguida; cena Zefa confusa; vó possuída vs vó real."
       },
       {
-        "onde": "C5, 3:40 a 4:30",
-        "por_que": "Dona Zefa surge sem construção; cinco cenas repetem 'voz pede, ela resiste'; final ambíguo."
+        "onde": "C8, 5:00 a 6:15",
+        "por_que": "Explicação mais fila de falas falsas sem ação física nem prazo."
       }
     ],
     "ajustes": [
-      "Cortar C8 pela metade, deixar só 'Quem responde, ele aprende a voz. Depois ele usa.' e a tia Eulália em uma frase; relógio dentro da cena.",
-      "Uma frase da vó; contagem regressiva com voz da Duda do quintal dizendo frases novas a cada 30 s; final claro.",
-      "Plantar Dona Zefa na C1 e torná-la ameaça física; cortar metade da C4; final claro com susto, não pergunta fraca."
+      "Entregar a regra com perigo junto (maçaneta girando, voz do corredor dizendo que a vó não é a vó).",
+      "Encurtar C5 para ~30s; C6 direto na vó lutando contra a voz.",
+      "Dar prazo e consequência (o galo canta às cinco; se responderem antes, a voz sai do quintal pra sempre); cortar uma fala falsa."
     ]
   },
   "curadoria_rodadas": [
@@ -225,6 +233,38 @@
         "Cortar C8 pela metade, deixar só 'Quem responde, ele aprende a voz. Depois ele usa.' e a tia Eulália em uma frase; relógio dentro da cena.",
         "Uma frase da vó; contagem regressiva com voz da Duda do quintal dizendo frases novas a cada 30 s; final claro.",
         "Plantar Dona Zefa na C1 e torná-la ameaça física; cortar metade da C4; final claro com susto, não pergunta fraca."
+      ]
+    },
+    {
+      "rodada": 2,
+      "notas": [
+        7.2,
+        6.9,
+        7.0
+      ],
+      "nota_media": 7.03,
+      "notas_baixas": 0,
+      "decisao": "APROVADO",
+      "retencao_media_pct": 48.0,
+      "retencao_media_segundos": 245,
+      "quedas": [
+        {
+          "onde": "C7-C8, 4:00 a 5:00",
+          "por_que": "Exposição da vó sem perigo imediato depois de três cenas de perseguição."
+        },
+        {
+          "onde": "C5-C6, 3:20 a 4:30",
+          "por_que": "'Abre a porta' pela terceira vez seguida; cena Zefa confusa; vó possuída vs vó real."
+        },
+        {
+          "onde": "C8, 5:00 a 6:15",
+          "por_que": "Explicação mais fila de falas falsas sem ação física nem prazo."
+        }
+      ],
+      "ajustes": [
+        "Entregar a regra com perigo junto (maçaneta girando, voz do corredor dizendo que a vó não é a vó).",
+        "Encurtar C5 para ~30s; C6 direto na vó lutando contra a voz.",
+        "Dar prazo e consequência (o galo canta às cinco; se responderem antes, a voz sai do quintal pra sempre); cortar uma fala falsa."
       ]
     }
   ]
