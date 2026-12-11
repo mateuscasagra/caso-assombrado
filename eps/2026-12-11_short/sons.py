@@ -100,7 +100,7 @@ def s_batida_porta(dur=0.5):
 
 SONS = {
     0: dict(sfx=["galope@0.0~end-0.3", "relincho@w:Um+0.1", "fogo@w:pescoço~end", "sting@w:cabeça+0.2"]),
-    1: dict(sfx=["passos_descalcos@w:Corri~w:quarto", "vidro@0.2", "sting@w:vazia+0.1"], music_off=False),
+    1: dict(sfx=["passos_descalcos@w:Corri~w:quarto", "vidro@w:saí+0.3", "sting@w:vazia+0.1"], music_off=False),
     2: dict(sfx=["galope@w:galope~w:casa", "fogo@w:varal~end", "relincho@w:fogo+0.3"]),
     3: dict(sfx=["fogo@w:Ela~w:vidro", "vidro_trinca@w:trincar"], music_off=True),
     4: dict(sfx=["quebra@w:estourou", "respiro_grosso@w:respirava~w:fechadura+1.0", "passos_descalcos@w:Voltei~w:quarto"], music_off=True),
