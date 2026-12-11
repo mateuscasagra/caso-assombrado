@@ -1410,15 +1410,15 @@ _bate = [17.3, 18.2, 19.0, 19.7, 20.3, 20.8, 21.2, 21.6, 22.0, 22.4, 23.2, 24.0,
 VISUAL[7] = dict(
     bg="corredor", tensao=0.9, foco=0.25,
     cam25=[(0, 1250, 700, 1.3, 0.05), (6.0, 1350, 700, 1.5, 0.05), (7.9, 1350, 700, 1.5, 0.05), (8.0, 1152, 648, 1.0, 0.0), (12.6, 1152, 648, 1.0, 0.0),
-           (12.7, 1330, 700, 1.4, 0.0), (22.5, 1250, 700, 1.4, 0.0), (28.4, 1250, 700, 1.35, 0.0), (30.4, 1330, 800, 1.7, 0.0), (30.5, 1152, 648, 1.0, 0.0),
-           (45.8, 1152, 648, 1.0, 0.0), (45.9, 1300, 700, 1.4, 0.0), (55.8, 1280, 700, 1.7, 0.0), (55.9, 1152, 648, 1.0, 0.0), ("end", 1000, 780, 1.45, 0.0)],
+           (12.7, 1330, 700, 1.4, 0.0), (22.5, 1250, 700, 1.4, 0.0), (28.4, 1250, 700, 1.35, 0.0), (30.4, 1330, 800, 1.7, 0.0), (30.5, 1152, 690, 1.3, 0.0),
+           (45.8, 1152, 690, 1.3, 0.0), (45.9, 1300, 700, 1.4, 0.0), (55.8, 1280, 700, 1.7, 0.0), (55.9, 1152, 648, 1.0, 0.0), ("end", 1000, 780, 1.45, 0.0)],
     fx=dict(shake=(17.2, 28.3)),
     actors=([dict(desenho="porta25", nome="co_porta_f_folha", abre=[(0, 0)], d25=1.35),
              dict(desenho="tramela25", pos=(255, 609), len=150, desl=[(0, 0)], d25=1.35),
              dict(desenho="relogio_par25", pos=C.CO_RELOGIO, horas=[(0, "3:31")], d25=1.35),
              dict(desenho="retrato25", pos=(1800, 690), esc=0.8, cai=-100.0, chao=1050, d25=1.35, some=0.01),
              dict(desenho="porta25", nome="co_porta_q_folha", abre=[(0, 0.95), (5.5, 0.95), (6.3, 0.0), (46.9, 0.0), (47.8, 0.95)], bate=_bate, d25=1.35),
-             dict(desenho="chave25", pos=(1467, 625), de=7.3, gira=7.4, esc=0.7, d25=1.35),
+             dict(desenho="chave25", pos=(1467, 625), de=7.3, gira=7.4, esc=0.7, d25=1.35, some=46.9),
              dict(desenho="tramela25", pos=(2580, 527), len=36, esp=8, treme=[(24.0, 29.5)], d25=1.35),
              VO_(1330, CY, HV, [(0, "empurra")], mov=[(3.0, _fx(1330), _fy(CY), HV), (5.4, _fx(1390), _fy(950), 380)], mood="grin", noblink=True, some=5.5),
              DUDA_(1190, CY, 680, [(2.8, "empurra"), (5.0, "stand"), (6.3, "chave_alta"), (15.4, "stand")], mood="terrified", some=12.7,
@@ -1429,11 +1429,11 @@ VISUAL[7] = dict(
              DUDA_(1180, CY, 680, [(45.9, "stand"), (50.0, "hug"), (51.0, "tapa_boca_outro")], mood="terrified", de=45.9, some=55.9, looks=[(45.9, 0.9)]),
              VO_(1420, CY, HV, [(45.9, "stand"), (50.0, "hug"), (51.0, "stand")], mood="sad", de=45.9, some=55.9, talk_voice="C", looks=[(45.9, -0.8)],
                  mov=[(46.9, _fx(1470), _fy(CY), HV), (49.0, _fx(1280), _fy(CY), HV)])]
-            + _qc + [VO_(1000, 808 + 0.255 * HV, HV, [(8.0, "sit"), (11.2, "stand")], mood="grin", noblink=True, looks=[(8.0, -0.9)], de=8.0, some=12.7,
-                         mov=[(8.0, _fx(1000), _fy(808 + 0.255 * HV), HV), (11.2, _fx(1000), _fy(808 + 0.255 * HV), HV), (12.1, _fx(1000), _fy(QY), HV)])] + _qf
+            + _qc + _qf + [VO_(1000, 808 + 0.255 * HV, HV, [(8.0, "sit"), (11.2, "stand")], mood="grin", noblink=True, looks=[(8.0, -0.9)], de=8.0, some=12.7,
+                         mov=[(8.0, _fx(1000), _fy(808 + 0.255 * HV), HV), (11.2, _fx(1000), _fy(808 + 0.255 * HV), HV), (12.1, _fx(1000), _fy(QY), HV)])]
             + [dict(desenho="porta25", nome="qt_porta_folha", abre=[(0, 0)], d25=1.0, de=8.0, some=12.7)]
-            + _qc2 + [VO_(1100, QY, HV, [(30.5, "chora"), (43.2, "cabeca_baixa")], mood="sad", de=30.5, some=45.9, noblink=False)] + _qf2
-            + [dict(desenho="iris25", d25=0.8, de=30.5, some=45.9)]
+            + _qc2 + _qf2 + [VO_(1130, QY, HV, [(30.5, "chora"), (43.2, "cabeca_baixa")], mood="sad", de=30.5, some=45.9, noblink=False)]
+            + [dict(desenho="iris25", d25=0.8, r=470, de=30.5, some=45.9)]
             + _qc3 + [VO_(930, 1190, HV, [(56.0, "stand")], mood="scared", de=56.0), DUDA_(1090, 1230, 600, [(56.0, "point_l"), (58.5, "stand")], mood="terrified", de=56.0)]
             + _qf3))
 
