@@ -25,37 +25,37 @@
       "curadoria"
     ]
   ],
-  "atualizado": "2026-12-11T01:56:12-03:00",
+  "atualizado": "2026-12-11T01:57:03-03:00",
   "curadoria": {
-    "rodada": 2,
+    "rodada": 1,
     "notas": [
-      6.5,
-      6.5,
-      6.6
+      6.6,
+      6.8,
+      6.8
     ],
-    "nota_media": 6.53,
+    "nota_media": 6.73,
     "notas_baixas": 0,
-    "decisao": "DESCARTADO",
-    "retencao_media_pct": 44.3,
-    "retencao_media_segundos": 239,
+    "decisao": "REVISAR",
+    "retencao_media_pct": 47.0,
+    "retencao_media_segundos": 254,
     "quedas": [
       {
-        "onde": "C7, 4:30 a 5:55",
-        "por_que": "Trecho longo de hospital/exames sem nada na tela; desfecho antecipado."
+        "onde": "C3, ligação com o Dinho, 2:20 a 3:00",
+        "por_que": "Dinho despeja regras em bloco; o perigo de relógio some."
       },
       {
-        "onde": "C7, 5:00 a 6:30",
-        "por_que": "Lista de febre/exames sem imagem nova nem pergunta aberta; morte previsível."
+        "onde": "C3, 2:30 a 3:30",
+        "por_que": "Monólogo de regras sem perigo físico em tela."
       },
       {
-        "onde": "C7, 4:00 a 5:30",
-        "por_que": "~3 min sem criatura nem perigo imediato, só narração resumindo."
+        "onde": "C3, 2:10 a 3:10",
+        "por_que": "Monólogo de regras no meio de perseguição travada em loop."
       }
     ],
     "ajustes": [
-      "Cortar C7 de 85s para ~35s abrindo com fato visual assustador e ir direto ao 'não sobreviveu'.",
-      "Cortar C7 para ~40s, abrir com imagem concreta perturbadora; CTA final mais específico.",
-      "Cortar C7 para ~40s com cena e fala (esposa e médico), mão com mancha crescendo; manter 'segundo o relato' mais enxuto."
+      "Cortar a fala do Dinho para 3 frases curtas com o relógio entre elas; tirar a explicação do pedido.",
+      "Cortar o monólogo pela metade; terceira regra (capacete) só aparece em C5; ligação cai com a moto buzinando; corrigir contagem 3:24 vs onze minutos.",
+      "Dinho em 3 linhas, linha cai antes de 'capacete'; pagar a regra do capacete em C7 (Raul quase olha, Wellington vira o rosto)."
     ]
   },
   "curadoria_rodadas": [
@@ -121,6 +121,38 @@
         "Cortar C7 de 85s para ~35s abrindo com fato visual assustador e ir direto ao 'não sobreviveu'.",
         "Cortar C7 para ~40s, abrir com imagem concreta perturbadora; CTA final mais específico.",
         "Cortar C7 para ~40s com cena e fala (esposa e médico), mão com mancha crescendo; manter 'segundo o relato' mais enxuto."
+      ]
+    },
+    {
+      "rodada": 1,
+      "notas": [
+        6.6,
+        6.8,
+        6.8
+      ],
+      "nota_media": 6.73,
+      "notas_baixas": 0,
+      "decisao": "REVISAR",
+      "retencao_media_pct": 47.0,
+      "retencao_media_segundos": 254,
+      "quedas": [
+        {
+          "onde": "C3, ligação com o Dinho, 2:20 a 3:00",
+          "por_que": "Dinho despeja regras em bloco; o perigo de relógio some."
+        },
+        {
+          "onde": "C3, 2:30 a 3:30",
+          "por_que": "Monólogo de regras sem perigo físico em tela."
+        },
+        {
+          "onde": "C3, 2:10 a 3:10",
+          "por_que": "Monólogo de regras no meio de perseguição travada em loop."
+        }
+      ],
+      "ajustes": [
+        "Cortar a fala do Dinho para 3 frases curtas com o relógio entre elas; tirar a explicação do pedido.",
+        "Cortar o monólogo pela metade; terceira regra (capacete) só aparece em C5; ligação cai com a moto buzinando; corrigir contagem 3:24 vs onze minutos.",
+        "Dinho em 3 linhas, linha cai antes de 'capacete'; pagar a regra do capacete em C7 (Raul quase olha, Wellington vira o rosto)."
       ]
     }
   ]
