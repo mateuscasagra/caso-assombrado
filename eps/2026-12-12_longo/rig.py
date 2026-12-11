@@ -292,6 +292,15 @@ def torso_part(spec, H):
     pts = [(hx - Hs * 0.085, sh), (hx + Hs * 0.085, sh), (hx + Hs * 0.14, hy - Hs * 0.025), (hx - Hs * 0.14, hy - Hs * 0.025)]
     C._poly(img, pts, tcol, C._darker(tcol, 0.8), lw)
     d = ImageDraw.Draw(img)
+    if s.get("flores"):      # camisola de flor: florzinhas espalhadas no tronco e na saia
+        fc = s["flores"]
+        for fx_, fy_ in ((-0.07, 0.03), (0.02, 0.06), (0.08, 0.1), (-0.04, 0.13), (0.05, 0.17), (-0.09, 0.19), (0.0, 0.22), (-0.02, -0.03), (0.095, 0.2)):
+            px_, py_ = hx + fx_ * Hs, sh + fy_ * Hs
+            for k_ in range(5):
+                ang_ = k_ * 1.2566
+                d.ellipse((px_ + math.cos(ang_) * Hs * 0.011 - Hs * 0.008, py_ + math.sin(ang_) * Hs * 0.011 - Hs * 0.008,
+                           px_ + math.cos(ang_) * Hs * 0.011 + Hs * 0.008, py_ + math.sin(ang_) * Hs * 0.011 + Hs * 0.008), fill=fc)
+            d.ellipse((px_ - Hs * 0.005, py_ - Hs * 0.005, px_ + Hs * 0.005, py_ + Hs * 0.005), fill=(250, 220, 120))
     if s.get("uniform"):     # uniforme escolar: gola e brasão
         d.polygon([(hx - Hs * 0.045, sh), (hx, sh + Hs * 0.05), (hx + Hs * 0.045, sh)], fill=s.get("collar", (40, 80, 160)), outline=LINE)
         d.rounded_rectangle((hx + Hs * 0.03, sh + Hs * 0.07, hx + Hs * 0.075, sh + Hs * 0.115), int(Hs * 0.008),
@@ -596,6 +605,25 @@ def draw_actor(spec, H, pose, mood="calm", eyes="open", look=0.0, mouth_open=Fal
                 d.line((hx - bw_ * 0.38, hy - bh_ * 0.82 + k_ * bh_ * 0.15, hx + bw_ * (0.3 - (k_ % 2) * 0.15), hy - bh_ * 0.82 + k_ * bh_ * 0.15),
                        fill=(60, 70, 120), width=max(1, lw // 3))
             d.rectangle((hx - bw_ * 0.62, hy - bh_ * 1.12, hx + bw_ * 0.62, hy + Hs * 0.01), outline=(200, 220, 236), width=max(2, lw // 2))
+        if prop == "terco" and key == "ra":         # terço enrolado nos dedos: argola de contas pendendo da mão, crucifixo na ponta
+            n_ = 14
+            for k_ in range(n_):
+                u = k_ / (n_ - 1)
+                bx_, by_ = hx + math.sin(u * math.pi) * Hs * 0.035 * (1 if k_ % 2 else -1) * 0.2 + (u - 0.5) * Hs * 0.03, hy + Hs * 0.01 + u * Hs * 0.13
+                rr_ = Hs * 0.0085
+                d.ellipse((bx_ - rr_, by_ - rr_, bx_ + rr_, by_ + rr_), fill=(120, 40, 40), outline=LINE, width=max(1, lw // 3))
+            cx_, cy_ = hx + Hs * 0.0, hy + Hs * 0.15
+            d.line((cx_, cy_ - Hs * 0.012, cx_, cy_ + Hs * 0.03), fill=(214, 180, 90), width=max(2, lw // 2))
+            d.line((cx_ - Hs * 0.014, cy_ + Hs * 0.004, cx_ + Hs * 0.014, cy_ + Hs * 0.004), fill=(214, 180, 90), width=max(2, lw // 2))
+        if prop == "retrato" and key == "ra":       # porta-retrato com o vidro trincado, preso na mão pela base
+            rw_, rh_ = Hs * 0.1, Hs * 0.13
+            d.rectangle((hx - rw_ / 2, hy - rh_, hx + rw_ / 2, hy + Hs * 0.01), fill=(96, 64, 44), outline=LINE, width=max(2, lw // 2))
+            d.rectangle((hx - rw_ * 0.4, hy - rh_ * 0.9, hx + rw_ * 0.4, hy - rh_ * 0.08), fill=(206, 190, 160), outline=LINE, width=max(1, lw // 3))
+            for dx_, cc_ in ((-0.17, (226, 226, 230)), (0.17, (50, 34, 28))):
+                d.ellipse((hx + dx_ * rw_ * 2 - rw_ * 0.12, hy - rh_ * 0.7, hx + dx_ * rw_ * 2 + rw_ * 0.12, hy - rh_ * 0.45), fill=(222, 190, 160))
+                d.ellipse((hx + dx_ * rw_ * 2 - rw_ * 0.14, hy - rh_ * 0.74, hx + dx_ * rw_ * 2 + rw_ * 0.14, hy - rh_ * 0.58), fill=cc_)
+            d.line((hx - rw_ * 0.35, hy - rh_ * 0.85, hx + rw_ * 0.3, hy - rh_ * 0.15), fill=(255, 255, 255), width=max(1, lw // 3))
+            d.line((hx + rw_ * 0.1, hy - rh_ * 0.88, hx - rw_ * 0.2, hy - rh_ * 0.3), fill=(255, 255, 255), width=max(1, lw // 3))
         if prop == "mao_boca" and key == "ra":     # mão aberta tapando a boca (palma grande + dedos)
             for k_ in range(4):
                 fx_ = hx - lw * 3.2 + k_ * lw * 2.1

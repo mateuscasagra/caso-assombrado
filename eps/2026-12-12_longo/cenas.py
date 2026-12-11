@@ -62,14 +62,14 @@ CO_PISO = 900
 CO_CHAO = 1170
 CO_PF = (70, 400, 190, 900)          # porta da frente (folha)
 CO_PQ = (1220, 1520, 200, 900)       # porta do quarto (folha; dobradiça à esquerda)
-CO_APARADOR = (560, 900, 690)        # x0, x1, tampo
+CO_APARADOR = (1640, 1960, 690)        # x0, x1, tampo
 CO_RELOGIO = (1060, 380, 70)         # centro x, y, raio do relógio de parede
 CO_COZ = (2120, 2688)                # entrada da cozinha (arco azul)
 # cozinha
 CZ_PISO = 900
 CZ_PORTA = (1440, 1800, 190, 900)    # porta de fundo
 CZ_RELOGIO = (1170, 330, 72)
-CZ_TRAMELA = (1500, 560)
+CZ_TRAMELA = (1660, 560)
 # porta da frente de perto
 PF_PORTA = (780, 1500, 60, 1000)
 
@@ -773,9 +773,9 @@ def corredor16():
     pintar(t, R((q0, q2, q1, q3)), (8, 10, 20), cor2=(18, 24, 44), ao=0.0, contorno=0)
     luz(t, (q0 + q1) / 2, q3 - 30, 160, (70, 100, 190), 0.16, ry=50)
     # quadros e planta
-    quadro(t, [(1660, 300), (1820, 300), (1820, 480), (1660, 480)], conteudo="foto", seed=19)
-    quadro(t, [(1860, 260), (1960, 260), (1960, 400), (1860, 400)], moldura=(70, 50, 40), conteudo="paisagem", seed=20)
-    planta(t, 1990, piso + 26, 360, seed=21)
+    quadro(t, [(560, 300), (720, 300), (720, 480), (560, 480)], conteudo="foto", seed=19)
+    quadro(t, [(780, 260), (880, 260), (880, 400), (780, 400)], moldura=(70, 50, 40), conteudo="paisagem", seed=20)
+    planta(t, 1020 + 640, piso + 26, 330, seed=21) if False else planta(t, 520, piso + 26, 330, seed=21)
     # entrada da cozinha à direita: arco com a cozinha azulada de luar lá dentro
     k0, k1 = CO_COZ
     pintar(t, R((k0 - 28, 120, k1 + 40, piso)), (200, 192, 178), tex="madeira", seed=22, ao=0.3, contorno=3, var=0.12, gasto=0.4)
@@ -919,10 +919,10 @@ def porta16():
     pintar(t, R((x0, 270, x1, y1), 4), (108, 74, 50), cor2=(70, 48, 36), tex="madeira_v", seed=5, lado=0.4, ao=0.35, contorno=4, var=0.18, gasto=0.5)
     for (a, b, c, d_) in ((x0 + 60, 320, x1 - 60, 560), (x0 + 60, 620, x1 - 60, 940)):
         pintar(t, R((a, b, c, d_), 6), (92, 62, 44), cor2=(64, 44, 34), tex="madeira_v", seed=6, ao=0.5, contorno=3)
-    pintar(t, R((1240, 640, 1330, 700), 6), (60, 60, 66), tex="metal", seed=7, ao=0.3, contorno=3)                  # suporte da tramela (o ferro é do visual.py)
-    pintar(t, R((1262, 760, 1360, 880), 8), (176, 150, 80), cor2=(130, 108, 56), tex="metal", seed=8, ao=0.3, contorno=3)  # espelho de latão
-    pintar(t, E((1298, 800, 1326, 836)), (10, 8, 8), ao=0.0, contorno=0)
-    pintar(t, R((1304, 812, 1320, 840)), (10, 8, 8), ao=0.0, contorno=0)
+    pintar(t, R((1240, 770, 1330, 830), 6), (60, 60, 66), tex="metal", seed=7, ao=0.3, contorno=3)                  # suporte da tramela (o ferro é do visual.py)
+    pintar(t, R((1262, 860, 1360, 980), 8), (176, 150, 80), cor2=(130, 108, 56), tex="metal", seed=8, ao=0.3, contorno=3)  # espelho de latão
+    pintar(t, E((1298, 900, 1326, 936)), (10, 8, 8), ao=0.0, contorno=0)
+    pintar(t, R((1304, 912, 1320, 940)), (10, 8, 8), ao=0.0, contorno=0)
     # chão de tábua com a luz azul do luar vazando por baixo da porta
     pintar(t, R((0, 1000, W, H)), (96, 66, 48), cor2=(36, 26, 24), tex="madeira", seed=9, escala=1.5, ao=0.0, contorno=0, var=0.2, gasto=0.4, grad=(1.0, 0.7))
     linhas(t, lambda d: [d.line((x, 1000, 1344 + (x - 1344) * 2.2, H), fill=(40, 26, 22, 170), width=3) for x in range(-800, W + 800, 160)])
