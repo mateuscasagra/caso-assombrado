@@ -1391,7 +1391,7 @@ VISUAL[6] = dict(
             + CORR(34.0, 49.3, q_abre=[(0, 0.95)], horas=(("0", "3:29"),), retrato_cai=46.8, tram_desl=[(0, 0)], cover=False)
             + [VO_(1340, CY, HV, [(34.2, "sonambula")], walk=(34.2, 48.5, _fx(1340), _fx(2080)), mood="calm", noblink=True, de=34.0, some=49.3, d25=1.0,
                    passos=None),
-               DUDA_(1220, CY, 680, [(34.2, "reach"), (43.0, "flinch"), (44.5, "flinch"), (46.6, "hands_up")], walk=(34.2, 48.5, _fx(1220), _fx(1960)),
+               DUDA_(1110, CY, 680, [(34.2, "reach"), (43.0, "flinch"), (44.5, "flinch"), (46.6, "hands_up")], walk=(34.2, 48.5, _fx(1110), _fx(1850)),
                      mood="terrified", de=34.0, some=49.3, noblink=True)]
             + [COVER("cozinha16_fundo", 49.3, None), dict(desenho="relogio_par25", pos=(C.CZ_RELOGIO[0] + 160, C.CZ_RELOGIO[1], C.CZ_RELOGIO[2]),
                                                         horas=[(0, "3:29")], d25=1.0, de=49.3),
@@ -1399,8 +1399,8 @@ VISUAL[6] = dict(
                dict(desenho="mao_fresta25", pos=(1642, 600), fresta=[(0, 6)], d25=1.0, de=49.3),
                VO_(1520, KY, HV, [(49.3, "reach_up"), (54.6, "stand")], costas=True, costas_ate=54.6, noblink=True, mood="calm",
                    moods=[(55.6, "grin")], looks=[(54.7, -0.9)], talk_voice=_vo_vozes, de=49.3),
-               DUDA_(1420, KY, 600, [(49.3, "reach_up"), (67.4, "flinch")], mood="terrified", noblink=True, de=49.3,
-                     mov=[(49.3, _fx(1420), _fy(KY), 600), (67.4, _fx(1420), _fy(KY), 600), (69.6, _fx(1250), _fy(KY), 600)], passos=(67.4, 69.6), looks=[(54.7, 0.9)])]))
+               DUDA_(1360, KY, 600, [(49.3, "reach_up"), (67.4, "flinch")], mood="terrified", noblink=True, de=49.3,
+                     mov=[(49.3, _fx(1360), _fy(KY), 600), (67.4, _fx(1360), _fy(KY), 600), (69.6, _fx(1200), _fy(KY), 600)], passos=(67.4, 69.6), looks=[(54.7, 0.9)])]))
 
 # ---------------------------------------------------------------- 7 — a porta trancada: a vó presa, a fechadura, a vó de verdade
 _qc, _qf = QUARTO_COVER(8.0, 12.7)
