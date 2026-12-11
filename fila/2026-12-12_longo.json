@@ -8,7 +8,7 @@
     1920,
     1080
   ],
-  "status": "roteiro",
+  "status": "curadoria",
   "pasta": "eps/2026-12-12_longo",
   "tentativas_roteiro": 1,
   "historico": [
@@ -19,9 +19,13 @@
     [
       "2026-12-11T01:53:02-03:00",
       "roteiro"
+    ],
+    [
+      "2026-12-11T01:56:12-03:00",
+      "curadoria"
     ]
   ],
-  "atualizado": "2026-12-11T01:53:02-03:00",
+  "atualizado": "2026-12-11T01:56:12-03:00",
   "curadoria": {
     "rodada": 2,
     "notas": [
