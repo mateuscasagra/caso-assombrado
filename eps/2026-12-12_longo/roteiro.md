@@ -117,14 +117,12 @@ TELA: três cortes lentos: a rua fechada (cena 5), o policial com a mão avermel
 SOM: xícaras, sino de igreja, risada de criança. Música cortada em "nunca teve nada plantado". Vento. Sting seco na mancha.
 
 ## Cena 10 — O último susto (~30 s)
-NARRAÇÃO: "A Kátia mora hoje numa casa de quintal. Uma noite, ela acordou com sede."
-TELA: cozinha escura, a Kátia adulta de camisola, descalça, enchendo um copo de água na pia, a luz do poste fraca na janela. Plano médio por trás dela, o quintal no vidro. Ela bebe, calma.
-NARRAÇÃO: "E sentiu o cheiro."
-TELA: close do nariz dela franzindo, o copo parando no ar. Ela larga o copo devagar. O vapor baixo sobe do chão do quintal, visível pelo vidro.
-KÁTIA (sussurro): "Não..."
-TELA: ela vira devagar pra janela. No quintal, agachada junto ao muro baixo, a CRIATURA de corpo inteiro, os três calombos no alto, os dois olhos vermelhos já virados pra ela, a cabeça girando devagar. Os olhos enchem o quadro. O vidro embaça com a respiração úmida do lado de fora. Corte seco pro preto.
-NARRAÇÃO: "Ela garante que nunca esqueceu. Mas dessa vez... não era lembrança."
-SOM: geladeira zumbindo, pingo da torneira, silêncio de 1 s no cheiro; zumbido agudo explode no olhar; corte de tudo e silêncio total de 1 s no preto. (Cena de encerramento recriada, aviso na descrição de que o susto é ficção a partir do relato da Kátia sobre o cheiro.)
+NARRAÇÃO: "O que você vai ver agora é só imagem. Uma recriação. Ninguém garante o que acontece naquele terreno quando a noite abafa. Mas o muro continua lá."
+TELA: o terreno baldio vazio, à noite, o mesmo enquadramento do gancho, sem ninguém em cena: muro caiado, poças, céu abafado e a mancha escura na altura de um joelho. Câmera em dolly lento pra frente. Um vapor baixo sobe do capim.
+NARRAÇÃO: "O capim se mexe sozinho. Só um pouco. Só num ponto, a um passo do muro."
+TELA: close no capim se curvando pra fora num círculo pequeno, sem vento nas folhas em volta. Corte pro muro vazio, a câmera parada. Silêncio.
+TELA: no escuro do muro, dois olhos vermelhos enormes, sem pálpebra, se acendem de uma vez, nítidos, no ponto onde o capim se mexeu. A câmera entra neles até enchê-los o quadro. Corte seco pro preto.
+SOM: grilos e sapo distante, gota no capim; o vento morre; silêncio de 1 s antes dos olhos; zumbido agudo explode no acender; corte de tudo e silêncio total de 1 s no preto. Cena de encerramento só com imagem e som, sem atribuir fato novo a ninguém.
 
 ## Cena 11 — Final e chamada (~5 s)
 NARRAÇÃO: "E você? Acha que o Exército disse a verdade? Comenta e segue o Caso Assombrado."
@@ -144,9 +142,9 @@ Soma: 6 + 38 + 46 + 42 + 32 + 46 + 80 + 85 + 58 + 70 + 30 + 5 = 538 s = 8:58. Ca
 - 4:50–5:30: dor, febre, feridas, médicos sem resposta (a esposa ouve "aguarde"). 5:20–6:15: REVELAÇÃO MAIOR (depois dos 5 min): ele não sobrevive, segundo o relato, causa não esclarecida; quadro de rótulos liga as peças (virada 5).
 - 6:15: versão do Exército e o homem de lama (virada 6); 6:55 "Era uma pessoa que tinha três chifres?".
 - 7:13: as três, trinta anos depois, "eu sinto o cheiro até hoje"; 7:55 o terreno com o círculo sem capim e a mancha; 8:05 as duas perguntas (uma só vez).
-- 8:23: ÚLTIMO SUSTO: a Kátia sente o cheiro na cozinha e a criatura aparece no quintal; olhos enchem a tela, corte pro preto (~8:50).
+- 8:23: ÚLTIMO SUSTO: terreno vazio à noite, o capim se mexe sozinho e dois olhos vermelhos acendem no muro; enchem a tela, corte pro preto (~8:50). Narração avisa que é só imagem/recriação.
 - 8:53–8:58: pergunta ligada ao tema ("Acha que o Exército disse a verdade?") + "segue o Caso Assombrado" (≤ 4 s). Fim aberto, sem promessa de continuação (regra 47).
 - Nenhum trecho de narração passa de ~8 s sem imagem nova: cortes a cada 2 a 4 s, close nos objetos citados.
 - Escalada sem repetir fórmula: olhar, cheiro, braço estendido, zumbido, corrida, cheiro na casa, mancha, rede, comboio, toque sem luva, mão queimada, doença, carimbo, mancha de novo, criatura no quintal.
 - Texto: ~1.300 palavras de narração e falas, ~9:00 com as pausas (mínimo 8:00 garantido). Sem "matar", "morto" e derivados (regra 37). Boato e versão sempre com a fonte na frase, sem "segundo moradores" repetido. Narrador no masculino.
-- Para a produção: a curadoria de animação confere o estado das cenas (criatura presente desde o primeiro quadro, escala coerente, viatura e caminhões na hora certa, regra 48/49) e a conferência de fatos acima, antes de `pronto_render`. A Cena 10 é um susto ficcional de encerramento: marcar na descrição.
+- Para a produção: a curadoria de animação confere o estado das cenas (criatura presente desde o primeiro quadro, escala coerente, viatura e caminhões na hora certa, regra 48/49) e a conferência de fatos acima, antes de `pronto_render`.
