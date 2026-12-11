@@ -8,46 +8,50 @@
     1080,
     1920
   ],
-  "status": "curadoria",
+  "status": "roteiro",
   "pasta": "eps/2026-12-11_short",
-  "tentativas_roteiro": 0,
+  "tentativas_roteiro": 1,
   "historico": [
     [
       "2026-12-11T02:01:19-03:00",
       "curadoria"
+    ],
+    [
+      "2026-12-11T02:03:05-03:00",
+      "roteiro"
     ]
   ],
-  "atualizado": "2026-12-11T02:01:46-03:00",
+  "atualizado": "2026-12-11T02:03:05-03:00",
   "curadoria": {
-    "rodada": 1,
+    "rodada": 2,
     "notas": [
-      6.5,
-      6.5,
+      6.8,
+      7.3,
       6.8
     ],
-    "nota_media": 6.6,
+    "nota_media": 6.97,
     "notas_baixas": 0,
-    "decisao": "REVISAR",
-    "retencao_media_pct": 63.3,
-    "retencao_media_segundos": 79,
+    "decisao": "DESCARTADO",
+    "retencao_media_pct": 66.0,
+    "retencao_media_segundos": 76,
     "quedas": [
       {
-        "onde": "C4 para C5, 50 a 65 s",
-        "por_que": "Cena do reflexo e vó batendo confusa; diálogo explicativo da tia desacelera."
+        "onde": "C5, 55 a 70 s",
+        "por_que": "Tia solta bloco de regras calmo; 'calma demais'/'mão fria' entregam a virada."
       },
       {
-        "onde": "C1, 8 a 19 s",
-        "por_que": "Explica a regra dos espelhos sem perigo e C2 repete o gancho."
+        "onde": "C5, 55-70 s",
+        "por_que": "Explicação em fala corrida pausa a ameaça."
       },
       {
-        "onde": "C1, 8 a 19 s",
-        "por_que": "Repete o gancho e gasta 14s explicando a regra sem perigo novo."
+        "onde": "C5, 60-75 s",
+        "por_que": "Tia para tudo para explicar a regra; final confuso (vó batendo vs 'no espelho, ninguém')."
       }
     ],
     "ajustes": [
-      "C5: tia revela perigo em uma fala só; C4: reflexo sorri e sai um dedo pra fora do vidro.",
-      "Reescrever C1 em 2 frases com ameaça; mover 'alma presa no vidro' para o C5.",
-      "Trocar C1 por 5s com perigo imediato; final termina na imagem do espelho com a tia sorrindo; CTA mais curto."
+      "Tia só: 'Esse espelho eu cobri primeiro, Bia. Vem comigo.'; regra do reflexo entra pela vó do espelho em C4.",
+      "Uma frase curta da tia na ação: 'Se o lençol caiu, o seu reflexo quer sair no seu lugar.' e puxa a Bia pro corredor.",
+      "Cortar explicação da tia para uma frase e mostrar reflexo/mão batendo enquanto fala."
     ]
   },
   "curadoria_rodadas": [
@@ -81,6 +85,38 @@
         "C5: tia revela perigo em uma fala só; C4: reflexo sorri e sai um dedo pra fora do vidro.",
         "Reescrever C1 em 2 frases com ameaça; mover 'alma presa no vidro' para o C5.",
         "Trocar C1 por 5s com perigo imediato; final termina na imagem do espelho com a tia sorrindo; CTA mais curto."
+      ]
+    },
+    {
+      "rodada": 2,
+      "notas": [
+        6.8,
+        7.3,
+        6.8
+      ],
+      "nota_media": 6.97,
+      "notas_baixas": 0,
+      "decisao": "DESCARTADO",
+      "retencao_media_pct": 66.0,
+      "retencao_media_segundos": 76,
+      "quedas": [
+        {
+          "onde": "C5, 55 a 70 s",
+          "por_que": "Tia solta bloco de regras calmo; 'calma demais'/'mão fria' entregam a virada."
+        },
+        {
+          "onde": "C5, 55-70 s",
+          "por_que": "Explicação em fala corrida pausa a ameaça."
+        },
+        {
+          "onde": "C5, 60-75 s",
+          "por_que": "Tia para tudo para explicar a regra; final confuso (vó batendo vs 'no espelho, ninguém')."
+        }
+      ],
+      "ajustes": [
+        "Tia só: 'Esse espelho eu cobri primeiro, Bia. Vem comigo.'; regra do reflexo entra pela vó do espelho em C4.",
+        "Uma frase curta da tia na ação: 'Se o lençol caiu, o seu reflexo quer sair no seu lugar.' e puxa a Bia pro corredor.",
+        "Cortar explicação da tia para uma frase e mostrar reflexo/mão batendo enquanto fala."
       ]
     }
   ]
