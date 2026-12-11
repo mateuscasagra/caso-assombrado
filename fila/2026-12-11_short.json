@@ -33,7 +33,7 @@
       "producao"
     ]
   ],
-  "atualizado": "2026-12-11T02:07:22-03:00",
+  "atualizado": "2026-12-11T02:45:18-03:00",
   "curadoria": {
     "rodada": 2,
     "notas": [
@@ -195,5 +195,23 @@
         "Passar o chinelo para a C5 em cima do susto."
       ]
     }
+  ],
+  "titulo": "À meia-noite, uma MULA SEM CABEÇA entrou na minha casa 😨 #shorts",
+  "titulos": [
+    "À meia-noite, uma MULA SEM CABEÇA entrou na minha casa 😨 #shorts",
+    "Minha mãe disse: nunca saia do quarto. Eu saí e vi a MULA 😨 #shorts",
+    "Quem era a mula sem cabeça que entrou na minha cozinha? 😨 #shorts"
+  ],
+  "capa": "capa.jpg",
+  "descricao_arquivo": "descricao.txt",
+  "tags": [
+    "terror",
+    "historias de terror",
+    "animacao",
+    "lenda",
+    "mula sem cabeça",
+    "folclore brasileiro",
+    "meia-noite",
+    "shorts"
   ]
 }
