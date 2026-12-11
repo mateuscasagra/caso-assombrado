@@ -1,50 +1,48 @@
 # -*- coding: utf-8 -*-
-"""NARRAÇÃO do episódio (quem escreve: o agente narrador). EXEMPLO do modelo: o começo do Short "O Outro".
-
-MOTOR_VOZ: "elevenlabs" ou "edge" (um só por vídeo; veja automacao/cota_elevenlabs.py).
-VOZES: uma chave por personagem. Cada voz tem as duas versões, e o motor usa a do MOTOR_VOZ:
-  el=(voice_id, ajustes)               ElevenLabs (as vozes brasileiras aprovadas estão na seção 7 do guia)
-  edge=(voz, velocidade, tom)          edge-tts. Narradora: ("pt-BR-FranciscaNeural", "+8%", "+4Hz") com tensa=True.
-                                       Narrador: pt-BR-AntonioNeural. NUNCA ThalitaMultilingual (sotaque americano).
-  tensa=True   passa pelo tense_voice (voz contida com eco de cômodo; só na edge-tts)
-  tom=1.19     sobe o tom sem mudar a duração (voz de criança)
-VEL_VOZ: acelera a voz sem mudar o tom (Short 1.10; longo 1.0).
-
-FALAS: uma entrada por cena, na ordem do vídeo. 'cena' é a chave que liga com visual.py e sons.py (use o número da cena do
-roteiro; o gancho é 0 e o cartão de título é "titulo").
-  segs=[("N", "frase / frase"), ("PAUSE", 0.4), ("M", "...")]   '/' = respiro, **palavra** = ênfase (com pausa antes)
-  hold=0.6              segura a cena depois da última fala (silêncio antes do susto)
-  punch=["w:palavra"]   zoom de impacto na palavra
-  title=True, dur=2.3   cartão de título (o texto do cartão fica em visual.TITULO)
-  chapter=("CAPÍTULO UM", "A COZINHA")   etiqueta de capítulo no começo da cena (longos)
-  end_fade=True         escurece no fim (última cena)
-Marcações entre colchetes ([laughs], [whispers]) só funcionam no ElevenLabs: na edge-tts, escreva a risada por extenso ou tire.
-Confira com: python ep.py --plan
-"""
+"""Falas do Short "Mula sem Cabeça" (Bia, 15 anos, 1ª pessoa). Formato: veja o cabeçalho do modelo."""
 MOTOR_VOZ = "elevenlabs"
 
 VOZES = {
-    "N": dict(el=("liAlPCvGDJ0qsfPupueo", dict(stability=0.45, similarity_boost=0.8, style=0.35)),   # Paulo Becker (narrador)
-              edge=("pt-BR-AntonioNeural", "+0%", "-6Hz"), tensa=True),
-    "M": dict(el=("qiPEUVsraZ9jPQZFYhfc", dict(stability=0.4, similarity_boost=0.8, style=0.4)),     # Angel (a mãe)
-              edge=("pt-BR-FranciscaNeural", "+4%", "-4Hz")),
-    "V": dict(el=("YbP0Eq5RE5uOoCEl7F3T", dict(stability=0.3, similarity_boost=0.8, style=0.55)),    # Weverton (Léo)
-              edge=("pt-BR-AntonioNeural", "+8%", "+20Hz")),
-    "O": dict(el=("YbP0Eq5RE5uOoCEl7F3T", dict(stability=0.8, similarity_boost=0.85, style=0.1)),    # Weverton (o Outro)
-              edge=("pt-BR-AntonioNeural", "+0%", "+20Hz")),
+    "N": dict(el=("ZPsRjgkcEZrCBONpMnfV", dict(stability=0.4, similarity_boost=0.8, style=0.4)),     # Dara (Bia, narradora)
+              edge=("pt-BR-FranciscaNeural", "+8%", "+4Hz"), tensa=True),
+    "M": dict(el=("qiPEUVsraZ9jPQZFYhfc", dict(stability=0.5, similarity_boost=0.8, style=0.25)),    # Angel (a mãe, calma e suave)
+              edge=("pt-BR-FranciscaNeural", "-4%", "-6Hz")),
+    "P": dict(el=("xHUwLsLfyqiYOIVTzLRW", dict(stability=0.6, similarity_boost=0.8, style=0.2)),     # Marcos (pai, grave, sonolento)
+              edge=("pt-BR-AntonioNeural", "-8%", "-12Hz")),
 }
 VEL_VOZ = 1.1
 
 FALAS = [
-    dict(cena=0, segs=[("N", "Você chega em casa duas horas mais cedo. / A professora faltou.")]),
-    dict(cena=1, segs=[("N", "Você abre a porta devagar, pra fazer surpresa... / e da cozinha vem uma risada."),
-                       ("PAUSE", 0.2), ("M", "[laughs] Hahaha!"), ("O", "[laughs] Hahaha!")]),
-    dict(cena=2, segs=[("N", "A risada da sua mãe. / E a **sua**.")], hold=0.6, punch=["w:sua"]),
-    dict(cena="titulo", title=True, dur=2.3),
-    dict(cena=3, chapter=("CAPÍTULO UM", "A COZINHA"),
-         segs=[("N", "Lá dentro, alguém conta pra sua mãe como foi o seu dia. / A prova de matemática. / A briga do Caio com a namorada.")]),
-    dict(cena=4, segs=[("N", "A cadeira arrasta. / Passos vindo pro corredor. / E você corre.")]),
-    dict(cena=5, hold=0.6, end_fade=True,
-         segs=[("PAUSE", 0.8), ("N", "Se fosse você... / o que você faria?"), ("PAUSE", 0.6),
-               ("N", "O resto da história tá no vídeo completo, lá no canal.")]),
+    dict(cena=0, hold=0.4, punch=["w:cabeça"],
+         segs=[("N", "Meia-noite de quinta pra sexta. / Um galope no pasto. / E um pescoço pegando fogo, / sem **cabeça** nenhuma.")]),
+    dict(cena=1, hold=0.5,
+         segs=[("N", "Na hora de dormir, minha mãe tinha dito:"),
+               ("M", "Aconteça o que acontecer, Bia, / nunca saia do quarto."),
+               ("N", "Eu saí. / Corri pro quarto deles. / A cama da minha mãe estava **vazia**.")]),
+    dict(cena=2, segs=[("N", "O cachorro nem latiu. / Ficou embaixo da mesa da varanda, tremendo. / O galope deu a volta na casa. / E o varal pegou **fogo**.")]),
+    dict(cena=3, hold=0.6,
+         segs=[("N", "Na cozinha, o galope parou. / Ela encostou o pescoço de fogo no vidro."), ("PAUSE", 0.5),
+               ("N", "E o vidro começou a **trincar**.")]),
+    dict(cena=4, hold=0.5,
+         segs=[("N", "Corri de volta. / A janela do corredor estourou. / O galope parou do outro lado da porta. / E ela respirava no buraco da **fechadura**."),
+               ("PAUSE", 0.4),
+               ("N", "Voltei no quarto. / O lado da minha mãe estava frio. / E o chinelo dela tinha sumido.")]),
+    dict(cena=5, segs=[("N", "A porta de trás abriu sozinha. / Eu me escondi embaixo da mesa."), ("PAUSE", 0.5),
+                       ("N", "Ela entrou. / Cada casco queimava o piso por onde passava.")]),
+    dict(cena=6, hold=0.5,
+         segs=[("N", "O pescoço de fogo se virou pra baixo. / Pra **mim**."), ("PAUSE", 0.4),
+               ("N", "E o fogo chegou na toalha.")]),
+    dict(cena=7, hold=0.6,
+         segs=[("PAUSE", 0.5), ("N", "Aí o fogo apagou de uma vez. / Eu olhei pros cascos."), ("PAUSE", 0.4),
+               ("N", "Viraram pés. / Descalços. / Sujos de cinza.")]),
+    dict(cena=8, hold=0.4,
+         segs=[("N", "Era a minha mãe. / Ela me viu e não ficou assustada. / Só cansada."), ("PAUSE", 0.4),
+               ("M", "Bia... / filha. / Eu falei pra você nunca sair do quarto.")]),
+    dict(cena=9, hold=0.6,
+         segs=[("N", "Aí o meu pai chamou do quarto."),
+               ("P", "Mulher? / Cadê você? / Cheiro de queimado..."),
+               ("N", "E a minha mãe respondeu com a voz de **sempre**."), ("PAUSE", 0.3),
+               ("M", "Aqui na cozinha, amor. / O café queimou. / Já vou deitar.")]),
+    dict(cena=10, hold=0.6, end_fade=True,
+         segs=[("PAUSE", 0.5), ("N", "Se fosse a sua mãe, / você contaria pro seu pai? / Segue o Caso Assombrado.")]),
 ]
