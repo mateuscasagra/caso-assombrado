@@ -17,5 +17,71 @@
       "curadoria"
     ]
   ],
-  "atualizado": "2026-12-11T01:48:56-03:00"
+  "atualizado": "2026-12-11T01:49:58-03:00",
+  "curadoria": {
+    "rodada": 1,
+    "notas": [
+      6.4,
+      6.6,
+      6.3
+    ],
+    "nota_media": 6.43,
+    "notas_baixas": 0,
+    "decisao": "REVISAR",
+    "retencao_media_pct": 45.0,
+    "retencao_media_segundos": 256,
+    "quedas": [
+      {
+        "onde": "C5 a C7, 3:00 a 4:40",
+        "por_que": "Depois da fuga não há perigo imediato; policial prometido só volta na C8; C7 repete 'segundo moradores'."
+      },
+      {
+        "onde": "C5 a C7, 3:10 a 5:00",
+        "por_que": "Promete o policial e despeja 2 min de vizinho, viatura, bombeiro e comboio sem perigo novo."
+      },
+      {
+        "onde": "C5 a C7, 3:40 a 5:10",
+        "por_que": "Promete o policial duas vezes e entrega 2 min de vizinho, viatura, bombeiro e caminhões sem perigo novo."
+      }
+    ],
+    "ajustes": [
+      "Cortar C7 para ~15s e pôr a cena do policial (C8) logo depois da C6, cumprindo a promessa antes dos 4 min.",
+      "Fundir C5, C6 e C7 em uma cena de ~50s e colocar a C8 logo depois; cortar 'segundo moradores' repetidos.",
+      "Cortar C5 e C7 para ~15s cada e mover o toque do policial para logo depois da C4; final com último susto forte e CTA mais forte."
+    ]
+  },
+  "curadoria_rodadas": [
+    {
+      "rodada": 1,
+      "notas": [
+        6.4,
+        6.6,
+        6.3
+      ],
+      "nota_media": 6.43,
+      "notas_baixas": 0,
+      "decisao": "REVISAR",
+      "retencao_media_pct": 45.0,
+      "retencao_media_segundos": 256,
+      "quedas": [
+        {
+          "onde": "C5 a C7, 3:00 a 4:40",
+          "por_que": "Depois da fuga não há perigo imediato; policial prometido só volta na C8; C7 repete 'segundo moradores'."
+        },
+        {
+          "onde": "C5 a C7, 3:10 a 5:00",
+          "por_que": "Promete o policial e despeja 2 min de vizinho, viatura, bombeiro e comboio sem perigo novo."
+        },
+        {
+          "onde": "C5 a C7, 3:40 a 5:10",
+          "por_que": "Promete o policial duas vezes e entrega 2 min de vizinho, viatura, bombeiro e caminhões sem perigo novo."
+        }
+      ],
+      "ajustes": [
+        "Cortar C7 para ~15s e pôr a cena do policial (C8) logo depois da C6, cumprindo a promessa antes dos 4 min.",
+        "Fundir C5, C6 e C7 em uma cena de ~50s e colocar a C8 logo depois; cortar 'segundo moradores' repetidos.",
+        "Cortar C5 e C7 para ~15s cada e mover o toque do policial para logo depois da C4; final com último susto forte e CTA mais forte."
+      ]
+    }
+  ]
 }
