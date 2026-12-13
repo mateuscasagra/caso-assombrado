@@ -1,11 +1,11 @@
-# Resumo do canal (12/12/2026 17:22)
+# Resumo do canal (13/12/2026 16:42)
 
-Inscritos: 43 | Views totais: 13005 | Vídeos: 18
+Inscritos: 43 | Views totais: 13081 | Vídeos: 18
 
 | Tipo | Título | Publicado | Duração | Views | Duração média vista | % vista | Retido em 5% | Retido em 50% | Inscritos | Maiores quedas (s) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| longo | Toda noite às 3:03 algo assobia na rua... e ELE OLHOU pra fora | 2026-12-11 | 750s | 85 | - | - | - | - | - |  |
-| short | Ele dançou com todas as meninas e NUNCA tirou o chapéu 😨 #shorts | 2026-12-08 | 70s | 77 | 46s | 66% | 105% | 64% | 0 | 67.2s (-11%), 70s (-9%), 67.9s (-9%) |
+| longo | Toda noite às 3:03 algo assobia na rua... e ELE OLHOU pra fora | 2026-12-11 | 750s | 86 | - | - | - | - | - |  |
+| short | Ele dançou com todas as meninas e NUNCA tirou o chapéu 😨 #shorts | 2026-12-08 | 70s | 76 | 46s | 66% | 105% | 64% | 0 | 67.2s (-11%), 70s (-9%), 67.9s (-9%) |
 | longo | Acabou a luz e TINHA ALGUÉM em cima da estante 😨 | 2026-12-07 | 790s | 25 | 82s | 10% | 35% | 5% | 0 | 23.7s (-35%), 15.8s (-20%), 31.6s (-5%) |
 | short | As pegadas do meu irmão apontavam PRA MIM 😨 #shorts | 2026-12-06 | 53s | 450 | 39s | 74% | 131% | 67% | 1 | 8.5s (-7%), 6.9s (-5%), 9.5s (-5%) |
 | short | O porteiro avisou: "Sua mãe subiu." Ela estava no trânsito 😨 #shorts | 2026-12-05 | 61s | 641 | 49s | 80% | 117% | 82% | 1 | 59.8s (-6%), 4.9s (-5%), 59.2s (-5%) |
