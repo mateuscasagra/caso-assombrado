@@ -16,28 +16,28 @@
   "shares": 0,
   "comments": 0,
   "engagedViews": 71,
-  "retido_5pct": 0.5507,
-  "retido_50pct": 0.2464,
+  "retido_5pct": 0.5440999999999999,
+  "retido_50pct": 0.25,
   "maiores_quedas": [
    {
     "segundo": 15.0,
-    "queda": 0.174
+    "queda": 0.177
    },
    {
     "segundo": 22.5,
-    "queda": 0.116
+    "queda": 0.118
    },
    {
     "segundo": 60.0,
-    "queda": 0.087
+    "queda": 0.088
    },
    {
     "segundo": 45.0,
-    "queda": 0.087
+    "queda": 0.088
    },
    {
     "segundo": 30.0,
-    "queda": 0.073
+    "queda": 0.074
    }
   ]
  },

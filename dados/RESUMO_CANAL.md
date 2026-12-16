@@ -1,10 +1,10 @@
-# Resumo do canal (15/12/2026 21:53)
+# Resumo do canal (16/12/2026 12:45)
 
-Inscritos: 43 | Views totais: 13101 | Vídeos: 18
+Inscritos: 43 | Views totais: 13106 | Vídeos: 18
 
 | Tipo | Título | Publicado | Duração | Views | Duração média vista | % vista | Retido em 5% | Retido em 50% | Inscritos | Maiores quedas (s) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| longo | Toda noite às 3:03 algo assobia na rua... e ELE OLHOU pra fora | 2026-12-11 | 750s | 88 | 191s | 25% | 55% | 25% | 0 | 15.0s (-17%), 22.5s (-12%), 60.0s (-9%) |
+| longo | Toda noite às 3:03 algo assobia na rua... e ELE OLHOU pra fora | 2026-12-11 | 750s | 88 | 191s | 25% | 54% | 25% | 0 | 15.0s (-18%), 22.5s (-12%), 60.0s (-9%) |
 | short | Ele dançou com todas as meninas e NUNCA tirou o chapéu 😨 #shorts | 2026-12-08 | 70s | 76 | 46s | 66% | 105% | 64% | 0 | 67.2s (-11%), 70s (-9%), 67.9s (-9%) |
 | longo | Acabou a luz e TINHA ALGUÉM em cima da estante 😨 | 2026-12-07 | 790s | 28 | 144s | 18% | 43% | 13% | 0 | 23.7s (-30%), 15.8s (-17%), 118.5s (-4%) |
 | short | As pegadas do meu irmão apontavam PRA MIM 😨 #shorts | 2026-12-06 | 53s | 450 | 39s | 74% | 131% | 67% | 1 | 8.5s (-7%), 6.9s (-5%), 9.5s (-5%) |
