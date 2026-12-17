@@ -3,6 +3,6 @@
   "fim": null,
   "passo": "2026-12-12_longo animador parcial",
   "ultimo_sinal": "2026-12-11T02:49:40-03:00",
-  "disparo_em": "2026-12-17T06:40:24-03:00",
-  "disparo_resposta": "HTTP 400: {\"error\":{\"message\":\"Routine is paused.\",\"reason\":\"routine_paused\",\"type\":\"invalid_request_error\"},\"request_id\":\"req_011Ci75RgKZn69T9RLCTMDPc\",\"type\":\"error\"}"
+  "disparo_em": "2026-12-17T13:29:44-03:00",
+  "disparo_resposta": "HTTP 400: {\"error\":{\"message\":\"Routine is paused.\",\"reason\":\"routine_paused\",\"type\":\"invalid_request_error\"},\"request_id\":\"req_011Ci7ce9PwENc7DTQWjHqzb\",\"type\":\"error\"}"
 }
