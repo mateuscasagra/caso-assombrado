@@ -1,30 +1,30 @@
-# Meta de monetização: posição em 17/12/2026
+# Meta de monetização: posição em 18/12/2026
 
-Fonte: mineração do dia; Analytics até 2026-12-14. Prazo: 04/03/2027 (faltam 77 dias). Médias de vídeos com 3+ dias no ar; longos = os 5 mais recentes.
+Fonte: mineração do dia; Analytics até 2026-12-15. Prazo: 04/03/2027 (faltam 76 dias). Médias de vídeos com 3+ dias no ar; longos = os 5 mais recentes.
 
 | Indicador | Meta | Atual | Situação |
 |---|---|---|---|
-| Inscritos por dia (média 7 d) | 12,4 | 0,0 | MUITO ATRÁS |
+| Inscritos por dia (média 7 d) | 12,6 | 0,0 | MUITO ATRÁS |
 | Inscritos no total | 1000 | 43 | faltam 957 |
-| Views válidas por longo | 2.500 | 36 | MUITO ATRÁS |
-| Retenção dos longos (% vista) | 36% | 32,5% | perto |
+| Views válidas por longo | 2.500 | 37 | MUITO ATRÁS |
+| Retenção dos longos (% vista) | 36% | 32,8% | perto |
 | Duração dos longos | ≥ 8 min | 9,1 min | OK |
-| Longos publicados (últimos 7 d) | 4 | 1 | MUITO ATRÁS |
-| Horas de longos (total) | 4000 | 10,5 | precisa 51,8 h/dia daqui pra frente |
+| Longos publicados (últimos 7 d) | 4 | 0 | MUITO ATRÁS |
+| Horas de longos (total) | 4000 | 10,8 | precisa 52,5 h/dia daqui pra frente |
 
 ## Contas
 
-- Um longo no alvo (2500 válidas x 9,1 min x 36%) dá ~136 h. Com 4 por semana até o prazo: ~5.999 h de 4000 (fecha).
-- Shorts: 990 views por Short e 3,7 inscritos a cada 1.000 views. Para 12,4 inscritos/dia só com Shorts: ~3,4 Shorts por dia nesse nível (ou mais views/inscritos por Short).
+- Um longo no alvo (2500 válidas x 9,1 min x 36%) dá ~136 h. Com 4 por semana até o prazo: ~5.921 h de 4000 (fecha).
+- Shorts: 991 views por Short e 3,6 inscritos a cada 1.000 views. Para 12,6 inscritos/dia só com Shorts: ~3,5 Shorts por dia nesse nível (ou mais views/inscritos por Short).
 - Longos hoje dão 0,0 inscritos cada.
 
 ## Gargalo: **inscritos por dia** (0% da meta)
 
 ## Prioridades de hoje (seguir na ordem)
 
-- **Ritmo:** só 1 longo(s) em 7 dias. Vaga de longo vem antes de vaga de Short na produção.
+- **Ritmo:** só 0 longo(s) em 7 dias. Vaga de longo vem antes de vaga de Short na produção.
 - **Distribuição dos longos:** quase ninguém chega neles. (1) Tema do longo = versão completa de um Short do canal que foi bem (acima da mediana de views ou de inscritos/1.000). (2) Mais inscritos = longos no feed de quem se inscreveu: os Shorts continuam feitos para viralizar, e todo Short aponta para o último longo no 'vídeo relacionado' (campo `relacionado` na fila). (3) Capa e título para clique na página inicial: rosto com emoção forte + ameaça visível, título com a pergunta que o vídeo responde.
-- **Retenção dos longos (32,5% → 36%):** os primeiros 30 s decidem. Perigo na tela em 2 s, sem cartão de título, sem contexto falado antes do primeiro mistério (antes de 30 s), virada a cada 60–90 s, nenhuma fala de mais de 8 s sem imagem nova. Ver `dados/briefing/<hoje>/retencao.md`.
+- **Retenção dos longos (32,8% → 36%):** os primeiros 30 s decidem. Perigo na tela em 2 s, sem cartão de título, sem contexto falado antes do primeiro mistério (antes de 30 s), virada a cada 60–90 s, nenhuma fala de mais de 8 s sem imagem nova. Ver `dados/briefing/<hoje>/retencao.md`.
 - **Inscritos (vêm dos Shorts):** todo Short é feito para viralizar, nunca para só divulgar longo. Temas que mais trazem inscritos por 1.000 views (tabela abaixo) têm prioridade; todo vídeo termina com a pergunta + "segue o Caso Assombrado" (≤ 4 s).
 
 ## Vídeos (3+ dias no ar)
@@ -36,16 +36,16 @@ Fonte: mineração do dia; Analytics até 2026-12-14. Prazo: 04/03/2027 (faltam 
 | short | Cheguei em casa mais cedo e ouvi a MINHA VOZ conversando com a minha m | 787 | 468 | 60% | 9 | 11,4 |
 | short | Trinta e oito entraram. Trinta e sete respondem. 😨 #shorts | 2831 | 1.693 | 72% | 4 | 1,4 |
 | short | Me pagam R$ 200 por hora pra olhar uma mulher numa tela 😨 #shorts | 1167 | 619 | 67% | 4 | 3,4 |
-| short | Algo estava atacando os animais do meu avô… e uma noite a gente VIU o  | 1529 | 850 | 59% | 3 | 2,0 |
+| short | Algo estava atacando os animais do meu avô… e uma noite a gente VIU o  | 1530 | 850 | 59% | 3 | 2,0 |
 | short | Chegou um pedido às 3 da manhã pra um endereço que NÃO EXISTE 😨 #short | 1191 | 651 | 62% | 2 | 1,7 |
-| short | O porteiro avisou: "Sua mãe subiu." Ela estava no trânsito 😨 #shorts | 643 | 327 | 80% | 1 | 1,6 |
+| short | O porteiro avisou: "Sua mãe subiu." Ela estava no trânsito 😨 #shorts | 644 | 327 | 80% | 1 | 1,6 |
 | short | As pegadas do meu irmão apontavam PRA MIM 😨 #shorts | 450 | 227 | 74% | 1 | 2,2 |
-| short | O desafio que assustou TODAS as escolas do Brasil #shorts | 93 | 50 | 48% | 1 | 10,8 |
+| short | O desafio que assustou TODAS as escolas do Brasil #shorts | 96 | 50 | 48% | 1 | 10,4 |
 | short | Eu já tava NO CARRO quando: "Seu motorista chegou" 😨 #shorts | 919 | 340 | 68% | 0 | 0,0 |
 | short | NADA entra. NADA sai. As regras do emprego mais estranho do mundo 😨 #s | 259 | 100 | 31% | 0 | 0,0 |
-| longo | Toda noite às 3:03 algo assobia na rua... e ELE OLHOU pra fora | 88 | 71 | 25% | 0 | 0,0 |
+| longo | Toda noite às 3:03 algo assobia na rua... e ELE OLHOU pra fora | 89 | 72 | 25% | 0 | 0,0 |
 | short | Ele dançou com todas as meninas e NUNCA tirou o chapéu 😨 #shorts | 76 | 44 | 66% | 0 | 0,0 |
 | longo | Tem alguém na minha casa com a MINHA voz... e a minha mãe prefere ELE | 53 | 40 | 44% | 0 | 0,0 |
 | longo | Me pagam R$ 200 por hora pra VIGIAR uma mulher presa num quarto 😨 | 35 | 27 | 41% | 0 | 0,0 |
-| longo | Acabou a luz e TINHA ALGUÉM em cima da estante 😨 | 29 | 24 | 22% | 0 | 0,0 |
+| longo | Acabou a luz e TINHA ALGUÉM em cima da estante 😨 | 34 | 27 | 23% | 0 | 0,0 |
 | longo | Se alguém te chamar pelo nome, NÃO RESPONDA... nem se for a sua MÃE | 25 | 18 | 30% | 0 | 0,0 |

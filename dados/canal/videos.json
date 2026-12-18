@@ -6,38 +6,38 @@
   "duracao_s": 750,
   "tipo": "longo",
   "privacidade": "public",
-  "views": 88,
+  "views": 89,
   "likes": 0,
   "comentarios": 0,
-  "estimatedMinutesWatched": 305,
+  "estimatedMinutesWatched": 309,
   "averageViewDuration": 190,
-  "averageViewPercentage": 25.41,
+  "averageViewPercentage": 25.420000000000005,
   "subscribersGained": 0,
   "shares": 0,
   "comments": 0,
-  "engagedViews": 71,
-  "retido_5pct": 0.5362,
-  "retido_50pct": 0.2464,
+  "engagedViews": 72,
+  "retido_5pct": 0.5428999999999999,
+  "retido_50pct": 0.2429,
   "maiores_quedas": [
    {
     "segundo": 15.0,
-    "queda": 0.174
+    "queda": 0.171
    },
    {
     "segundo": 22.5,
-    "queda": 0.116
-   },
-   {
-    "segundo": 60.0,
-    "queda": 0.087
-   },
-   {
-    "segundo": 30.0,
-    "queda": 0.087
+    "queda": 0.114
    },
    {
     "segundo": 45.0,
-    "queda": 0.087
+    "queda": 0.086
+   },
+   {
+    "segundo": 60.0,
+    "queda": 0.086
+   },
+   {
+    "segundo": 30.0,
+    "queda": 0.086
    }
   ]
  },
@@ -90,38 +90,38 @@
   "duracao_s": 790,
   "tipo": "longo",
   "privacidade": "public",
-  "views": 29,
+  "views": 34,
   "likes": 0,
   "comentarios": 0,
-  "estimatedMinutesWatched": 75,
-  "averageViewDuration": 171,
-  "averageViewPercentage": 21.73,
+  "estimatedMinutesWatched": 90,
+  "averageViewDuration": 182,
+  "averageViewPercentage": 23.16,
   "subscribersGained": 0,
   "shares": 0,
   "comments": 0,
-  "engagedViews": 24,
-  "retido_5pct": 0.4583,
-  "retido_50pct": 0.16670000000000001,
+  "engagedViews": 27,
+  "retido_5pct": 0.44439999999999996,
+  "retido_50pct": 0.1852,
   "maiores_quedas": [
    {
     "segundo": 23.7,
-    "queda": 0.292
+    "queda": 0.259
    },
    {
     "segundo": 15.8,
-    "queda": 0.167
+    "queda": 0.148
    },
    {
-    "segundo": 134.3,
-    "queda": 0.042
-   },
-   {
-    "segundo": 118.5,
-    "queda": 0.042
+    "segundo": 31.6,
+    "queda": 0.111
    },
    {
     "segundo": 94.8,
-    "queda": 0.042
+    "queda": 0.037
+   },
+   {
+    "segundo": 71.1,
+    "queda": 0.037
    }
   ]
  },
@@ -174,7 +174,7 @@
   "duracao_s": 61,
   "tipo": "short",
   "privacidade": "public",
-  "views": 643,
+  "views": 644,
   "likes": 13,
   "comentarios": 0,
   "estimatedMinutesWatched": 309,
@@ -468,7 +468,7 @@
   "duracao_s": 65,
   "tipo": "short",
   "privacidade": "public",
-  "views": 1529,
+  "views": 1530,
   "likes": 26,
   "comentarios": 2,
   "estimatedMinutesWatched": 690,
@@ -678,7 +678,7 @@
   "duracao_s": 134,
   "tipo": "short",
   "privacidade": "public",
-  "views": 93,
+  "views": 96,
   "likes": 6,
   "comentarios": 0,
   "estimatedMinutesWatched": 54,
