@@ -1,6 +1,6 @@
-# Resumo do canal (18/12/2026 07:55)
+# Resumo do canal (19/12/2026 07:27)
 
-Inscritos: 43 | Views totais: 13121 | Vídeos: 18
+Inscritos: 43 | Views totais: 13123 | Vídeos: 18
 
 | Tipo | Título | Publicado | Duração | Views | Duração média vista | % vista | Retido em 5% | Retido em 50% | Inscritos | Maiores quedas (s) |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -19,6 +19,6 @@ Inscritos: 43 | Views totais: 13121 | Vídeos: 18
 | short | Me pagam R$ 200 por hora pra olhar uma mulher numa tela 😨 #shorts | 2026-12-01 | 88s | 1167 | 58s | 67% | 124% | 60% | 4 | 87.1s (-6%), 86.2s (-6%), 6.2s (-6%) |
 | longo | Me pagam R$ 200 por hora pra VIGIAR uma mulher presa num quarto 😨 | 2026-12-01 | 362s | 35 | 149s | 41% | 59% | 41% | 0 | 7.2s (-33%), 362s (-7%), 21.7s (-7%) |
 | longo | Se alguém te chamar pelo nome, NÃO RESPONDA... nem se for a sua MÃE | 2026-11-30 | 431s | 25 | 130s | 30% | 33% | 28% | 0 | 8.6s (-28%), 12.9s (-17%), 17.2s (-11%) |
-| short | Toda noite às 3:03, algo passa ASSOBIANDO na rua dela 😨 #shorts | 2026-11-30 | 167s | 1505 | 90s | 54% | 92% | 48% | 10 | 165.3s (-12%), 8.3s (-11%), 167s (-10%) |
-| short | O desafio que assustou TODAS as escolas do Brasil #shorts | 2026-11-29 | 134s | 96 | 64s | 48% | 92% | 44% | 1 | 132.7s (-8%), 10.7s (-8%), 6.7s (-8%) |
+| short | Toda noite às 3:03, algo passa ASSOBIANDO na rua dela 😨 #shorts | 2026-11-30 | 167s | 1506 | 90s | 54% | 92% | 48% | 10 | 165.3s (-12%), 8.3s (-11%), 167s (-10%) |
+| short | O desafio que assustou TODAS as escolas do Brasil #shorts | 2026-11-29 | 134s | 99 | 64s | 48% | 92% | 44% | 1 | 132.7s (-8%), 10.7s (-8%), 6.7s (-8%) |
 | short | Elas viram ALGO escondido... 👽 O ET de Varginha #shorts | 2026-11-28 | 149s | 1422 | 58s | 39% | 94% | 35% | 12 | 7.5s (-8%), 8.9s (-7%), 16.4s (-6%) |
