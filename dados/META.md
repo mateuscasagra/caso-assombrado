@@ -1,21 +1,21 @@
-# Meta de monetização: posição em 19/12/2026
+# Meta de monetização: posição em 20/12/2026
 
-Fonte: mineração do dia; Analytics até 2026-12-16. Prazo: 04/03/2027 (faltam 75 dias). Médias de vídeos com 3+ dias no ar; longos = os 5 mais recentes.
+Fonte: mineração do dia; Analytics até 2026-12-17. Prazo: 04/03/2027 (faltam 74 dias). Médias de vídeos com 3+ dias no ar; longos = os 5 mais recentes.
 
 | Indicador | Meta | Atual | Situação |
 |---|---|---|---|
-| Inscritos por dia (média 7 d) | 12,8 | 0,0 | MUITO ATRÁS |
+| Inscritos por dia (média 7 d) | 12,9 | 0,0 | MUITO ATRÁS |
 | Inscritos no total | 1000 | 43 | faltam 957 |
 | Views válidas por longo | 2.500 | 37 | MUITO ATRÁS |
 | Retenção dos longos (% vista) | 36% | 32,8% | perto |
 | Duração dos longos | ≥ 8 min | 9,1 min | OK |
 | Longos publicados (últimos 7 d) | 4 | 0 | MUITO ATRÁS |
-| Horas de longos (total) | 4000 | 10,8 | precisa 53,2 h/dia daqui pra frente |
+| Horas de longos (total) | 4000 | 10,8 | precisa 53,9 h/dia daqui pra frente |
 
 ## Contas
 
-- Um longo no alvo (2500 válidas x 9,1 min x 36%) dá ~136 h. Com 4 por semana até o prazo: ~5.844 h de 4000 (fecha).
-- Shorts: 991 views por Short e 3,6 inscritos a cada 1.000 views. Para 12,8 inscritos/dia só com Shorts: ~3,5 Shorts por dia nesse nível (ou mais views/inscritos por Short).
+- Um longo no alvo (2500 válidas x 9,1 min x 36%) dá ~136 h. Com 4 por semana até o prazo: ~5.766 h de 4000 (fecha).
+- Shorts: 991 views por Short e 3,6 inscritos a cada 1.000 views. Para 12,9 inscritos/dia só com Shorts: ~3,6 Shorts por dia nesse nível (ou mais views/inscritos por Short).
 - Longos hoje dão 0,0 inscritos cada.
 
 ## Gargalo: **inscritos por dia** (0% da meta)
@@ -31,16 +31,16 @@ Fonte: mineração do dia; Analytics até 2026-12-16. Prazo: 04/03/2027 (faltam 
 
 | Tipo | Título | Views | Válidas | % vista | Inscritos | Inscritos/1.000 |
 |---|---|---|---|---|---|---|
-| short | Elas viram ALGO escondido... 👽 O ET de Varginha #shorts | 1422 | 916 | 39% | 12 | 8,4 |
-| short | Toda noite às 3:03, algo passa ASSOBIANDO na rua dela 😨 #shorts | 1506 | 890 | 54% | 10 | 6,6 |
+| short | Elas viram ALGO escondido... 👽 O ET de Varginha #shorts | 1423 | 916 | 39% | 12 | 8,4 |
+| short | Toda noite às 3:03, algo passa ASSOBIANDO na rua dela 😨 #shorts | 1507 | 891 | 54% | 10 | 6,6 |
 | short | Cheguei em casa mais cedo e ouvi a MINHA VOZ conversando com a minha m | 787 | 468 | 60% | 9 | 11,4 |
 | short | Trinta e oito entraram. Trinta e sete respondem. 😨 #shorts | 2831 | 1.693 | 72% | 4 | 1,4 |
 | short | Me pagam R$ 200 por hora pra olhar uma mulher numa tela 😨 #shorts | 1167 | 619 | 67% | 4 | 3,4 |
-| short | Algo estava atacando os animais do meu avô… e uma noite a gente VIU o  | 1530 | 850 | 59% | 3 | 2,0 |
+| short | Algo estava atacando os animais do meu avô… e uma noite a gente VIU o  | 1532 | 851 | 59% | 3 | 2,0 |
 | short | Chegou um pedido às 3 da manhã pra um endereço que NÃO EXISTE 😨 #short | 1191 | 651 | 62% | 2 | 1,7 |
-| short | O porteiro avisou: "Sua mãe subiu." Ela estava no trânsito 😨 #shorts | 644 | 327 | 80% | 1 | 1,6 |
+| short | O porteiro avisou: "Sua mãe subiu." Ela estava no trânsito 😨 #shorts | 645 | 327 | 80% | 1 | 1,6 |
 | short | As pegadas do meu irmão apontavam PRA MIM 😨 #shorts | 450 | 227 | 74% | 1 | 2,2 |
-| short | O desafio que assustou TODAS as escolas do Brasil #shorts | 99 | 50 | 48% | 1 | 10,1 |
+| short | O desafio que assustou TODAS as escolas do Brasil #shorts | 100 | 51 | 47% | 1 | 10,0 |
 | short | Eu já tava NO CARRO quando: "Seu motorista chegou" 😨 #shorts | 919 | 340 | 68% | 0 | 0,0 |
 | short | NADA entra. NADA sai. As regras do emprego mais estranho do mundo 😨 #s | 259 | 100 | 31% | 0 | 0,0 |
 | longo | Toda noite às 3:03 algo assobia na rua... e ELE OLHOU pra fora | 89 | 72 | 25% | 0 | 0,0 |
