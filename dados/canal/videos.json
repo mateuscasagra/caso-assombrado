@@ -90,38 +90,38 @@
   "duracao_s": 790,
   "tipo": "longo",
   "privacidade": "public",
-  "views": 34,
+  "views": 35,
   "likes": 0,
   "comentarios": 0,
   "estimatedMinutesWatched": 90,
-  "averageViewDuration": 182,
-  "averageViewPercentage": 23.16,
+  "averageViewDuration": 176,
+  "averageViewPercentage": 22.35,
   "subscribersGained": 0,
   "shares": 0,
   "comments": 0,
-  "engagedViews": 27,
-  "retido_5pct": 0.44439999999999996,
-  "retido_50pct": 0.1852,
+  "engagedViews": 28,
+  "retido_5pct": 0.4286,
+  "retido_50pct": 0.17859999999999998,
   "maiores_quedas": [
    {
     "segundo": 23.7,
-    "queda": 0.259
+    "queda": 0.25
    },
    {
     "segundo": 15.8,
-    "queda": 0.148
+    "queda": 0.179
    },
    {
     "segundo": 31.6,
-    "queda": 0.111
+    "queda": 0.107
    },
    {
-    "segundo": 94.8,
-    "queda": 0.037
+    "segundo": 55.3,
+    "queda": 0.036
    },
    {
-    "segundo": 71.1,
-    "queda": 0.037
+    "segundo": 387.1,
+    "queda": 0.036
    }
   ]
  },

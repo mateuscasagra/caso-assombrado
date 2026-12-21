@@ -1,12 +1,12 @@
-# Resumo do canal (20/12/2026 07:33)
+# Resumo do canal (21/12/2026 09:32)
 
-Inscritos: 43 | Views totais: 13126 | Vídeos: 18
+Inscritos: 43 | Views totais: 13131 | Vídeos: 18
 
 | Tipo | Título | Publicado | Duração | Views | Duração média vista | % vista | Retido em 5% | Retido em 50% | Inscritos | Maiores quedas (s) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | longo | Toda noite às 3:03 algo assobia na rua... e ELE OLHOU pra fora | 2026-12-11 | 750s | 89 | 190s | 25% | 54% | 24% | 0 | 15.0s (-17%), 22.5s (-11%), 45.0s (-9%) |
 | short | Ele dançou com todas as meninas e NUNCA tirou o chapéu 😨 #shorts | 2026-12-08 | 70s | 76 | 46s | 66% | 105% | 64% | 0 | 67.2s (-11%), 70s (-9%), 67.9s (-9%) |
-| longo | Acabou a luz e TINHA ALGUÉM em cima da estante 😨 | 2026-12-07 | 790s | 34 | 182s | 23% | 44% | 19% | 0 | 23.7s (-26%), 15.8s (-15%), 31.6s (-11%) |
+| longo | Acabou a luz e TINHA ALGUÉM em cima da estante 😨 | 2026-12-07 | 790s | 35 | 176s | 22% | 43% | 18% | 0 | 23.7s (-25%), 15.8s (-18%), 31.6s (-11%) |
 | short | As pegadas do meu irmão apontavam PRA MIM 😨 #shorts | 2026-12-06 | 53s | 450 | 39s | 74% | 131% | 67% | 1 | 8.5s (-7%), 6.9s (-5%), 9.5s (-5%) |
 | short | O porteiro avisou: "Sua mãe subiu." Ela estava no trânsito 😨 #shorts | 2026-12-05 | 61s | 645 | 48s | 80% | 117% | 82% | 1 | 59.8s (-6%), 59.2s (-5%), 4.9s (-5%) |
 | short | Eu já tava NO CARRO quando: "Seu motorista chegou" 😨 #shorts | 2026-12-05 | 49s | 919 | 33s | 68% | 113% | 64% | 0 | 48.5s (-12%), 47.5s (-7%), 47.0s (-6%) |
