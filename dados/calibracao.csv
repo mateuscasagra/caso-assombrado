@@ -1,7 +1,7 @@
 id_fila,video_id,tipo,nota_media,retencao_estimada_pct,retencao_real_pct,duracao_media_real_s
-2026-12-04_teste,1-ABnOKQzLA,short,7.3,79.3,72.08,55
+2026-12-04_teste,1-ABnOKQzLA,short,7.3,79.3,72.04,55
 2026-12-05_short,tI_GyLOi1F4,short,7.0,76.7,68.03,33
-2026-12-06_short,DmonCduJ3Q4,short,7.4,82.0,80.11,48
+2026-12-06_short,DmonCduJ3Q4,short,7.4,82.0,79.92,48
 2026-12-07_short,cpZvELQ3y88,short,7.4,82.0,73.81,39
 2026-12-08_short,olYcPpDPKgY,short,7.0,77.0,66.41,46
 2026-12-11_longo,o94RiIXx-oE,longo,7.33,49.0,25.420000000000005,190
