@@ -1,12 +1,12 @@
-# Resumo do canal (24/12/2026 09:04)
+# Resumo do canal (25/12/2026 08:54)
 
-Inscritos: 43 | Views totais: 13161 | Vídeos: 18
+Inscritos: 43 | Views totais: 13167 | Vídeos: 18
 
 | Tipo | Título | Publicado | Duração | Views | Duração média vista | % vista | Retido em 5% | Retido em 50% | Inscritos | Maiores quedas (s) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | longo | Toda noite às 3:03 algo assobia na rua... e ELE OLHOU pra fora | 2026-12-11 | 750s | 89 | 190s | 25% | 54% | 24% | 0 | 15.0s (-17%), 22.5s (-11%), 45.0s (-9%) |
 | short | Ele dançou com todas as meninas e NUNCA tirou o chapéu 😨 #shorts | 2026-12-08 | 70s | 76 | 46s | 66% | 105% | 64% | 0 | 67.2s (-11%), 70s (-9%), 67.9s (-9%) |
-| longo | Acabou a luz e TINHA ALGUÉM em cima da estante 😨 | 2026-12-07 | 790s | 41 | 205s | 26% | 48% | 21% | 0 | 23.7s (-21%), 15.8s (-18%), 31.6s (-9%) |
+| longo | Acabou a luz e TINHA ALGUÉM em cima da estante 😨 | 2026-12-07 | 790s | 49 | 216s | 27% | 49% | 23% | 0 | 15.8s (-20%), 23.7s (-18%), 31.6s (-8%) |
 | short | As pegadas do meu irmão apontavam PRA MIM 😨 #shorts | 2026-12-06 | 53s | 450 | 39s | 74% | 131% | 67% | 1 | 8.5s (-7%), 6.9s (-5%), 9.5s (-5%) |
 | short | O porteiro avisou: "Sua mãe subiu." Ela estava no trânsito 😨 #shorts | 2026-12-05 | 61s | 647 | 48s | 80% | 116% | 82% | 1 | 59.8s (-6%), 59.2s (-5%), 4.9s (-5%) |
 | short | Eu já tava NO CARRO quando: "Seu motorista chegou" 😨 #shorts | 2026-12-05 | 49s | 919 | 33s | 68% | 113% | 64% | 0 | 48.5s (-12%), 47.5s (-7%), 47.0s (-6%) |
@@ -20,5 +20,5 @@ Inscritos: 43 | Views totais: 13161 | Vídeos: 18
 | longo | Me pagam R$ 200 por hora pra VIGIAR uma mulher presa num quarto 😨 | 2026-12-01 | 362s | 37 | 149s | 41% | 59% | 41% | 0 | 7.2s (-33%), 362s (-7%), 21.7s (-7%) |
 | longo | Se alguém te chamar pelo nome, NÃO RESPONDA... nem se for a sua MÃE | 2026-11-30 | 431s | 26 | 145s | 34% | 37% | 32% | 0 | 8.6s (-26%), 12.9s (-16%), 172.4s (-10%) |
 | short | Toda noite às 3:03, algo passa ASSOBIANDO na rua dela 😨 #shorts | 2026-11-30 | 167s | 1507 | 90s | 54% | 92% | 48% | 10 | 165.3s (-12%), 8.3s (-11%), 167s (-10%) |
-| short | O desafio que assustou TODAS as escolas do Brasil #shorts | 2026-11-29 | 134s | 101 | 62s | 46% | 92% | 43% | 1 | 10.7s (-10%), 132.7s (-8%), 6.7s (-8%) |
+| short | O desafio que assustou TODAS as escolas do Brasil #shorts | 2026-11-29 | 134s | 102 | 62s | 47% | 92% | 44% | 1 | 10.7s (-10%), 132.7s (-8%), 6.7s (-8%) |
 | short | Elas viram ALGO escondido... 👽 O ET de Varginha #shorts | 2026-11-28 | 149s | 1423 | 58s | 39% | 94% | 35% | 12 | 7.5s (-8%), 8.9s (-7%), 16.4s (-6%) |

@@ -90,38 +90,38 @@
   "duracao_s": 790,
   "tipo": "longo",
   "privacidade": "public",
-  "views": 41,
+  "views": 49,
   "likes": 0,
   "comentarios": 0,
-  "estimatedMinutesWatched": 121,
-  "averageViewDuration": 205,
-  "averageViewPercentage": 25.989999999999995,
+  "estimatedMinutesWatched": 162,
+  "averageViewDuration": 216,
+  "averageViewPercentage": 27.440000000000005,
   "subscribersGained": 0,
   "shares": 0,
   "comments": 0,
-  "engagedViews": 33,
-  "retido_5pct": 0.48479999999999995,
-  "retido_50pct": 0.2121,
+  "engagedViews": 39,
+  "retido_5pct": 0.48719999999999997,
+  "retido_50pct": 0.23079999999999998,
   "maiores_quedas": [
    {
-    "segundo": 23.7,
-    "queda": 0.212
+    "segundo": 15.8,
+    "queda": 0.205
    },
    {
-    "segundo": 15.8,
-    "queda": 0.182
+    "segundo": 23.7,
+    "queda": 0.179
    },
    {
     "segundo": 31.6,
-    "queda": 0.091
+    "queda": 0.077
    },
    {
     "segundo": 71.1,
-    "queda": 0.061
+    "queda": 0.051
    },
    {
-    "segundo": 94.8,
-    "queda": 0.03
+    "segundo": 205.4,
+    "queda": 0.026
    }
   ]
  },
@@ -678,38 +678,38 @@
   "duracao_s": 134,
   "tipo": "short",
   "privacidade": "public",
-  "views": 101,
+  "views": 102,
   "likes": 6,
   "comentarios": 0,
-  "estimatedMinutesWatched": 54,
+  "estimatedMinutesWatched": 56,
   "averageViewDuration": 62,
-  "averageViewPercentage": 46.35,
+  "averageViewPercentage": 46.94,
   "subscribersGained": 1,
   "shares": 1,
   "comments": 0,
-  "engagedViews": 52,
-  "retido_5pct": 0.9216,
-  "retido_50pct": 0.4314,
+  "engagedViews": 53,
+  "retido_5pct": 0.9231,
+  "retido_50pct": 0.44229999999999997,
   "maiores_quedas": [
    {
     "segundo": 10.7,
-    "queda": 0.098
+    "queda": 0.096
    },
    {
     "segundo": 132.7,
-    "queda": 0.079
+    "queda": 0.077
    },
    {
     "segundo": 6.7,
-    "queda": 0.078
+    "queda": 0.077
    },
    {
     "segundo": 2.7,
-    "queda": 0.059
+    "queda": 0.058
    },
    {
     "segundo": 131.3,
-    "queda": 0.059
+    "queda": 0.058
    }
   ]
  },
