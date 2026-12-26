@@ -6,38 +6,38 @@
   "duracao_s": 750,
   "tipo": "longo",
   "privacidade": "public",
-  "views": 89,
+  "views": 91,
   "likes": 0,
   "comentarios": 0,
-  "estimatedMinutesWatched": 309,
+  "estimatedMinutesWatched": 314,
   "averageViewDuration": 190,
-  "averageViewPercentage": 25.420000000000005,
+  "averageViewPercentage": 25.36,
   "subscribersGained": 0,
-  "shares": 0,
+  "shares": 1,
   "comments": 0,
-  "engagedViews": 72,
-  "retido_5pct": 0.5428999999999999,
-  "retido_50pct": 0.2429,
+  "engagedViews": 74,
+  "retido_5pct": 0.5556,
+  "retido_50pct": 0.2361,
   "maiores_quedas": [
    {
     "segundo": 15.0,
-    "queda": 0.171
+    "queda": 0.167
    },
    {
     "segundo": 22.5,
-    "queda": 0.114
+    "queda": 0.111
    },
    {
     "segundo": 45.0,
-    "queda": 0.086
-   },
-   {
-    "segundo": 60.0,
-    "queda": 0.086
+    "queda": 0.083
    },
    {
     "segundo": 30.0,
-    "queda": 0.086
+    "queda": 0.083
+   },
+   {
+    "segundo": 60.0,
+    "queda": 0.083
    }
   ]
  },
@@ -258,16 +258,16 @@
   "duracao_s": 77,
   "tipo": "short",
   "privacidade": "public",
-  "views": 2833,
+  "views": 2834,
   "likes": 52,
   "comentarios": 1,
   "estimatedMinutesWatched": 1942,
   "averageViewDuration": 55,
-  "averageViewPercentage": 72.04,
+  "averageViewPercentage": 72,
   "subscribersGained": 4,
   "shares": 1,
   "comments": 2,
-  "engagedViews": 1694,
+  "engagedViews": 1695,
   "retido_5pct": 1.1247,
   "retido_50pct": 0.7116,
   "maiores_quedas": [
@@ -342,7 +342,7 @@
   "duracao_s": 88,
   "tipo": "short",
   "privacidade": "public",
-  "views": 788,
+  "views": 792,
   "likes": 30,
   "comentarios": 0,
   "estimatedMinutesWatched": 513,
@@ -468,7 +468,7 @@
   "duracao_s": 65,
   "tipo": "short",
   "privacidade": "public",
-  "views": 1532,
+  "views": 1533,
   "likes": 26,
   "comentarios": 2,
   "estimatedMinutesWatched": 691,
@@ -678,7 +678,7 @@
   "duracao_s": 134,
   "tipo": "short",
   "privacidade": "public",
-  "views": 102,
+  "views": 107,
   "likes": 6,
   "comentarios": 0,
   "estimatedMinutesWatched": 56,
