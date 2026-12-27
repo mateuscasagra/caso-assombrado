@@ -1,10 +1,10 @@
-# Resumo do canal (26/12/2026 08:25)
+# Resumo do canal (27/12/2026 08:33)
 
-Inscritos: 43 | Views totais: 13169 | Vídeos: 18
+Inscritos: 43 | Views totais: 13170 | Vídeos: 18
 
 | Tipo | Título | Publicado | Duração | Views | Duração média vista | % vista | Retido em 5% | Retido em 50% | Inscritos | Maiores quedas (s) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| longo | Toda noite às 3:03 algo assobia na rua... e ELE OLHOU pra fora | 2026-12-11 | 750s | 91 | 190s | 25% | 56% | 24% | 0 | 15.0s (-17%), 22.5s (-11%), 45.0s (-8%) |
+| longo | Toda noite às 3:03 algo assobia na rua... e ELE OLHOU pra fora | 2026-12-11 | 750s | 92 | 190s | 25% | 56% | 24% | 0 | 15.0s (-17%), 22.5s (-11%), 45.0s (-8%) |
 | short | Ele dançou com todas as meninas e NUNCA tirou o chapéu 😨 #shorts | 2026-12-08 | 70s | 76 | 46s | 66% | 105% | 64% | 0 | 67.2s (-11%), 70s (-9%), 67.9s (-9%) |
 | longo | Acabou a luz e TINHA ALGUÉM em cima da estante 😨 | 2026-12-07 | 790s | 49 | 216s | 27% | 49% | 23% | 0 | 15.8s (-20%), 23.7s (-18%), 31.6s (-8%) |
 | short | As pegadas do meu irmão apontavam PRA MIM 😨 #shorts | 2026-12-06 | 53s | 450 | 39s | 74% | 131% | 67% | 1 | 8.5s (-7%), 6.9s (-5%), 9.5s (-5%) |
@@ -15,7 +15,7 @@ Inscritos: 43 | Views totais: 13169 | Vídeos: 18
 | short | Cheguei em casa mais cedo e ouvi a MINHA VOZ conversando com a minha mãe 😨 #shorts | 2026-12-03 | 88s | 792 | 53s | 60% | 105% | 55% | 9 | 83.6s (-8%), 85.4s (-6%), 6.2s (-5%) |
 | short | Chegou um pedido às 3 da manhã pra um endereço que NÃO EXISTE 😨 #shorts | 2026-12-03 | 51s | 1191 | 31s | 62% | 109% | 58% | 2 | 50.5s (-7%), 50.0s (-6%), 7.6s (-6%) |
 | short | NADA entra. NADA sai. As regras do emprego mais estranho do mundo 😨 #shorts | 2026-12-02 | 79s | 259 | 24s | 31% | 104% | 23% | 0 | 7.9s (-13%), 5.5s (-10%), 6.3s (-9%) |
-| short | Algo estava atacando os animais do meu avô… e uma noite a gente VIU o que era 😨 #shorts | 2026-12-02 | 65s | 1533 | 38s | 59% | 111% | 57% | 3 | 5.8s (-8%), 59.8s (-8%), 7.2s (-7%) |
+| short | Algo estava atacando os animais do meu avô… e uma noite a gente VIU o que era 😨 #shorts | 2026-12-02 | 65s | 1534 | 38s | 59% | 111% | 57% | 3 | 5.8s (-8%), 59.8s (-8%), 7.2s (-7%) |
 | short | Me pagam R$ 200 por hora pra olhar uma mulher numa tela 😨 #shorts | 2026-12-01 | 88s | 1170 | 58s | 67% | 124% | 60% | 4 | 87.1s (-6%), 86.2s (-6%), 6.2s (-6%) |
 | longo | Me pagam R$ 200 por hora pra VIGIAR uma mulher presa num quarto 😨 | 2026-12-01 | 362s | 37 | 149s | 41% | 59% | 41% | 0 | 7.2s (-33%), 362s (-7%), 21.7s (-7%) |
 | longo | Se alguém te chamar pelo nome, NÃO RESPONDA... nem se for a sua MÃE | 2026-11-30 | 431s | 26 | 145s | 34% | 37% | 32% | 0 | 8.6s (-26%), 12.9s (-16%), 172.4s (-10%) |

@@ -2,19 +2,52 @@
  {
   "handle": "@StickbaitTV",
   "nome": "StickBait",
-  "inscritos": "25900",
-  "views_total": "9406024",
+  "inscritos": "26500",
+  "views_total": "9625283",
   "videos": [
+   {
+    "id": "mdjpVsHL5Sk",
+    "titulo": "SHUT UP, NORA! 😂 I Was Just Trying To Say Thank You For 100K #jinn #scarystories #stickman",
+    "publicado": "2026-12-27T10:26:02Z",
+    "duracao_s": 81,
+    "tipo": "short",
+    "views": 869,
+    "views_dia": 1738,
+    "likes": 42,
+    "comentarios": 21
+   },
+   {
+    "id": "XzQ3QyhimHM",
+    "titulo": "This Jinn Begs You to Hit It Twice… Whatever You Do, Don't (The Ghoul)",
+    "publicado": "2026-12-26T17:37:37Z",
+    "duracao_s": 580,
+    "tipo": "longo",
+    "views": 28434,
+    "views_dia": 38061,
+    "likes": 192,
+    "comentarios": 31
+   },
+   {
+    "id": "rcOlSbtJLaw",
+    "titulo": "Imam Ali Lifted a Door 8 Men Couldn't Move… But When His Wife Died, They Say He Couldn't Lift Her",
+    "publicado": "2026-12-26T13:15:18Z",
+    "duracao_s": 736,
+    "tipo": "longo",
+    "views": 13377,
+    "views_dia": 14396,
+    "likes": 142,
+    "comentarios": 35
+   },
    {
     "id": "6xX3SK6-FzM",
     "titulo": "An Old Lady Asked This Girl to Meet Her Children… They Live Down the School Well (Jinn Story)",
     "publicado": "2026-12-25T19:48:27Z",
     "duracao_s": 521,
     "tipo": "longo",
-    "views": 5275,
-    "views_dia": 8108,
-    "likes": 116,
-    "comentarios": 24
+    "views": 10855,
+    "views_dia": 6554,
+    "likes": 179,
+    "comentarios": 29
    },
    {
     "id": "k7Fv4LQp4Hc",
@@ -22,10 +55,10 @@
     "publicado": "2026-12-25T11:22:38Z",
     "duracao_s": 746,
     "tipo": "longo",
-    "views": 38322,
-    "views_dia": 38250,
-    "likes": 320,
-    "comentarios": 34
+    "views": 52467,
+    "views_dia": 26136,
+    "likes": 382,
+    "comentarios": 35
    },
    {
     "id": "KRqr25YnNwk",
@@ -33,10 +66,10 @@
     "publicado": "2026-12-24T18:07:26Z",
     "duracao_s": 661,
     "tipo": "longo",
-    "views": 24700,
-    "views_dia": 14354,
-    "likes": 185,
-    "comentarios": 16
+    "views": 29130,
+    "views_dia": 10685,
+    "likes": 202,
+    "comentarios": 17
    },
    {
     "id": "3CpxhnQvay0",
@@ -44,9 +77,9 @@
     "publicado": "2026-12-24T10:40:25Z",
     "duracao_s": 48,
     "tipo": "short",
-    "views": 8096,
-    "views_dia": 3986,
-    "likes": 247,
+    "views": 8496,
+    "views_dia": 2798,
+    "likes": 250,
     "comentarios": 6
    },
    {
@@ -55,10 +88,10 @@
     "publicado": "2026-12-24T10:29:10Z",
     "duracao_s": 708,
     "tipo": "longo",
-    "views": 79330,
-    "views_dia": 38906,
-    "likes": 591,
-    "comentarios": 47
+    "views": 96765,
+    "views_dia": 31783,
+    "likes": 717,
+    "comentarios": 50
    },
    {
     "id": "mA2bMl86ZQo",
@@ -66,9 +99,9 @@
     "publicado": "2026-12-23T19:22:07Z",
     "duracao_s": 50,
     "tipo": "short",
-    "views": 12729,
-    "views_dia": 4769,
-    "likes": 280,
+    "views": 12980,
+    "views_dia": 3532,
+    "likes": 282,
     "comentarios": 5
    },
    {
@@ -77,9 +110,9 @@
     "publicado": "2026-12-23T19:21:07Z",
     "duracao_s": 626,
     "tipo": "longo",
-    "views": 57887,
-    "views_dia": 21684,
-    "likes": 287,
+    "views": 66099,
+    "views_dia": 17985,
+    "likes": 315,
     "comentarios": 30
    },
    {
@@ -88,10 +121,10 @@
     "publicado": "2026-12-23T06:48:24Z",
     "duracao_s": 601,
     "tipo": "longo",
-    "views": 30853,
-    "views_dia": 9665,
-    "likes": 302,
-    "comentarios": 50
+    "views": 42069,
+    "views_dia": 10021,
+    "likes": 370,
+    "comentarios": 51
    },
    {
     "id": "Ch0MjQ_98TI",
@@ -99,10 +132,10 @@
     "publicado": "2026-12-22T20:51:30Z",
     "duracao_s": 647,
     "tipo": "longo",
-    "views": 23990,
-    "views_dia": 6651,
-    "likes": 166,
-    "comentarios": 18
+    "views": 25561,
+    "views_dia": 5542,
+    "likes": 175,
+    "comentarios": 17
    },
    {
     "id": "K_J3Oh1p-0k",
@@ -110,9 +143,9 @@
     "publicado": "2026-12-21T20:36:07Z",
     "duracao_s": 507,
     "tipo": "longo",
-    "views": 22645,
-    "views_dia": 4904,
-    "likes": 184,
+    "views": 24028,
+    "views_dia": 4273,
+    "likes": 193,
     "comentarios": 20
    },
    {
@@ -121,10 +154,10 @@
     "publicado": "2026-12-20T19:06:39Z",
     "duracao_s": 531,
     "tipo": "longo",
-    "views": 85805,
-    "views_dia": 15107,
-    "likes": 444,
-    "comentarios": 40
+    "views": 90082,
+    "views_dia": 13475,
+    "likes": 463,
+    "comentarios": 42
    },
    {
     "id": "TW-Y2hthsQQ",
@@ -132,9 +165,9 @@
     "publicado": "2026-12-19T16:12:40Z",
     "duracao_s": 49,
     "tipo": "short",
-    "views": 2687,
-    "views_dia": 395,
-    "likes": 32,
+    "views": 2808,
+    "views_dia": 360,
+    "likes": 35,
     "comentarios": 3
    },
    {
@@ -143,9 +176,9 @@
     "publicado": "2026-12-19T16:07:16Z",
     "duracao_s": 632,
     "tipo": "longo",
-    "views": 37023,
-    "views_dia": 5441,
-    "likes": 197,
+    "views": 38084,
+    "views_dia": 4876,
+    "likes": 202,
     "comentarios": 45
    },
    {
@@ -154,10 +187,10 @@
     "publicado": "2026-12-18T20:31:47Z",
     "duracao_s": 1058,
     "tipo": "longo",
-    "views": 69991,
-    "views_dia": 9185,
-    "likes": 336,
-    "comentarios": 55
+    "views": 73305,
+    "views_dia": 8498,
+    "likes": 346,
+    "comentarios": 58
    },
    {
     "id": "lQ_c2AtU2oQ",
@@ -165,8 +198,8 @@
     "publicado": "2026-12-17T10:07:16Z",
     "duracao_s": 45,
     "tipo": "short",
-    "views": 5184,
-    "views_dia": 573,
+    "views": 5261,
+    "views_dia": 523,
     "likes": 54,
     "comentarios": 6
    },
@@ -176,9 +209,9 @@
     "publicado": "2026-12-17T10:07:00Z",
     "duracao_s": 621,
     "tipo": "longo",
-    "views": 97100,
-    "views_dia": 10724,
-    "likes": 452,
+    "views": 98448,
+    "views_dia": 9786,
+    "likes": 458,
     "comentarios": 56
    },
    {
@@ -187,8 +220,8 @@
     "publicado": "2026-12-16T15:36:00Z",
     "duracao_s": 57,
     "tipo": "short",
-    "views": 1920,
-    "views_dia": 195,
+    "views": 1961,
+    "views_dia": 181,
     "likes": 34,
     "comentarios": 2
    },
@@ -198,10 +231,10 @@
     "publicado": "2026-12-16T15:33:34Z",
     "duracao_s": 739,
     "tipo": "longo",
-    "views": 63260,
-    "views_dia": 6437,
-    "likes": 414,
-    "comentarios": 53
+    "views": 65255,
+    "views_dia": 6024,
+    "likes": 426,
+    "comentarios": 57
    },
    {
     "id": "zbeTgLVcJyg",
@@ -209,8 +242,8 @@
     "publicado": "2026-12-15T16:05:06Z",
     "duracao_s": 50,
     "tipo": "short",
-    "views": 6263,
-    "views_dia": 580,
+    "views": 6310,
+    "views_dia": 534,
     "likes": 67,
     "comentarios": 7
    },
@@ -220,10 +253,10 @@
     "publicado": "2026-12-15T16:04:51Z",
     "duracao_s": 608,
     "tipo": "longo",
-    "views": 90505,
-    "views_dia": 8376,
-    "likes": 442,
-    "comentarios": 43
+    "views": 92879,
+    "views_dia": 7863,
+    "likes": 455,
+    "comentarios": 44
    },
    {
     "id": "q7Q6OL6xXiU",
@@ -231,8 +264,8 @@
     "publicado": "2026-12-14T19:53:47Z",
     "duracao_s": 45,
     "tipo": "short",
-    "views": 3758,
-    "views_dia": 323,
+    "views": 3791,
+    "views_dia": 300,
     "likes": 49,
     "comentarios": 3
    },
@@ -242,9 +275,9 @@
     "publicado": "2026-12-14T19:53:10Z",
     "duracao_s": 594,
     "tipo": "longo",
-    "views": 84352,
-    "views_dia": 7242,
-    "likes": 516,
+    "views": 86306,
+    "views_dia": 6821,
+    "likes": 528,
     "comentarios": 79
    },
    {
@@ -253,9 +286,9 @@
     "publicado": "2026-12-13T20:31:28Z",
     "duracao_s": 48,
     "tipo": "short",
-    "views": 4084,
-    "views_dia": 324,
-    "likes": 54,
+    "views": 4131,
+    "views_dia": 303,
+    "likes": 55,
     "comentarios": 4
    },
    {
@@ -264,10 +297,10 @@
     "publicado": "2026-12-13T20:31:09Z",
     "duracao_s": 510,
     "tipo": "longo",
-    "views": 307310,
-    "views_dia": 24349,
-    "likes": 1214,
-    "comentarios": 71
+    "views": 313605,
+    "views_dia": 23014,
+    "likes": 1240,
+    "comentarios": 72
    },
    {
     "id": "NVeXziWHCBc",
@@ -275,8 +308,8 @@
     "publicado": "2026-12-12T15:14:09Z",
     "duracao_s": 49,
     "tipo": "short",
-    "views": 3719,
-    "views_dia": 269,
+    "views": 3742,
+    "views_dia": 252,
     "likes": 49,
     "comentarios": 5
    },
@@ -286,10 +319,10 @@
     "publicado": "2026-12-12T15:13:46Z",
     "duracao_s": 535,
     "tipo": "longo",
-    "views": 205451,
-    "views_dia": 14843,
-    "likes": 1284,
-    "comentarios": 136
+    "views": 210457,
+    "views_dia": 14175,
+    "likes": 1309,
+    "comentarios": 139
    },
    {
     "id": "Da-6oLz5mzA",
@@ -297,43 +330,10 @@
     "publicado": "2026-12-11T19:27:51Z",
     "duracao_s": 44,
     "tipo": "short",
-    "views": 2847,
-    "views_dia": 194,
+    "views": 2856,
+    "views_dia": 182,
     "likes": 39,
     "comentarios": 2
-   },
-   {
-    "id": "eKqEPrmCF-8",
-    "titulo": "She Was About to Follow Him Home… Then Her Husband Came Back Early | Filipino Engkanto Story",
-    "publicado": "2026-12-11T19:20:45Z",
-    "duracao_s": 465,
-    "tipo": "longo",
-    "views": 30077,
-    "views_dia": 2050,
-    "likes": 258,
-    "comentarios": 38
-   },
-   {
-    "id": "yPrnpyQd6No",
-    "titulo": "His Mother Called Him From Outside… But She Was Asleep Next to Him | Bangladesh Jinn Legend #shorts",
-    "publicado": "2026-12-10T16:21:12Z",
-    "duracao_s": 59,
-    "tipo": "short",
-    "views": 7119,
-    "views_dia": 451,
-    "likes": 90,
-    "comentarios": 11
-   },
-   {
-    "id": "THiiF1S6-uA",
-    "titulo": "It Called Him in His Mother's Voice… The Terrifying Night Caller of Bangladesh | Jinn Story",
-    "publicado": "2026-12-10T16:20:55Z",
-    "duracao_s": 667,
-    "tipo": "longo",
-    "views": 35295,
-    "views_dia": 2235,
-    "likes": 500,
-    "comentarios": 102
    }
   ]
  },
@@ -346,8 +346,8 @@
  {
   "handle": "@FatherTime67",
   "nome": "Father Time",
-  "inscritos": "28100",
-  "views_total": "7547203",
+  "inscritos": "28300",
+  "views_total": "7613708",
   "videos": [
    {
     "id": "-gRUyZNsOd4",
@@ -355,29 +355,40 @@
     "publicado": "2026-11-15T22:00:22Z",
     "duracao_s": 1064,
     "tipo": "longo",
-    "views": 7583123,
-    "views_dia": 186965,
-    "likes": 147899,
-    "comentarios": 7143
+    "views": 7651778,
+    "views_dia": 184094,
+    "likes": 148799,
+    "comentarios": 7177
    }
   ]
  },
  {
   "handle": "@MundoAlterno-t8l",
   "nome": "Mundo Alterno",
-  "inscritos": "13000",
-  "views_total": "3443548",
+  "inscritos": "13100",
+  "views_total": "3487284",
   "videos": [
+   {
+    "id": "_LJ6puzqSU8",
+    "titulo": "Si falta el campanario... NO SALGAS",
+    "publicado": "2026-12-26T14:50:44Z",
+    "duracao_s": 109,
+    "tipo": "short",
+    "views": 1396,
+    "views_dia": 1618,
+    "likes": 24,
+    "comentarios": 2
+   },
    {
     "id": "FU85LXhRuRU",
     "titulo": "Si amaneces con trenzas... COME EN EL BAÑO",
     "publicado": "2026-12-26T09:15:58Z",
     "duracao_s": 126,
     "tipo": "short",
-    "views": 892,
-    "views_dia": 1784,
-    "likes": 16,
-    "comentarios": 1
+    "views": 7575,
+    "views_dia": 6915,
+    "likes": 233,
+    "comentarios": 5
    },
    {
     "id": "mbGH0_PDhes",
@@ -385,10 +396,10 @@
     "publicado": "2026-12-26T03:23:38Z",
     "duracao_s": 115,
     "tipo": "short",
-    "views": 1458,
-    "views_dia": 2916,
-    "likes": 27,
-    "comentarios": 1
+    "views": 3591,
+    "views_dia": 2680,
+    "likes": 68,
+    "comentarios": 2
    },
    {
     "id": "7-HPvDSrczo",
@@ -396,9 +407,9 @@
     "publicado": "2026-12-25T19:18:04Z",
     "duracao_s": 103,
     "tipo": "short",
-    "views": 3470,
-    "views_dia": 5166,
-    "likes": 108,
+    "views": 6305,
+    "views_dia": 3759,
+    "likes": 192,
     "comentarios": 2
    },
    {
@@ -407,9 +418,9 @@
     "publicado": "2026-12-25T19:14:04Z",
     "duracao_s": 119,
     "tipo": "short",
-    "views": 2694,
-    "views_dia": 3994,
-    "likes": 66,
+    "views": 3683,
+    "views_dia": 2192,
+    "likes": 81,
     "comentarios": 2
    },
    {
@@ -418,9 +429,9 @@
     "publicado": "2026-12-24T22:41:32Z",
     "duracao_s": 131,
     "tipo": "short",
-    "views": 9636,
-    "views_dia": 6296,
-    "likes": 334,
+    "views": 12791,
+    "views_dia": 5044,
+    "likes": 427,
     "comentarios": 3
    },
    {
@@ -429,9 +440,9 @@
     "publicado": "2026-12-24T16:37:49Z",
     "duracao_s": 107,
     "tipo": "short",
-    "views": 6903,
-    "views_dia": 3872,
-    "likes": 193,
+    "views": 7791,
+    "views_dia": 2794,
+    "likes": 209,
     "comentarios": 2
    },
    {
@@ -440,9 +451,9 @@
     "publicado": "2026-12-24T06:30:26Z",
     "duracao_s": 128,
     "tipo": "short",
-    "views": 27999,
-    "views_dia": 12699,
-    "likes": 885,
+    "views": 29316,
+    "views_dia": 9132,
+    "likes": 903,
     "comentarios": 2
    },
    {
@@ -451,9 +462,9 @@
     "publicado": "2026-12-24T05:54:24Z",
     "duracao_s": 118,
     "tipo": "short",
-    "views": 18682,
-    "views_dia": 8378,
-    "likes": 648,
+    "views": 19610,
+    "views_dia": 6061,
+    "likes": 664,
     "comentarios": 10
    },
    {
@@ -462,10 +473,10 @@
     "publicado": "2026-12-23T19:38:11Z",
     "duracao_s": 128,
     "tipo": "short",
-    "views": 21517,
-    "views_dia": 8096,
-    "likes": 798,
-    "comentarios": 5
+    "views": 22811,
+    "views_dia": 6227,
+    "likes": 826,
+    "comentarios": 6
    },
    {
     "id": "zYgpcxZu83g",
@@ -473,9 +484,9 @@
     "publicado": "2026-12-23T07:33:14Z",
     "duracao_s": 107,
     "tipo": "short",
-    "views": 50607,
-    "views_dia": 16009,
-    "likes": 999,
+    "views": 51505,
+    "views_dia": 12361,
+    "likes": 1019,
     "comentarios": 4
    },
    {
@@ -484,9 +495,9 @@
     "publicado": "2026-12-21T08:11:29Z",
     "duracao_s": 109,
     "tipo": "short",
-    "views": 5860,
-    "views_dia": 1141,
-    "likes": 162,
+    "views": 5988,
+    "views_dia": 975,
+    "likes": 166,
     "comentarios": 5
    },
    {
@@ -495,9 +506,9 @@
     "publicado": "2026-12-20T17:39:59Z",
     "duracao_s": 94,
     "tipo": "short",
-    "views": 11433,
-    "views_dia": 1992,
-    "likes": 240,
+    "views": 11614,
+    "views_dia": 1722,
+    "likes": 246,
     "comentarios": 6
    },
    {
@@ -506,9 +517,9 @@
     "publicado": "2026-12-20T05:47:25Z",
     "duracao_s": 94,
     "tipo": "short",
-    "views": 4455,
-    "views_dia": 715,
-    "likes": 103,
+    "views": 4562,
+    "views_dia": 630,
+    "likes": 105,
     "comentarios": 3
    },
    {
@@ -517,9 +528,9 @@
     "publicado": "2026-12-16T02:39:15Z",
     "duracao_s": 92,
     "tipo": "short",
-    "views": 7198,
-    "views_dia": 694,
-    "likes": 174,
+    "views": 7292,
+    "views_dia": 641,
+    "likes": 175,
     "comentarios": 5
    },
    {
@@ -528,9 +539,9 @@
     "publicado": "2026-12-14T06:21:41Z",
     "duracao_s": 92,
     "tipo": "short",
-    "views": 20047,
-    "views_dia": 1642,
-    "likes": 568,
+    "views": 20192,
+    "views_dia": 1528,
+    "likes": 571,
     "comentarios": 13
    },
    {
@@ -539,9 +550,9 @@
     "publicado": "2026-12-13T03:23:41Z",
     "duracao_s": 88,
     "tipo": "short",
-    "views": 71290,
-    "views_dia": 5346,
-    "likes": 1561,
+    "views": 71530,
+    "views_dia": 4988,
+    "likes": 1562,
     "comentarios": 18
    },
    {
@@ -550,9 +561,9 @@
     "publicado": "2026-12-10T23:00:53Z",
     "duracao_s": 101,
     "tipo": "short",
-    "views": 51966,
-    "views_dia": 3349,
-    "likes": 1537,
+    "views": 52138,
+    "views_dia": 3156,
+    "likes": 1542,
     "comentarios": 7
    },
    {
@@ -561,8 +572,8 @@
     "publicado": "2026-12-08T15:25:47Z",
     "duracao_s": 96,
     "tipo": "short",
-    "views": 12806,
-    "views_dia": 718,
+    "views": 12876,
+    "views_dia": 683,
     "likes": 221,
     "comentarios": 4
    },
@@ -572,9 +583,9 @@
     "publicado": "2026-12-08T03:50:00Z",
     "duracao_s": 102,
     "tipo": "short",
-    "views": 49434,
-    "views_dia": 2699,
-    "likes": 519,
+    "views": 49610,
+    "views_dia": 2568,
+    "likes": 521,
     "comentarios": 8
    },
    {
@@ -583,9 +594,9 @@
     "publicado": "2026-12-07T14:28:24Z",
     "duracao_s": 176,
     "tipo": "short",
-    "views": 6609,
-    "views_dia": 350,
-    "likes": 137,
+    "views": 6686,
+    "views_dia": 336,
+    "likes": 139,
     "comentarios": 3
    },
    {
@@ -594,9 +605,9 @@
     "publicado": "2026-12-05T00:15:12Z",
     "duracao_s": 176,
     "tipo": "short",
-    "views": 11055,
-    "views_dia": 515,
-    "likes": 251,
+    "views": 11104,
+    "views_dia": 494,
+    "likes": 252,
     "comentarios": 5
    },
    {
@@ -605,9 +616,9 @@
     "publicado": "2026-12-04T09:57:36Z",
     "duracao_s": 129,
     "tipo": "short",
-    "views": 18888,
-    "views_dia": 856,
-    "likes": 470,
+    "views": 18922,
+    "views_dia": 820,
+    "likes": 471,
     "comentarios": 6
    },
    {
@@ -616,9 +627,9 @@
     "publicado": "2026-12-03T00:45:47Z",
     "duracao_s": 168,
     "tipo": "short",
-    "views": 6409,
-    "views_dia": 273,
-    "likes": 158,
+    "views": 6440,
+    "views_dia": 263,
+    "likes": 159,
     "comentarios": 5
    },
    {
@@ -627,8 +638,8 @@
     "publicado": "2026-12-02T01:22:58Z",
     "duracao_s": 160,
     "tipo": "short",
-    "views": 12098,
-    "views_dia": 495,
+    "views": 12136,
+    "views_dia": 477,
     "likes": 252,
     "comentarios": 8
    },
@@ -638,8 +649,8 @@
     "publicado": "2026-12-01T19:41:54Z",
     "duracao_s": 156,
     "tipo": "short",
-    "views": 18301,
-    "views_dia": 742,
+    "views": 18374,
+    "views_dia": 716,
     "likes": 509,
     "comentarios": 3
    },
@@ -649,8 +660,8 @@
     "publicado": "2026-11-30T14:55:29Z",
     "duracao_s": 167,
     "tipo": "short",
-    "views": 22509,
-    "views_dia": 871,
+    "views": 22544,
+    "views_dia": 839,
     "likes": 780,
     "comentarios": 6
    },
@@ -660,9 +671,9 @@
     "publicado": "2026-11-30T02:48:31Z",
     "duracao_s": 146,
     "tipo": "short",
-    "views": 21573,
-    "views_dia": 818,
-    "likes": 402,
+    "views": 21654,
+    "views_dia": 791,
+    "likes": 404,
     "comentarios": 8
    },
    {
@@ -671,8 +682,8 @@
     "publicado": "2026-11-29T09:58:30Z",
     "duracao_s": 106,
     "tipo": "short",
-    "views": 19855,
-    "views_dia": 734,
+    "views": 19885,
+    "views_dia": 709,
     "likes": 390,
     "comentarios": 5
    },
@@ -682,40 +693,51 @@
     "publicado": "2026-11-28T21:56:52Z",
     "duracao_s": 103,
     "tipo": "short",
-    "views": 61248,
-    "views_dia": 2222,
-    "likes": 1267,
+    "views": 61401,
+    "views_dia": 2149,
+    "likes": 1270,
     "comentarios": 20
-   },
-   {
-    "id": "lAhLt6NB9u4",
-    "titulo": "Si la tortillera te regala una tortilla… NO LA COMAS 🌮 #terror #abuelita #misterio",
-    "publicado": "2026-11-27T10:18:55Z",
-    "duracao_s": 121,
-    "tipo": "short",
-    "views": 43234,
-    "views_dia": 1488,
-    "likes": 799,
-    "comentarios": 7
    }
   ]
  },
  {
   "handle": "@WhatWouldYouDooooo",
   "nome": "WhatWouldYouDo",
-  "inscritos": "31900",
-  "views_total": "15321804",
+  "inscritos": "32200",
+  "views_total": "15440289",
   "videos": [
+   {
+    "id": "fSse94H2QyQ",
+    "titulo": "She Was Peeling My Fingers Off | Three Knocks, Part 4 (Finale)",
+    "publicado": "2026-12-27T03:00:38Z",
+    "duracao_s": 75,
+    "tipo": "short",
+    "views": 7226,
+    "views_dia": 14452,
+    "likes": 123,
+    "comentarios": 8
+   },
+   {
+    "id": "R5fFR5l4VcA",
+    "titulo": "He Wasn’t Standing Up Yet | Three Knocks, Part 3",
+    "publicado": "2026-12-26T20:42:18Z",
+    "duracao_s": 69,
+    "tipo": "short",
+    "views": 9783,
+    "views_dia": 15810,
+    "likes": 174,
+    "comentarios": 14
+   },
    {
     "id": "smh3_1NVmXE",
     "titulo": "She’s Not the One Knocking | Three Knocks, Part 2",
     "publicado": "2026-12-25T14:30:32Z",
     "duracao_s": 69,
     "tipo": "short",
-    "views": 26269,
-    "views_dia": 30146,
-    "likes": 430,
-    "comentarios": 46
+    "views": 36279,
+    "views_dia": 19328,
+    "likes": 478,
+    "comentarios": 50
    },
    {
     "id": "OPbOcu_-nkU",
@@ -723,10 +745,10 @@
     "publicado": "2026-12-24T15:00:13Z",
     "duracao_s": 70,
     "tipo": "short",
-    "views": 18557,
-    "views_dia": 10027,
-    "likes": 293,
-    "comentarios": 29
+    "views": 20018,
+    "views_dia": 7008,
+    "likes": 303,
+    "comentarios": 30
    },
    {
     "id": "6_TMgDU-Mpk",
@@ -734,9 +756,9 @@
     "publicado": "2026-12-23T14:00:03Z",
     "duracao_s": 69,
     "tipo": "short",
-    "views": 27969,
-    "views_dia": 9669,
-    "likes": 265,
+    "views": 29310,
+    "views_dia": 7519,
+    "likes": 281,
     "comentarios": 9
    },
    {
@@ -745,9 +767,9 @@
     "publicado": "2026-12-23T07:44:31Z",
     "duracao_s": 66,
     "tipo": "short",
-    "views": 45403,
-    "views_dia": 14398,
-    "likes": 369,
+    "views": 46656,
+    "views_dia": 11218,
+    "likes": 383,
     "comentarios": 29
    },
    {
@@ -756,9 +778,9 @@
     "publicado": "2026-12-22T21:20:36Z",
     "duracao_s": 67,
     "tipo": "short",
-    "views": 29495,
-    "views_dia": 8224,
-    "likes": 397,
+    "views": 30108,
+    "views_dia": 6556,
+    "likes": 406,
     "comentarios": 41
    },
    {
@@ -767,9 +789,9 @@
     "publicado": "2026-12-22T07:15:40Z",
     "duracao_s": 601,
     "tipo": "longo",
-    "views": 120816,
-    "views_dia": 28949,
-    "likes": 455,
+    "views": 156820,
+    "views_dia": 30280,
+    "likes": 579,
     "comentarios": 19
    },
    {
@@ -778,9 +800,9 @@
     "publicado": "2026-12-22T07:15:28Z",
     "duracao_s": 23,
     "tipo": "short",
-    "views": 10125,
-    "views_dia": 2426,
-    "likes": 125,
+    "views": 10557,
+    "views_dia": 2038,
+    "likes": 129,
     "comentarios": 2
    },
    {
@@ -789,9 +811,9 @@
     "publicado": "2026-12-22T00:22:11Z",
     "duracao_s": 91,
     "tipo": "short",
-    "views": 43024,
-    "views_dia": 9645,
-    "likes": 504,
+    "views": 43412,
+    "views_dia": 7942,
+    "likes": 507,
     "comentarios": 14
    },
    {
@@ -800,9 +822,9 @@
     "publicado": "2026-12-21T14:00:36Z",
     "duracao_s": 109,
     "tipo": "short",
-    "views": 20036,
-    "views_dia": 4096,
-    "likes": 244,
+    "views": 20257,
+    "views_dia": 3435,
+    "likes": 247,
     "comentarios": 17
    },
    {
@@ -811,9 +833,9 @@
     "publicado": "2026-12-20T14:00:07Z",
     "duracao_s": 95,
     "tipo": "short",
-    "views": 82572,
-    "views_dia": 14013,
-    "likes": 900,
+    "views": 83075,
+    "views_dia": 12043,
+    "likes": 905,
     "comentarios": 79
    },
    {
@@ -822,9 +844,9 @@
     "publicado": "2026-12-19T21:54:21Z",
     "duracao_s": 91,
     "tipo": "short",
-    "views": 159904,
-    "views_dia": 24364,
-    "likes": 1612,
+    "views": 160377,
+    "views_dia": 21189,
+    "likes": 1617,
     "comentarios": 79
    },
    {
@@ -833,9 +855,9 @@
     "publicado": "2026-12-19T14:00:37Z",
     "duracao_s": 91,
     "tipo": "short",
-    "views": 802262,
-    "views_dia": 116402,
-    "likes": 6367,
+    "views": 812268,
+    "views_dia": 102848,
+    "likes": 6411,
     "comentarios": 269
    },
    {
@@ -844,9 +866,9 @@
     "publicado": "2026-12-19T03:14:49Z",
     "duracao_s": 93,
     "tipo": "short",
-    "views": 333706,
-    "views_dia": 45460,
-    "likes": 3064,
+    "views": 334026,
+    "views_dia": 40021,
+    "likes": 3065,
     "comentarios": 212
    },
    {
@@ -855,10 +877,10 @@
     "publicado": "2026-12-18T15:00:06Z",
     "duracao_s": 640,
     "tipo": "longo",
-    "views": 28159,
-    "views_dia": 3587,
-    "likes": 163,
-    "comentarios": 19
+    "views": 29357,
+    "views_dia": 3315,
+    "likes": 166,
+    "comentarios": 20
    },
    {
     "id": "8Zfe_tM1m90",
@@ -866,9 +888,9 @@
     "publicado": "2026-12-18T14:00:07Z",
     "duracao_s": 171,
     "tipo": "short",
-    "views": 91463,
-    "views_dia": 11589,
-    "likes": 1236,
+    "views": 91667,
+    "views_dia": 10302,
+    "likes": 1242,
     "comentarios": 41
    },
    {
@@ -877,9 +899,9 @@
     "publicado": "2026-12-17T22:25:14Z",
     "duracao_s": 116,
     "tipo": "short",
-    "views": 96969,
-    "views_dia": 11352,
-    "likes": 1365,
+    "views": 97109,
+    "views_dia": 10171,
+    "likes": 1367,
     "comentarios": 85
    },
    {
@@ -888,9 +910,9 @@
     "publicado": "2026-12-17T15:00:26Z",
     "duracao_s": 121,
     "tipo": "short",
-    "views": 253223,
-    "views_dia": 28611,
-    "likes": 3022,
+    "views": 253432,
+    "views_dia": 25713,
+    "likes": 3023,
     "comentarios": 107
    },
    {
@@ -899,9 +921,9 @@
     "publicado": "2026-12-16T21:24:56Z",
     "duracao_s": 80,
     "tipo": "short",
-    "views": 249491,
-    "views_dia": 26033,
-    "likes": 2595,
+    "views": 249678,
+    "views_dia": 23579,
+    "likes": 2596,
     "comentarios": 92
    },
    {
@@ -910,9 +932,9 @@
     "publicado": "2026-12-16T14:00:17Z",
     "duracao_s": 80,
     "tipo": "short",
-    "views": 175878,
-    "views_dia": 17779,
-    "likes": 1843,
+    "views": 176065,
+    "views_dia": 16156,
+    "likes": 1846,
     "comentarios": 89
    },
    {
@@ -921,9 +943,9 @@
     "publicado": "2026-12-16T02:15:50Z",
     "duracao_s": 72,
     "tipo": "short",
-    "views": 665222,
-    "views_dia": 64077,
-    "likes": 6232,
+    "views": 665639,
+    "views_dia": 58455,
+    "likes": 6238,
     "comentarios": 184
    },
    {
@@ -932,9 +954,9 @@
     "publicado": "2026-12-15T14:00:03Z",
     "duracao_s": 72,
     "tipo": "short",
-    "views": 34517,
-    "views_dia": 3169,
-    "likes": 229,
+    "views": 34715,
+    "views_dia": 2918,
+    "likes": 231,
     "comentarios": 17
    },
    {
@@ -943,9 +965,9 @@
     "publicado": "2026-12-15T02:26:32Z",
     "duracao_s": 87,
     "tipo": "short",
-    "views": 58617,
-    "views_dia": 5154,
-    "likes": 517,
+    "views": 58782,
+    "views_dia": 4748,
+    "likes": 521,
     "comentarios": 81
    },
    {
@@ -954,9 +976,9 @@
     "publicado": "2026-12-14T21:13:52Z",
     "duracao_s": 79,
     "tipo": "short",
-    "views": 51394,
-    "views_dia": 4434,
-    "likes": 496,
+    "views": 51533,
+    "views_dia": 4091,
+    "likes": 498,
     "comentarios": 46
    },
    {
@@ -965,9 +987,9 @@
     "publicado": "2026-12-14T09:29:51Z",
     "duracao_s": 86,
     "tipo": "short",
-    "views": 178922,
-    "views_dia": 14811,
-    "likes": 1288,
+    "views": 179077,
+    "views_dia": 13685,
+    "likes": 1290,
     "comentarios": 97
    },
    {
@@ -976,9 +998,9 @@
     "publicado": "2026-12-13T18:14:51Z",
     "duracao_s": 79,
     "tipo": "short",
-    "views": 69337,
-    "views_dia": 5453,
-    "likes": 794,
+    "views": 69515,
+    "views_dia": 5066,
+    "likes": 797,
     "comentarios": 57
    },
    {
@@ -987,9 +1009,9 @@
     "publicado": "2026-12-12T16:00:49Z",
     "duracao_s": 79,
     "tipo": "short",
-    "views": 87303,
-    "views_dia": 6322,
-    "likes": 774,
+    "views": 87482,
+    "views_dia": 5905,
+    "likes": 775,
     "comentarios": 55
    },
    {
@@ -998,10 +1020,10 @@
     "publicado": "2026-12-11T08:40:42Z",
     "duracao_s": 1617,
     "tipo": "longo",
-    "views": 284786,
-    "views_dia": 18842,
-    "likes": 1250,
-    "comentarios": 190
+    "views": 292387,
+    "views_dia": 18138,
+    "likes": 1289,
+    "comentarios": 205
    },
    {
     "id": "lbhnZKMBOPA",
@@ -1009,51 +1031,51 @@
     "publicado": "2026-12-07T23:55:09Z",
     "duracao_s": 608,
     "tipo": "longo",
-    "views": 283243,
-    "views_dia": 15328,
-    "likes": 1036,
+    "views": 287646,
+    "views_dia": 14763,
+    "likes": 1051,
     "comentarios": 149
-   },
-   {
-    "id": "kcERtzbT73E",
-    "titulo": "The 911 lady told us to run to the gym. The phones were dead. (Finale) 😱 #shorts",
-    "publicado": "2026-12-07T20:30:09Z",
-    "duracao_s": 79,
-    "tipo": "short",
-    "views": 119606,
-    "views_dia": 6423,
-    "likes": 1023,
-    "comentarios": 87
-   },
-   {
-    "id": "QEJ07IHKSiA",
-    "titulo": "We counted off at the gym doors. Two kids said \"Jaylen.\" (Part 6) 😱 #shorts",
-    "publicado": "2026-12-07T17:00:24Z",
-    "duracao_s": 81,
-    "tipo": "short",
-    "views": 79256,
-    "views_dia": 4223,
-    "likes": 687,
-    "comentarios": 54
    }
   ]
  },
  {
   "handle": "@povclosecalls",
   "nome": "close calls",
-  "inscritos": "9080",
-  "views_total": "3761382",
+  "inscritos": "9970",
+  "views_total": "4088220",
   "videos": [
+   {
+    "id": "NjXcSeL3T2E",
+    "titulo": "I Carried My Little Sister EVERY Day for 10 Years...",
+    "publicado": "2026-12-26T19:56:13Z",
+    "duracao_s": 1308,
+    "tipo": "longo",
+    "views": 12934,
+    "views_dia": 19874,
+    "likes": 74,
+    "comentarios": 18
+   },
+   {
+    "id": "YqSwayE-P1o",
+    "titulo": "In This City, Nobody Can LIE...",
+    "publicado": "2026-12-26T14:52:27Z",
+    "duracao_s": 1231,
+    "tipo": "longo",
+    "views": 9366,
+    "views_dia": 10869,
+    "likes": 61,
+    "comentarios": 18
+   },
    {
     "id": "qim4D2sGCoU",
     "titulo": "1 Kid vs 100 Grandmas",
     "publicado": "2026-12-25T23:21:12Z",
     "duracao_s": 1356,
     "tipo": "longo",
-    "views": 4271,
-    "views_dia": 8493,
-    "likes": 28,
-    "comentarios": 8
+    "views": 6714,
+    "views_dia": 4451,
+    "likes": 43,
+    "comentarios": 9
    },
    {
     "id": "Z99s-FMI_LY",
@@ -1061,10 +1083,10 @@
     "publicado": "2026-12-25T00:07:04Z",
     "duracao_s": 1207,
     "tipo": "longo",
-    "views": 311867,
-    "views_dia": 212007,
-    "likes": 608,
-    "comentarios": 67
+    "views": 412810,
+    "views_dia": 166684,
+    "likes": 751,
+    "comentarios": 82
    },
    {
     "id": "hjPqhC42xX8",
@@ -1072,10 +1094,10 @@
     "publicado": "2026-12-24T13:48:49Z",
     "duracao_s": 1255,
     "tipo": "longo",
-    "views": 73141,
-    "views_dia": 38488,
-    "likes": 298,
-    "comentarios": 37
+    "views": 87943,
+    "views_dia": 30263,
+    "likes": 348,
+    "comentarios": 39
    },
    {
     "id": "x2y0wxc7WPQ",
@@ -1083,10 +1105,10 @@
     "publicado": "2026-12-23T20:41:58Z",
     "duracao_s": 1187,
     "tipo": "longo",
-    "views": 34176,
-    "views_dia": 13077,
-    "likes": 159,
-    "comentarios": 18
+    "views": 41098,
+    "views_dia": 11356,
+    "likes": 179,
+    "comentarios": 22
    },
    {
     "id": "WyAPFWMk-2Y",
@@ -1094,10 +1116,10 @@
     "publicado": "2026-12-23T15:04:43Z",
     "duracao_s": 1081,
     "tipo": "longo",
-    "views": 281631,
-    "views_dia": 98899,
-    "likes": 1755,
-    "comentarios": 211
+    "views": 340890,
+    "views_dia": 88468,
+    "likes": 2137,
+    "comentarios": 268
    },
    {
     "id": "__KAABi7W3M",
@@ -1105,10 +1127,10 @@
     "publicado": "2026-12-22T19:30:45Z",
     "duracao_s": 1337,
     "tipo": "longo",
-    "views": 65983,
-    "views_dia": 18014,
-    "likes": 461,
-    "comentarios": 60
+    "views": 76594,
+    "views_dia": 16407,
+    "likes": 544,
+    "comentarios": 66
    },
    {
     "id": "IJ_hENJXwpY",
@@ -1116,10 +1138,10 @@
     "publicado": "2026-12-22T12:33:33Z",
     "duracao_s": 1171,
     "tipo": "longo",
-    "views": 63558,
-    "views_dia": 16080,
-    "likes": 399,
-    "comentarios": 41
+    "views": 67650,
+    "views_dia": 13644,
+    "likes": 418,
+    "comentarios": 42
    },
    {
     "id": "eBsZ8xw2YHg",
@@ -1127,9 +1149,9 @@
     "publicado": "2026-12-21T16:34:09Z",
     "duracao_s": 1147,
     "tipo": "longo",
-    "views": 5423,
-    "views_dia": 1133,
-    "likes": 31,
+    "views": 6671,
+    "views_dia": 1152,
+    "likes": 38,
     "comentarios": 8
    },
    {
@@ -1138,10 +1160,10 @@
     "publicado": "2026-12-21T01:29:01Z",
     "duracao_s": 1223,
     "tipo": "longo",
-    "views": 120685,
-    "views_dia": 22291,
-    "likes": 653,
-    "comentarios": 44
+    "views": 147937,
+    "views_dia": 23044,
+    "likes": 781,
+    "comentarios": 59
    },
    {
     "id": "02usC3lcJ_o",
@@ -1149,9 +1171,9 @@
     "publicado": "2026-12-20T16:33:53Z",
     "duracao_s": 1110,
     "tipo": "longo",
-    "views": 3885,
-    "views_dia": 671,
-    "likes": 22,
+    "views": 4296,
+    "views_dia": 633,
+    "likes": 23,
     "comentarios": 5
    },
    {
@@ -1160,10 +1182,10 @@
     "publicado": "2026-12-20T00:26:24Z",
     "duracao_s": 1145,
     "tipo": "longo",
-    "views": 54753,
-    "views_dia": 8479,
-    "likes": 226,
-    "comentarios": 17
+    "views": 63528,
+    "views_dia": 8512,
+    "likes": 245,
+    "comentarios": 18
    },
    {
     "id": "JON3DmBSqbQ",
@@ -1171,9 +1193,9 @@
     "publicado": "2026-12-16T01:12:56Z",
     "duracao_s": 648,
     "tipo": "longo",
-    "views": 9339,
-    "views_dia": 896,
-    "likes": 34,
+    "views": 10354,
+    "views_dia": 906,
+    "likes": 39,
     "comentarios": 5
    },
    {
@@ -1182,10 +1204,10 @@
     "publicado": "2026-12-15T16:32:42Z",
     "duracao_s": 819,
     "tipo": "longo",
-    "views": 49113,
-    "views_dia": 4553,
-    "likes": 165,
-    "comentarios": 17
+    "views": 51304,
+    "views_dia": 4351,
+    "likes": 172,
+    "comentarios": 18
    },
    {
     "id": "KrupWOAOti0",
@@ -1193,10 +1215,10 @@
     "publicado": "2026-12-14T21:58:22Z",
     "duracao_s": 976,
     "tipo": "longo",
-    "views": 505672,
-    "views_dia": 43742,
-    "likes": 2599,
-    "comentarios": 267
+    "views": 520573,
+    "views_dia": 41427,
+    "likes": 2671,
+    "comentarios": 273
    },
    {
     "id": "k8bowPtRQfQ",
@@ -1204,8 +1226,8 @@
     "publicado": "2026-12-14T04:00:13Z",
     "duracao_s": 65,
     "tipo": "short",
-    "views": 543,
-    "views_dia": 44,
+    "views": 576,
+    "views_dia": 43,
     "likes": 11,
     "comentarios": 2
    },
@@ -1215,8 +1237,8 @@
     "publicado": "2026-12-14T02:30:01Z",
     "duracao_s": 72,
     "tipo": "short",
-    "views": 1830,
-    "views_dia": 148,
+    "views": 1852,
+    "views_dia": 138,
     "likes": 14,
     "comentarios": 0
    },
@@ -1226,8 +1248,8 @@
     "publicado": "2026-12-14T01:00:12Z",
     "duracao_s": 71,
     "tipo": "short",
-    "views": 1769,
-    "views_dia": 142,
+    "views": 1793,
+    "views_dia": 133,
     "likes": 18,
     "comentarios": 0
    },
@@ -1237,8 +1259,8 @@
     "publicado": "2026-12-13T23:30:18Z",
     "duracao_s": 72,
     "tipo": "short",
-    "views": 2182,
-    "views_dia": 175,
+    "views": 2194,
+    "views_dia": 162,
     "likes": 14,
     "comentarios": 0
    },
@@ -1248,10 +1270,10 @@
     "publicado": "2026-12-13T22:27:35Z",
     "duracao_s": 958,
     "tipo": "longo",
-    "views": 26526,
-    "views_dia": 2115,
-    "likes": 102,
-    "comentarios": 10
+    "views": 28544,
+    "views_dia": 2107,
+    "likes": 113,
+    "comentarios": 11
    },
    {
     "id": "In9lWh0RXWw",
@@ -1259,8 +1281,8 @@
     "publicado": "2026-12-13T22:00:17Z",
     "duracao_s": 73,
     "tipo": "short",
-    "views": 1374,
-    "views_dia": 109,
+    "views": 1389,
+    "views_dia": 102,
     "likes": 9,
     "comentarios": 1
    },
@@ -1270,8 +1292,8 @@
     "publicado": "2026-12-13T20:30:02Z",
     "duracao_s": 71,
     "tipo": "short",
-    "views": 1103,
-    "views_dia": 87,
+    "views": 1109,
+    "views_dia": 81,
     "likes": 12,
     "comentarios": 0
    },
@@ -1281,8 +1303,8 @@
     "publicado": "2026-12-13T19:00:30Z",
     "duracao_s": 73,
     "tipo": "short",
-    "views": 2042,
-    "views_dia": 161,
+    "views": 2053,
+    "views_dia": 150,
     "likes": 19,
     "comentarios": 1
    },
@@ -1292,8 +1314,8 @@
     "publicado": "2026-12-13T17:30:26Z",
     "duracao_s": 79,
     "tipo": "short",
-    "views": 8922,
-    "views_dia": 700,
+    "views": 8930,
+    "views_dia": 649,
     "likes": 44,
     "comentarios": 2
    },
@@ -1303,8 +1325,8 @@
     "publicado": "2026-12-13T00:00:32Z",
     "duracao_s": 55,
     "tipo": "short",
-    "views": 8711,
-    "views_dia": 646,
+    "views": 8716,
+    "views_dia": 602,
     "likes": 136,
     "comentarios": 3
    },
@@ -1314,8 +1336,8 @@
     "publicado": "2026-12-12T22:30:36Z",
     "duracao_s": 54,
     "tipo": "short",
-    "views": 3820,
-    "views_dia": 282,
+    "views": 3827,
+    "views_dia": 263,
     "likes": 35,
     "comentarios": 1
    },
@@ -1325,8 +1347,8 @@
     "publicado": "2026-12-12T21:00:05Z",
     "duracao_s": 54,
     "tipo": "short",
-    "views": 2409,
-    "views_dia": 177,
+    "views": 2414,
+    "views_dia": 165,
     "likes": 35,
     "comentarios": 1
    },
@@ -1336,8 +1358,8 @@
     "publicado": "2026-12-12T20:55:16Z",
     "duracao_s": 553,
     "tipo": "longo",
-    "views": 2794,
-    "views_dia": 205,
+    "views": 2910,
+    "views_dia": 199,
     "likes": 13,
     "comentarios": 2
    },
@@ -1347,31 +1369,9 @@
     "publicado": "2026-12-12T19:30:05Z",
     "duracao_s": 57,
     "tipo": "short",
-    "views": 2319,
-    "views_dia": 170,
+    "views": 2327,
+    "views_dia": 159,
     "likes": 27,
-    "comentarios": 0
-   },
-   {
-    "id": "eWkvDVX-5h4",
-    "titulo": "Something Was Scratching Kevin’s Car Door",
-    "publicado": "2026-12-12T18:00:15Z",
-    "duracao_s": 55,
-    "tipo": "short",
-    "views": 7373,
-    "views_dia": 537,
-    "likes": 45,
-    "comentarios": 1
-   },
-   {
-    "id": "R0zEubuaFAk",
-    "titulo": "The Bus Stop Called Kevin’s Name",
-    "publicado": "2026-12-12T16:30:29Z",
-    "duracao_s": 48,
-    "tipo": "short",
-    "views": 2730,
-    "views_dia": 198,
-    "likes": 19,
     "comentarios": 0
    }
   ]
@@ -1379,19 +1379,30 @@
  {
   "handle": "@Trz_ftb_yck",
   "nome": "TRZ_FTB",
-  "inscritos": "32600",
-  "views_total": "12624552",
+  "inscritos": "32900",
+  "views_total": "12762741",
   "videos": [
+   {
+    "id": "H81k3O3J07U",
+    "titulo": "Lockdown Part 8: The Full Story (All 6 Parts) | What Would You Do? POV Animation",
+    "publicado": "2026-12-26T18:05:22Z",
+    "duracao_s": 502,
+    "tipo": "longo",
+    "views": 21454,
+    "views_dia": 29478,
+    "likes": 155,
+    "comentarios": 28
+   },
    {
     "id": "wclS9iINLlc",
     "titulo": "The New Kid Has No Name | Lockdown Chapter 7 – Part 6 #shorts",
     "publicado": "2026-12-25T21:14:22Z",
     "duracao_s": 115,
     "tipo": "short",
-    "views": 655,
-    "views_dia": 1108,
-    "likes": 9,
-    "comentarios": 3
+    "views": 1398,
+    "views_dia": 876,
+    "likes": 24,
+    "comentarios": 6
    },
    {
     "id": "JlHNbWtzvSQ",
@@ -1399,10 +1410,10 @@
     "publicado": "2026-12-25T21:13:25Z",
     "duracao_s": 81,
     "tipo": "short",
-    "views": 1157,
-    "views_dia": 1956,
-    "likes": 21,
-    "comentarios": 1
+    "views": 1503,
+    "views_dia": 941,
+    "likes": 30,
+    "comentarios": 3
    },
    {
     "id": "dfPcGTwjDb8",
@@ -1410,10 +1421,10 @@
     "publicado": "2026-12-25T21:12:22Z",
     "duracao_s": 64,
     "tipo": "short",
-    "views": 583,
-    "views_dia": 984,
-    "likes": 7,
-    "comentarios": 1
+    "views": 942,
+    "views_dia": 590,
+    "likes": 18,
+    "comentarios": 2
    },
    {
     "id": "eVS0VY8XWro",
@@ -1421,10 +1432,10 @@
     "publicado": "2026-12-25T21:11:26Z",
     "duracao_s": 98,
     "tipo": "short",
-    "views": 1036,
-    "views_dia": 1747,
-    "likes": 19,
-    "comentarios": 0
+    "views": 1381,
+    "views_dia": 864,
+    "likes": 28,
+    "comentarios": 3
    },
    {
     "id": "8yv7_BTh0LE",
@@ -1432,10 +1443,10 @@
     "publicado": "2026-12-25T21:10:22Z",
     "duracao_s": 69,
     "tipo": "short",
-    "views": 2402,
-    "views_dia": 4046,
-    "likes": 48,
-    "comentarios": 5
+    "views": 7694,
+    "views_dia": 4811,
+    "likes": 209,
+    "comentarios": 11
    },
    {
     "id": "Ax-s-Yf7cqo",
@@ -1443,10 +1454,10 @@
     "publicado": "2026-12-25T21:08:58Z",
     "duracao_s": 96,
     "tipo": "short",
-    "views": 1451,
-    "views_dia": 2440,
-    "likes": 31,
-    "comentarios": 0
+    "views": 1807,
+    "views_dia": 1129,
+    "likes": 37,
+    "comentarios": 2
    },
    {
     "id": "7Ia7SGc6g_I",
@@ -1454,10 +1465,10 @@
     "publicado": "2026-12-25T14:55:30Z",
     "duracao_s": 507,
     "tipo": "longo",
-    "views": 20833,
-    "views_dia": 24393,
-    "likes": 155,
-    "comentarios": 24
+    "views": 32177,
+    "views_dia": 17303,
+    "likes": 194,
+    "comentarios": 31
    },
    {
     "id": "y1-hruq06Fw",
@@ -1465,21 +1476,21 @@
     "publicado": "2026-12-24T15:19:09Z",
     "duracao_s": 515,
     "tipo": "longo",
-    "views": 42882,
-    "views_dia": 23335,
-    "likes": 199,
-    "comentarios": 44
+    "views": 53812,
+    "views_dia": 18926,
+    "likes": 228,
+    "comentarios": 47
    },
    {
     "id": "0A51sot5AfY",
-    "titulo": "I'm Babysitting. The Parents Just Said They Don't Have A Son.",
+    "titulo": "I Was Hired To Babysit One Kid. There Are Two.",
     "publicado": "2026-12-23T15:06:45Z",
     "duracao_s": 494,
     "tipo": "longo",
-    "views": 31372,
-    "views_dia": 11022,
-    "likes": 108,
-    "comentarios": 9
+    "views": 37085,
+    "views_dia": 9628,
+    "likes": 123,
+    "comentarios": 10
    },
    {
     "id": "scalwLXQ7c4",
@@ -1487,10 +1498,10 @@
     "publicado": "2026-12-22T10:45:06Z",
     "duracao_s": 509,
     "tipo": "longo",
-    "views": 32419,
-    "views_dia": 8049,
-    "likes": 137,
-    "comentarios": 26
+    "views": 37396,
+    "views_dia": 7429,
+    "likes": 146,
+    "comentarios": 27
    },
    {
     "id": "W36pBuqlxjk",
@@ -1498,9 +1509,9 @@
     "publicado": "2026-12-21T15:32:41Z",
     "duracao_s": 61,
     "tipo": "short",
-    "views": 8658,
-    "views_dia": 1793,
-    "likes": 49,
+    "views": 8821,
+    "views_dia": 1512,
+    "likes": 50,
     "comentarios": 3
    },
    {
@@ -1509,9 +1520,9 @@
     "publicado": "2026-12-21T08:11:06Z",
     "duracao_s": 549,
     "tipo": "longo",
-    "views": 9785,
-    "views_dia": 1906,
-    "likes": 74,
+    "views": 10458,
+    "views_dia": 1703,
+    "likes": 76,
     "comentarios": 12
    },
    {
@@ -1520,9 +1531,9 @@
     "publicado": "2026-12-19T21:37:46Z",
     "duracao_s": 741,
     "tipo": "longo",
-    "views": 38893,
-    "views_dia": 5916,
-    "likes": 156,
+    "views": 42171,
+    "views_dia": 5563,
+    "likes": 160,
     "comentarios": 15
    },
    {
@@ -1531,9 +1542,9 @@
     "publicado": "2026-12-18T06:57:12Z",
     "duracao_s": 719,
     "tipo": "longo",
-    "views": 26587,
-    "views_dia": 3248,
-    "likes": 111,
+    "views": 28332,
+    "views_dia": 3082,
+    "likes": 116,
     "comentarios": 24
    },
    {
@@ -1542,9 +1553,9 @@
     "publicado": "2026-12-17T08:03:30Z",
     "duracao_s": 89,
     "tipo": "short",
-    "views": 3970,
-    "views_dia": 434,
-    "likes": 42,
+    "views": 4104,
+    "views_dia": 405,
+    "likes": 43,
     "comentarios": 7
    },
    {
@@ -1553,9 +1564,9 @@
     "publicado": "2026-12-17T07:58:02Z",
     "duracao_s": 94,
     "tipo": "short",
-    "views": 2777,
-    "views_dia": 304,
-    "likes": 25,
+    "views": 2859,
+    "views_dia": 282,
+    "likes": 26,
     "comentarios": 3
    },
    {
@@ -1564,10 +1575,10 @@
     "publicado": "2026-12-17T07:52:16Z",
     "duracao_s": 91,
     "tipo": "short",
-    "views": 3559,
-    "views_dia": 389,
-    "likes": 56,
-    "comentarios": 2
+    "views": 3648,
+    "views_dia": 359,
+    "likes": 57,
+    "comentarios": 3
    },
    {
     "id": "Q_pEbqrKHE0",
@@ -1575,8 +1586,8 @@
     "publicado": "2026-12-17T07:46:09Z",
     "duracao_s": 92,
     "tipo": "short",
-    "views": 2678,
-    "views_dia": 293,
+    "views": 2759,
+    "views_dia": 272,
     "likes": 38,
     "comentarios": 1
    },
@@ -1586,8 +1597,8 @@
     "publicado": "2026-12-17T07:40:30Z",
     "duracao_s": 90,
     "tipo": "short",
-    "views": 1424,
-    "views_dia": 156,
+    "views": 1476,
+    "views_dia": 145,
     "likes": 27,
     "comentarios": 2
    },
@@ -1597,9 +1608,9 @@
     "publicado": "2026-12-17T07:31:36Z",
     "duracao_s": 94,
     "tipo": "short",
-    "views": 2286,
-    "views_dia": 250,
-    "likes": 35,
+    "views": 2357,
+    "views_dia": 232,
+    "likes": 36,
     "comentarios": 2
    },
    {
@@ -1608,8 +1619,8 @@
     "publicado": "2026-12-17T07:26:03Z",
     "duracao_s": 95,
     "tipo": "short",
-    "views": 2150,
-    "views_dia": 235,
+    "views": 2231,
+    "views_dia": 219,
     "likes": 30,
     "comentarios": 1
    },
@@ -1619,9 +1630,9 @@
     "publicado": "2026-12-17T07:20:18Z",
     "duracao_s": 95,
     "tipo": "short",
-    "views": 2368,
-    "views_dia": 258,
-    "likes": 30,
+    "views": 2419,
+    "views_dia": 238,
+    "likes": 29,
     "comentarios": 1
    },
    {
@@ -1630,10 +1641,10 @@
     "publicado": "2026-12-17T07:14:29Z",
     "duracao_s": 93,
     "tipo": "short",
-    "views": 4725,
-    "views_dia": 515,
-    "likes": 95,
-    "comentarios": 2
+    "views": 4800,
+    "views_dia": 472,
+    "likes": 94,
+    "comentarios": 4
    },
    {
     "id": "9Qz0Uea-uLg",
@@ -1641,9 +1652,9 @@
     "publicado": "2026-12-17T07:07:56Z",
     "duracao_s": 95,
     "tipo": "short",
-    "views": 2188,
-    "views_dia": 238,
-    "likes": 34,
+    "views": 2259,
+    "views_dia": 222,
+    "likes": 35,
     "comentarios": 1
    },
    {
@@ -1652,9 +1663,9 @@
     "publicado": "2026-12-16T14:15:10Z",
     "duracao_s": 1085,
     "tipo": "longo",
-    "views": 96827,
-    "views_dia": 9798,
-    "likes": 373,
+    "views": 102660,
+    "views_dia": 9429,
+    "likes": 383,
     "comentarios": 49
    },
    {
@@ -1663,10 +1674,10 @@
     "publicado": "2026-12-14T04:29:38Z",
     "duracao_s": 1193,
     "tipo": "longo",
-    "views": 78772,
-    "views_dia": 6410,
-    "likes": 328,
-    "comentarios": 86
+    "views": 82232,
+    "views_dia": 6186,
+    "likes": 339,
+    "comentarios": 88
    },
    {
     "id": "0kvah4nvTIs",
@@ -1674,10 +1685,10 @@
     "publicado": "2026-12-11T20:36:24Z",
     "duracao_s": 1441,
     "tipo": "longo",
-    "views": 98238,
-    "views_dia": 6721,
-    "likes": 396,
-    "comentarios": 31
+    "views": 100797,
+    "views_dia": 6452,
+    "likes": 402,
+    "comentarios": 32
    },
    {
     "id": "ULYXQfRjItQ",
@@ -1685,10 +1696,10 @@
     "publicado": "2026-12-07T17:34:08Z",
     "duracao_s": 699,
     "tipo": "longo",
-    "views": 196943,
-    "views_dia": 10507,
-    "likes": 836,
-    "comentarios": 108
+    "views": 201685,
+    "views_dia": 10212,
+    "likes": 853,
+    "comentarios": 112
    },
    {
     "id": "RQ1ai4ZfOVw",
@@ -1696,39 +1707,61 @@
     "publicado": "2026-12-06T23:24:50Z",
     "duracao_s": 93,
     "tipo": "short",
-    "views": 9764,
-    "views_dia": 501,
+    "views": 9785,
+    "views_dia": 477,
     "likes": 132,
     "comentarios": 7
-   },
-   {
-    "id": "dKCYZY9Nm7k",
-    "titulo": "Row 23 Part 5 | Sit In His Seat #shorts",
-    "publicado": "2026-12-06T11:13:02Z",
-    "duracao_s": 91,
-    "tipo": "short",
-    "views": 6424,
-    "views_dia": 321,
-    "likes": 76,
-    "comentarios": 12
    }
   ]
  },
  {
   "handle": "@historick97",
   "nome": "Historick",
-  "inscritos": "9590",
-  "views_total": "5659836",
+  "inscritos": "9660",
+  "views_total": "5747990",
   "videos": [
+   {
+    "id": "Tovx-bSEcNc",
+    "titulo": "«Vivo solo»: escuché la LLAVE en la cerradura a las 2 de la mañana… y las DOS las tenía YO",
+    "publicado": "2026-12-26T21:08:47Z",
+    "duracao_s": 665,
+    "tipo": "longo",
+    "views": 3204,
+    "views_dia": 5336,
+    "likes": 47,
+    "comentarios": 12
+   },
+   {
+    "id": "ZwbavnJrAMk",
+    "titulo": "Me subí a un CRUCERO de un día para escapar de él… y lo vi en la CUBIERTA cuando ya habíamos zarpado",
+    "publicado": "2026-12-26T17:17:14Z",
+    "duracao_s": 643,
+    "tipo": "longo",
+    "views": 2390,
+    "views_dia": 3140,
+    "likes": 39,
+    "comentarios": 4
+   },
+   {
+    "id": "4K4Z2DqiGiE",
+    "titulo": "«Esperame, me da miedo el barrio»: el chico de la NOCTURNA… y el que corría peligro era YO",
+    "publicado": "2026-12-26T13:38:50Z",
+    "duracao_s": 512,
+    "tipo": "longo",
+    "views": 2987,
+    "views_dia": 3272,
+    "likes": 29,
+    "comentarios": 5
+   },
    {
     "id": "oTAx3AE-nXM",
     "titulo": "Una mujer en la clase de natación me dijo que se estaba AHOGANDO… y cuando la agarré me HUNDIÓ",
     "publicado": "2026-12-25T21:00:16Z",
     "duracao_s": 713,
     "tipo": "longo",
-    "views": 5280,
-    "views_dia": 8789,
-    "likes": 49,
+    "views": 10401,
+    "views_dia": 6475,
+    "likes": 79,
     "comentarios": 10
    },
    {
@@ -1737,9 +1770,9 @@
     "publicado": "2026-12-25T16:59:16Z",
     "duracao_s": 784,
     "tipo": "longo",
-    "views": 5108,
-    "views_dia": 6650,
-    "likes": 65,
+    "views": 6463,
+    "views_dia": 3644,
+    "likes": 79,
     "comentarios": 8
    },
    {
@@ -1748,10 +1781,10 @@
     "publicado": "2026-12-25T13:01:40Z",
     "duracao_s": 659,
     "tipo": "longo",
-    "views": 2617,
-    "views_dia": 2805,
-    "likes": 44,
-    "comentarios": 5
+    "views": 3222,
+    "views_dia": 1662,
+    "likes": 50,
+    "comentarios": 6
    },
    {
     "id": "1i9FuAJoLwo",
@@ -1759,10 +1792,10 @@
     "publicado": "2026-12-24T21:00:45Z",
     "duracao_s": 835,
     "tipo": "longo",
-    "views": 3008,
-    "views_dia": 1880,
-    "likes": 45,
-    "comentarios": 7
+    "views": 3518,
+    "views_dia": 1350,
+    "likes": 50,
+    "comentarios": 9
    },
    {
     "id": "5Ovj7vTniO4",
@@ -1770,10 +1803,10 @@
     "publicado": "2026-12-24T17:00:08Z",
     "duracao_s": 551,
     "tipo": "longo",
-    "views": 4320,
-    "views_dia": 2444,
-    "likes": 65,
-    "comentarios": 7
+    "views": 4842,
+    "views_dia": 1746,
+    "likes": 68,
+    "comentarios": 8
    },
    {
     "id": "zjZkYEyms7M",
@@ -1781,9 +1814,9 @@
     "publicado": "2026-12-24T13:05:44Z",
     "duracao_s": 663,
     "tipo": "longo",
-    "views": 8041,
-    "views_dia": 4166,
-    "likes": 81,
+    "views": 8704,
+    "views_dia": 2965,
+    "likes": 83,
     "comentarios": 9
    },
    {
@@ -1792,9 +1825,9 @@
     "publicado": "2026-12-23T21:00:01Z",
     "duracao_s": 528,
     "tipo": "longo",
-    "views": 6693,
-    "views_dia": 2573,
-    "likes": 71,
+    "views": 6909,
+    "views_dia": 1916,
+    "likes": 72,
     "comentarios": 18
    },
    {
@@ -1803,8 +1836,8 @@
     "publicado": "2026-12-23T17:02:13Z",
     "duracao_s": 682,
     "tipo": "longo",
-    "views": 5739,
-    "views_dia": 2075,
+    "views": 6019,
+    "views_dia": 1596,
     "likes": 75,
     "comentarios": 12
    },
@@ -1814,9 +1847,9 @@
     "publicado": "2026-12-23T13:04:59Z",
     "duracao_s": 509,
     "tipo": "longo",
-    "views": 6116,
-    "views_dia": 2087,
-    "likes": 92,
+    "views": 6298,
+    "views_dia": 1600,
+    "likes": 93,
     "comentarios": 17
    },
    {
@@ -1825,9 +1858,9 @@
     "publicado": "2026-12-22T21:00:48Z",
     "duracao_s": 829,
     "tipo": "longo",
-    "views": 8930,
-    "views_dia": 2480,
-    "likes": 104,
+    "views": 9312,
+    "views_dia": 2022,
+    "likes": 108,
     "comentarios": 14
    },
    {
@@ -1836,9 +1869,9 @@
     "publicado": "2026-12-22T17:06:40Z",
     "duracao_s": 738,
     "tipo": "longo",
-    "views": 12614,
-    "views_dia": 3352,
-    "likes": 153,
+    "views": 13325,
+    "views_dia": 2794,
+    "likes": 158,
     "comentarios": 13
    },
    {
@@ -1847,9 +1880,9 @@
     "publicado": "2026-12-22T13:06:31Z",
     "duracao_s": 667,
     "tipo": "longo",
-    "views": 12270,
-    "views_dia": 3122,
-    "likes": 120,
+    "views": 12925,
+    "views_dia": 2619,
+    "likes": 125,
     "comentarios": 10
    },
    {
@@ -1858,9 +1891,9 @@
     "publicado": "2026-12-21T21:03:58Z",
     "duracao_s": 835,
     "tipo": "longo",
-    "views": 25798,
-    "views_dia": 5610,
-    "likes": 154,
+    "views": 27066,
+    "views_dia": 4830,
+    "likes": 161,
     "comentarios": 20
    },
    {
@@ -1869,10 +1902,10 @@
     "publicado": "2026-12-21T17:00:18Z",
     "duracao_s": 695,
     "tipo": "longo",
-    "views": 5656,
-    "views_dia": 1186,
-    "likes": 88,
-    "comentarios": 12
+    "views": 5809,
+    "views_dia": 1006,
+    "likes": 89,
+    "comentarios": 13
    },
    {
     "id": "PDR5e25M_TA",
@@ -1880,9 +1913,9 @@
     "publicado": "2026-12-21T13:00:03Z",
     "duracao_s": 641,
     "tipo": "longo",
-    "views": 8616,
-    "views_dia": 1746,
-    "likes": 100,
+    "views": 8764,
+    "views_dia": 1475,
+    "likes": 102,
     "comentarios": 11
    },
    {
@@ -1891,9 +1924,9 @@
     "publicado": "2026-12-20T20:58:15Z",
     "duracao_s": 491,
     "tipo": "longo",
-    "views": 7228,
-    "views_dia": 1290,
-    "likes": 87,
+    "views": 7350,
+    "views_dia": 1112,
+    "likes": 89,
     "comentarios": 12
    },
    {
@@ -1902,9 +1935,9 @@
     "publicado": "2026-12-20T17:00:16Z",
     "duracao_s": 753,
     "tipo": "longo",
-    "views": 14638,
-    "views_dia": 2538,
-    "likes": 120,
+    "views": 15313,
+    "views_dia": 2261,
+    "likes": 124,
     "comentarios": 13
    },
    {
@@ -1913,9 +1946,9 @@
     "publicado": "2026-12-20T13:05:07Z",
     "duracao_s": 706,
     "tipo": "longo",
-    "views": 38941,
-    "views_dia": 6566,
-    "likes": 218,
+    "views": 42761,
+    "views_dia": 6165,
+    "likes": 230,
     "comentarios": 12
    },
    {
@@ -1924,9 +1957,9 @@
     "publicado": "2026-12-19T21:07:17Z",
     "duracao_s": 716,
     "tipo": "longo",
-    "views": 8795,
-    "views_dia": 1333,
-    "likes": 91,
+    "views": 9049,
+    "views_dia": 1190,
+    "likes": 93,
     "comentarios": 17
    },
    {
@@ -1935,9 +1968,9 @@
     "publicado": "2026-12-19T17:04:13Z",
     "duracao_s": 834,
     "tipo": "longo",
-    "views": 62464,
-    "views_dia": 9234,
-    "likes": 294,
+    "views": 66897,
+    "views_dia": 8609,
+    "likes": 308,
     "comentarios": 15
    },
    {
@@ -1946,9 +1979,9 @@
     "publicado": "2026-12-19T13:03:02Z",
     "duracao_s": 685,
     "tipo": "longo",
-    "views": 10522,
-    "views_dia": 1518,
-    "likes": 129,
+    "views": 10706,
+    "views_dia": 1349,
+    "likes": 130,
     "comentarios": 19
    },
    {
@@ -1957,9 +1990,9 @@
     "publicado": "2026-12-18T21:08:09Z",
     "duracao_s": 688,
     "tipo": "longo",
-    "views": 3949,
-    "views_dia": 520,
-    "likes": 57,
+    "views": 3988,
+    "views_dia": 464,
+    "likes": 58,
     "comentarios": 17
    },
    {
@@ -1968,9 +2001,9 @@
     "publicado": "2026-12-18T17:04:11Z",
     "duracao_s": 550,
     "tipo": "longo",
-    "views": 3924,
-    "views_dia": 505,
-    "likes": 66,
+    "views": 3960,
+    "views_dia": 452,
+    "likes": 68,
     "comentarios": 15
    },
    {
@@ -1979,10 +2012,10 @@
     "publicado": "2026-12-18T13:02:30Z",
     "duracao_s": 749,
     "tipo": "longo",
-    "views": 39740,
-    "views_dia": 5010,
-    "likes": 284,
-    "comentarios": 17
+    "views": 46861,
+    "views_dia": 5243,
+    "likes": 318,
+    "comentarios": 19
    },
    {
     "id": "OVmwsPBMSsE",
@@ -1990,8 +2023,8 @@
     "publicado": "2026-12-17T21:00:49Z",
     "duracao_s": 711,
     "tipo": "longo",
-    "views": 5013,
-    "views_dia": 583,
+    "views": 5084,
+    "views_dia": 529,
     "likes": 70,
     "comentarios": 23
    },
@@ -2001,8 +2034,8 @@
     "publicado": "2026-12-17T17:02:27Z",
     "duracao_s": 801,
     "tipo": "longo",
-    "views": 5309,
-    "views_dia": 606,
+    "views": 5348,
+    "views_dia": 547,
     "likes": 92,
     "comentarios": 34
    },
@@ -2012,62 +2045,40 @@
     "publicado": "2026-12-17T12:59:47Z",
     "duracao_s": 702,
     "tipo": "longo",
-    "views": 18659,
-    "views_dia": 2088,
-    "likes": 197,
+    "views": 19094,
+    "views_dia": 1921,
+    "likes": 201,
     "comentarios": 17
-   },
-   {
-    "id": "WfPxhpaqgBI",
-    "titulo": "Una chica me pidió que la LLEVARA porque se le murió el celular… y cada vez me daba OTRA DIRECCIÓN",
-    "publicado": "2026-12-16T21:06:49Z",
-    "duracao_s": 673,
-    "tipo": "longo",
-    "views": 6496,
-    "views_dia": 677,
-    "likes": 87,
-    "comentarios": 44
-   },
-   {
-    "id": "olg57lbTtFk",
-    "titulo": "El Uber se desvió… y cuando pregunté, trabó las puertas",
-    "publicado": "2026-12-16T17:01:17Z",
-    "duracao_s": 831,
-    "tipo": "longo",
-    "views": 5758,
-    "views_dia": 590,
-    "likes": 89,
-    "comentarios": 41
-   },
-   {
-    "id": "isswGpsvKHw",
-    "titulo": "Un chico con MULETAS me pidió que lo ayudara a SUBIR… y en el ascensor DEJÓ DE RENGAR",
-    "publicado": "2026-12-16T13:01:14Z",
-    "duracao_s": 731,
-    "tipo": "longo",
-    "views": 19588,
-    "views_dia": 1972,
-    "likes": 166,
-    "comentarios": 11
    }
   ]
  },
  {
   "handle": "@Lullorin",
   "nome": "Lullorin",
-  "inscritos": "49400",
-  "views_total": "14144522",
+  "inscritos": "49800",
+  "views_total": "14356835",
   "videos": [
+   {
+    "id": "mYjeDtHVkDo",
+    "titulo": "If Your Brother Ever Knocks From Inside Your Closet... DON'T LET HIM OUT",
+    "publicado": "2026-12-27T00:00:29Z",
+    "duracao_s": 754,
+    "tipo": "longo",
+    "views": 19682,
+    "views_dia": 39364,
+    "likes": 224,
+    "comentarios": 51
+   },
    {
     "id": "sJ_gClItoKw",
     "titulo": "If Your Grandma Ever Asks You to Lock Her in Her Room... DO IT",
     "publicado": "2026-12-26T06:30:26Z",
     "duracao_s": 786,
     "tipo": "longo",
-    "views": 17254,
-    "views_dia": 34508,
-    "likes": 157,
-    "comentarios": 28
+    "views": 114545,
+    "views_dia": 94636,
+    "likes": 540,
+    "comentarios": 75
    },
    {
     "id": "VZ15pYMd5wg",
@@ -2075,10 +2086,10 @@
     "publicado": "2026-12-25T00:17:17Z",
     "duracao_s": 821,
     "tipo": "longo",
-    "views": 62317,
-    "views_dia": 42568,
-    "likes": 477,
-    "comentarios": 71
+    "views": 84929,
+    "views_dia": 34391,
+    "likes": 586,
+    "comentarios": 85
    },
    {
     "id": "eDaLERI-dOU",
@@ -2086,10 +2097,10 @@
     "publicado": "2026-12-19T00:00:03Z",
     "duracao_s": 821,
     "tipo": "longo",
-    "views": 126863,
-    "views_dia": 16970,
-    "likes": 743,
-    "comentarios": 141
+    "views": 131692,
+    "views_dia": 15527,
+    "likes": 771,
+    "comentarios": 147
    },
    {
     "id": "80QFmq0xDlw",
@@ -2097,10 +2108,10 @@
     "publicado": "2026-12-18T00:00:21Z",
     "duracao_s": 858,
     "tipo": "longo",
-    "views": 52501,
-    "views_dia": 6194,
-    "likes": 350,
-    "comentarios": 90
+    "views": 55261,
+    "views_dia": 5828,
+    "likes": 364,
+    "comentarios": 91
    },
    {
     "id": "ilyWfvfOksA",
@@ -2108,10 +2119,10 @@
     "publicado": "2026-12-17T00:00:04Z",
     "duracao_s": 833,
     "tipo": "longo",
-    "views": 33072,
-    "views_dia": 3490,
-    "likes": 275,
-    "comentarios": 76
+    "views": 34449,
+    "views_dia": 3287,
+    "likes": 284,
+    "comentarios": 78
    },
    {
     "id": "1C5uwfHm5LI",
@@ -2119,10 +2130,10 @@
     "publicado": "2026-12-16T00:00:27Z",
     "duracao_s": 1055,
     "tipo": "longo",
-    "views": 80353,
-    "views_dia": 7670,
-    "likes": 567,
-    "comentarios": 118
+    "views": 82863,
+    "views_dia": 7217,
+    "likes": 573,
+    "comentarios": 122
    },
    {
     "id": "JDllpXMruZ4",
@@ -2130,10 +2141,10 @@
     "publicado": "2026-12-15T00:00:13Z",
     "duracao_s": 6476,
     "tipo": "longo",
-    "views": 35795,
-    "views_dia": 3119,
-    "likes": 288,
-    "comentarios": 48
+    "views": 36890,
+    "views_dia": 2956,
+    "likes": 296,
+    "comentarios": 50
    },
    {
     "id": "svlcWnv_edo",
@@ -2141,9 +2152,9 @@
     "publicado": "2026-12-14T00:00:07Z",
     "duracao_s": 865,
     "tipo": "longo",
-    "views": 134689,
-    "views_dia": 10796,
-    "likes": 870,
+    "views": 137223,
+    "views_dia": 10179,
+    "likes": 888,
     "comentarios": 100
    },
    {
@@ -2152,10 +2163,10 @@
     "publicado": "2026-12-13T01:11:33Z",
     "duracao_s": 956,
     "tipo": "longo",
-    "views": 139473,
-    "views_dia": 10388,
-    "likes": 930,
-    "comentarios": 166
+    "views": 143599,
+    "views_dia": 9950,
+    "likes": 945,
+    "comentarios": 169
    },
    {
     "id": "M9wJiwu0TA4",
@@ -2163,10 +2174,10 @@
     "publicado": "2026-12-12T00:00:20Z",
     "duracao_s": 843,
     "tipo": "longo",
-    "views": 64666,
-    "views_dia": 4467,
-    "likes": 444,
-    "comentarios": 54
+    "views": 65486,
+    "views_dia": 4230,
+    "likes": 446,
+    "comentarios": 57
    },
    {
     "id": "_xCv2LYoSTU",
@@ -2174,10 +2185,10 @@
     "publicado": "2026-12-11T00:00:13Z",
     "duracao_s": 1012,
     "tipo": "longo",
-    "views": 382479,
-    "views_dia": 24715,
-    "likes": 1778,
-    "comentarios": 332
+    "views": 398085,
+    "views_dia": 24154,
+    "likes": 1827,
+    "comentarios": 337
    },
    {
     "id": "yAMwJyqQT6g",
@@ -2185,10 +2196,10 @@
     "publicado": "2026-12-10T00:00:01Z",
     "duracao_s": 932,
     "tipo": "longo",
-    "views": 410495,
-    "views_dia": 24915,
-    "likes": 1842,
-    "comentarios": 250
+    "views": 420692,
+    "views_dia": 24065,
+    "likes": 1893,
+    "comentarios": 257
    },
    {
     "id": "Iy7ld5Si5pI",
@@ -2196,9 +2207,9 @@
     "publicado": "2026-12-09T00:00:21Z",
     "duracao_s": 908,
     "tipo": "longo",
-    "views": 80763,
-    "views_dia": 4621,
-    "likes": 558,
+    "views": 82250,
+    "views_dia": 4450,
+    "likes": 567,
     "comentarios": 77
    },
    {
@@ -2207,9 +2218,9 @@
     "publicado": "2026-12-07T22:09:43Z",
     "duracao_s": 7835,
     "tipo": "longo",
-    "views": 47658,
-    "views_dia": 2569,
-    "likes": 331,
+    "views": 48575,
+    "views_dia": 2484,
+    "likes": 334,
     "comentarios": 69
    },
    {
@@ -2218,10 +2229,10 @@
     "publicado": "2026-12-07T02:42:34Z",
     "duracao_s": 917,
     "tipo": "longo",
-    "views": 84261,
-    "views_dia": 4352,
-    "likes": 525,
-    "comentarios": 89
+    "views": 86171,
+    "views_dia": 4231,
+    "likes": 534,
+    "comentarios": 90
    },
    {
     "id": "_xRTiYvahFM",
@@ -2229,10 +2240,10 @@
     "publicado": "2026-12-06T03:55:52Z",
     "duracao_s": 1203,
     "tipo": "longo",
-    "views": 115621,
-    "views_dia": 5692,
-    "likes": 699,
-    "comentarios": 108
+    "views": 117675,
+    "views_dia": 5520,
+    "likes": 711,
+    "comentarios": 110
    },
    {
     "id": "uL146i0P16o",
@@ -2240,10 +2251,10 @@
     "publicado": "2026-12-05T01:18:46Z",
     "duracao_s": 1589,
     "tipo": "longo",
-    "views": 182313,
-    "views_dia": 8511,
-    "likes": 1029,
-    "comentarios": 218
+    "views": 185142,
+    "views_dia": 8255,
+    "likes": 1050,
+    "comentarios": 222
    },
    {
     "id": "_LmTZOgUKBs",
@@ -2251,10 +2262,10 @@
     "publicado": "2026-12-04T01:38:53Z",
     "duracao_s": 1199,
     "tipo": "longo",
-    "views": 118490,
-    "views_dia": 5288,
-    "likes": 867,
-    "comentarios": 127
+    "views": 120408,
+    "views_dia": 5143,
+    "likes": 882,
+    "comentarios": 129
    },
    {
     "id": "35jBzgXtPb8",
@@ -2262,10 +2273,10 @@
     "publicado": "2026-12-03T03:02:28Z",
     "duracao_s": 1030,
     "tipo": "longo",
-    "views": 72367,
-    "views_dia": 3099,
-    "likes": 510,
-    "comentarios": 63
+    "views": 73001,
+    "views_dia": 2997,
+    "likes": 515,
+    "comentarios": 64
    },
    {
     "id": "-aBCX4DInts",
@@ -2273,10 +2284,10 @@
     "publicado": "2026-12-02T02:00:03Z",
     "duracao_s": 1037,
     "tipo": "longo",
-    "views": 244470,
-    "views_dia": 10022,
-    "likes": 1177,
-    "comentarios": 140
+    "views": 246845,
+    "views_dia": 9719,
+    "likes": 1189,
+    "comentarios": 141
    },
    {
     "id": "JPFL1C5Jqec",
@@ -2284,9 +2295,9 @@
     "publicado": "2026-12-01T12:00:58Z",
     "duracao_s": 962,
     "tipo": "longo",
-    "views": 42005,
-    "views_dia": 1682,
-    "likes": 428,
+    "views": 42704,
+    "views_dia": 1644,
+    "likes": 431,
     "comentarios": 48
    },
    {
@@ -2295,10 +2306,10 @@
     "publicado": "2026-11-26T04:25:59Z",
     "duracao_s": 5110,
     "tipo": "longo",
-    "views": 93511,
-    "views_dia": 3087,
-    "likes": 732,
-    "comentarios": 124
+    "views": 94395,
+    "views_dia": 3016,
+    "likes": 738,
+    "comentarios": 125
    },
    {
     "id": "9aYVtkwYeE8",
@@ -2306,10 +2317,10 @@
     "publicado": "2026-11-25T03:20:36Z",
     "duracao_s": 819,
     "tipo": "longo",
-    "views": 47415,
-    "views_dia": 1513,
-    "likes": 363,
-    "comentarios": 134
+    "views": 47870,
+    "views_dia": 1480,
+    "likes": 365,
+    "comentarios": 135
    },
    {
     "id": "cVfvaZMoHnU",
@@ -2317,10 +2328,10 @@
     "publicado": "2026-11-22T18:47:11Z",
     "duracao_s": 771,
     "tipo": "longo",
-    "views": 135679,
-    "views_dia": 4027,
-    "likes": 905,
-    "comentarios": 125
+    "views": 136330,
+    "views_dia": 3929,
+    "likes": 910,
+    "comentarios": 126
    },
    {
     "id": "cglGY8ILk-M",
@@ -2328,9 +2339,9 @@
     "publicado": "2026-11-21T03:39:39Z",
     "duracao_s": 768,
     "tipo": "longo",
-    "views": 149212,
-    "views_dia": 4224,
-    "likes": 904,
+    "views": 149937,
+    "views_dia": 4127,
+    "likes": 909,
     "comentarios": 130
    },
    {
@@ -2339,10 +2350,10 @@
     "publicado": "2026-11-20T00:16:54Z",
     "duracao_s": 5291,
     "tipo": "longo",
-    "views": 117073,
-    "views_dia": 3211,
-    "likes": 874,
-    "comentarios": 89
+    "views": 117896,
+    "views_dia": 3146,
+    "likes": 883,
+    "comentarios": 90
    },
    {
     "id": "Ap7efw_PPPQ",
@@ -2350,10 +2361,10 @@
     "publicado": "2026-11-19T04:49:51Z",
     "duracao_s": 802,
     "tipo": "longo",
-    "views": 389916,
-    "views_dia": 10461,
-    "likes": 5293,
-    "comentarios": 1443
+    "views": 392038,
+    "views_dia": 10241,
+    "likes": 5320,
+    "comentarios": 1454
    },
    {
     "id": "LLS9bkNTP7s",
@@ -2361,9 +2372,9 @@
     "publicado": "2026-11-18T00:32:59Z",
     "duracao_s": 657,
     "tipo": "longo",
-    "views": 663459,
-    "views_dia": 17254,
-    "likes": 2820,
+    "views": 666098,
+    "views_dia": 16881,
+    "likes": 2827,
     "comentarios": 268
    },
    {
@@ -2372,29 +2383,18 @@
     "publicado": "2026-11-17T01:11:48Z",
     "duracao_s": 704,
     "tipo": "longo",
-    "views": 93189,
-    "views_dia": 2364,
-    "likes": 756,
+    "views": 93772,
+    "views_dia": 2319,
+    "likes": 759,
     "comentarios": 175
-   },
-   {
-    "id": "2iGXmZaz45I",
-    "titulo": "If Your Mom Ever Wakes You Up for School on a Saturday... STAY IN BED",
-    "publicado": "2026-11-16T04:00:39Z",
-    "duracao_s": 697,
-    "tipo": "longo",
-    "views": 417152,
-    "views_dia": 10349,
-    "likes": 2058,
-    "comentarios": 424
    }
   ]
  },
  {
   "handle": "@ModoCriminalMX",
   "nome": "No Contestes · Terror",
-  "inscritos": "9360",
-  "views_total": "5736754",
+  "inscritos": "9470",
+  "views_total": "5796185",
   "videos": [
    {
     "id": "6ySqTaENMTg",
@@ -2402,9 +2402,9 @@
     "publicado": "2026-12-25T21:25:14Z",
     "duracao_s": 94,
     "tipo": "short",
-    "views": 1032,
-    "views_dia": 1769,
-    "likes": 18,
+    "views": 1513,
+    "views_dia": 952,
+    "likes": 25,
     "comentarios": 1
    },
    {
@@ -2413,9 +2413,9 @@
     "publicado": "2026-12-25T21:09:34Z",
     "duracao_s": 103,
     "tipo": "short",
-    "views": 1349,
-    "views_dia": 2270,
-    "likes": 32,
+    "views": 1685,
+    "views_dia": 1053,
+    "likes": 40,
     "comentarios": 1
    },
    {
@@ -2424,9 +2424,9 @@
     "publicado": "2026-12-25T21:03:42Z",
     "duracao_s": 81,
     "tipo": "short",
-    "views": 1449,
-    "views_dia": 2422,
-    "likes": 24,
+    "views": 1866,
+    "views_dia": 1163,
+    "likes": 29,
     "comentarios": 1
    },
    {
@@ -2435,10 +2435,10 @@
     "publicado": "2026-12-25T20:58:00Z",
     "duracao_s": 88,
     "tipo": "short",
-    "views": 1885,
-    "views_dia": 3130,
-    "likes": 33,
-    "comentarios": 1
+    "views": 3152,
+    "views_dia": 1960,
+    "likes": 51,
+    "comentarios": 2
    },
    {
     "id": "i-WC-xMwPuo",
@@ -2446,9 +2446,9 @@
     "publicado": "2026-12-09T04:06:09Z",
     "duracao_s": 107,
     "tipo": "short",
-    "views": 21256,
-    "views_dia": 1228,
-    "likes": 329,
+    "views": 21415,
+    "views_dia": 1170,
+    "likes": 327,
     "comentarios": 4
    },
    {
@@ -2457,10 +2457,10 @@
     "publicado": "2026-12-09T00:07:01Z",
     "duracao_s": 70,
     "tipo": "short",
-    "views": 15171,
-    "views_dia": 868,
-    "likes": 211,
-    "comentarios": 5
+    "views": 15364,
+    "views_dia": 832,
+    "likes": 213,
+    "comentarios": 6
    },
    {
     "id": "vAggLW-Qq88",
@@ -2468,8 +2468,8 @@
     "publicado": "2026-12-06T12:05:38Z",
     "duracao_s": 330,
     "tipo": "longo",
-    "views": 4559,
-    "views_dia": 228,
+    "views": 4646,
+    "views_dia": 221,
     "likes": 4,
     "comentarios": 0
    },
@@ -2479,8 +2479,8 @@
     "publicado": "2026-12-06T10:44:11Z",
     "duracao_s": 351,
     "tipo": "longo",
-    "views": 1594,
-    "views_dia": 80,
+    "views": 1625,
+    "views_dia": 77,
     "likes": 2,
     "comentarios": 0
    },
@@ -2490,8 +2490,8 @@
     "publicado": "2026-12-06T09:08:54Z",
     "duracao_s": 325,
     "tipo": "longo",
-    "views": 1204,
-    "views_dia": 60,
+    "views": 1226,
+    "views_dia": 58,
     "likes": 4,
     "comentarios": 0
    },
@@ -2501,9 +2501,9 @@
     "publicado": "2026-12-04T20:23:15Z",
     "duracao_s": 112,
     "tipo": "short",
-    "views": 16386,
-    "views_dia": 758,
-    "likes": 323,
+    "views": 16523,
+    "views_dia": 730,
+    "likes": 327,
     "comentarios": 16
    },
    {
@@ -2512,9 +2512,9 @@
     "publicado": "2026-12-04T14:50:09Z",
     "duracao_s": 59,
     "tipo": "short",
-    "views": 5780,
-    "views_dia": 264,
-    "likes": 75,
+    "views": 5845,
+    "views_dia": 256,
+    "likes": 76,
     "comentarios": 0
    },
    {
@@ -2523,8 +2523,8 @@
     "publicado": "2026-12-04T14:49:10Z",
     "duracao_s": 56,
     "tipo": "short",
-    "views": 4398,
-    "views_dia": 201,
+    "views": 4457,
+    "views_dia": 195,
     "likes": 43,
     "comentarios": 2
    },
@@ -2534,8 +2534,8 @@
     "publicado": "2026-12-04T14:48:24Z",
     "duracao_s": 55,
     "tipo": "short",
-    "views": 4612,
-    "views_dia": 211,
+    "views": 4668,
+    "views_dia": 204,
     "likes": 60,
     "comentarios": 2
    },
@@ -2545,8 +2545,8 @@
     "publicado": "2026-12-04T14:47:13Z",
     "duracao_s": 58,
     "tipo": "short",
-    "views": 3184,
-    "views_dia": 146,
+    "views": 3211,
+    "views_dia": 140,
     "likes": 37,
     "comentarios": 1
    },
@@ -2556,8 +2556,8 @@
     "publicado": "2026-12-04T14:46:24Z",
     "duracao_s": 54,
     "tipo": "short",
-    "views": 3331,
-    "views_dia": 152,
+    "views": 3353,
+    "views_dia": 147,
     "likes": 69,
     "comentarios": 1
    },
@@ -2567,9 +2567,9 @@
     "publicado": "2026-12-04T14:45:17Z",
     "duracao_s": 57,
     "tipo": "short",
-    "views": 1748,
-    "views_dia": 80,
-    "likes": 17,
+    "views": 1769,
+    "views_dia": 77,
+    "likes": 18,
     "comentarios": 0
    },
    {
@@ -2578,8 +2578,8 @@
     "publicado": "2026-12-04T14:44:10Z",
     "duracao_s": 53,
     "tipo": "short",
-    "views": 7946,
-    "views_dia": 363,
+    "views": 7993,
+    "views_dia": 350,
     "likes": 82,
     "comentarios": 1
    },
@@ -2589,9 +2589,9 @@
     "publicado": "2026-12-04T14:43:19Z",
     "duracao_s": 45,
     "tipo": "short",
-    "views": 11146,
-    "views_dia": 510,
-    "likes": 81,
+    "views": 11212,
+    "views_dia": 490,
+    "likes": 82,
     "comentarios": 3
    },
    {
@@ -2600,9 +2600,9 @@
     "publicado": "2026-12-04T14:42:06Z",
     "duracao_s": 61,
     "tipo": "short",
-    "views": 19131,
-    "views_dia": 875,
-    "likes": 148,
+    "views": 19191,
+    "views_dia": 839,
+    "likes": 149,
     "comentarios": 3
    },
    {
@@ -2611,9 +2611,9 @@
     "publicado": "2026-12-03T14:24:42Z",
     "duracao_s": 78,
     "tipo": "short",
-    "views": 14808,
-    "views_dia": 647,
-    "likes": 179,
+    "views": 14852,
+    "views_dia": 622,
+    "likes": 178,
     "comentarios": 1
    },
    {
@@ -2622,8 +2622,8 @@
     "publicado": "2026-12-03T08:04:21Z",
     "duracao_s": 66,
     "tipo": "short",
-    "views": 1968,
-    "views_dia": 85,
+    "views": 1987,
+    "views_dia": 82,
     "likes": 22,
     "comentarios": 0
    },
@@ -2633,8 +2633,8 @@
     "publicado": "2026-12-03T08:01:07Z",
     "duracao_s": 44,
     "tipo": "short",
-    "views": 3580,
-    "views_dia": 155,
+    "views": 3607,
+    "views_dia": 149,
     "likes": 69,
     "comentarios": 1
    },
@@ -2644,9 +2644,9 @@
     "publicado": "2026-12-03T07:58:16Z",
     "duracao_s": 46,
     "tipo": "short",
-    "views": 3616,
-    "views_dia": 156,
-    "likes": 62,
+    "views": 3628,
+    "views_dia": 150,
+    "likes": 61,
     "comentarios": 1
    },
    {
@@ -2655,8 +2655,8 @@
     "publicado": "2026-12-03T07:55:20Z",
     "duracao_s": 45,
     "tipo": "short",
-    "views": 3143,
-    "views_dia": 136,
+    "views": 3152,
+    "views_dia": 131,
     "likes": 63,
     "comentarios": 0
    },
@@ -2666,8 +2666,8 @@
     "publicado": "2026-12-03T07:53:28Z",
     "duracao_s": 48,
     "tipo": "short",
-    "views": 3849,
-    "views_dia": 166,
+    "views": 3858,
+    "views_dia": 160,
     "likes": 58,
     "comentarios": 0
    },
@@ -2677,8 +2677,8 @@
     "publicado": "2026-12-03T07:51:54Z",
     "duracao_s": 45,
     "tipo": "short",
-    "views": 2138,
-    "views_dia": 92,
+    "views": 2146,
+    "views_dia": 89,
     "likes": 47,
     "comentarios": 0
    },
@@ -2688,8 +2688,8 @@
     "publicado": "2026-12-03T07:49:52Z",
     "duracao_s": 55,
     "tipo": "short",
-    "views": 2436,
-    "views_dia": 105,
+    "views": 2447,
+    "views_dia": 101,
     "likes": 41,
     "comentarios": 1
    },
@@ -2699,8 +2699,8 @@
     "publicado": "2026-12-03T07:41:04Z",
     "duracao_s": 236,
     "tipo": "longo",
-    "views": 2831,
-    "views_dia": 122,
+    "views": 2867,
+    "views_dia": 119,
     "likes": 5,
     "comentarios": 0
    },
@@ -2710,8 +2710,8 @@
     "publicado": "2026-12-03T06:35:28Z",
     "duracao_s": 281,
     "tipo": "longo",
-    "views": 812,
-    "views_dia": 35,
+    "views": 818,
+    "views_dia": 34,
     "likes": 1,
     "comentarios": 0
    },
@@ -2721,8 +2721,8 @@
     "publicado": "2026-11-30T06:48:47Z",
     "duracao_s": 427,
     "tipo": "longo",
-    "views": 7340,
-    "views_dia": 280,
+    "views": 7375,
+    "views_dia": 271,
     "likes": 11,
     "comentarios": 0
    }
