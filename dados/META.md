@@ -1,21 +1,21 @@
-# Meta de monetização: posição em 27/12/2026
+# Meta de monetização: posição em 28/12/2026
 
-Fonte: mineração do dia; Analytics até 2026-12-24. Prazo: 04/03/2027 (faltam 67 dias). Médias de vídeos com 3+ dias no ar; longos = os 5 mais recentes.
+Fonte: mineração do dia; Analytics até 2026-12-25. Prazo: 04/03/2027 (faltam 66 dias). Médias de vídeos com 3+ dias no ar; longos = os 5 mais recentes.
 
 | Indicador | Meta | Atual | Situação |
 |---|---|---|---|
-| Inscritos por dia (média 7 d) | 14,3 | 0,0 | MUITO ATRÁS |
+| Inscritos por dia (média 7 d) | 14,5 | 0,0 | MUITO ATRÁS |
 | Inscritos no total | 1000 | 43 | faltam 957 |
 | Views válidas por longo | 2.500 | 40 | MUITO ATRÁS |
 | Retenção dos longos (% vista) | 36% | 34,2% | perto |
 | Duração dos longos | ≥ 8 min | 9,1 min | OK |
 | Longos publicados (últimos 7 d) | 4 | 0 | MUITO ATRÁS |
-| Horas de longos (total) | 4000 | 12,2 | precisa 59,5 h/dia daqui pra frente |
+| Horas de longos (total) | 4000 | 12,2 | precisa 60,4 h/dia daqui pra frente |
 
 ## Contas
 
-- Um longo no alvo (2500 válidas x 9,1 min x 36%) dá ~136 h. Com 4 por semana até o prazo: ~5.223 h de 4000 (fecha).
-- Shorts: 993 views por Short e 3,6 inscritos a cada 1.000 views. Para 14,3 inscritos/dia só com Shorts: ~4,0 Shorts por dia nesse nível (ou mais views/inscritos por Short).
+- Um longo no alvo (2500 válidas x 9,1 min x 36%) dá ~136 h. Com 4 por semana até o prazo: ~5.145 h de 4000 (fecha).
+- Shorts: 993 views por Short e 3,6 inscritos a cada 1.000 views. Para 14,5 inscritos/dia só com Shorts: ~4,0 Shorts por dia nesse nível (ou mais views/inscritos por Short).
 - Longos hoje dão 0,0 inscritos cada.
 
 ## Gargalo: **inscritos por dia** (0% da meta)
@@ -40,7 +40,7 @@ Fonte: mineração do dia; Analytics até 2026-12-24. Prazo: 04/03/2027 (faltam 
 | short | Chegou um pedido às 3 da manhã pra um endereço que NÃO EXISTE 😨 #short | 1191 | 651 | 62% | 2 | 1,7 |
 | short | O porteiro avisou: "Sua mãe subiu." Ela estava no trânsito 😨 #shorts | 647 | 328 | 80% | 1 | 1,5 |
 | short | As pegadas do meu irmão apontavam PRA MIM 😨 #shorts | 450 | 227 | 74% | 1 | 2,2 |
-| short | O desafio que assustou TODAS as escolas do Brasil #shorts | 107 | 53 | 47% | 1 | 9,3 |
+| short | O desafio que assustou TODAS as escolas do Brasil #shorts | 109 | 53 | 47% | 1 | 9,2 |
 | short | Eu já tava NO CARRO quando: "Seu motorista chegou" 😨 #shorts | 919 | 340 | 68% | 0 | 0,0 |
 | short | NADA entra. NADA sai. As regras do emprego mais estranho do mundo 😨 #s | 259 | 100 | 31% | 0 | 0,0 |
 | longo | Toda noite às 3:03 algo assobia na rua... e ELE OLHOU pra fora | 92 | 74 | 25% | 0 | 0,0 |

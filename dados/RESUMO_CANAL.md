@@ -1,6 +1,6 @@
-# Resumo do canal (27/12/2026 08:33)
+# Resumo do canal (28/12/2026 10:51)
 
-Inscritos: 43 | Views totais: 13170 | Vídeos: 18
+Inscritos: 43 | Views totais: 13171 | Vídeos: 18
 
 | Tipo | Título | Publicado | Duração | Views | Duração média vista | % vista | Retido em 5% | Retido em 50% | Inscritos | Maiores quedas (s) |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -20,5 +20,5 @@ Inscritos: 43 | Views totais: 13170 | Vídeos: 18
 | longo | Me pagam R$ 200 por hora pra VIGIAR uma mulher presa num quarto 😨 | 2026-12-01 | 362s | 37 | 149s | 41% | 59% | 41% | 0 | 7.2s (-33%), 362s (-7%), 21.7s (-7%) |
 | longo | Se alguém te chamar pelo nome, NÃO RESPONDA... nem se for a sua MÃE | 2026-11-30 | 431s | 26 | 145s | 34% | 37% | 32% | 0 | 8.6s (-26%), 12.9s (-16%), 172.4s (-10%) |
 | short | Toda noite às 3:03, algo passa ASSOBIANDO na rua dela 😨 #shorts | 2026-11-30 | 167s | 1507 | 90s | 54% | 92% | 48% | 10 | 165.3s (-12%), 8.3s (-11%), 167s (-10%) |
-| short | O desafio que assustou TODAS as escolas do Brasil #shorts | 2026-11-29 | 134s | 107 | 62s | 47% | 92% | 44% | 1 | 10.7s (-10%), 132.7s (-8%), 6.7s (-8%) |
+| short | O desafio que assustou TODAS as escolas do Brasil #shorts | 2026-11-29 | 134s | 109 | 62s | 47% | 92% | 44% | 1 | 10.7s (-10%), 132.7s (-8%), 6.7s (-8%) |
 | short | Elas viram ALGO escondido... 👽 O ET de Varginha #shorts | 2026-11-28 | 149s | 1423 | 58s | 39% | 94% | 35% | 12 | 7.5s (-8%), 8.9s (-7%), 16.4s (-6%) |
