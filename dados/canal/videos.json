@@ -468,18 +468,18 @@
   "duracao_s": 65,
   "tipo": "short",
   "privacidade": "public",
-  "views": 1536,
+  "views": 1537,
   "likes": 26,
   "comentarios": 2,
   "estimatedMinutesWatched": 691,
   "averageViewDuration": 38,
-  "averageViewPercentage": 58.62,
+  "averageViewPercentage": 58.58,
   "subscribersGained": 3,
   "shares": 0,
   "comments": 2,
-  "engagedViews": 853,
-  "retido_5pct": 1.1101999999999999,
-  "retido_50pct": 0.5661999999999999,
+  "engagedViews": 854,
+  "retido_5pct": 1.1101,
+  "retido_50pct": 0.5656,
   "maiores_quedas": [
    {
     "segundo": 5.8,
@@ -491,11 +491,11 @@
    },
    {
     "segundo": 7.2,
-    "queda": 0.072
+    "queda": 0.071
    },
    {
     "segundo": 60.5,
-    "queda": 0.059
+    "queda": 0.058
    },
    {
     "segundo": 7.8,

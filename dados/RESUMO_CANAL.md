@@ -1,6 +1,6 @@
-# Resumo do canal (30/12/2026 09:30)
+# Resumo do canal (31/12/2026 09:51)
 
-Inscritos: 42 | Views totais: 13172 | Vídeos: 18
+Inscritos: 42 | Views totais: 13173 | Vídeos: 18
 
 | Tipo | Título | Publicado | Duração | Views | Duração média vista | % vista | Retido em 5% | Retido em 50% | Inscritos | Maiores quedas (s) |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ Inscritos: 42 | Views totais: 13172 | Vídeos: 18
 | short | Cheguei em casa mais cedo e ouvi a MINHA VOZ conversando com a minha mãe 😨 #shorts | 2026-12-03 | 88s | 792 | 53s | 60% | 105% | 55% | 9 | 83.6s (-8%), 85.4s (-6%), 6.2s (-5%) |
 | short | Chegou um pedido às 3 da manhã pra um endereço que NÃO EXISTE 😨 #shorts | 2026-12-03 | 51s | 1191 | 31s | 62% | 109% | 58% | 2 | 50.5s (-7%), 50.0s (-6%), 7.6s (-6%) |
 | short | NADA entra. NADA sai. As regras do emprego mais estranho do mundo 😨 #shorts | 2026-12-02 | 79s | 259 | 24s | 31% | 104% | 23% | 0 | 7.9s (-13%), 5.5s (-10%), 6.3s (-9%) |
-| short | Algo estava atacando os animais do meu avô… e uma noite a gente VIU o que era 😨 #shorts | 2026-12-02 | 65s | 1536 | 38s | 59% | 111% | 57% | 3 | 5.8s (-8%), 59.8s (-8%), 7.2s (-7%) |
+| short | Algo estava atacando os animais do meu avô… e uma noite a gente VIU o que era 😨 #shorts | 2026-12-02 | 65s | 1537 | 38s | 59% | 111% | 57% | 3 | 5.8s (-8%), 59.8s (-8%), 7.2s (-7%) |
 | short | Me pagam R$ 200 por hora pra olhar uma mulher numa tela 😨 #shorts | 2026-12-01 | 88s | 1170 | 58s | 67% | 124% | 60% | 4 | 87.1s (-6%), 86.2s (-6%), 6.2s (-6%) |
 | longo | Me pagam R$ 200 por hora pra VIGIAR uma mulher presa num quarto 😨 | 2026-12-01 | 362s | 37 | 149s | 41% | 59% | 41% | 0 | 7.2s (-33%), 362s (-7%), 21.7s (-7%) |
 | longo | Se alguém te chamar pelo nome, NÃO RESPONDA... nem se for a sua MÃE | 2026-11-30 | 431s | 26 | 145s | 34% | 37% | 32% | 0 | 8.6s (-26%), 12.9s (-16%), 172.4s (-10%) |
