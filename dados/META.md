@@ -1,21 +1,21 @@
-# Meta de monetização: posição em 31/12/2026
+# Meta de monetização: posição em 01/01/2027
 
-Fonte: mineração do dia; Analytics até 2026-12-28. Prazo: 04/03/2027 (faltam 63 dias). Médias de vídeos com 3+ dias no ar; longos = os 5 mais recentes.
+Fonte: mineração do dia; Analytics até 2026-12-29. Prazo: 04/03/2027 (faltam 62 dias). Médias de vídeos com 3+ dias no ar; longos = os 5 mais recentes.
 
 | Indicador | Meta | Atual | Situação |
 |---|---|---|---|
-| Inscritos por dia (média 7 d) | 15,2 | -0,1 | MUITO ATRÁS |
+| Inscritos por dia (média 7 d) | 15,5 | -0,1 | MUITO ATRÁS |
 | Inscritos no total | 1000 | 42 | faltam 958 |
 | Views válidas por longo | 2.500 | 40 | MUITO ATRÁS |
 | Retenção dos longos (% vista) | 36% | 34,2% | perto |
 | Duração dos longos | ≥ 8 min | 9,1 min | OK |
 | Longos publicados (últimos 7 d) | 4 | 0 | MUITO ATRÁS |
-| Horas de longos (total) | 4000 | 12,2 | precisa 63,3 h/dia daqui pra frente |
+| Horas de longos (total) | 4000 | 12,2 | precisa 64,3 h/dia daqui pra frente |
 
 ## Contas
 
-- Um longo no alvo (2500 válidas x 9,1 min x 36%) dá ~136 h. Com 4 por semana até o prazo: ~4.912 h de 4000 (fecha).
-- Shorts: 993 views por Short e 3,6 inscritos a cada 1.000 views. Para 15,2 inscritos/dia só com Shorts: ~4,2 Shorts por dia nesse nível (ou mais views/inscritos por Short).
+- Um longo no alvo (2500 válidas x 9,1 min x 36%) dá ~136 h. Com 4 por semana até o prazo: ~4.834 h de 4000 (fecha).
+- Shorts: 993 views por Short e 3,6 inscritos a cada 1.000 views. Para 15,5 inscritos/dia só com Shorts: ~4,3 Shorts por dia nesse nível (ou mais views/inscritos por Short).
 - Longos hoje dão 0,0 inscritos cada.
 
 ## Gargalo: **inscritos por dia** (-1% da meta)

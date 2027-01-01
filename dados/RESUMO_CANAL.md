@@ -1,6 +1,6 @@
-# Resumo do canal (31/12/2026 09:51)
+# Resumo do canal (01/01/2027 10:22)
 
-Inscritos: 42 | Views totais: 13173 | Vídeos: 18
+Inscritos: 42 | Views totais: 13174 | Vídeos: 18
 
 | Tipo | Título | Publicado | Duração | Views | Duração média vista | % vista | Retido em 5% | Retido em 50% | Inscritos | Maiores quedas (s) |
 |---|---|---|---|---|---|---|---|---|---|---|
